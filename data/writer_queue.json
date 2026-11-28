@@ -249,78 +249,6 @@
   "tickets": [
     {
       "attempts": 0,
-      "dispatched_at": "2026-11-28T16:33:24Z",
-      "history": [
-        {
-          "at": "2026-11-28T16:23:54Z",
-          "detail": "scheduled link hygiene (20 */8 * * *)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-11-28T16:33:24Z",
-          "detail": "",
-          "event": "dispatched"
-        },
-        {
-          "at": "2026-11-28T16:47:24Z",
-          "detail": "run 46165789954",
-          "event": "bound"
-        }
-      ],
-      "id": "20261128T162354Z-archive-sources",
-      "inputs": {
-        "dry_run": "false"
-      },
-      "priority": 0,
-      "reason": "scheduled link hygiene (20 */8 * * *)",
-      "requested_at": "2026-11-28T16:23:54Z",
-      "requested_by": "dakotta-labs",
-      "run_id": "46165789954",
-      "state": "dispatched",
-      "workflow": "archive-sources.yml"
-    },
-    {
-      "attempts": 0,
-      "dispatched_at": "2026-11-18T19:51:55Z",
-      "history": [
-        {
-          "at": "2026-11-18T19:51:02Z",
-          "detail": "re-queue retract: run 44382771347 withdrew live but lost the push race",
-          "event": "queued"
-        },
-        {
-          "at": "2026-11-18T19:51:55Z",
-          "detail": "",
-          "event": "dispatched"
-        },
-        {
-          "at": "2026-11-18T19:54:25Z",
-          "detail": "run 44384886613",
-          "event": "bound"
-        },
-        {
-          "at": "2026-11-18T19:54:25Z",
-          "detail": "run 44384886613",
-          "event": "landed"
-        }
-      ],
-      "id": "20261118T195102Z-retract",
-      "inputs": {
-        "bare_domains": "false",
-        "reason": "Builders Vision: the $20bn is assets under management of an investment fund, not money raised by a company. Two of three referees voted reject (analysis/adjudications/2026-11-13-amount-69b6450075ea1ed979749cf3ca7ed170.json).",
-        "signal_id": "69b6450075ea1ed979749cf3ca7ed170"
-      },
-      "landed_at": "2026-11-18T19:54:25Z",
-      "priority": 0,
-      "reason": "re-queue retract: run 44382771347 withdrew live but lost the push race",
-      "requested_at": "2026-11-18T19:51:02Z",
-      "requested_by": "dakotta-labs",
-      "run_id": "44384886613",
-      "state": "landed",
-      "workflow": "retract.yml"
-    },
-    {
-      "attempts": 0,
       "dispatched_at": "2026-11-18T19:55:24Z",
       "history": [
         {
@@ -2568,6 +2496,44 @@
       "run_id": "46132152237",
       "state": "landed",
       "workflow": "enrich.yml"
+    },
+    {
+      "attempts": 0,
+      "dispatched_at": "2026-11-28T16:33:24Z",
+      "history": [
+        {
+          "at": "2026-11-28T16:23:54Z",
+          "detail": "scheduled link hygiene (20 */8 * * *)",
+          "event": "queued"
+        },
+        {
+          "at": "2026-11-28T16:33:24Z",
+          "detail": "",
+          "event": "dispatched"
+        },
+        {
+          "at": "2026-11-28T16:47:24Z",
+          "detail": "run 46165789954",
+          "event": "bound"
+        },
+        {
+          "at": "2026-11-28T17:00:25Z",
+          "detail": "run 46165789954",
+          "event": "landed"
+        }
+      ],
+      "id": "20261128T162354Z-archive-sources",
+      "inputs": {
+        "dry_run": "false"
+      },
+      "landed_at": "2026-11-28T17:00:25Z",
+      "priority": 0,
+      "reason": "scheduled link hygiene (20 */8 * * *)",
+      "requested_at": "2026-11-28T16:23:54Z",
+      "requested_by": "dakotta-labs",
+      "run_id": "46165789954",
+      "state": "landed",
+      "workflow": "archive-sources.yml"
     }
   ],
   "version": 1
