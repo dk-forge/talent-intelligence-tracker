@@ -1,0 +1,65 @@
+{
+ "key": "amount/a3995705167338404c94e654795129eb",
+ "label": "Perha Pharmaceuticals $112,500,000",
+ "status": "applied",
+ "referees": [
+  "anthropic/claude-sonnet-4.5",
+  "openai/gpt-4o"
+ ],
+ "verdicts": {
+  "anthropic/claude-sonnet-4.5": {
+   "amount_stated_for_this_event": true,
+   "money_basis": "acquisition",
+   "recommended": "edit",
+   "corrected_amount": 112500000,
+   "corrected_basis": "acquisition",
+   "confidence": 95,
+   "reasoning": "The source clearly states: \"U.S. biotech Ritzey Therapeutics...has acquired France's Perha Pharmaceuticals and launched with a $112.5 million (€102.8 million) Series A.\" The $112.5M is explicitly tied to Ritzey's Series A funding round that accompanied the acquisition, NOT money raised by Perha. The text also states \"The purchase price was not disclosed.\" The money_basis should be 'acquired' (acquisition transaction context), not 'company_raise', as this is not new capital arriving at Perha from investors."
+  },
+  "openai/gpt-4o": {
+   "amount_stated_for_this_event": false,
+   "money_basis": "acquisition",
+   "recommended": "edit",
+   "corrected_amount": null,
+   "corrected_basis": "acquisition",
+   "confidence": 100,
+   "reasoning": "The source states 'U.S. biotech Ritzey Therapeutics... has acquired France's Perha Pharmaceuticals and launched with a $112.5 million (€102.8 million) Series A.' The $112.5 million is associated with the launch of Ritzey, not a raise by Perha. The event is an acquisition, not a company raise."
+  }
+ },
+ "row": {
+  "company": "Perha Pharmaceuticals",
+  "headline": "Ritzey buys little-known French biotech Perha and its sea sponge-inspired drug",
+  "summary": "US biotech Ritzey Therapeutics has acquired France's Perha Pharmaceuticals for $112.5 million in Series A funding. The new company will advance Perha's clinical-stage drug program for cognitive disorders into trials for Down syndrome and diabetes.",
+  "funding_amount": "$112.5 million",
+  "funding_amount_usd": 112500000,
+  "funding_stage": "series_a",
+  "deal_type": "acquired",
+  "money_basis": "company_raise",
+  "source_url": "https://european-biotechnology.com/latest-news/ritzey-buys-little-known-french-biotech-perha-and-its-sea-sponge-inspired-drug/",
+  "source_name": "European Biotechnology Magazine",
+  "published_date": "2026-11-26",
+  "collector": "national_press",
+  "city": null,
+  "region": "Europe",
+  "state": null,
+  "country": "FR",
+  "hq_city": null,
+  "hq_country": null,
+  "published_at": "2026-11-28 23:27:26"
+ },
+ "cost_usd": 0.021164,
+ "cost_by_referee": {
+  "anthropic/claude-sonnet-4.5": 0.012969,
+  "openai/gpt-4o": 0.008195
+ },
+ "evidence_url": "https://european-biotechnology.com/latest-news/ritzey-buys-little-known-french-biotech-perha-and-its-sea-sponge-inspired-drug/",
+ "evidence_chars": 8327,
+ "action": "edit",
+ "correction": {
+  "corrected_basis": "acquisition"
+ },
+ "note": "two-model adjudication of amount/a3995705167338404c94e654795129eb, both referees say edit. corrected_amount=None corrected_basis=acquisition. anthropic/claude-sonnet-4.5: The source clearly states: \"U.S. biotech Ritzey Therapeutics...has acquired France's Perha Pharmaceuticals and launched with a $112.5 million (€102.8 million) Series A.\" The $112.5M is explicitly tied to Ritzey's Series ; openai/gpt-4o: The source states 'U.S. biotech Ritzey Therapeutics... has acquired France's Perha Pharmaceuticals and launched with a $112.5 million (€102.8 million) Series A.' The $112.5 million is associated with the launch of Ritzey",
+ "who": "two-model adjudication (anthropic/claude-sonnet-4.5 + openai/gpt-4o)",
+ "ledger_rows_changed": 1,
+ "written_at": "2026-11-29T22:28:44+00:00"
+}
