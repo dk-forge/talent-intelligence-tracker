@@ -1,3 +1,15 @@
+## 2026-11-29 - Weekly benchmark: landmarks 14/20 (last week 14/20), 7-night ingest health (docs only)
+
+**What.** Own benchmark is `check_landmarks.py` (set 2026-08-v1): 14 of 20 held, same 6 standing gaps (Databricks, Anysphere x2, Helsing, Reflection AI, Anduril), 0 regressions. Recall gold sets unchanged (world 92/152, EU 29/50, US 32/52, 323 h old; a human step by design). No ranking is claimed; no competitor was run. **Last 7 days ingest** (`ops_status.py`, 2026-11-29): 26 runs, $1.3951, 1,474 reads -> 722 rows (48%), $0.00176 per stored row (last week $1.1623, 641 rows). Last nightly run (2026-11-28): national_press 118 reads -> 68 rows ($0.0889), google_news 99 -> 53 ($0.1095), gdelt 20 found, 0 stored, all 20 rejected, 1 GDELT file failed ($0.0005). Latest per-collector found/stored: national_press 10,459/68 (436 rejected, 5 deferred), google_news 1,853/53, ats_boards 275/0, sec_edgar 5/0, sec_form_d 3/0. **DEGRADED: gdelt** (new since last week) and **google_news** (2 slices throttled out, 16/1500 links kept a homepage on HTTP 403/429/503; better than 51 slices not read a week ago). Month spend $5.86 of $8.00 (current $5.78/$7.11, catch-up $0.08/$0.89, stop line 90% = $7.20), projected $6.06, 2 days left. OpenRouter `limit_remaining` was not readable here (no `OPENROUTER_API_KEY` in this session). Host: 3 wobbles on 2026-11-22, none since. No code change: the top cause (gdelt file failure plus google_news throttling) is tracked in todo#2929.
+
+| Date | Landmarks held | Prior | Top gap |
+|---|---|---|---|
+| 2026-11-29 | 14/20 | 14/20 (2026-11-23) | 6 standing gaps, 0 regressions; gdelt DEGRADED (20 of 20 rejected), google_news 2 slices throttled |
+| 2026-11-23 | 14/20 | 14/20 (2026-11-08 and 11-15) | 6 standing gaps, 0 regressions; google_news throttled 51 slices |
+
+**Guard:** none (a measurement)
+**Class:** novel (a measurement; no defect)
+
 ## 2026-11-23 - Public endpoint budgets, review only
 
 Added shared per-peer and WordPress-user limits before public REST callbacks and
