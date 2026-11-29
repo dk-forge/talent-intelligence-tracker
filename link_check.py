@@ -128,6 +128,34 @@ ATS_BOARD_HOSTS = frozenset({
 ATS_TENANT_DOMAINS = frozenset({"myworkdayjobs.com"})
 
 
+# Moves two independent referees (Sonnet and Haiku, 2026-11-29, docs/DECISIONS.md
+# "two cheap AI referees") BOTH judged to be the same publisher or employer at a
+# renamed, mobile, sister or careers domain, with the document path preserved.
+# Keyed (cited registrable domain, or "<domain>:<board slug>" for an ATS board;
+# landed registrable domain). A pair the referees SPLIT on stays `drifted` for a
+# human: elobservador.com.uy -> elobservador.com, objectifgard.com -> objectifsud.fr.
+REVIEWED_MOVES = frozenset({
+    ("b2b-cambodia.com", "b2b-asianews.com"),
+    ("banjarmasinpost.co.id", "tribunnews.com"),
+    ("capitalfm.co.ke", "capitalfm.africa"),
+    ("economictimes.com", "indiatimes.com"),
+    ("i24news.tv", "i24news.co.il"),
+    ("rbb-online.de", "rbb24.de"),
+    ("sentinelsource.com", "keenesentinel.com"),
+    ("wave3.com", "wdrbwave.com"),
+    ("greenhouse.io:acadiapharmaceuticals", "acadia.com"),
+    ("greenhouse.io:adaptivebiotechnologies", "adaptivebiotech.com"),
+    ("greenhouse.io:astspacemobile", "ast-science.com"),
+    ("greenhouse.io:corcepttherapeutics", "corcept.com"),
+    ("greenhouse.io:inspiremedicalsystemsinc", "inspiresleep.com"),
+    ("greenhouse.io:kymeratherapeutics", "kymeratx.com"),
+    ("greenhouse.io:oculartherapeutix", "ocutx.com"),
+    ("greenhouse.io:revolutionmedicines", "revmed.com"),
+    ("greenhouse.io:stitchfix", "stitchfix.com"),
+    ("greenhouse.io:stokespacetechnologies", "stokespace.com"),
+})
+
+
 def board_slug(source_url: str) -> str:
     """The employer's identifier on an ATS board URL, or "" if the URL is not
     one. Pure. Never used to build a request."""
@@ -169,6 +197,11 @@ def classify(status: int, final_url: str, source_url: str) -> tuple[str, str]:
                 f"HTTP {status}: the {expected} board for {slug!r} now lives "
                 f"on the employer's own domain, {landed}. Same board, same "
                 f"employer, not a takeover.")
+        key = f"{expected}:{slug}" if slug else expected
+        if status == 200 and (key, landed) in REVIEWED_MOVES:
+            return "moved", (
+                f"HTTP {status}: {expected} now answers from {landed}; two "
+                f"referees agreed it is the same publisher or employer.")
         # A cross-domain CONSENT GATE is not a takeover, and European
         # publishers are full of them: hln.be bounces to
         # myprivacy.dpgmedia.be/consent?...callbackUrl=https%3A%2F%2Fwww.hln.be%2F...

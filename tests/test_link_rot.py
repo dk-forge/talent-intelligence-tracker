@@ -623,7 +623,7 @@ def test_a_board_redirect_the_slug_does_not_explain_stays_drifted():
     verdict is the old one: a rebrand and a takeover look identical from here,
     so a human reads it rather than a heuristic waving it through."""
     state, _ = link_check.classify(
-        200, "https://www.ocutx.com/careers/open-positions/",
+        200, "https://www.ocutx-example.net/careers/open-positions/",
         "https://job-boards.greenhouse.io/oculartherapeutix")
     assert state == "drifted"
 
