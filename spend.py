@@ -262,6 +262,14 @@ def forward_first_defers(env: dict | None = None) -> tuple[bool, str]:
                   f"window it did not do. Set {BACKFILL_OPT_IN_ENV}=on to fund it.")
 
 
+#: The owner restated the deferral on 2026-11-29 (DK, decision card "Restate
+#: deferral to Jan 15"): the catch-up pot is $0.89 a month and nothing measures
+#: coverage gained per dollar of history, so the review moves to 2027-01-15. It
+#: applies only when no `adopted` date is passed, which is how the policy
+#: itself asks; tests that pass one still exercise the month rule below.
+DEFERRAL_RESTATED_REVIEW = "2027-01-15"
+
+
 def deferral_review_due(adopted: str | None = None) -> str:
     """The date a still-deferred historical walk becomes a question.
 
@@ -269,7 +277,9 @@ def deferral_review_due(adopted: str | None = None) -> str:
     new month is new money, so that is the honest moment to re-decide rather
     than let a pause quietly become permanent.
     """
-    d = datetime.date.fromisoformat(adopted or POLICY_ADOPTED)
+    if adopted is None:
+        return DEFERRAL_RESTATED_REVIEW
+    d = datetime.date.fromisoformat(adopted)
     nxt = datetime.date(d.year + (d.month == 12), (d.month % 12) + 1, 1)
     return (nxt + datetime.timedelta(days=DEFERRAL_GRACE_DAYS)).isoformat()
 

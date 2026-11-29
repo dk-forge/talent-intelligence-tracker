@@ -2109,6 +2109,7 @@ def _report_spend() -> list[str]:
         forward_from = str(const["FORWARD_FROM"])
         adopted = str(const["POLICY_ADOPTED"])
         grace = int(const["DEFERRAL_GRACE_DAYS"])
+        restated = str(const["DEFERRAL_RESTATED_REVIEW"])
         opt_in_env = str(const["BACKFILL_OPT_IN_ENV"])
     except (OSError, SyntaxError, KeyError, ValueError, TypeError) as exc:
         # UNKNOWN, and said so. Absence of a reading is not a pass, but it is
@@ -2160,9 +2161,8 @@ def _report_spend() -> list[str]:
     # The escalation clock. Start of the next UTC allowance month after
     # adoption, plus the grace, because a new month is new money and that is
     # the honest moment to re-decide.
-    d = date.fromisoformat(adopted)
-    nxt = date(d.year + (d.month == 12), (d.month % 12) + 1, 1)
-    due = nxt + timedelta(days=grace)
+    # The owner restated the deferral on 2026-11-29; spend.py holds the date.
+    due = date.fromisoformat(restated)
     print(f"    review due          {due.isoformat()}")
     print(f"    to opt back in      dispatch the walker with historical_backfill "
           f"ticked, or set {opt_in_env}=on")
