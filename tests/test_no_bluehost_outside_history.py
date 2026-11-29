@@ -20,6 +20,7 @@ HISTORY_ALLOWLIST = frozenset({
     ".github/workflows/host-watch.yml",
     ".github/workflows/schedule-link-hygiene.yml",
     "CLAUDE.md",
+    "docs/CLAUDE-DETAIL.md",
     "alert_outbox.py",
     "backfill_slices.py",
     "ci_alert.py",
