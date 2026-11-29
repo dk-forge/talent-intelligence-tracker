@@ -15,11 +15,6 @@
       "last": 1788728374,
       "subject": "CI RED: backfill-gnews-2026: above, then: python backfill_slices.py status"
     },
-    "collect:main:ff39486b701e7338": {
-      "first": 1795904728,
-      "last": 1795904728,
-      "subject": "CI RED: collect: [publish] sent=0 stored=0 duplicate=0 errors=0"
-    },
     "extraction-benchmark:main:8b663f6538c039df": {
       "first": 1789556570,
       "last": 1789556570,
@@ -51,6 +46,6 @@
       "subject": "Spend is at the monthly allowance"
     }
   },
-  "updated_at": "2026-11-29T22:22:15+00:00",
+  "updated_at": "2026-11-29T22:27:56+00:00",
   "version": 1
 }
