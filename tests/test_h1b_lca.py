@@ -158,3 +158,15 @@ def test_republish_rebuilds_from_the_committed_table(tmp_path):
     h1b_lca.store(table, stats, meta, store_dir=tmp_path)
     back = h1b_lca.read_stored_table(tmp_path)
     assert back == table
+
+
+def test_a_smaller_quarter_is_stored_but_a_truncated_file_is_still_refused(tmp_path):
+    body = {"employers.csv.gz": b"x"}
+    kw = dict(as_of="2026-06-30", licence="l", attribution="a", source_url="u", store=tmp_path)
+    reference_store.write("h1b_lca", body, rows=145812, **kw)
+    # FY2026 Q4 aggregated to 36% of Q3: a complete, smaller quarter.
+    reference_store.write("h1b_lca", body, rows=52252,
+                          shrink_limit=h1b_lca.QUARTER_SHRINK_LIMIT, **kw)
+    with pytest.raises(reference_store.StoreError):
+        reference_store.write("h1b_lca", body, rows=10000,
+                              shrink_limit=h1b_lca.QUARTER_SHRINK_LIMIT, **kw)

@@ -58,6 +58,12 @@ ATTRIBUTION = (
     "group by us; no personal data is kept.")
 USER_AGENT = "TalentIntel/1.0 (+https://asktherecruiter.com)"
 TABLE = "employers.csv.gz"
+# DOL publishes one file PER QUARTER, not cumulative: FY2026 Q3 (Apr-Jun, the
+# cap-season surge) held 226,600 H-1B rows and Q4 (Jul-Sep) 115,452, 51% of Q3
+# and 36% once aggregated (52,252 vs 145,812 table rows; read-only check
+# 2026-11-29, headers identical, no truncation). The generic 50% guard refused
+# a complete file. 20% still catches a truncated download.
+QUARTER_SHRINK_LIMIT = 0.2
 MAX_DOWNLOAD = 900_000_000
 MAX_TABLE_BYTES = 45_000_000      # GitHub warns at 50 MB; refuse before that
 
@@ -324,7 +330,8 @@ def store(table, stats, meta, match=None, store_dir=reference_store.STORE) -> di
                                   ("tracker_companies", "matched", "match_pct")}
     return reference_store.write(
         SOURCE, {TABLE: body}, rows=len(table), as_of=meta["as_of"], licence=LICENCE,
-        attribution=ATTRIBUTION, source_url=PAGE, store=store_dir, extra=extra)
+        attribution=ATTRIBUTION, source_url=PAGE, store=store_dir, extra=extra,
+        shrink_limit=QUARTER_SHRINK_LIMIT)
 
 
 def stored_employer_keys(store_dir=reference_store.STORE) -> set[str]:

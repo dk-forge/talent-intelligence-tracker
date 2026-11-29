@@ -76,7 +76,7 @@ def read_manifest(source: str, store: Path = STORE) -> dict | None:
 def write(source: str, files: dict[str, bytes], *, rows: int, as_of: str,
           licence: str, attribution: str, source_url: str,
           store: Path = STORE, now: datetime | None = None,
-          extra: dict | None = None) -> dict:
+          extra: dict | None = None, shrink_limit: float | None = None) -> dict:
     """Write the table file(s) and the manifest. Returns the manifest.
 
     `files` maps a file name inside the source directory to its bytes. The
@@ -85,9 +85,10 @@ def write(source: str, files: dict[str, bytes], *, rows: int, as_of: str,
     if rows <= 0 or not files:
         raise StoreError(f"{source}: refusing to store an empty table")
     previous = read_manifest(source, store)
-    if previous and previous.get("rows") and rows < previous["rows"] * SHRINK_LIMIT:
+    if previous and previous.get("rows") and rows < previous["rows"] * (SHRINK_LIMIT if shrink_limit is None else shrink_limit):
         raise StoreError(
-            f"{source}: {rows} rows is under {SHRINK_LIMIT:.0%} of the stored "
+            f"{source}: {rows} rows is under "
+            f"{(SHRINK_LIMIT if shrink_limit is None else shrink_limit):.0%} of the stored "
             f"{previous['rows']}; a source that shrank this far is truncated, "
             "not smaller. Nothing was overwritten.")
 

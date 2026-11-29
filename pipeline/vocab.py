@@ -1552,6 +1552,16 @@ EMPLOYER_KEY_ALIASES = {
     # the same rule as 'formosa hà tĩnh' -> 'formosa ha tinh' above. The 2026-09
     # blocker (the two slugifiers disagreeing on đ) is gone: U+0111 is in
     # _ATOMIC_FOLDS and both now read 'giay-thuong-dinh'.
+    # --- 2026-11-29 slug-collision review ---------------------------------------
+    # ops_status [1c] flagged 5 slugs claimed by two keys; all five are one
+    # employer under two spellings (hyphen, ampersand, accent). Survivor is the
+    # plain ASCII spelling that slugifies to itself.
+    'peapack-gladstone financial': 'peapack gladstone financial',
+    'raffe hotels & resorts fiji': 'raffe hotels and resorts fiji',
+    'vulcan infrastructure & power': 'vulcan infrastructure and power',
+    'real club naútico de vigo': 'real club nautico de vigo',
+    'real club náutico de vigo': 'real club nautico de vigo',
+    'sénégal connect park': 'senegal connect park',
     'giày thượng đình': 'giay thuong dinh',
     'giầy thượng đình': 'giay thuong dinh',
     # One employer whose every source spelling is Hangul. No ASCII survivor
