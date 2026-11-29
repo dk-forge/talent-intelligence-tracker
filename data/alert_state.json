@@ -40,6 +40,11 @@
       "last": 1795009327,
       "subject": "CI RED: h1b-lca: reference_store.StoreError: h1b_lca: 52252 rows is under 50% of the stored 145812; a source that shrank this far is truncated, not smaller. Nothing was overwritten"
     },
+    "money-basis-check:main:dedcf2329403bf13": {
+      "first": 1795934875,
+      "last": 1795934875,
+      "subject": "CI RED: money-basis check: VERDICT: FAIL"
+    },
     "recall:main:2b2478617855f089": {
       "first": 1795422032,
       "last": 1795422032,
@@ -51,6 +56,6 @@
       "subject": "Spend is at the monthly allowance"
     }
   },
-  "updated_at": "2026-11-28T22:25:28+00:00",
+  "updated_at": "2026-11-29T06:47:56+00:00",
   "version": 1
 }
