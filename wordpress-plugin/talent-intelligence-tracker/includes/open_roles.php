@@ -28,8 +28,8 @@ if (!defined('ABSPATH')) exit;
 
 if (!defined('TIT_OPEN_ROLES_MAX_AGE_H')) define('TIT_OPEN_ROLES_MAX_AGE_H', 30);
 if (!defined('TIT_OPEN_ROLES_COMPANY_N')) define('TIT_OPEN_ROLES_COMPANY_N', 5);
-if (!defined('TIT_OPEN_ROLES_DAILY_N')) define('TIT_OPEN_ROLES_DAILY_N', 10);
-if (!defined('TIT_OPEN_ROLES_WEEKLY_N')) define('TIT_OPEN_ROLES_WEEKLY_N', 20);
+if (!defined('TIT_OPEN_ROLES_DAILY_N')) define('TIT_OPEN_ROLES_DAILY_N', 30);
+if (!defined('TIT_OPEN_ROLES_WEEKLY_N')) define('TIT_OPEN_ROLES_WEEKLY_N', 40);
 // The CV button lands on the home page intake form (#start-intake, added in
 // tit_open_roles_cv_url). Owner ruling 2026-11-13: correct, keep it.
 if (!defined('TIT_OPEN_ROLES_CV_URL')) define('TIT_OPEN_ROLES_CV_URL', 'https://asktherecruiter.com/');
@@ -131,6 +131,21 @@ function tit_open_roles_company_block($company_key, $now = null) {
 
 // --- Email section -----------------------------------------------------------
 
+/** Flag emoji for an ISO2 code, '' for anything else. Always shown beside the name. */
+function tit_open_roles_flag($cc) {
+    $cc = strtoupper((string) $cc);
+    if (!preg_match('/^[A-Z]{2}$/', $cc)) return '';
+    $out = '';
+    foreach (str_split($cc) as $ch) $out .= mb_chr(0x1F1E6 + ord($ch) - 65, 'UTF-8');
+    return $out;
+}
+
+/** "Texas" for "TX"; the code itself when it is not a US state we know. */
+function tit_open_roles_state_name($code) {
+    $names = function_exists('tit_state_names') ? tit_state_names() : array();
+    return (string) ($names[strtoupper((string) $code)] ?? $code);
+}
+
 /** The "See all matches for your CV" link, UTM-tagged per edition. */
 function tit_open_roles_cv_url($freq) {
     $freq = in_array($freq, array('daily', 'weekly'), true) ? $freq : 'daily';
@@ -181,8 +196,8 @@ function tit_open_roles_change($now, $before) {
 /**
  * The "Open roles now" email section.
  *
- * $freq  'daily' (counts plus up to 10 roles) or 'weekly' (counts, trends on
- *        the week, and a fuller roundup of up to 20 roles grouped by family).
+ * $freq  'daily' (counts plus up to 30 roles, by country and US state) or 'weekly' (counts, trends on
+ *        the week, and a fuller roundup of up to 40 roles grouped by family).
  * $args  country  ISO2 the reader chose, '' for everywhere
  *        family   role family slug the reader chose (vocab FUNCTIONS), '' for all
  *        link     callable($url) the composer wraps the CV button with (its
@@ -241,9 +256,9 @@ function tit_open_roles_email_section($freq, $args = array()) {
     // Counts: where (country, or state and city inside a chosen country) and what.
     $where_rows = array();
     if ($country === 'US') {
-        foreach (tit_open_roles_top($d['by_state'] ?? array(), 5) as $r) $where_rows[] = array($r[0], $r[1]);
+        foreach (tit_open_roles_top($d['by_state'] ?? array(), 5) as $r) $where_rows[] = array(tit_open_roles_state_name($r[0]), $r[1]);
     } elseif ($country === '') {
-        foreach (tit_open_roles_top($d['by_country'] ?? array(), 5) as $r) $where_rows[] = array($cname($r[0]), $r[1]);
+        foreach (tit_open_roles_top($d['by_country'] ?? array(), 5) as $r) $where_rows[] = array($cname($r[0]), $r[1], tit_open_roles_flag($r[0]));
     }
     $city_rows = array();
     $cities = $country !== '' ? (array) ($d['by_country_city'][$country] ?? array()) : (array) ($d['by_city'] ?? array());
@@ -253,17 +268,24 @@ function tit_open_roles_email_section($freq, $args = array()) {
     foreach (tit_open_roles_top($fam_map, 5) as $r) $fam_rows[] = array(tit_open_roles_family_label($r[0], $d), $r[1]);
 
     $week = is_array($d['week_ago'] ?? null) ? $d['week_ago'] : null;
-    $line = function ($label, $rows, $prior = null) use ($h, $small) {
-        if (!$rows) return array('', '');
-        $parts = array();
-        foreach ($rows as $r) $parts[] = $r[0] . ' ' . number_format($r[1]);
-        $s = $label . ': ' . implode(' · ', $parts) . '.';
-        return array('<p style="' . $small . '">' . $h($s) . '</p>', '  ' . $s . "\n");
-    };
-    foreach (array(array($country === 'US' ? 'By state' : 'By country', $where_rows),
-                   array('By city', $city_rows), array('By role family', $fam_rows)) as $blk) {
-        list($bh, $bt) = $line($blk[0], $blk[1]);
-        $html .= $bh; $text .= $bt;
+    // Bullets, one per place or family (DK 2026-11-29, todo#3364). A country
+    // carries its flag AND its name: the flag is hidden from screen readers,
+    // the name is what they read (WCAG 1.1.1).
+    $blocks = array(array($country === 'US' ? 'By state' : 'By country', $where_rows),
+                    array('By city', $city_rows), array('By role family', $fam_rows));
+    foreach ($blocks as $blk) {
+        if (!$blk[1]) continue;
+        $html .= '<p style="margin:10px 0 4px;font-size:13px;font-weight:700;color:' . $mut . ';">' . $h($blk[0]) . '</p>'
+               . '<ul style="margin:0 0 8px;padding:0 0 0 18px;">';
+        $text .= '  ' . $blk[0] . "\n";
+        foreach ($blk[1] as $r) {
+            $flag = $r[2] ?? '';
+            $html .= '<li style="margin:0 0 2px;font-size:14px;line-height:1.45;color:' . $ink . ';">'
+                   . ($flag !== '' ? '<span aria-hidden="true">' . $flag . '</span> ' : '')
+                   . $h($r[0]) . ': ' . $h(number_format($r[1])) . '</li>';
+            $text .= '  - ' . ($flag !== '' ? $flag . ' ' : '') . $r[0] . ': ' . number_format($r[1]) . "\n";
+        }
+        $html .= '</ul>';
     }
 
     // Weekly only: the trend on the week, from the recorded daily counts.
@@ -301,33 +323,70 @@ function tit_open_roles_email_section($freq, $args = array()) {
             $other = array();
             foreach ($roles as $r) {
                 if (($r['family'] ?? '') === '') { $other[] = $r; continue; }
-                $groups[tit_open_roles_family_label($r['family'], $d)][] = $r;
+                $groups[tit_open_roles_family_label($r['family'], $d)][] = array('', $r);
             }
             ksort($groups);
-            if ($other) $groups['Other roles'] = $other;
+            if ($other) foreach ($other as $r) $groups['Other roles'][] = array('', $r);
+            $groups = array('' => $groups);
         } else {
-            $groups[''] = $roles;
+            // Daily (todo#3364): a heading per country (flag and name), largest
+            // first; inside the US a subheading per state where the row has one.
+            $byc = array();
+            foreach ($roles as $r) {
+                $cc = strtoupper((string) ($r['country'] ?? ''));
+                $sub = '';
+                if ($cc === 'US') {
+                    $st = trim((string) ($r['state'] ?? ''));
+                    $sub = $st !== '' ? tit_open_roles_state_name($st) : 'State not stated';
+                }
+                $byc[$cc][$sub][] = array('', $r);
+            }
+            uksort($byc, function ($a, $b) use ($byc) {
+                $na = array_sum(array_map('count', $byc[$a])); $nb = array_sum(array_map('count', $byc[$b]));
+                return ($nb - $na) ?: strcmp($a === '' ? 'ZZZ' : $a, $b === '' ? 'ZZZ' : $b);
+            });
+            foreach ($byc as $cc => $subs) {
+                uksort($subs, function ($a, $b) use ($subs) {
+                    if ($a === 'State not stated') return 1;
+                    if ($b === 'State not stated') return -1;
+                    return (count($subs[$b]) - count($subs[$a])) ?: strcmp($a, $b);
+                });
+                $groups[$cc] = $subs;
+            }
         }
-        foreach ($groups as $g => $rs) {
-            if ($g !== '') {
-                $html .= '<p style="margin:10px 0 4px;font-size:13px;font-weight:700;color:' . $mut . ';">' . $h($g) . '</p>';
-                $text .= '  ' . $g . "\n";
+        foreach ($groups as $cc => $subs) {
+            $indent = '  ';
+            if ($freq !== 'weekly' || $family !== '') {
+                $name = $cc !== '' ? $cname($cc) : 'Location not stated';
+                $flag = tit_open_roles_flag($cc);
+                $html .= '<h4 style="margin:14px 0 4px;font-size:15px;line-height:1.3;color:' . $ink . ';">'
+                       . ($flag !== '' ? '<span aria-hidden="true">' . $flag . '</span> ' : '') . $h($name) . '</h4>';
+                $text .= "\n" . ($flag !== '' ? $flag . ' ' : '') . $name . "\n";
             }
-            $html .= '<ul style="margin:0 0 8px;padding:0 0 0 18px;">';
-            foreach ($rs as $r) {
-                $who = tit_open_roles_employer($r['company'] ?? '');
-                $where = tit_open_roles_where($r);
-                $url = (string) $r['url'];
-                $html .= '<li style="margin:0 0 6px;font-size:15px;line-height:1.45;color:' . $ink . ';">'
-                       . '<strong>' . $h($who) . '</strong>: '
-                       // NEVER wrapped in $link: a click-tracking redirect would send the
-                       // reader through our site, and the ruling is straight to the employer.
-                       . '<a href="' . esc_url($url) . '" style="' . $a . '">' . $h($r['title']) . '</a>'
-                       . ($where !== '' ? ' <span style="color:' . $mut . ';">· ' . $h($where) . '</span>' : '')
-                       . '</li>';
-                $text .= '  - ' . $who . ': ' . $r['title'] . ($where !== '' ? ' · ' . $where : '') . "\n    " . $url . "\n";
+            foreach ($subs as $g => $rs) {
+                $ind = $indent;
+                if ($g !== '') {
+                    $html .= '<p style="margin:10px 0 4px;font-size:13px;font-weight:700;color:' . $mut . ';">' . $h($g) . '</p>';
+                    $text .= '  ' . $g . "\n";
+                    $ind = '    ';
+                }
+                $html .= '<ul style="margin:0 0 8px;padding:0 0 0 18px;">';
+                foreach ($rs as $pair) {
+                    $r = $pair[1];
+                    $who = tit_open_roles_employer($r['company'] ?? '');
+                    $where = tit_open_roles_where($r);
+                    $url = (string) $r['url'];
+                    $html .= '<li style="margin:0 0 6px;font-size:15px;line-height:1.45;color:' . $ink . ';">'
+                           . '<strong>' . $h($who) . '</strong>: '
+                           // NEVER wrapped in $link: a click-tracking redirect would send the
+                           // reader through our site, and the ruling is straight to the employer.
+                           . '<a href="' . esc_url($url) . '" style="' . $a . '">' . $h($r['title']) . '</a>'
+                           . ($where !== '' ? ' <span style="color:' . $mut . ';">· ' . $h($where) . '</span>' : '')
+                           . '</li>';
+                    $text .= $ind . '- ' . $who . ': ' . $r['title'] . ($where !== '' ? ' · ' . $where : '') . "\n" . $ind . '  ' . $url . "\n";
+                }
+                $html .= '</ul>';
             }
-            $html .= '</ul>';
         }
         $note = "Links go to the employer's own job page. Checked " . tit_open_roles_checked_label($d) . '.';
         $html .= '<p style="' . $small . '">' . $h($note) . '</p>';

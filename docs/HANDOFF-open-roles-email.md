@@ -21,12 +21,13 @@ over 30h old: then say nothing).
     );
 
 Daily: one "Open roles now" heading, the reader's count, counts by country
-(or by state inside the US), by city and by role family, up to 10 roles (two
-per employer at most), then the "See all matches for your resume" button to
+(or by state inside the US), by city and by role family as bullet lists (country lines carry a flag beside
+the name), up to 30 roles under country headings and, in the US, state
+subheadings (two per employer at most; todo#3364, 2026-11-29), then the "See all matches for your resume" button to
 `https://asktherecruiter.com/?utm_source=talent-tracker&utm_medium=email&utm_campaign=open-roles-daily&utm_content=cv-matches#start-intake`.
 Owner ruling 2026-11-13: this target (the home page intake form, `#start-intake`)
 is correct; there is no separate sign-up page. Do not change it without asking.
-Weekly: the same plus a trend line on the week and up to 20 roles grouped by
+Weekly: the same plus a trend line on the week and up to 40 roles grouped by
 role family; `utm_campaign=open-roles-weekly`.
 
 Role family slugs are `pipeline/vocab.py` `FUNCTIONS`; labels ride in the

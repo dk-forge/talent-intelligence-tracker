@@ -6,7 +6,8 @@ The rules under test, each one a ruling:
   * a closed role (404/410 on re-check) is dropped before publishing;
   * no schema.org JobPosting markup anywhere in the plugin;
   * the company block is hidden when there are no roles or the copy is stale;
-  * the daily email shows at most 10 roles, the weekly a fuller set with trends,
+  * the daily email shows at most 30 roles grouped under country headings
+    (flag plus the country's name), US roles under state subheadings, the weekly a fuller set with trends,
     and both end with the UTM-tagged "See all matches for your CV" button.
 """
 
@@ -167,6 +168,7 @@ function wp_parse_url($u, $c = -1) { return parse_url($u, $c); }
 function add_query_arg($a, $u) { return $u . '?' . http_build_query($a); }
 function add_action() {}
 function sanitize_text_field($s) { return (string) $s; }
+function tit_state_names() { return array('TX' => 'Texas', 'WA' => 'Washington'); }
 function tit_country_name($c) { return array('US' => 'United States', 'GB' => 'United Kingdom')[$c] ?? $c; }
 """
 
@@ -217,7 +219,7 @@ def test_daily_email_section():
     out = json.loads(_php(_payload(), f"echo json_encode(tit_open_roles_email_section('daily', array('now' => {NOW})));"))
     html = out["html"]
     assert html.count("<h2") == 1 and ">Open roles now</h2>" in html
-    assert html.count("<li ") <= 10
+    assert html.split("New on employer job boards", 1)[1].count("<li ") <= 30
     assert "By country" in html and "By role family" in html
     assert "utm_source=talent_tracker" in html and "utm_campaign=open-roles-daily" in html
     assert "See all matches for your resume" in html and "#start-intake" in html
@@ -342,3 +344,64 @@ def test_a_hard_deadline_stops_the_check():
     assert sum(1 for v in out.values() if v == "skipped") >= 40
     # Unchecked is never "dead": nothing skipped is dropped by build().
     assert all(v != 404 for v in out.values())
+
+
+# --- Layout (dk-forge/todo#3364, DK feedback on the 29 Nov daily) ------------
+
+def _wide_payload():
+    roles = []
+    for i in range(20):
+        roles.append(_role(i, company=f"Us{i}", city="Austin" if i % 2 else "Seattle"))
+    for r in roles[1::2]:
+        r["state"] = "TX"
+    for r in roles[0::2]:
+        r["state"] = "WA"
+    roles += [_role(i, company=f"Uk{i}", country="GB", city="London", family="sales") for i in range(20)]
+    snap = {"checked_on": "2026-11-13", "as_of": "2026-11-13T22:40:00Z", "roles": roles}
+    return open_roles.build(snap, {})
+
+
+def _daily(payload, **args):
+    a = "".join(f"'{k}' => '{v}', " for k, v in args.items())
+    return json.loads(_php(payload, "echo json_encode(tit_open_roles_email_section('daily', "
+                                    f"array({a}'now' => {NOW})));"))
+
+
+@needs_php
+def test_daily_shows_up_to_thirty_roles():
+    out = _daily(_wide_payload())
+    roles_ul = out["html"].split("New on employer job boards", 1)[1]
+    assert roles_ul.count("<li ") == 30
+    assert out["text"].split("New on employer job boards", 1)[1].count("\n  - ") + \
+        out["text"].split("New on employer job boards", 1)[1].count("\n    - ") == 30
+
+
+@needs_php
+def test_counts_are_bullets_with_flag_and_name():
+    out = _daily(_wide_payload())
+    html, text = out["html"], out["text"]
+    for label in ("By country", "By city", "By role family"):
+        assert label in html and label in text
+    head = html.split("New on employer job boards", 1)[0]
+    assert head.count("<ul") == 3
+    # The flag is decoration for sighted readers; the name carries the meaning
+    # for a screen reader (WCAG 1.1.1), so the flag is hidden from it.
+    assert '<span aria-hidden="true">\U0001F1FA\U0001F1F8</span> United States' in html
+    assert "- \U0001F1EC\U0001F1E7 United Kingdom: 20" in text
+
+
+@needs_php
+def test_roles_grouped_by_country_then_us_state():
+    out = _daily(_wide_payload())
+    html = out["html"].split("New on employer job boards", 1)[1]
+    text = out["text"].split("New on employer job boards", 1)[1]
+    us, gb = html.index("United States</h4>"), html.index("United Kingdom</h4>")
+    assert html.index("Texas</p>") > us and html.index("Washington</p>") > us
+    assert "\U0001F1FA\U0001F1F8 United States" in text and "  Texas" in text
+    assert "London" in html[gb:]
+    assert "\u2014" not in out["html"] + out["text"]
+
+
+def test_pool_holds_enough_for_a_thirty_role_daily():
+    roles = [_role(i, company=f"C{i}") for i in range(40)]
+    assert len(open_roles.email_pool(roles)) >= 30

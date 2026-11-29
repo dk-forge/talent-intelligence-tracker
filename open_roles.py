@@ -66,7 +66,7 @@ REPO_ROOT = Path(__file__).resolve().parent
 ALLOWED_ATS = ("greenhouse", "lever", "ashby")
 
 COMPANY_ROLES = 5          # titles per company page
-POOL_PER_CELL = 10         # roles per (country, family) cell for the emails
+POOL_PER_CELL = 30         # roles per (country, family) cell: the daily shows 30 (todo#3364)
 POOL_PER_COMPANY = 2       # one employer may not fill an email section
 TREND_DAYS = 120           # daily aggregates kept in the state file
 TITLE_MAX = 110
@@ -255,7 +255,7 @@ def _slim(r: dict) -> dict:
 
 def email_pool(roles: list[dict]) -> list[dict]:
     """Enough roles that any (country, family) choice a reader makes can fill
-    ten lines, with no employer taking more than two of them."""
+    thirty lines, with no employer taking more than two of them."""
     cells: dict[tuple[str, str], list[dict]] = {}
     for r in sorted(roles, key=_rank_key, reverse=True):
         for cell in ((r["country"], r["family"]), (r["country"], ""),
