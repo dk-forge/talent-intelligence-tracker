@@ -4408,3 +4408,6 @@ below that line in volume). Owner-only: the ChangXin IPO retract, which needs a
 credentialed `retract.py` and must NOT be done as a local-only retraction, since
 that removes it from our copy while leaving it live and kills every surface that
 would otherwise nag.
+
+### 2026-11-29: deferral restated (DK)
+Owner chose to keep pre-2026 paid history deferred and review it on 2027-01-15 (`spend.DEFERRAL_RESTATED_REVIEW`). Reason: the catch-up pot is $0.89/month and no measurement ties history spend to coverage. To opt in, see "How to opt back into historical backfill" above.
