@@ -249,71 +249,6 @@
   "tickets": [
     {
       "attempts": 0,
-      "dispatched_at": "2026-11-29T22:31:17Z",
-      "history": [
-        {
-          "at": "2026-11-29T22:20:46Z",
-          "detail": "merge 6 duplicate employer keys (PR 386)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-11-29T22:31:17Z",
-          "detail": "",
-          "event": "dispatched"
-        }
-      ],
-      "id": "20261129T222046Z-correct-company-key",
-      "inputs": {
-        "dry_run": "false"
-      },
-      "priority": 0,
-      "reason": "merge 6 duplicate employer keys (PR 386)",
-      "requested_at": "2026-11-29T22:20:46Z",
-      "requested_by": "dakotta-labs",
-      "run_id": null,
-      "state": "dispatched",
-      "workflow": "correct-company-key.yml"
-    },
-    {
-      "attempts": 0,
-      "dispatched_at": "2026-11-20T00:52:54Z",
-      "history": [
-        {
-          "at": "2026-11-20T00:41:07Z",
-          "detail": "scheduled link hygiene (20 */8 * * *)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-11-20T00:52:54Z",
-          "detail": "",
-          "event": "dispatched"
-        },
-        {
-          "at": "2026-11-20T01:05:51Z",
-          "detail": "run 44649365236",
-          "event": "bound"
-        },
-        {
-          "at": "2026-11-20T01:19:54Z",
-          "detail": "run 44649365236",
-          "event": "landed"
-        }
-      ],
-      "id": "20261120T004107Z-archive-sources",
-      "inputs": {
-        "dry_run": "false"
-      },
-      "landed_at": "2026-11-20T01:19:54Z",
-      "priority": 0,
-      "reason": "scheduled link hygiene (20 */8 * * *)",
-      "requested_at": "2026-11-20T00:41:07Z",
-      "requested_by": "dakotta-labs",
-      "run_id": "44649365236",
-      "state": "landed",
-      "workflow": "archive-sources.yml"
-    },
-    {
-      "attempts": 0,
       "dispatched_at": "2026-11-20T05:33:47Z",
       "history": [
         {
@@ -2567,6 +2502,44 @@
       "run_id": "46318084641",
       "state": "landed",
       "workflow": "adjudicate-rows.yml"
+    },
+    {
+      "attempts": 0,
+      "dispatched_at": "2026-11-29T22:31:17Z",
+      "history": [
+        {
+          "at": "2026-11-29T22:20:46Z",
+          "detail": "merge 6 duplicate employer keys (PR 386)",
+          "event": "queued"
+        },
+        {
+          "at": "2026-11-29T22:31:17Z",
+          "detail": "",
+          "event": "dispatched"
+        },
+        {
+          "at": "2026-11-29T22:33:21Z",
+          "detail": "run 46318242649",
+          "event": "bound"
+        },
+        {
+          "at": "2026-11-29T22:33:21Z",
+          "detail": "run 46318242649",
+          "event": "landed"
+        }
+      ],
+      "id": "20261129T222046Z-correct-company-key",
+      "inputs": {
+        "dry_run": "false"
+      },
+      "landed_at": "2026-11-29T22:33:21Z",
+      "priority": 0,
+      "reason": "merge 6 duplicate employer keys (PR 386)",
+      "requested_at": "2026-11-29T22:20:46Z",
+      "requested_by": "dakotta-labs",
+      "run_id": "46318242649",
+      "state": "landed",
+      "workflow": "correct-company-key.yml"
     }
   ],
   "version": 1
