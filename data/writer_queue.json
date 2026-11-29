@@ -1,6 +1,6 @@
 {
-  "last_dispatch": "2026-11-29T16:33:32Z",
-  "last_tick": "2026-11-29T22:20:51Z",
+  "last_dispatch": "2026-11-29T22:27:57Z",
+  "last_tick": "2026-11-29T22:27:57Z",
   "orphans": [
     {
       "created_at": "2026-07-29T06:56:09Z",
@@ -249,12 +249,17 @@
   "tickets": [
     {
       "attempts": 0,
-      "dispatched_at": null,
+      "dispatched_at": "2026-11-29T22:27:57Z",
       "history": [
         {
           "at": "2026-11-29T22:09:37Z",
           "detail": "money figure contradictions",
           "event": "queued"
+        },
+        {
+          "at": "2026-11-29T22:27:57Z",
+          "detail": "",
+          "event": "dispatched"
         }
       ],
       "id": "20261129T220937Z-adjudicate-rows",
@@ -268,7 +273,7 @@
       "requested_at": "2026-11-29T22:09:37Z",
       "requested_by": "dakotta-labs",
       "run_id": null,
-      "state": "queued",
+      "state": "dispatched",
       "workflow": "adjudicate-rows.yml"
     },
     {
