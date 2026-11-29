@@ -35,11 +35,6 @@
       "last": 1795036827,
       "subject": "CI RED: Finish line (weekly): Finish line not met; see the summary above."
     },
-    "h1b-lca:main:4f115540964df130": {
-      "first": 1795009327,
-      "last": 1795009327,
-      "subject": "CI RED: h1b-lca: reference_store.StoreError: h1b_lca: 52252 rows is under 50% of the stored 145812; a source that shrank this far is truncated, not smaller. Nothing was overwritten"
-    },
     "money-basis-check:main:dedcf2329403bf13": {
       "first": 1795934875,
       "last": 1795934875,
@@ -56,6 +51,6 @@
       "subject": "Spend is at the monthly allowance"
     }
   },
-  "updated_at": "2026-11-29T06:47:56+00:00",
+  "updated_at": "2026-11-29T22:22:15+00:00",
   "version": 1
 }
