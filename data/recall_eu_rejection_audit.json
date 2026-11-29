@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-11-23T09:18:19+01:00",
- "measured_on": "2026-11-16",
+ "generated_at": "2026-11-29T23:50:03+01:00",
+ "measured_on": "2026-11-29",
  "goldset_version": "2026-10-eu-v1",
  "gold_events": 50,
- "misses": 21,
+ "misses": 20,
  "feed_backlog_days": 3,
  "catalogue_rows": 1337,
  "feeds_swept": 654,
@@ -49,7 +49,7 @@
   "outside_our_history": 0,
   "walked_never_read": 0,
   "feed_read_item_missed": 5,
-  "publisher_not_wired": 16,
+  "publisher_not_wired": 15,
   "publisher_unknown": 0
  },
  "answers": {
@@ -64,7 +64,7 @@
  },
  "split": {
   "filter": 5,
-  "source": 16,
+  "source": 15,
   "history": 0,
   "budget": 0,
   "neither": 0
@@ -74,28 +74,28 @@
    "outside_our_history": 0,
    "walked_never_read": 0,
    "feed_read_item_missed": 5,
-   "publisher_not_wired": 16,
+   "publisher_not_wired": 15,
    "publisher_unknown": 0
   },
   "3": {
    "outside_our_history": 0,
    "walked_never_read": 0,
    "feed_read_item_missed": 5,
-   "publisher_not_wired": 16,
+   "publisher_not_wired": 15,
    "publisher_unknown": 0
   },
   "7": {
    "outside_our_history": 0,
    "walked_never_read": 0,
    "feed_read_item_missed": 5,
-   "publisher_not_wired": 16,
+   "publisher_not_wired": 15,
    "publisher_unknown": 0
   },
   "14": {
    "outside_our_history": 0,
    "walked_never_read": 0,
    "feed_read_item_missed": 5,
-   "publisher_not_wired": 16,
+   "publisher_not_wired": 15,
    "publisher_unknown": 0
   }
  },
@@ -113,7 +113,7 @@
    "publisher_not_wired": 1
   },
   "GB": {
-   "publisher_not_wired": 6
+   "publisher_not_wired": 5
   },
   "IE": {
    "publisher_not_wired": 2,
@@ -147,7 +147,7 @@
    "publisher_not_wired": 1
   },
   "GB": {
-   "publisher_not_wired": 6
+   "publisher_not_wired": 5
   },
   "IE": {
    "publisher_not_wired": 2,
@@ -169,7 +169,7 @@
  "unwired_publishers": [
   {
    "domain": "prnewswire.com",
-   "misses": 14,
+   "misses": 13,
    "publisher": "PR Newswire"
   },
   {
@@ -194,7 +194,7 @@
    "domain": "sapo.pt",
    "domain_is_swept_feed": true,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 350,
+   "urls_fetched_from_this_domain": 381,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -213,7 +213,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 244,
+   "urls_fetched_from_this_domain": 247,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -232,7 +232,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 244,
+   "urls_fetched_from_this_domain": 247,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -251,7 +251,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 244,
+   "urls_fetched_from_this_domain": 247,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -270,7 +270,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 244,
+   "urls_fetched_from_this_domain": 247,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -289,7 +289,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 244,
+   "urls_fetched_from_this_domain": 247,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -327,7 +327,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 244,
+   "urls_fetched_from_this_domain": 247,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -365,7 +365,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 244,
+   "urls_fetched_from_this_domain": 247,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -384,7 +384,7 @@
    "domain": "trendingtopics.eu",
    "domain_is_swept_feed": true,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 297,
+   "urls_fetched_from_this_domain": 314,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -403,7 +403,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 244,
+   "urls_fetched_from_this_domain": 247,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -422,7 +422,7 @@
    "domain": "sapo.pt",
    "domain_is_swept_feed": true,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 350,
+   "urls_fetched_from_this_domain": 381,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -441,7 +441,7 @@
    "domain": "therecursive.com",
    "domain_is_swept_feed": true,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 87,
+   "urls_fetched_from_this_domain": 96,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -460,7 +460,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 244,
+   "urls_fetched_from_this_domain": 247,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -479,7 +479,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 244,
+   "urls_fetched_from_this_domain": 247,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -498,7 +498,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 244,
+   "urls_fetched_from_this_domain": 247,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -517,7 +517,7 @@
    "domain": "siliconrepublic.com",
    "domain_is_swept_feed": true,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 180,
+   "urls_fetched_from_this_domain": 189,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -536,7 +536,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 244,
+   "urls_fetched_from_this_domain": 247,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -555,7 +555,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 244,
+   "urls_fetched_from_this_domain": 247,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -564,28 +564,9 @@
    "walkers_past_this_date": [],
    "stage": "publisher_not_wired",
    "cell": "NO"
-  },
-  {
-   "id": "europe_north:sciensus:2026-10-28",
-   "country": "GB",
-   "signal_type": "leadership",
-   "event_date": "2026-10-28",
-   "publisher": "PR Newswire (company release)",
-   "domain": "prnewswire.com",
-   "domain_is_swept_feed": false,
-   "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 244,
-   "live_routes": [
-    "gdelt",
-    "google_news",
-    "national_press"
-   ],
-   "walkers_past_this_date": [],
-   "stage": "publisher_not_wired",
-   "cell": "GB"
   }
  ],
- "verdict": "SOURCE problem: 16 of 21 misses are publishers no collector reads, against 5 that reached a feed we sweep. MEDIUM confidence.",
+ "verdict": "SOURCE problem: 15 of 20 misses are publishers no collector reads, against 5 that reached a feed we sweep. MEDIUM confidence.",
  "limits": [
   "A fetched-and-dropped item can be attributed only as far back as 2026-08-01, when pipeline/gate_ledger.py began recording a per-candidate outcome. Before that seen_urls holds a URL and the word 'rejected', and the keyword gate, the gate model, extraction, validate and dedupe all write exactly that.",
   "Nothing records the items a feed carried and a run did not reach, so 'feed_read_item_missed' is inferred from the publisher being swept, not observed.",

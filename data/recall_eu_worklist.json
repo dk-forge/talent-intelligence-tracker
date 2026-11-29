@@ -1,32 +1,26 @@
 {
- "generated_at": "2026-11-16T09:29:43+01:00",
- "measured_on": "2026-11-16",
+ "generated_at": "2026-11-29T23:49:47+01:00",
+ "measured_on": "2026-11-29",
  "goldset_version": "2026-10-eu-v1",
  "overall": {
   "total": 50,
-  "found": 6,
+  "found": 7,
   "found_partial": 23,
-  "missed": 21,
-  "held": 29,
-  "held_pct": 58.0,
-  "clean_pct": 12.0,
+  "missed": 20,
+  "held": 30,
+  "held_pct": 60.0,
+  "clean_pct": 14.0,
   "held_interval": {
-   "pct": 58.0,
-   "low_pct": 44.2,
-   "high_pct": 70.6,
-   "width_pct": 26.4,
-   "successes": 29,
+   "pct": 60.0,
+   "low_pct": 46.2,
+   "high_pct": 72.4,
+   "width_pct": 26.2,
+   "successes": 30,
    "total": 50
   }
  },
  "spread_group": "by_country",
  "zero_countries": [
-  {
-   "key": "GB",
-   "total": 6,
-   "held": 0,
-   "held_pct": 0.0
-  },
   {
    "key": "NO",
    "total": 4,
@@ -48,6 +42,12 @@
  ],
  "weak_countries": [
   {
+   "key": "GB",
+   "total": 6,
+   "held": 1,
+   "held_pct": 16.7
+  },
+  {
    "key": "IE",
    "total": 5,
    "held": 2,
@@ -58,16 +58,16 @@
   {
    "key": "press_release",
    "total": 20,
-   "held": 6,
-   "held_pct": 30.0
+   "held": 7,
+   "held_pct": 35.0
   }
  ],
  "weak_segments": [
   {
    "key": "non-US leadership",
    "total": 18,
-   "held": 6,
-   "held_pct": 33.3
+   "held": 7,
+   "held_pct": 38.9
   }
  ],
  "field_defects": {
@@ -234,17 +234,9 @@
    "source_name": "PR Newswire (company release)",
    "source_url": "https://www.prnewswire.com/news-releases/photocure-asa---new-cfo-appointed-302917202.html",
    "event_date": "2026-10-22"
-  },
-  {
-   "company": "Sciensus",
-   "country": "GB",
-   "signal_type": "leadership",
-   "source_name": "PR Newswire (company release)",
-   "source_url": "https://www.prnewswire.com/news-releases/sciensus-appoints-james-tugendhat-obe-as-chief-executive-officer-302922241.html",
-   "event_date": "2026-10-28"
   }
  ],
- "missed_total": 21,
+ "missed_total": 20,
  "next_goldset": {
   "due": false,
   "reason": "the current set is still current and still moving",

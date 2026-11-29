@@ -1,32 +1,26 @@
 {
- "generated_at": "2026-11-16T09:28:15+01:00",
- "measured_on": "2026-11-16",
+ "generated_at": "2026-11-29T23:48:02+01:00",
+ "measured_on": "2026-11-29",
  "goldset_version": "2026-10-v1",
  "overall": {
   "total": 152,
-  "found": 35,
+  "found": 36,
   "found_partial": 57,
-  "missed": 60,
-  "held": 92,
-  "held_pct": 60.5,
-  "clean_pct": 23.0,
+  "missed": 59,
+  "held": 93,
+  "held_pct": 61.2,
+  "clean_pct": 23.7,
   "held_interval": {
-   "pct": 60.5,
-   "low_pct": 52.6,
-   "high_pct": 67.9,
-   "width_pct": 15.4,
-   "successes": 92,
+   "pct": 61.2,
+   "low_pct": 53.3,
+   "high_pct": 68.6,
+   "width_pct": 15.3,
+   "successes": 93,
    "total": 152
   }
  },
  "spread_group": "by_country",
  "zero_countries": [
-  {
-   "key": "GB",
-   "total": 6,
-   "held": 0,
-   "held_pct": 0.0
-  },
   {
    "key": "NO",
    "total": 4,
@@ -126,6 +120,12 @@
  ],
  "weak_countries": [
   {
+   "key": "GB",
+   "total": 6,
+   "held": 1,
+   "held_pct": 16.7
+  },
+  {
    "key": "IE",
    "total": 5,
    "held": 2,
@@ -142,16 +142,16 @@
   {
    "key": "press_release",
    "total": 65,
-   "held": 30,
-   "held_pct": 46.2
+   "held": 31,
+   "held_pct": 47.7
   }
  ],
  "weak_segments": [
   {
    "key": "non-US leadership",
    "total": 38,
-   "held": 13,
-   "held_pct": 34.2
+   "held": 14,
+   "held_pct": 36.8
   },
   {
    "key": "US leadership",
@@ -488,7 +488,7 @@
    "event_date": "2026-10-13"
   }
  ],
- "missed_total": 60,
+ "missed_total": 59,
  "next_goldset": {
   "due": false,
   "reason": "the current set is still current and still moving",

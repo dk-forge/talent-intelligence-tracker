@@ -1,6 +1,6 @@
 {
- "measured_at": "2026-11-13T07:15:01Z",
- "measured_on": "2026-11-13",
+ "measured_at": "2026-11-29T22:49:47Z",
+ "measured_on": "2026-11-29",
  "api_base": "https://asktherecruiter.com/blog/wp-json/talent/v1",
  "goldset": {
   "version": "2026-10-eu-v1",
@@ -67,18 +67,18 @@
  "summary": {
   "overall": {
    "total": 50,
-   "found": 6,
+   "found": 7,
    "found_partial": 23,
-   "missed": 21,
-   "held": 29,
-   "held_pct": 58.0,
-   "clean_pct": 12.0,
+   "missed": 20,
+   "held": 30,
+   "held_pct": 60.0,
+   "clean_pct": 14.0,
    "held_interval": {
-    "pct": 58.0,
-    "low_pct": 44.2,
-    "high_pct": 70.6,
-    "width_pct": 26.4,
-    "successes": 29,
+    "pct": 60.0,
+    "low_pct": 46.2,
+    "high_pct": 72.4,
+    "width_pct": 26.2,
+    "successes": 30,
     "total": 50
    }
   },
@@ -102,18 +102,18 @@
    },
    "leadership": {
     "total": 18,
-    "found": 5,
+    "found": 6,
     "found_partial": 1,
-    "missed": 12,
-    "held": 6,
-    "held_pct": 33.3,
-    "clean_pct": 27.8,
+    "missed": 11,
+    "held": 7,
+    "held_pct": 38.9,
+    "clean_pct": 33.3,
     "held_interval": {
-     "pct": 33.3,
-     "low_pct": 16.3,
-     "high_pct": 56.3,
-     "width_pct": 40.0,
-     "successes": 6,
+     "pct": 38.9,
+     "low_pct": 20.3,
+     "high_pct": 61.4,
+     "width_pct": 41.1,
+     "successes": 7,
      "total": 18
     }
    }
@@ -121,18 +121,18 @@
   "by_geography": {
    "non-US": {
     "total": 50,
-    "found": 6,
+    "found": 7,
     "found_partial": 23,
-    "missed": 21,
-    "held": 29,
-    "held_pct": 58.0,
-    "clean_pct": 12.0,
+    "missed": 20,
+    "held": 30,
+    "held_pct": 60.0,
+    "clean_pct": 14.0,
     "held_interval": {
-     "pct": 58.0,
-     "low_pct": 44.2,
-     "high_pct": 70.6,
-     "width_pct": 26.4,
-     "successes": 29,
+     "pct": 60.0,
+     "low_pct": 46.2,
+     "high_pct": 72.4,
+     "width_pct": 26.2,
+     "successes": 30,
      "total": 50
     }
    }
@@ -293,18 +293,18 @@
    },
    "GB": {
     "total": 6,
-    "found": 0,
+    "found": 1,
     "found_partial": 0,
-    "missed": 6,
-    "held": 0,
-    "held_pct": 0.0,
-    "clean_pct": 0.0,
+    "missed": 5,
+    "held": 1,
+    "held_pct": 16.7,
+    "clean_pct": 16.7,
     "held_interval": {
-     "pct": 0.0,
-     "low_pct": 0.0,
-     "high_pct": 39.0,
-     "width_pct": 39.0,
-     "successes": 0,
+     "pct": 16.7,
+     "low_pct": 3.0,
+     "high_pct": 56.4,
+     "width_pct": 53.3,
+     "successes": 1,
      "total": 6
     }
    },
@@ -499,18 +499,18 @@
    },
    "press_release": {
     "total": 20,
-    "found": 3,
+    "found": 4,
     "found_partial": 3,
-    "missed": 14,
-    "held": 6,
-    "held_pct": 30.0,
-    "clean_pct": 15.0,
+    "missed": 13,
+    "held": 7,
+    "held_pct": 35.0,
+    "clean_pct": 20.0,
     "held_interval": {
-     "pct": 30.0,
-     "low_pct": 14.5,
-     "high_pct": 51.9,
-     "width_pct": 37.3,
-     "successes": 6,
+     "pct": 35.0,
+     "low_pct": 18.1,
+     "high_pct": 56.7,
+     "width_pct": 38.6,
+     "successes": 7,
      "total": 20
     }
    },
@@ -552,18 +552,18 @@
    },
    "small": {
     "total": 37,
-    "found": 2,
+    "found": 3,
     "found_partial": 18,
-    "missed": 17,
-    "held": 20,
-    "held_pct": 54.1,
-    "clean_pct": 5.4,
+    "missed": 16,
+    "held": 21,
+    "held_pct": 56.8,
+    "clean_pct": 8.1,
     "held_interval": {
-     "pct": 54.1,
-     "low_pct": 38.4,
-     "high_pct": 69.0,
-     "width_pct": 30.6,
-     "successes": 20,
+     "pct": 56.8,
+     "low_pct": 40.9,
+     "high_pct": 71.3,
+     "width_pct": 30.4,
+     "successes": 21,
      "total": 37
     }
    }
@@ -588,18 +588,18 @@
    },
    "non-US leadership": {
     "total": 18,
-    "found": 5,
+    "found": 6,
     "found_partial": 1,
-    "missed": 12,
-    "held": 6,
-    "held_pct": 33.3,
-    "clean_pct": 27.8,
+    "missed": 11,
+    "held": 7,
+    "held_pct": 38.9,
+    "clean_pct": 33.3,
     "held_interval": {
-     "pct": 33.3,
-     "low_pct": 16.3,
-     "high_pct": 56.3,
-     "width_pct": 40.0,
-     "successes": 6,
+     "pct": 38.9,
+     "low_pct": 20.3,
+     "high_pct": 61.4,
+     "width_pct": 41.1,
+     "successes": 7,
      "total": 18
     }
    }
@@ -609,7 +609,7 @@
    "country_missing": 9
   }
  },
- "candidates_seen_total": 51,
+ "candidates_seen_total": 56,
  "items": [
   {
    "id": "europe_central_south:computis:2026-10-01",
@@ -1668,9 +1668,18 @@
    "source_url": "https://www.prnewswire.com/news-releases/sciensus-appoints-james-tugendhat-obe-as-chief-executive-officer-302922241.html",
    "event_date": "2026-10-28",
    "detail": "James Tugendhat OBE appointed CEO",
-   "verdict": "MISSED",
+   "verdict": "FOUND",
    "defects": [],
-   "matched": null
+   "matched": {
+    "signal_id": "24d5cf73cb494127530a90d87fe75563",
+    "company": "SCIENSUS PHARMA SERVICES LIMITED",
+    "headline": "SCIENSUS PHARMA SERVICES LIMITED: James Walter TUGENDHAT appointed a director on 3 November 2026",
+    "country": "GB",
+    "hq_country": "GB",
+    "funding_amount_usd": null,
+    "published_date": "2026-11-03",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/officers/y2IVYEgYqIyrEjV5V34WZY20RjU/appointments"
+   }
   }
  ],
  "family": "eu",
@@ -7352,6 +7361,1038 @@
       "high_pct": 39.0,
       "width_pct": 39.0,
       "successes": 0,
+      "total": 6
+     }
+    },
+    "IE": {
+     "total": 5,
+     "found": 1,
+     "found_partial": 1,
+     "missed": 3,
+     "held": 2,
+     "held_pct": 40.0,
+     "clean_pct": 20.0,
+     "held_interval": {
+      "pct": 40.0,
+      "low_pct": 11.8,
+      "high_pct": 76.9,
+      "width_pct": 65.2,
+      "successes": 2,
+      "total": 5
+     }
+    },
+    "IT": {
+     "total": 3,
+     "found": 0,
+     "found_partial": 3,
+     "missed": 0,
+     "held": 3,
+     "held_pct": 100.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 100.0,
+      "low_pct": 43.9,
+      "high_pct": 100.0,
+      "width_pct": 56.1,
+      "successes": 3,
+      "total": 3
+     }
+    },
+    "LT": {
+     "total": 1,
+     "found": 0,
+     "found_partial": 1,
+     "missed": 0,
+     "held": 1,
+     "held_pct": 100.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 100.0,
+      "low_pct": 20.7,
+      "high_pct": 100.0,
+      "width_pct": 79.3,
+      "successes": 1,
+      "total": 1
+     }
+    },
+    "MT": {
+     "total": 1,
+     "found": 0,
+     "found_partial": 0,
+     "missed": 1,
+     "held": 0,
+     "held_pct": 0.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 0.0,
+      "low_pct": 0.0,
+      "high_pct": 79.3,
+      "width_pct": 79.3,
+      "successes": 0,
+      "total": 1
+     }
+    },
+    "NL": {
+     "total": 1,
+     "found": 0,
+     "found_partial": 1,
+     "missed": 0,
+     "held": 1,
+     "held_pct": 100.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 100.0,
+      "low_pct": 20.7,
+      "high_pct": 100.0,
+      "width_pct": 79.3,
+      "successes": 1,
+      "total": 1
+     }
+    },
+    "NO": {
+     "total": 4,
+     "found": 0,
+     "found_partial": 0,
+     "missed": 4,
+     "held": 0,
+     "held_pct": 0.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 0.0,
+      "low_pct": 0.0,
+      "high_pct": 49.0,
+      "width_pct": 49.0,
+      "successes": 0,
+      "total": 4
+     }
+    },
+    "PL": {
+     "total": 2,
+     "found": 0,
+     "found_partial": 1,
+     "missed": 1,
+     "held": 1,
+     "held_pct": 50.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 50.0,
+      "low_pct": 9.5,
+      "high_pct": 90.5,
+      "width_pct": 81.1,
+      "successes": 1,
+      "total": 2
+     }
+    },
+    "PT": {
+     "total": 5,
+     "found": 1,
+     "found_partial": 2,
+     "missed": 2,
+     "held": 3,
+     "held_pct": 60.0,
+     "clean_pct": 20.0,
+     "held_interval": {
+      "pct": 60.0,
+      "low_pct": 23.1,
+      "high_pct": 88.2,
+      "width_pct": 65.2,
+      "successes": 3,
+      "total": 5
+     }
+    },
+    "SI": {
+     "total": 1,
+     "found": 0,
+     "found_partial": 1,
+     "missed": 0,
+     "held": 1,
+     "held_pct": 100.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 100.0,
+      "low_pct": 20.7,
+      "high_pct": 100.0,
+      "width_pct": 79.3,
+      "successes": 1,
+      "total": 1
+     }
+    },
+    "SK": {
+     "total": 1,
+     "found": 0,
+     "found_partial": 1,
+     "missed": 0,
+     "held": 1,
+     "held_pct": 100.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 100.0,
+      "low_pct": 20.7,
+      "high_pct": 100.0,
+      "width_pct": 79.3,
+      "successes": 1,
+      "total": 1
+     }
+    }
+   },
+   "defects": {
+    "amount_missing": 18,
+    "country_missing": 9
+   }
+  },
+  {
+   "measured_on": "2026-11-16",
+   "goldset_version": "2026-10-eu-v1",
+   "goldset_digest": "0d8a3d9ed7ced143",
+   "window": {
+    "start": "2026-10-01",
+    "end": "2026-10-31"
+   },
+   "overall": {
+    "total": 50,
+    "found": 6,
+    "found_partial": 23,
+    "missed": 21,
+    "held": 29,
+    "held_pct": 58.0,
+    "clean_pct": 12.0,
+    "held_interval": {
+     "pct": 58.0,
+     "low_pct": 44.2,
+     "high_pct": 70.6,
+     "width_pct": 26.4,
+     "successes": 29,
+     "total": 50
+    }
+   },
+   "by_segment": {
+    "non-US funding": {
+     "total": 32,
+     "found": 1,
+     "found_partial": 22,
+     "missed": 9,
+     "held": 23,
+     "held_pct": 71.9,
+     "clean_pct": 3.1,
+     "held_interval": {
+      "pct": 71.9,
+      "low_pct": 54.6,
+      "high_pct": 84.4,
+      "width_pct": 29.8,
+      "successes": 23,
+      "total": 32
+     }
+    },
+    "non-US leadership": {
+     "total": 18,
+     "found": 5,
+     "found_partial": 1,
+     "missed": 12,
+     "held": 6,
+     "held_pct": 33.3,
+     "clean_pct": 27.8,
+     "held_interval": {
+      "pct": 33.3,
+      "low_pct": 16.3,
+      "high_pct": 56.3,
+      "width_pct": 40.0,
+      "successes": 6,
+      "total": 18
+     }
+    }
+   },
+   "by_signal_type": {
+    "funding": {
+     "total": 32,
+     "found": 1,
+     "found_partial": 22,
+     "missed": 9,
+     "held": 23,
+     "held_pct": 71.9,
+     "clean_pct": 3.1,
+     "held_interval": {
+      "pct": 71.9,
+      "low_pct": 54.6,
+      "high_pct": 84.4,
+      "width_pct": 29.8,
+      "successes": 23,
+      "total": 32
+     }
+    },
+    "leadership": {
+     "total": 18,
+     "found": 5,
+     "found_partial": 1,
+     "missed": 12,
+     "held": 6,
+     "held_pct": 33.3,
+     "clean_pct": 27.8,
+     "held_interval": {
+      "pct": 33.3,
+      "low_pct": 16.3,
+      "high_pct": 56.3,
+      "width_pct": 40.0,
+      "successes": 6,
+      "total": 18
+     }
+    }
+   },
+   "by_geography": {
+    "non-US": {
+     "total": 50,
+     "found": 6,
+     "found_partial": 23,
+     "missed": 21,
+     "held": 29,
+     "held_pct": 58.0,
+     "clean_pct": 12.0,
+     "held_interval": {
+      "pct": 58.0,
+      "low_pct": 44.2,
+      "high_pct": 70.6,
+      "width_pct": 26.4,
+      "successes": 29,
+      "total": 50
+     }
+    }
+   },
+   "by_source_type": {
+    "national_news": {
+     "total": 5,
+     "found": 1,
+     "found_partial": 2,
+     "missed": 2,
+     "held": 3,
+     "held_pct": 60.0,
+     "clean_pct": 20.0,
+     "held_interval": {
+      "pct": 60.0,
+      "low_pct": 23.1,
+      "high_pct": 88.2,
+      "width_pct": 65.2,
+      "successes": 3,
+      "total": 5
+     }
+    },
+    "press_release": {
+     "total": 20,
+     "found": 3,
+     "found_partial": 3,
+     "missed": 14,
+     "held": 6,
+     "held_pct": 30.0,
+     "clean_pct": 15.0,
+     "held_interval": {
+      "pct": 30.0,
+      "low_pct": 14.5,
+      "high_pct": 51.9,
+      "width_pct": 37.3,
+      "successes": 6,
+      "total": 20
+     }
+    },
+    "trade_press": {
+     "total": 25,
+     "found": 2,
+     "found_partial": 18,
+     "missed": 5,
+     "held": 20,
+     "held_pct": 80.0,
+     "clean_pct": 8.0,
+     "held_interval": {
+      "pct": 80.0,
+      "low_pct": 60.9,
+      "high_pct": 91.1,
+      "width_pct": 30.3,
+      "successes": 20,
+      "total": 25
+     }
+    }
+   },
+   "by_country": {
+    "AT": {
+     "total": 1,
+     "found": 0,
+     "found_partial": 1,
+     "missed": 0,
+     "held": 1,
+     "held_pct": 100.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 100.0,
+      "low_pct": 20.7,
+      "high_pct": 100.0,
+      "width_pct": 79.3,
+      "successes": 1,
+      "total": 1
+     }
+    },
+    "CH": {
+     "total": 2,
+     "found": 0,
+     "found_partial": 1,
+     "missed": 1,
+     "held": 1,
+     "held_pct": 50.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 50.0,
+      "low_pct": 9.5,
+      "high_pct": 90.5,
+      "width_pct": 81.1,
+      "successes": 1,
+      "total": 2
+     }
+    },
+    "CZ": {
+     "total": 1,
+     "found": 0,
+     "found_partial": 1,
+     "missed": 0,
+     "held": 1,
+     "held_pct": 100.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 100.0,
+      "low_pct": 20.7,
+      "high_pct": 100.0,
+      "width_pct": 79.3,
+      "successes": 1,
+      "total": 1
+     }
+    },
+    "DE": {
+     "total": 4,
+     "found": 3,
+     "found_partial": 1,
+     "missed": 0,
+     "held": 4,
+     "held_pct": 100.0,
+     "clean_pct": 75.0,
+     "held_interval": {
+      "pct": 100.0,
+      "low_pct": 51.0,
+      "high_pct": 100.0,
+      "width_pct": 49.0,
+      "successes": 4,
+      "total": 4
+     }
+    },
+    "DK": {
+     "total": 1,
+     "found": 0,
+     "found_partial": 0,
+     "missed": 1,
+     "held": 0,
+     "held_pct": 0.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 0.0,
+      "low_pct": 0.0,
+      "high_pct": 79.3,
+      "width_pct": 79.3,
+      "successes": 0,
+      "total": 1
+     }
+    },
+    "EE": {
+     "total": 1,
+     "found": 0,
+     "found_partial": 1,
+     "missed": 0,
+     "held": 1,
+     "held_pct": 100.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 100.0,
+      "low_pct": 20.7,
+      "high_pct": 100.0,
+      "width_pct": 79.3,
+      "successes": 1,
+      "total": 1
+     }
+    },
+    "ES": {
+     "total": 3,
+     "found": 0,
+     "found_partial": 2,
+     "missed": 1,
+     "held": 2,
+     "held_pct": 66.7,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 66.7,
+      "low_pct": 20.8,
+      "high_pct": 93.9,
+      "width_pct": 73.1,
+      "successes": 2,
+      "total": 3
+     }
+    },
+    "FI": {
+     "total": 3,
+     "found": 1,
+     "found_partial": 1,
+     "missed": 1,
+     "held": 2,
+     "held_pct": 66.7,
+     "clean_pct": 33.3,
+     "held_interval": {
+      "pct": 66.7,
+      "low_pct": 20.8,
+      "high_pct": 93.9,
+      "width_pct": 73.1,
+      "successes": 2,
+      "total": 3
+     }
+    },
+    "FR": {
+     "total": 4,
+     "found": 0,
+     "found_partial": 4,
+     "missed": 0,
+     "held": 4,
+     "held_pct": 100.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 100.0,
+      "low_pct": 51.0,
+      "high_pct": 100.0,
+      "width_pct": 49.0,
+      "successes": 4,
+      "total": 4
+     }
+    },
+    "GB": {
+     "total": 6,
+     "found": 0,
+     "found_partial": 0,
+     "missed": 6,
+     "held": 0,
+     "held_pct": 0.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 0.0,
+      "low_pct": 0.0,
+      "high_pct": 39.0,
+      "width_pct": 39.0,
+      "successes": 0,
+      "total": 6
+     }
+    },
+    "IE": {
+     "total": 5,
+     "found": 1,
+     "found_partial": 1,
+     "missed": 3,
+     "held": 2,
+     "held_pct": 40.0,
+     "clean_pct": 20.0,
+     "held_interval": {
+      "pct": 40.0,
+      "low_pct": 11.8,
+      "high_pct": 76.9,
+      "width_pct": 65.2,
+      "successes": 2,
+      "total": 5
+     }
+    },
+    "IT": {
+     "total": 3,
+     "found": 0,
+     "found_partial": 3,
+     "missed": 0,
+     "held": 3,
+     "held_pct": 100.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 100.0,
+      "low_pct": 43.9,
+      "high_pct": 100.0,
+      "width_pct": 56.1,
+      "successes": 3,
+      "total": 3
+     }
+    },
+    "LT": {
+     "total": 1,
+     "found": 0,
+     "found_partial": 1,
+     "missed": 0,
+     "held": 1,
+     "held_pct": 100.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 100.0,
+      "low_pct": 20.7,
+      "high_pct": 100.0,
+      "width_pct": 79.3,
+      "successes": 1,
+      "total": 1
+     }
+    },
+    "MT": {
+     "total": 1,
+     "found": 0,
+     "found_partial": 0,
+     "missed": 1,
+     "held": 0,
+     "held_pct": 0.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 0.0,
+      "low_pct": 0.0,
+      "high_pct": 79.3,
+      "width_pct": 79.3,
+      "successes": 0,
+      "total": 1
+     }
+    },
+    "NL": {
+     "total": 1,
+     "found": 0,
+     "found_partial": 1,
+     "missed": 0,
+     "held": 1,
+     "held_pct": 100.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 100.0,
+      "low_pct": 20.7,
+      "high_pct": 100.0,
+      "width_pct": 79.3,
+      "successes": 1,
+      "total": 1
+     }
+    },
+    "NO": {
+     "total": 4,
+     "found": 0,
+     "found_partial": 0,
+     "missed": 4,
+     "held": 0,
+     "held_pct": 0.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 0.0,
+      "low_pct": 0.0,
+      "high_pct": 49.0,
+      "width_pct": 49.0,
+      "successes": 0,
+      "total": 4
+     }
+    },
+    "PL": {
+     "total": 2,
+     "found": 0,
+     "found_partial": 1,
+     "missed": 1,
+     "held": 1,
+     "held_pct": 50.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 50.0,
+      "low_pct": 9.5,
+      "high_pct": 90.5,
+      "width_pct": 81.1,
+      "successes": 1,
+      "total": 2
+     }
+    },
+    "PT": {
+     "total": 5,
+     "found": 1,
+     "found_partial": 2,
+     "missed": 2,
+     "held": 3,
+     "held_pct": 60.0,
+     "clean_pct": 20.0,
+     "held_interval": {
+      "pct": 60.0,
+      "low_pct": 23.1,
+      "high_pct": 88.2,
+      "width_pct": 65.2,
+      "successes": 3,
+      "total": 5
+     }
+    },
+    "SI": {
+     "total": 1,
+     "found": 0,
+     "found_partial": 1,
+     "missed": 0,
+     "held": 1,
+     "held_pct": 100.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 100.0,
+      "low_pct": 20.7,
+      "high_pct": 100.0,
+      "width_pct": 79.3,
+      "successes": 1,
+      "total": 1
+     }
+    },
+    "SK": {
+     "total": 1,
+     "found": 0,
+     "found_partial": 1,
+     "missed": 0,
+     "held": 1,
+     "held_pct": 100.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 100.0,
+      "low_pct": 20.7,
+      "high_pct": 100.0,
+      "width_pct": 79.3,
+      "successes": 1,
+      "total": 1
+     }
+    }
+   },
+   "defects": {
+    "amount_missing": 18,
+    "country_missing": 9
+   }
+  },
+  {
+   "measured_on": "2026-11-29",
+   "goldset_version": "2026-10-eu-v1",
+   "goldset_digest": "0d8a3d9ed7ced143",
+   "window": {
+    "start": "2026-10-01",
+    "end": "2026-10-31"
+   },
+   "overall": {
+    "total": 50,
+    "found": 7,
+    "found_partial": 23,
+    "missed": 20,
+    "held": 30,
+    "held_pct": 60.0,
+    "clean_pct": 14.0,
+    "held_interval": {
+     "pct": 60.0,
+     "low_pct": 46.2,
+     "high_pct": 72.4,
+     "width_pct": 26.2,
+     "successes": 30,
+     "total": 50
+    }
+   },
+   "by_segment": {
+    "non-US funding": {
+     "total": 32,
+     "found": 1,
+     "found_partial": 22,
+     "missed": 9,
+     "held": 23,
+     "held_pct": 71.9,
+     "clean_pct": 3.1,
+     "held_interval": {
+      "pct": 71.9,
+      "low_pct": 54.6,
+      "high_pct": 84.4,
+      "width_pct": 29.8,
+      "successes": 23,
+      "total": 32
+     }
+    },
+    "non-US leadership": {
+     "total": 18,
+     "found": 6,
+     "found_partial": 1,
+     "missed": 11,
+     "held": 7,
+     "held_pct": 38.9,
+     "clean_pct": 33.3,
+     "held_interval": {
+      "pct": 38.9,
+      "low_pct": 20.3,
+      "high_pct": 61.4,
+      "width_pct": 41.1,
+      "successes": 7,
+      "total": 18
+     }
+    }
+   },
+   "by_signal_type": {
+    "funding": {
+     "total": 32,
+     "found": 1,
+     "found_partial": 22,
+     "missed": 9,
+     "held": 23,
+     "held_pct": 71.9,
+     "clean_pct": 3.1,
+     "held_interval": {
+      "pct": 71.9,
+      "low_pct": 54.6,
+      "high_pct": 84.4,
+      "width_pct": 29.8,
+      "successes": 23,
+      "total": 32
+     }
+    },
+    "leadership": {
+     "total": 18,
+     "found": 6,
+     "found_partial": 1,
+     "missed": 11,
+     "held": 7,
+     "held_pct": 38.9,
+     "clean_pct": 33.3,
+     "held_interval": {
+      "pct": 38.9,
+      "low_pct": 20.3,
+      "high_pct": 61.4,
+      "width_pct": 41.1,
+      "successes": 7,
+      "total": 18
+     }
+    }
+   },
+   "by_geography": {
+    "non-US": {
+     "total": 50,
+     "found": 7,
+     "found_partial": 23,
+     "missed": 20,
+     "held": 30,
+     "held_pct": 60.0,
+     "clean_pct": 14.0,
+     "held_interval": {
+      "pct": 60.0,
+      "low_pct": 46.2,
+      "high_pct": 72.4,
+      "width_pct": 26.2,
+      "successes": 30,
+      "total": 50
+     }
+    }
+   },
+   "by_source_type": {
+    "national_news": {
+     "total": 5,
+     "found": 1,
+     "found_partial": 2,
+     "missed": 2,
+     "held": 3,
+     "held_pct": 60.0,
+     "clean_pct": 20.0,
+     "held_interval": {
+      "pct": 60.0,
+      "low_pct": 23.1,
+      "high_pct": 88.2,
+      "width_pct": 65.2,
+      "successes": 3,
+      "total": 5
+     }
+    },
+    "press_release": {
+     "total": 20,
+     "found": 4,
+     "found_partial": 3,
+     "missed": 13,
+     "held": 7,
+     "held_pct": 35.0,
+     "clean_pct": 20.0,
+     "held_interval": {
+      "pct": 35.0,
+      "low_pct": 18.1,
+      "high_pct": 56.7,
+      "width_pct": 38.6,
+      "successes": 7,
+      "total": 20
+     }
+    },
+    "trade_press": {
+     "total": 25,
+     "found": 2,
+     "found_partial": 18,
+     "missed": 5,
+     "held": 20,
+     "held_pct": 80.0,
+     "clean_pct": 8.0,
+     "held_interval": {
+      "pct": 80.0,
+      "low_pct": 60.9,
+      "high_pct": 91.1,
+      "width_pct": 30.3,
+      "successes": 20,
+      "total": 25
+     }
+    }
+   },
+   "by_country": {
+    "AT": {
+     "total": 1,
+     "found": 0,
+     "found_partial": 1,
+     "missed": 0,
+     "held": 1,
+     "held_pct": 100.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 100.0,
+      "low_pct": 20.7,
+      "high_pct": 100.0,
+      "width_pct": 79.3,
+      "successes": 1,
+      "total": 1
+     }
+    },
+    "CH": {
+     "total": 2,
+     "found": 0,
+     "found_partial": 1,
+     "missed": 1,
+     "held": 1,
+     "held_pct": 50.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 50.0,
+      "low_pct": 9.5,
+      "high_pct": 90.5,
+      "width_pct": 81.1,
+      "successes": 1,
+      "total": 2
+     }
+    },
+    "CZ": {
+     "total": 1,
+     "found": 0,
+     "found_partial": 1,
+     "missed": 0,
+     "held": 1,
+     "held_pct": 100.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 100.0,
+      "low_pct": 20.7,
+      "high_pct": 100.0,
+      "width_pct": 79.3,
+      "successes": 1,
+      "total": 1
+     }
+    },
+    "DE": {
+     "total": 4,
+     "found": 3,
+     "found_partial": 1,
+     "missed": 0,
+     "held": 4,
+     "held_pct": 100.0,
+     "clean_pct": 75.0,
+     "held_interval": {
+      "pct": 100.0,
+      "low_pct": 51.0,
+      "high_pct": 100.0,
+      "width_pct": 49.0,
+      "successes": 4,
+      "total": 4
+     }
+    },
+    "DK": {
+     "total": 1,
+     "found": 0,
+     "found_partial": 0,
+     "missed": 1,
+     "held": 0,
+     "held_pct": 0.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 0.0,
+      "low_pct": 0.0,
+      "high_pct": 79.3,
+      "width_pct": 79.3,
+      "successes": 0,
+      "total": 1
+     }
+    },
+    "EE": {
+     "total": 1,
+     "found": 0,
+     "found_partial": 1,
+     "missed": 0,
+     "held": 1,
+     "held_pct": 100.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 100.0,
+      "low_pct": 20.7,
+      "high_pct": 100.0,
+      "width_pct": 79.3,
+      "successes": 1,
+      "total": 1
+     }
+    },
+    "ES": {
+     "total": 3,
+     "found": 0,
+     "found_partial": 2,
+     "missed": 1,
+     "held": 2,
+     "held_pct": 66.7,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 66.7,
+      "low_pct": 20.8,
+      "high_pct": 93.9,
+      "width_pct": 73.1,
+      "successes": 2,
+      "total": 3
+     }
+    },
+    "FI": {
+     "total": 3,
+     "found": 1,
+     "found_partial": 1,
+     "missed": 1,
+     "held": 2,
+     "held_pct": 66.7,
+     "clean_pct": 33.3,
+     "held_interval": {
+      "pct": 66.7,
+      "low_pct": 20.8,
+      "high_pct": 93.9,
+      "width_pct": 73.1,
+      "successes": 2,
+      "total": 3
+     }
+    },
+    "FR": {
+     "total": 4,
+     "found": 0,
+     "found_partial": 4,
+     "missed": 0,
+     "held": 4,
+     "held_pct": 100.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 100.0,
+      "low_pct": 51.0,
+      "high_pct": 100.0,
+      "width_pct": 49.0,
+      "successes": 4,
+      "total": 4
+     }
+    },
+    "GB": {
+     "total": 6,
+     "found": 1,
+     "found_partial": 0,
+     "missed": 5,
+     "held": 1,
+     "held_pct": 16.7,
+     "clean_pct": 16.7,
+     "held_interval": {
+      "pct": 16.7,
+      "low_pct": 3.0,
+      "high_pct": 56.4,
+      "width_pct": 53.3,
+      "successes": 1,
       "total": 6
      }
     },

@@ -1,6 +1,6 @@
 {
- "measured_at": "2026-11-13T07:14:05Z",
- "measured_on": "2026-11-13",
+ "measured_at": "2026-11-29T22:49:31Z",
+ "measured_on": "2026-11-29",
  "api_base": "https://asktherecruiter.com/blog/wp-json/talent/v1",
  "goldset": {
   "version": "2026-10-us-v1",
@@ -433,7 +433,7 @@
    }
   }
  },
- "candidates_seen_total": 85,
+ "candidates_seen_total": 87,
  "items": [
   {
    "id": "austin_funding:homeward:2026-10-01",
@@ -4784,6 +4784,500 @@
   },
   {
    "measured_on": "2026-11-13",
+   "goldset_version": "2026-10-us-v1",
+   "goldset_digest": "651eb888d3d77bb3",
+   "window": {
+    "start": "2026-10-01",
+    "end": "2026-10-31"
+   },
+   "overall": {
+    "total": 52,
+    "found": 4,
+    "found_partial": 28,
+    "missed": 20,
+    "held": 32,
+    "held_pct": 61.5,
+    "clean_pct": 7.7,
+    "held_interval": {
+     "pct": 61.5,
+     "low_pct": 48.0,
+     "high_pct": 73.5,
+     "width_pct": 25.6,
+     "successes": 32,
+     "total": 52
+    }
+   },
+   "by_segment": {
+    "US funding": {
+     "total": 49,
+     "found": 4,
+     "found_partial": 28,
+     "missed": 17,
+     "held": 32,
+     "held_pct": 65.3,
+     "clean_pct": 8.2,
+     "held_interval": {
+      "pct": 65.3,
+      "low_pct": 51.3,
+      "high_pct": 77.1,
+      "width_pct": 25.8,
+      "successes": 32,
+      "total": 49
+     }
+    },
+    "US leadership": {
+     "total": 3,
+     "found": 0,
+     "found_partial": 0,
+     "missed": 3,
+     "held": 0,
+     "held_pct": 0.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 0.0,
+      "low_pct": 0.0,
+      "high_pct": 56.1,
+      "width_pct": 56.1,
+      "successes": 0,
+      "total": 3
+     }
+    }
+   },
+   "by_signal_type": {
+    "funding": {
+     "total": 49,
+     "found": 4,
+     "found_partial": 28,
+     "missed": 17,
+     "held": 32,
+     "held_pct": 65.3,
+     "clean_pct": 8.2,
+     "held_interval": {
+      "pct": 65.3,
+      "low_pct": 51.3,
+      "high_pct": 77.1,
+      "width_pct": 25.8,
+      "successes": 32,
+      "total": 49
+     }
+    },
+    "leadership": {
+     "total": 3,
+     "found": 0,
+     "found_partial": 0,
+     "missed": 3,
+     "held": 0,
+     "held_pct": 0.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 0.0,
+      "low_pct": 0.0,
+      "high_pct": 56.1,
+      "width_pct": 56.1,
+      "successes": 0,
+      "total": 3
+     }
+    }
+   },
+   "by_geography": {
+    "US": {
+     "total": 52,
+     "found": 4,
+     "found_partial": 28,
+     "missed": 20,
+     "held": 32,
+     "held_pct": 61.5,
+     "clean_pct": 7.7,
+     "held_interval": {
+      "pct": 61.5,
+      "low_pct": 48.0,
+      "high_pct": 73.5,
+      "width_pct": 25.6,
+      "successes": 32,
+      "total": 52
+     }
+    }
+   },
+   "by_source_type": {
+    "press_release": {
+     "total": 26,
+     "found": 1,
+     "found_partial": 17,
+     "missed": 8,
+     "held": 18,
+     "held_pct": 69.2,
+     "clean_pct": 3.8,
+     "held_interval": {
+      "pct": 69.2,
+      "low_pct": 50.0,
+      "high_pct": 83.5,
+      "width_pct": 33.5,
+      "successes": 18,
+      "total": 26
+     }
+    },
+    "trade_press": {
+     "total": 26,
+     "found": 3,
+     "found_partial": 11,
+     "missed": 12,
+     "held": 14,
+     "held_pct": 53.8,
+     "clean_pct": 11.5,
+     "held_interval": {
+      "pct": 53.8,
+      "low_pct": 35.5,
+      "high_pct": 71.2,
+      "width_pct": 35.8,
+      "successes": 14,
+      "total": 26
+     }
+    }
+   },
+   "by_country": {
+    "US": {
+     "total": 52,
+     "found": 4,
+     "found_partial": 28,
+     "missed": 20,
+     "held": 32,
+     "held_pct": 61.5,
+     "clean_pct": 7.7,
+     "held_interval": {
+      "pct": 61.5,
+      "low_pct": 48.0,
+      "high_pct": 73.5,
+      "width_pct": 25.6,
+      "successes": 32,
+      "total": 52
+     }
+    }
+   },
+   "by_metro": {
+    "Austin": {
+     "total": 9,
+     "found": 1,
+     "found_partial": 3,
+     "missed": 5,
+     "held": 4,
+     "held_pct": 44.4,
+     "clean_pct": 11.1,
+     "held_interval": {
+      "pct": 44.4,
+      "low_pct": 18.9,
+      "high_pct": 73.3,
+      "width_pct": 54.5,
+      "successes": 4,
+      "total": 9
+     }
+    },
+    "New York": {
+     "total": 14,
+     "found": 2,
+     "found_partial": 7,
+     "missed": 5,
+     "held": 9,
+     "held_pct": 64.3,
+     "clean_pct": 14.3,
+     "held_interval": {
+      "pct": 64.3,
+      "low_pct": 38.8,
+      "high_pct": 83.7,
+      "width_pct": 44.9,
+      "successes": 9,
+      "total": 14
+     }
+    },
+    "Rest of US": {
+     "total": 15,
+     "found": 1,
+     "found_partial": 8,
+     "missed": 6,
+     "held": 9,
+     "held_pct": 60.0,
+     "clean_pct": 6.7,
+     "held_interval": {
+      "pct": 60.0,
+      "low_pct": 35.7,
+      "high_pct": 80.2,
+      "width_pct": 44.4,
+      "successes": 9,
+      "total": 15
+     }
+    },
+    "San Francisco": {
+     "total": 14,
+     "found": 0,
+     "found_partial": 10,
+     "missed": 4,
+     "held": 10,
+     "held_pct": 71.4,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 71.4,
+      "low_pct": 45.4,
+      "high_pct": 88.3,
+      "width_pct": 42.9,
+      "successes": 10,
+      "total": 14
+     }
+    }
+   },
+   "defects": {
+    "country_missing": 26,
+    "amount_missing": 1,
+    "country_wrong": 1
+   }
+  },
+  {
+   "measured_on": "2026-11-16",
+   "goldset_version": "2026-10-us-v1",
+   "goldset_digest": "651eb888d3d77bb3",
+   "window": {
+    "start": "2026-10-01",
+    "end": "2026-10-31"
+   },
+   "overall": {
+    "total": 52,
+    "found": 4,
+    "found_partial": 28,
+    "missed": 20,
+    "held": 32,
+    "held_pct": 61.5,
+    "clean_pct": 7.7,
+    "held_interval": {
+     "pct": 61.5,
+     "low_pct": 48.0,
+     "high_pct": 73.5,
+     "width_pct": 25.6,
+     "successes": 32,
+     "total": 52
+    }
+   },
+   "by_segment": {
+    "US funding": {
+     "total": 49,
+     "found": 4,
+     "found_partial": 28,
+     "missed": 17,
+     "held": 32,
+     "held_pct": 65.3,
+     "clean_pct": 8.2,
+     "held_interval": {
+      "pct": 65.3,
+      "low_pct": 51.3,
+      "high_pct": 77.1,
+      "width_pct": 25.8,
+      "successes": 32,
+      "total": 49
+     }
+    },
+    "US leadership": {
+     "total": 3,
+     "found": 0,
+     "found_partial": 0,
+     "missed": 3,
+     "held": 0,
+     "held_pct": 0.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 0.0,
+      "low_pct": 0.0,
+      "high_pct": 56.1,
+      "width_pct": 56.1,
+      "successes": 0,
+      "total": 3
+     }
+    }
+   },
+   "by_signal_type": {
+    "funding": {
+     "total": 49,
+     "found": 4,
+     "found_partial": 28,
+     "missed": 17,
+     "held": 32,
+     "held_pct": 65.3,
+     "clean_pct": 8.2,
+     "held_interval": {
+      "pct": 65.3,
+      "low_pct": 51.3,
+      "high_pct": 77.1,
+      "width_pct": 25.8,
+      "successes": 32,
+      "total": 49
+     }
+    },
+    "leadership": {
+     "total": 3,
+     "found": 0,
+     "found_partial": 0,
+     "missed": 3,
+     "held": 0,
+     "held_pct": 0.0,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 0.0,
+      "low_pct": 0.0,
+      "high_pct": 56.1,
+      "width_pct": 56.1,
+      "successes": 0,
+      "total": 3
+     }
+    }
+   },
+   "by_geography": {
+    "US": {
+     "total": 52,
+     "found": 4,
+     "found_partial": 28,
+     "missed": 20,
+     "held": 32,
+     "held_pct": 61.5,
+     "clean_pct": 7.7,
+     "held_interval": {
+      "pct": 61.5,
+      "low_pct": 48.0,
+      "high_pct": 73.5,
+      "width_pct": 25.6,
+      "successes": 32,
+      "total": 52
+     }
+    }
+   },
+   "by_source_type": {
+    "press_release": {
+     "total": 26,
+     "found": 1,
+     "found_partial": 17,
+     "missed": 8,
+     "held": 18,
+     "held_pct": 69.2,
+     "clean_pct": 3.8,
+     "held_interval": {
+      "pct": 69.2,
+      "low_pct": 50.0,
+      "high_pct": 83.5,
+      "width_pct": 33.5,
+      "successes": 18,
+      "total": 26
+     }
+    },
+    "trade_press": {
+     "total": 26,
+     "found": 3,
+     "found_partial": 11,
+     "missed": 12,
+     "held": 14,
+     "held_pct": 53.8,
+     "clean_pct": 11.5,
+     "held_interval": {
+      "pct": 53.8,
+      "low_pct": 35.5,
+      "high_pct": 71.2,
+      "width_pct": 35.8,
+      "successes": 14,
+      "total": 26
+     }
+    }
+   },
+   "by_country": {
+    "US": {
+     "total": 52,
+     "found": 4,
+     "found_partial": 28,
+     "missed": 20,
+     "held": 32,
+     "held_pct": 61.5,
+     "clean_pct": 7.7,
+     "held_interval": {
+      "pct": 61.5,
+      "low_pct": 48.0,
+      "high_pct": 73.5,
+      "width_pct": 25.6,
+      "successes": 32,
+      "total": 52
+     }
+    }
+   },
+   "by_metro": {
+    "Austin": {
+     "total": 9,
+     "found": 1,
+     "found_partial": 3,
+     "missed": 5,
+     "held": 4,
+     "held_pct": 44.4,
+     "clean_pct": 11.1,
+     "held_interval": {
+      "pct": 44.4,
+      "low_pct": 18.9,
+      "high_pct": 73.3,
+      "width_pct": 54.5,
+      "successes": 4,
+      "total": 9
+     }
+    },
+    "New York": {
+     "total": 14,
+     "found": 2,
+     "found_partial": 7,
+     "missed": 5,
+     "held": 9,
+     "held_pct": 64.3,
+     "clean_pct": 14.3,
+     "held_interval": {
+      "pct": 64.3,
+      "low_pct": 38.8,
+      "high_pct": 83.7,
+      "width_pct": 44.9,
+      "successes": 9,
+      "total": 14
+     }
+    },
+    "Rest of US": {
+     "total": 15,
+     "found": 1,
+     "found_partial": 8,
+     "missed": 6,
+     "held": 9,
+     "held_pct": 60.0,
+     "clean_pct": 6.7,
+     "held_interval": {
+      "pct": 60.0,
+      "low_pct": 35.7,
+      "high_pct": 80.2,
+      "width_pct": 44.4,
+      "successes": 9,
+      "total": 15
+     }
+    },
+    "San Francisco": {
+     "total": 14,
+     "found": 0,
+     "found_partial": 10,
+     "missed": 4,
+     "held": 10,
+     "held_pct": 71.4,
+     "clean_pct": 0.0,
+     "held_interval": {
+      "pct": 71.4,
+      "low_pct": 45.4,
+      "high_pct": 88.3,
+      "width_pct": 42.9,
+      "successes": 10,
+      "total": 14
+     }
+    }
+   },
+   "defects": {
+    "country_missing": 26,
+    "amount_missing": 1,
+    "country_wrong": 1
+   }
+  },
+  {
+   "measured_on": "2026-11-29",
    "goldset_version": "2026-10-us-v1",
    "goldset_digest": "651eb888d3d77bb3",
    "window": {

@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-16T09:28:59+01:00",
- "measured_on": "2026-11-16",
+ "generated_at": "2026-11-29T23:49:31+01:00",
+ "measured_on": "2026-11-29",
  "goldset_version": "2026-10-us-v1",
  "overall": {
   "total": 52,
@@ -207,8 +207,8 @@
  ],
  "missed_total": 20,
  "next_goldset": {
-  "due": false,
-  "reason": "the current set is still current and still moving",
+  "due": true,
+  "reason": "the last 3 measurements against this set all held 32 events, so it has converged and further runs measure memory rather than reach",
   "suggested_window": {
    "start": "2026-10-01",
    "end": "2026-10-31"
