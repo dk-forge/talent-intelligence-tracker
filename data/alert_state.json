@@ -35,17 +35,12 @@
       "last": 1795934875,
       "subject": "CI RED: money-basis check: VERDICT: FAIL"
     },
-    "recall:main:2b2478617855f089": {
-      "first": 1795422032,
-      "last": 1795422032,
-      "subject": "CI RED: recall: ! Seeds Fincap: API error, HTTPError: HTTP Error 500: Internal Server Error"
-    },
     "spend-ceiling:2026-08": {
       "first": 1787880119,
       "last": 1787880119,
       "subject": "Spend is at the monthly allowance"
     }
   },
-  "updated_at": "2026-11-29T22:27:56+00:00",
+  "updated_at": "2026-11-29T22:51:32+00:00",
   "version": 1
 }
