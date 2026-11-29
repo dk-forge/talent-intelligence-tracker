@@ -158,14 +158,29 @@ def catch_up_plan(conn, *, now: datetime | None = None,
     return [name for _c, _a, name in due[:limit]]
 
 
+def _only_already_seen(found, detail) -> bool:
+    """A run that read items and found every one already stored is a source
+    with nothing new today, not a broken one: the fetch, parse and dedup all
+    worked. 2026-11-29: sec_form_d read 3 filings a day over the holiday week,
+    all already held, and opened an outage issue (#381). Anything rejected or
+    deferred in the same run still counts as nothing stored."""
+    import re
+    m = re.search(r"(\d+) already seen", str(detail or ""))
+    if not (found or 0) or not m or int(m.group(1)) < int(found):
+        return False
+    return "0 rejected" in str(detail) and "0 deferred" in str(detail)
+
+
 def zero_store_sources(conn, *, runs: int = ZERO_STORE_RUNS) -> dict[str, int]:
-    """Configured sources whose last `runs` runs all stored nothing."""
+    """Configured sources whose last `runs` runs all stored nothing, other than
+    runs that only found items already held (quiet, not broken)."""
     out = {}
     for name in configured_sources():
         rows = conn.execute(
-            "SELECT items_stored FROM source_health WHERE collector = ? "
-            "ORDER BY run_at DESC LIMIT ?", (name, runs)).fetchall()
-        if len(rows) >= runs and all(not (r[0] or 0) for r in rows):
+            "SELECT items_stored, items_found, detail FROM source_health "
+            "WHERE collector = ? ORDER BY run_at DESC LIMIT ?", (name, runs)).fetchall()
+        if len(rows) >= runs and all(
+                not (r[0] or 0) and not _only_already_seen(r[1], r[2]) for r in rows):
             out[name] = len(rows)
     return out
 

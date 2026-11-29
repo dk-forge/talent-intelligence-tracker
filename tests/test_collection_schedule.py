@@ -94,6 +94,16 @@ def test_zero_store_run_streak_counts_runs_not_days():
     assert "bse_india" not in streaks
 
 
+def test_zero_store_ignores_runs_that_only_found_items_already_held():
+    seen = "0 dup, 0 rejected, 0 deferred, 3 already seen"
+    conn = _db([("czechia_ares", "ok", 3, 0, seen, _ago(24 * k)) for k in (1, 2, 3)]
+               + [("estonia_ariregister", "ok", 3, 0, "0 dup, 3 rejected, 0 deferred, 0 already seen",
+                   _ago(24 * k)) for k in (1, 2, 3)])
+    streaks = cs.zero_store_sources(conn, runs=3)
+    assert "czechia_ares" not in streaks
+    assert streaks.get("estonia_ariregister") == 3
+
+
 def test_issue_sync_opens_one_per_source_and_closes_on_recovery():
     calls = []
 
