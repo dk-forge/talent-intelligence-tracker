@@ -1,6 +1,6 @@
 {
   "last_dispatch": "2026-11-29T16:33:32Z",
-  "last_tick": "2026-11-29T22:09:42Z",
+  "last_tick": "2026-11-29T22:12:07Z",
   "orphans": [
     {
       "created_at": "2026-07-29T06:56:09Z",
@@ -266,6 +266,30 @@
       "priority": 0,
       "reason": "money figure contradictions",
       "requested_at": "2026-11-29T22:09:37Z",
+      "requested_by": "dakotta-labs",
+      "run_id": null,
+      "state": "queued",
+      "workflow": "adjudicate-rows.yml"
+    },
+    {
+      "attempts": 0,
+      "dispatched_at": null,
+      "history": [
+        {
+          "at": "2026-11-29T22:12:04Z",
+          "detail": "Sanofi $41bn two-referee rejection (#180)",
+          "event": "queued"
+        }
+      ],
+      "id": "20261129T221204Z-adjudicate-rows",
+      "inputs": {
+        "dry_run": "false",
+        "note": "Sanofi $41bn is a CEO-announced investment (outbound spend), not a raise. Two independent referees (Sonnet, Haiku, separate contexts) both rejected from the stored row text; neither could fetch the article. Standing rule: two-referee auto-ruling, owner only on a split.",
+        "reject_keys": "amount/36bb444b6c194f8277b2b71bd17a76ed"
+      },
+      "priority": 0,
+      "reason": "Sanofi $41bn two-referee rejection (#180)",
+      "requested_at": "2026-11-29T22:12:04Z",
       "requested_by": "dakotta-labs",
       "run_id": null,
       "state": "queued",
