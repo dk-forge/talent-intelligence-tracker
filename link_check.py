@@ -133,7 +133,8 @@ ATS_TENANT_DOMAINS = frozenset({"myworkdayjobs.com"})
 # renamed, mobile, sister or careers domain, with the document path preserved.
 # Keyed (cited registrable domain, or "<domain>:<board slug>" for an ATS board;
 # landed registrable domain). A pair the referees SPLIT on stays `drifted` for a
-# human: elobservador.com.uy -> elobservador.com, objectifgard.com -> objectifsud.fr.
+# human; the two splits of 2026-11-29 (El Observador, Objectif Gard) were ruled
+# "same" by the owner on 2026-11-30 and are listed below.
 REVIEWED_MOVES = frozenset({
     ("b2b-cambodia.com", "b2b-asianews.com"),
     ("banjarmasinpost.co.id", "tribunnews.com"),
@@ -143,6 +144,8 @@ REVIEWED_MOVES = frozenset({
     ("rbb-online.de", "rbb24.de"),
     ("sentinelsource.com", "keenesentinel.com"),
     ("wave3.com", "wdrbwave.com"),
+    ("elobservador.com.uy", "elobservador.com"),
+    ("objectifgard.com", "objectifsud.fr"),
     ("greenhouse.io:acadiapharmaceuticals", "acadia.com"),
     ("greenhouse.io:adaptivebiotechnologies", "adaptivebiotech.com"),
     ("greenhouse.io:astspacemobile", "ast-science.com"),
