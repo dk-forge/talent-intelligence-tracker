@@ -1,0 +1,63 @@
+{
+ "key": "amount/d401a9f97f0754813a5ba10c5e6c77b3",
+ "label": "Anthropic $900,000,000,000",
+ "status": "agree-dry-run",
+ "referees": [
+  "anthropic/claude-sonnet-4.5",
+  "openai/gpt-4o"
+ ],
+ "verdicts": {
+  "anthropic/claude-sonnet-4.5": {
+   "amount_stated_for_this_event": true,
+   "money_basis": "ipo",
+   "recommended": "reject",
+   "corrected_amount": null,
+   "corrected_basis": null,
+   "confidence": 95,
+   "reasoning": "The source states 'The company has committed to spending roughly $900 billion on compute and infrastructure' following its IPO. This $900 billion is NOT money raised in the IPO - it is a commitment to spend money (outbound investment/capital expenditure). The actual IPO proceeds are not stated. The money_basis 'ipo' is correct for the event type, but per rule 2, ipo means 'equity sold into public markets' and is NOT summed as company_raise. Additionally, the $900B figure represents planned spending, not capital raised. Reject: no usable raise amount stated."
+  },
+  "openai/gpt-4o": {
+   "amount_stated_for_this_event": false,
+   "money_basis": "ipo",
+   "recommended": "reject",
+   "corrected_amount": null,
+   "corrected_basis": null,
+   "confidence": 90,
+   "reasoning": "The source text states 'Anthropic made its Nasdaq debut earlier this month in the largest IPO on record.' An IPO is not a company raise according to the rules. The $900 billion is committed to compute and infrastructure, not a raise amount. Therefore, the funding amount is not stated for a company raise event."
+  }
+ },
+ "row": {
+  "company": "Anthropic",
+  "headline": "AI’s next great opportunity is in the physical world",
+  "summary": "Anthropic made its Nasdaq debut earlier this month in the largest IPO on record. The company has committed to spending roughly $900 billion on compute and infrastructure. SpaceXAI announced that it aims to acquire as much as 20 gigawatts of power.",
+  "funding_amount": "$900 billion",
+  "funding_amount_usd": 900000000000,
+  "funding_stage": "ipo",
+  "deal_type": "ipo",
+  "money_basis": "ipo",
+  "source_url": "https://www.fastcompany.com/91645929/ais-next-great-opportunity-is-in-the-physical-world",
+  "source_name": "Fast Company",
+  "published_date": "2026-11-29",
+  "collector": "national_press",
+  "city": null,
+  "region": null,
+  "state": null,
+  "country": null,
+  "hq_city": "San Francisco",
+  "hq_country": "US",
+  "published_at": null
+ },
+ "cost_usd": 0.012488,
+ "cost_by_referee": {
+  "anthropic/claude-sonnet-4.5": 0.00792,
+  "openai/gpt-4o": 0.0045675
+ },
+ "evidence_url": "stored-row-text",
+ "evidence_chars": 868,
+ "action": "reject",
+ "correction": null,
+ "note": "two-model adjudication of amount/d401a9f97f0754813a5ba10c5e6c77b3, both referees say reject. anthropic/claude-sonnet-4.5: The source states 'The company has committed to spending roughly $900 billion on compute and infrastructure' following its IPO. This $900 billion is NOT money raised in the IPO - it is a commitment to spend money (outbou; openai/gpt-4o: The source text states 'Anthropic made its Nasdaq debut earlier this month in the largest IPO on record.' An IPO is not a company raise according to the rules. The $900 billion is committed to compute and infrastructure,",
+ "who": "two-model adjudication (anthropic/claude-sonnet-4.5 + openai/gpt-4o)",
+ "ledger_rows_changed": 0,
+ "written_at": "2026-11-30T00:39:32+00:00"
+}
