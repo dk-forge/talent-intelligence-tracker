@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-29T23:49:57+01:00",
- "measured_on": "2026-11-29",
+ "generated_at": "2026-11-30T09:18:47+01:00",
+ "measured_on": "2026-11-30",
  "goldset_version": "2026-10-us-v1",
  "gold_events": 52,
  "misses": 20,
@@ -196,7 +196,7 @@
    "domain": "siliconangle.com",
    "domain_is_swept_feed": true,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 75,
+   "urls_fetched_from_this_domain": 77,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -310,7 +310,7 @@
    "domain": "siliconangle.com",
    "domain_is_swept_feed": true,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 75,
+   "urls_fetched_from_this_domain": 77,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -361,7 +361,7 @@
    "domain": "siliconangle.com",
    "domain_is_swept_feed": true,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 75,
+   "urls_fetched_from_this_domain": 77,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -380,7 +380,7 @@
    "domain": "siliconhillsnews.com",
    "domain_is_swept_feed": true,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 12,
+   "urls_fetched_from_this_domain": 17,
    "stage": "stored_unmatched",
    "cell": "Austin"
   },
@@ -393,7 +393,7 @@
    "domain": "siliconhillsnews.com",
    "domain_is_swept_feed": true,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 12,
+   "urls_fetched_from_this_domain": 17,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -469,7 +469,7 @@
    "domain": "siliconhillsnews.com",
    "domain_is_swept_feed": true,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 12,
+   "urls_fetched_from_this_domain": 17,
    "stage": "fetched_then_dropped",
    "dropped_by": "national_press",
    "outcome": "rejected",
@@ -504,7 +504,7 @@
    "domain": "siliconhillsnews.com",
    "domain_is_swept_feed": true,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 12,
+   "urls_fetched_from_this_domain": 17,
    "live_routes": [
     "gdelt",
     "google_news",

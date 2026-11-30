@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-29T23:50:03+01:00",
- "measured_on": "2026-11-29",
+ "generated_at": "2026-11-30T09:18:52+01:00",
+ "measured_on": "2026-11-30",
  "goldset_version": "2026-10-eu-v1",
  "gold_events": 50,
  "misses": 20,
@@ -194,7 +194,7 @@
    "domain": "sapo.pt",
    "domain_is_swept_feed": true,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 381,
+   "urls_fetched_from_this_domain": 383,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -422,7 +422,7 @@
    "domain": "sapo.pt",
    "domain_is_swept_feed": true,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 381,
+   "urls_fetched_from_this_domain": 383,
    "live_routes": [
     "gdelt",
     "google_news",
