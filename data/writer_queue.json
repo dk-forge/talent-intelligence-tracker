@@ -249,73 +249,6 @@
   "tickets": [
     {
       "attempts": 0,
-      "dispatched_at": "2026-11-30T00:40:11Z",
-      "history": [
-        {
-          "at": "2026-11-30T00:40:08Z",
-          "detail": "auto-adjudicate: two referees agreed on 1 guardrail finding(s)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-11-30T00:40:11Z",
-          "detail": "",
-          "event": "dispatched"
-        }
-      ],
-      "id": "20261130T004008Z-adjudicate-rows",
-      "inputs": {
-        "dry_run": "false",
-        "from_spec": "analysis/adjudications/2026-11-30-amount-d401a9f97f0754813a5ba10c5e6c77b3.json",
-        "reason": "auto-adjudicate: two referees agreed on 1 guardrail finding(s)"
-      },
-      "priority": 0,
-      "reason": "auto-adjudicate: two referees agreed on 1 guardrail finding(s)",
-      "requested_at": "2026-11-30T00:40:08Z",
-      "requested_by": "github-actions[bot]",
-      "run_id": null,
-      "state": "dispatched",
-      "workflow": "adjudicate-rows.yml"
-    },
-    {
-      "attempts": 0,
-      "dispatched_at": "2026-11-20T05:33:47Z",
-      "history": [
-        {
-          "at": "2026-11-20T05:32:36Z",
-          "detail": "scheduled link hygiene (30 5 * * *)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-11-20T05:33:47Z",
-          "detail": "",
-          "event": "dispatched"
-        },
-        {
-          "at": "2026-11-20T05:39:17Z",
-          "detail": "run 44681855329",
-          "event": "bound"
-        },
-        {
-          "at": "2026-11-20T05:39:17Z",
-          "detail": "run 44681855329",
-          "event": "landed"
-        }
-      ],
-      "id": "20261120T053236Z-link-check",
-      "inputs": {
-        "dry_run": "false"
-      },
-      "landed_at": "2026-11-20T05:39:17Z",
-      "priority": 0,
-      "reason": "scheduled link hygiene (30 5 * * *)",
-      "requested_at": "2026-11-20T05:32:36Z",
-      "requested_by": "dakotta-labs",
-      "run_id": "44681855329",
-      "state": "landed",
-      "workflow": "link-check.yml"
-    },
-    {
-      "attempts": 0,
       "dispatched_at": "2026-11-20T08:33:34Z",
       "history": [
         {
@@ -2569,6 +2502,46 @@
       "run_id": "46318242649",
       "state": "landed",
       "workflow": "correct-company-key.yml"
+    },
+    {
+      "attempts": 0,
+      "dispatched_at": "2026-11-30T00:40:11Z",
+      "history": [
+        {
+          "at": "2026-11-30T00:40:08Z",
+          "detail": "auto-adjudicate: two referees agreed on 1 guardrail finding(s)",
+          "event": "queued"
+        },
+        {
+          "at": "2026-11-30T00:40:11Z",
+          "detail": "",
+          "event": "dispatched"
+        },
+        {
+          "at": "2026-11-30T00:41:37Z",
+          "detail": "run 46330282502",
+          "event": "bound"
+        },
+        {
+          "at": "2026-11-30T00:41:37Z",
+          "detail": "run 46330282502",
+          "event": "landed"
+        }
+      ],
+      "id": "20261130T004008Z-adjudicate-rows",
+      "inputs": {
+        "dry_run": "false",
+        "from_spec": "analysis/adjudications/2026-11-30-amount-d401a9f97f0754813a5ba10c5e6c77b3.json",
+        "reason": "auto-adjudicate: two referees agreed on 1 guardrail finding(s)"
+      },
+      "landed_at": "2026-11-30T00:41:37Z",
+      "priority": 0,
+      "reason": "auto-adjudicate: two referees agreed on 1 guardrail finding(s)",
+      "requested_at": "2026-11-30T00:40:08Z",
+      "requested_by": "github-actions[bot]",
+      "run_id": "46330282502",
+      "state": "landed",
+      "workflow": "adjudicate-rows.yml"
     }
   ],
   "version": 1
