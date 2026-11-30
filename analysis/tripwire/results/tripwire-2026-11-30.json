@@ -1,0 +1,618 @@
+{
+ "ran_at": "2026-11-30T08:24:47+01:00",
+ "ran_on": "2026-11-30",
+ "plan": {
+  "cycle": 668,
+  "planned_on": "2026-11-30",
+  "lookback_days": 45,
+  "basis": "recall measured 2026-11-29 against gold set 2026-10-v1",
+  "countries": [
+   {
+    "iso2": "KR",
+    "name": "South Korea",
+    "tier": "zero",
+    "measured": {
+     "total": 1,
+     "held": 0,
+     "held_pct": 0.0
+    }
+   },
+   {
+    "iso2": "ZA",
+    "name": "South Africa",
+    "tier": "zero",
+    "measured": {
+     "total": 1,
+     "held": 0,
+     "held_pct": 0.0
+    }
+   },
+   {
+    "iso2": "CO",
+    "name": "Colombia",
+    "tier": "zero",
+    "measured": {
+     "total": 1,
+     "held": 0,
+     "held_pct": 0.0
+    }
+   },
+   {
+    "iso2": "TW",
+    "name": "Taiwan",
+    "tier": "covered",
+    "measured": {
+     "total": 1,
+     "held": 1,
+     "held_pct": 100.0
+    }
+   }
+  ],
+  "industries": [],
+  "industry_sweep_reason": "the full sweep already ran this month",
+  "query_count": 4,
+  "estimated_usd": 0.08,
+  "leads_per_query": 8
+ },
+ "queries_asked": [
+  {
+   "dimension": "country",
+   "key": "KR",
+   "tier": "zero",
+   "measured": {
+    "total": 1,
+    "held": 0,
+    "held_pct": 0.0
+   }
+  },
+  {
+   "dimension": "country",
+   "key": "ZA",
+   "tier": "zero",
+   "measured": {
+    "total": 1,
+    "held": 0,
+    "held_pct": 0.0
+   }
+  },
+  {
+   "dimension": "country",
+   "key": "CO",
+   "tier": "zero",
+   "measured": {
+    "total": 1,
+    "held": 0,
+    "held_pct": 0.0
+   }
+  },
+  {
+   "dimension": "country",
+   "key": "TW",
+   "tier": "covered",
+   "measured": {
+    "total": 1,
+    "held": 1,
+    "held_pct": 100.0
+   }
+  }
+ ],
+ "counts": {
+  "leads": 21,
+  "held": 8,
+  "missing": 13,
+  "unusable": 0,
+  "usable": 21
+ },
+ "by_country": {
+  "KR": {
+   "leads": 5,
+   "held": 1,
+   "missing": 4,
+   "unusable": 0
+  },
+  "TW": {
+   "leads": 4,
+   "held": 0,
+   "missing": 4,
+   "unusable": 0
+  },
+  "ZA": {
+   "leads": 8,
+   "held": 5,
+   "missing": 3,
+   "unusable": 0
+  },
+  "CO": {
+   "leads": 4,
+   "held": 2,
+   "missing": 2,
+   "unusable": 0
+  }
+ },
+ "by_industry": {},
+ "cost": {
+  "run_usd": 0.023,
+  "queries": 4,
+  "usd_per_query": 0.0058,
+  "usd_per_lead": 0.0011,
+  "usd_per_candidate_miss": 0.0018,
+  "lifetime_usd": 0.9999,
+  "confirmed_misses_lifetime": 0,
+  "usd_per_confirmed_miss": null,
+  "confirmed_miss_note": "a confirmed miss is a stored record the chase found from a lead \u2014 not a lead, and never the model's own claim"
+ },
+ "diagnostics": [
+  {
+   "query": "country:KR",
+   "leads": 5,
+   "usd": 0.00576,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 334,
+   "completion_tokens": 423,
+   "finish_reason": "stop"
+  },
+  {
+   "query": "country:ZA",
+   "leads": 8,
+   "usd": 0.00591,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 334,
+   "completion_tokens": 575,
+   "finish_reason": "stop"
+  },
+  {
+   "query": "country:CO",
+   "leads": 4,
+   "usd": 0.00567,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 333,
+   "completion_tokens": 334,
+   "finish_reason": "stop"
+  },
+  {
+   "query": "country:TW",
+   "leads": 4,
+   "usd": 0.00567,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 333,
+   "completion_tokens": 335,
+   "finish_reason": "stop"
+  }
+ ],
+ "leads": [
+  {
+   "dimension": "country",
+   "dimension_key": "KR",
+   "dimension_tier": "zero",
+   "claimed_company": "Plan.H Ventures",
+   "claimed_country": "KR",
+   "claimed_city": "Seoul",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-27",
+   "claimed_amount": "6.1 billion won",
+   "claimed_stage": "",
+   "claimed_outlet": "Aju Press",
+   "claimed_url": "https://www.ajupress.com/view/20261127104070952",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "KR",
+   "dimension_tier": "zero",
+   "claimed_company": "KDX",
+   "claimed_country": "KR",
+   "claimed_city": "",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-11-28",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "StoLink",
+   "claimed_url": "https://stolink.net/en-kdx-appoints-first-ceo-jeong-jung-rak-fractional-otc-approval/",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "KR",
+   "dimension_tier": "zero",
+   "claimed_company": "NanoForge AI",
+   "claimed_country": "KR",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-04",
+   "claimed_amount": "$10.4 million",
+   "claimed_stage": "Seed",
+   "claimed_outlet": "EIN Presswire",
+   "claimed_url": "https://www.cincinnati.com/press-release/story/145863/year-old-korean-startup-nanoforge-ai-raises-10-million-to-discover-next-generation-materials/",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "KR",
+   "dimension_tier": "zero",
+   "claimed_company": "FuriosaAI",
+   "claimed_country": "KR",
+   "claimed_city": "Seoul",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-02",
+   "claimed_amount": "$620 million",
+   "claimed_stage": "Series D",
+   "claimed_outlet": "Data Center Dynamics",
+   "claimed_url": "https://www.datacenterdynamics.com/en/news/furiosaai-raises-620m-at-a-post-money-valuation-of-approximately-29bn/",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "ec64c568cf93deb8e5f1d182013df06d",
+    "company": "FuriosaAI",
+    "pillar": "company_development",
+    "country": null,
+    "published_date": "2026-10-29",
+    "source_url": "https://ventureburn.com/furiosaai-raises-620-million-challenge-nvidia-on-ai-chip-power/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "KR",
+   "dimension_tier": "zero",
+   "claimed_company": "Hyundai Motor Company",
+   "claimed_country": "KR",
+   "claimed_city": "Seoul",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-11-30",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Chosun Ilbo",
+   "claimed_url": "https://www.chosun.com/english/industry-en/2026/11/30/VH2RENYQMJGXRJTY4X5BFKPXJU/",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "ZA",
+   "dimension_tier": "zero",
+   "claimed_company": "Yoco",
+   "claimed_country": "ZA",
+   "claimed_city": "Cape Town",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-09",
+   "claimed_amount": "$100M",
+   "claimed_stage": "",
+   "claimed_outlet": "Startuplist Africa",
+   "claimed_url": "https://www.startuplist.africa/fundings/south-africa/2026",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "c2ac2833fb01be8dbc7ff445a51ec202",
+    "company": "Yoco",
+    "pillar": "company_development",
+    "country": null,
+    "published_date": "2026-11-11",
+    "source_url": "https://techmoran.com/2026/11/11/yoco-raises-100-million-from-victory-park-capital-to-expand-merchant-financing/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "ZA",
+   "dimension_tier": "zero",
+   "claimed_company": "Community Wolf",
+   "claimed_country": "ZA",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-26",
+   "claimed_amount": "",
+   "claimed_stage": "seed",
+   "claimed_outlet": "Disrupt Africa",
+   "claimed_url": "https://disruptafrica.com/2026/11/26/sas-community-wolf-raises-seed-funding-round-led-by-terra-industries/",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "6e307bf74309671f5c82861090af87b7",
+    "company": "Community Wolf",
+    "pillar": "company_development",
+    "country": "NG",
+    "published_date": "2026-11-19",
+    "source_url": "https://launchbaseafrica.com/2026/11/19/terra-industries-community-wolf/?utm_source=rss&utm_medium=rss&utm_campaign=terra-industries-community-wolf"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "ZA",
+   "dimension_tier": "zero",
+   "claimed_company": "Alignd",
+   "claimed_country": "ZA",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-12",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "FundzWatch",
+   "claimed_url": "https://www.fundzwatch.com/fundings/alignd-funding-round-da797c",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "4a44c4f9552f2fb0f99ddad9f524b73b",
+    "company": "Alignd",
+    "pillar": "company_development",
+    "country": "ZA",
+    "published_date": "2026-11-16",
+    "source_url": "https://disruptafrica.com/2026/11/16/https-disruptafrica-com-2026-11-16-sas-alignd-raises-knife-capital-funding-to-expand-into-maternity-kidney-care/?utm_source=rss&utm_medium=rss&utm_campaign=https-disruptafrica-com-2026-11-16-sas-alignd-raises-knife-capital-funding-to-expand-into-maternity-kidney-care"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "ZA",
+   "dimension_tier": "zero",
+   "claimed_company": "Lumepay",
+   "claimed_country": "ZA",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-10",
+   "claimed_amount": "$6M",
+   "claimed_stage": "pre-seed",
+   "claimed_outlet": "Startuplist Africa",
+   "claimed_url": "https://www.startuplist.africa/funding/lumepay-pre-seed-6m-usd-c2bb389",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "e67368782c7932441e8536e67501b0ac",
+    "company": "Lumepay",
+    "pillar": "company_development",
+    "country": null,
+    "published_date": "2026-11-11",
+    "source_url": "https://techmoran.com/2026/11/11/lumepay-discloses-6-million-pre-seed-round-as-it-enters-kenyas-cross-border-payments-market/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "ZA",
+   "dimension_tier": "zero",
+   "claimed_company": "Lupa Robotics",
+   "claimed_country": "ZA",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-23",
+   "claimed_amount": "$1.7M",
+   "claimed_stage": "seed",
+   "claimed_outlet": "Startuplist Africa",
+   "claimed_url": "https://www.startuplist.africa/fundings/south-africa/2026",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "953295e5c34afea3ff93b5b329b1ddba",
+    "company": "Lupa Robotics",
+    "pillar": "company_development",
+    "country": null,
+    "published_date": "2026-11-26",
+    "source_url": "https://www.techinafrica.com/lupa-robotics-raises-1-67-million-seed-round-to-teach-robots-human-dexterity/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "ZA",
+   "dimension_tier": "zero",
+   "claimed_company": "Nile.ag",
+   "claimed_country": "ZA",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-27",
+   "claimed_amount": "R200 million",
+   "claimed_stage": "",
+   "claimed_outlet": "FreshPlaza",
+   "claimed_url": "https://www.freshplaza.com/asia/article/9739409/agri-tech-platform-raises-us-10-6-million/",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "ZA",
+   "dimension_tier": "zero",
+   "claimed_company": "Mukuru",
+   "claimed_country": "ZA",
+   "claimed_city": "Johannesburg",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-10-12",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "African-Startups",
+   "claimed_url": "https://african-startups.com/category/countries/south-africa/",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "ZA",
+   "dimension_tier": "zero",
+   "claimed_company": "Pallidus",
+   "claimed_country": "ZA",
+   "claimed_city": "",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-10-21",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "African-Startups",
+   "claimed_url": "https://african-startups.com/category/countries/south-africa/",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "CO",
+   "dimension_tier": "zero",
+   "claimed_company": "Ecopetrol S.A.",
+   "claimed_country": "CO",
+   "claimed_city": "Bogot\u00e1",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-09-24",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Ecopetrol S.A.",
+   "claimed_url": "https://www.sec.gov/Archives/edgar/data/1444406/000129281426004689/ex99-1.htm",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "b4737c0ccb5f9d07f35190dd00c146a3",
+    "company": "Ecopetrol",
+    "pillar": "leadership_change",
+    "country": "CO",
+    "published_date": "2026-09-15",
+    "source_url": "https://www.semana.com/economia/empresas/articulo/juan-carlos-hurtado-renuncio-a-la-presidencia-de-ecopetrol-tras-polemica-por-audios/202607/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "CO",
+   "dimension_tier": "zero",
+   "claimed_company": "Banco Santander Colombia",
+   "claimed_country": "CO",
+   "claimed_city": "Bogot\u00e1",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-07-06",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Banco Santander",
+   "claimed_url": "https://www.santander.com/en/press-room/press-releases/2026/07/marcel-patino-sedan-becomes-ceo-of-banco-santander-colombia",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "CO",
+   "dimension_tier": "zero",
+   "claimed_company": "Palomma",
+   "claimed_country": "CO",
+   "claimed_city": "Medell\u00edn",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-11",
+   "claimed_amount": "$14M",
+   "claimed_stage": "series_a",
+   "claimed_outlet": "Startups Raised",
+   "claimed_url": "https://www.startupsraised.com/news/palomma-raises-series-a",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "d57a09ab41ad8f46f098ef2042fb78ab",
+    "company": "Palomma",
+    "pillar": "company_development",
+    "country": "CO",
+    "published_date": "2026-11-12",
+    "source_url": "https://startupslatam.com/la-colombiana-palomma-levanta-us14-millones-para-construir-el-banco-de-ia-del-arriendo-en-america-latina/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "CO",
+   "dimension_tier": "zero",
+   "claimed_company": "Deita",
+   "claimed_country": "CO",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-23",
+   "claimed_amount": "$1M",
+   "claimed_stage": "",
+   "claimed_outlet": "[dp-c8cff1].co",
+   "claimed_url": "https://app.[dp-c8cff1].co/news/note/colombian-startup-deita-raises-1m-to-run-market-research-via-whatsapp",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "TW",
+   "dimension_tier": "covered",
+   "claimed_company": "Onward Therapeutics",
+   "claimed_country": "TW",
+   "claimed_city": "Taipei",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-17",
+   "claimed_amount": "$28M",
+   "claimed_stage": "series_b",
+   "claimed_outlet": "PR Newswire",
+   "claimed_url": "https://sg.finance.yahoo.com/news/onward-therapeutics-closes-nt-900-230000223.html",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "TW",
+   "dimension_tier": "covered",
+   "claimed_company": "Health2Sync",
+   "claimed_country": "TW",
+   "claimed_city": "Taipei",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-29",
+   "claimed_amount": "$20M",
+   "claimed_stage": "series_c",
+   "claimed_outlet": "BioSpectrum Asia",
+   "claimed_url": "https://biospectrumasia.com/index.php/news/41/25683/health2sync-secures-over-20-m-in-series-c-round-paving-way-for-public-listing-in-taiwan-market.html",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "TW",
+   "dimension_tier": "covered",
+   "claimed_company": "I-Chiun Precision Industry",
+   "claimed_country": "TW",
+   "claimed_city": "",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-11-20",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "The Globe and Mail",
+   "claimed_url": "https://www.theglobeandmail.com/investing/markets/markets-news/Tipranks/8948373/i-chiun-precision-industry-announces-chou-wan-shun-as-ceo/",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "TW",
+   "dimension_tier": "covered",
+   "claimed_company": "SML Group",
+   "claimed_country": "TW",
+   "claimed_city": "",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-11-24",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Taiwan News",
+   "claimed_url": "https://www.taiwannews.com.tw/en/news/6480480",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  }
+ ]
+}
