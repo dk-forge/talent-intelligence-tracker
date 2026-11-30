@@ -140,15 +140,15 @@
   }
  },
  "last_run": {
-  "at": "2026-11-30T00:39:19+00:00",
+  "at": "2026-11-30T06:34:04+00:00",
   "referee_answers": {
    "budget_stop": 0,
    "low_confidence": 0,
    "no_answer": 0,
    "parse_failure": 0,
-   "verdict": 2
+   "verdict": 0
   },
-  "spent_usd": 0.012488
+  "spent_usd": 0.0
  },
  "months": {
   "2026-09": 0.0,
