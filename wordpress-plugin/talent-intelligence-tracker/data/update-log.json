@@ -2,10 +2,17 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.11",
+   "date": "2026-12-01",
+   "tag": "Change",
+   "text": "Open roles email: employer job links carry an Ask The Recruiter referral tag, and the company name links to the job."
+  },
+  {
    "version": "1.122.10",
    "date": "2026-12-01",
    "tag": "Change",
-   "text": "Open roles email: top-5 lists use the digest's own row style (bold, bars, dividers), and region, country and city headings match the other sections."
+   "text": "Open roles email: digest row style and heading levels.",
+   "pr": 392
   },
   {
    "version": "1.122.9",

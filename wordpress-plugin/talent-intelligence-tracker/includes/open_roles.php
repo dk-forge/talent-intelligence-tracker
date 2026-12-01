@@ -407,9 +407,12 @@ function tit_open_roles_email_section($freq, $args = array()) {
                     $who = tit_open_roles_employer($r['company'] ?? '');
                     // The city is the sub-heading on the daily, so the line does not repeat it.
                     $where = ($freq === 'weekly' && $family === '') ? tit_open_roles_where($r) : '';
-                    $url = (string) $r['url'];
+                    // Straight to the employer's own page (never through our redirect), tagged so
+                    // their analytics, and ours, can see the visit came from this email.
+                    $url = add_query_arg(array('utm_source' => 'talent_tracker', 'utm_medium' => 'email',
+                        'utm_campaign' => 'talent-' . $freq), (string) $r['url']);
                     $html .= '<li style="margin:0 0 6px;font-size:15px;line-height:1.45;color:' . $ink . ';">'
-                           . '<strong>' . $h($who) . '</strong>: '
+                           . '<a href="' . esc_url($url) . '" style="' . $a . '"><strong>' . $h($who) . '</strong></a>: '
                            // NEVER wrapped in $link: a click-tracking redirect would send the
                            // reader through our site, and the ruling is straight to the employer.
                            . '<a href="' . esc_url($url) . '" style="' . $a . '">' . $h($r['title']) . '</a>'

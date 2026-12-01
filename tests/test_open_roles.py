@@ -12,6 +12,7 @@ The rules under test, each one a ruling:
 """
 
 import json
+import re
 import time
 import shutil
 import subprocess
@@ -411,3 +412,12 @@ def test_roles_grouped_by_region_country_then_city():
 def test_pool_holds_enough_for_a_thirty_role_daily():
     roles = [_role(i, company=f"C{i}") for i in range(40)]
     assert len(open_roles.email_pool(roles)) >= 30
+
+
+@needs_php
+def test_employer_links_carry_our_referral_tag_and_company_is_a_link():
+    html = _daily(_wide_payload())["html"]
+    assert re.search(r'href="https://boards\.greenhouse\.io/[a-z0-9]+/jobs/\d+\?utm_source=talent_tracker', html)
+    assert "utm_source=talent_tracker" in html and "utm_campaign=talent-daily" in html
+    assert re.search(r'"><strong>(Us|Uk)\d+</strong></a>', html)
+    assert "x?u=" not in html  # still never our own redirect
