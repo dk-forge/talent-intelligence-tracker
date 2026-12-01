@@ -2,10 +2,17 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.10",
+   "date": "2026-12-01",
+   "tag": "Change",
+   "text": "Open roles email: top-5 lists use the digest's own row style (bold, bars, dividers), and region, country and city headings match the other sections."
+  },
+  {
    "version": "1.122.9",
    "date": "2026-12-01",
    "tag": "Change",
-   "text": "Open roles in the email: top-5 countries, cities and role families as linked tables, and new roles grouped by region, country and city."
+   "text": "Open roles email: top-5 linked tables, new roles by region, country and city.",
+   "pr": 391
   },
   {
    "version": "1.122.8",

@@ -284,18 +284,21 @@ function tit_open_roles_email_section($freq, $args = array()) {
                     array('Top 5 cities', $city_rows), array('Top 5 role families', $fam_rows));
     foreach ($blocks as $blk) {
         if (!$blk[1]) continue;
-        $html .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;margin:0 0 12px;">'
-               . '<tr><td colspan="2" style="padding:6px 10px;background-color:#e8f1fa;border-top:2px solid ' . $acc . ';font-size:13px;font-weight:700;'
-               . 'letter-spacing:.02em;color:#0b4f7c;">' . $h($blk[0]) . '</td></tr>';
+        // The digest renderer styles data-alt="label" / "figure" rows itself (bold
+        // name, bold figure, divider, and a proportional bar), as it does the
+        // layoff email's region table. Inline styles on these cells are dropped
+        // by the renderer, so none are set here.
+        $html .= '<h4 data-alt="top-title">' . $h($blk[0]) . '</h4>'
+               . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">';
         $text .= '  ' . $blk[0] . "\n";
-        foreach ($blk[1] as $r) {
+        $last_i = count($blk[1]) - 1;
+        foreach ($blk[1] as $i => $r) {
             $flag = $r[2];
             $label = ($flag !== '' ? '<span aria-hidden="true">' . $flag . '</span> ' : '') . $h($r[0]);
-            if ($r[3] !== '') $label = '<a href="' . esc_url($r[3]) . '" style="' . $a . 'font-weight:700;">' . $label . '</a>';
-            else $label = '<strong>' . $label . '</strong>';
-            $html .= '<tr><td style="padding:7px 10px;border-bottom:1px solid #dde3ea;font-size:15px;line-height:1.35;color:' . $ink . ';">' . $label . '</td>'
-                   . '<td align="right" style="padding:7px 10px;border-bottom:1px solid #dde3ea;font-size:15px;font-weight:700;color:' . $acc . ';white-space:nowrap;">'
-                   . $h(number_format($r[1])) . '</td></tr>';
+            if ($r[3] !== '') $label = '<a href="' . esc_url($r[3]) . '">' . $label . '</a>';
+            $edge = $i === $last_i ? '-last' : '';
+            $html .= '<tr><td data-alt="label' . $edge . '">' . $label . '</td>'
+                   . '<td data-alt="figure' . $edge . '" align="right" width="30%">' . $h(number_format($r[1])) . '</td></tr>';
             $text .= '  - ' . ($flag !== '' ? $flag . ' ' : '') . $r[0] . ': ' . number_format($r[1]) . ($r[3] !== '' ? ' ' . $r[3] : '') . "\n";
         }
         $html .= '</table>';
@@ -384,19 +387,17 @@ function tit_open_roles_email_section($freq, $args = array()) {
                 $reg = $freq === 'weekly' ? '' : (function_exists('alt_digest_world_region') && $cc !== '' ? alt_digest_world_region($name) : '');
                 if ($reg === 'Other') $reg = 'Other countries';
                 if ($reg !== '' && $reg !== $last_region) {
-                    $html .= '<h3 style="margin:20px 0 4px;padding:4px 0;border-bottom:2px solid ' . $acc . ';font-size:16px;line-height:1.3;color:#0b4f7c;">'
-                           . $h($reg) . '</h3>';
+                    $html .= '<h4 data-alt="geo-region">' . $h($reg) . '</h4>';
                     $text .= "\n" . $reg . "\n";
                     $last_region = $reg;
                 }
-                $html .= '<h4 style="margin:12px 0 4px;font-size:15px;line-height:1.3;color:' . $ink . ';">'
-                       . ($flag !== '' ? '<span aria-hidden="true">' . $flag . '</span> ' : '') . $h($name) . '</h4>';
+                $html .= '<h5 data-alt="geo-country">' . ($flag !== '' ? '<span aria-hidden="true">' . $flag . '</span> ' : '') . $h($name) . '</h5>';
                 $text .= "\n" . ($flag !== '' ? $flag . ' ' : '') . $name . "\n";
             }
             foreach ($subs as $g => $rs) {
                 $ind = $indent;
                 if ($g !== '') {
-                    $html .= '<p style="margin:10px 0 4px;font-size:13px;font-weight:700;color:' . $mut . ';">' . $h($g) . '</p>';
+                    $html .= '<p><strong>' . $h($g) . '</strong></p>';
                     $text .= '  ' . $g . "\n";
                     $ind = '    ';
                 }

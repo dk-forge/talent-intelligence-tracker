@@ -387,8 +387,8 @@ def test_counts_are_bullets_with_flag_and_name():
         assert label in html and label in text
     head = html.split("New on employer job boards", 1)[0]
     assert head.count("<table") == 3 and "<ul" not in head
-    # Every row has a bold name and a divider line (DK 2026-12-01).
-    assert head.count("border-bottom:1px solid") >= 6
+    # The renderer styles these rows (bold figure, divider, bar): 2+3+2 here.
+    assert head.count('data-alt="label') == 7 and head.count('data-alt="figure') == 7
     # The flag is decoration for sighted readers; the name carries the meaning
     # for a screen reader (WCAG 1.1.1), so the flag is hidden from it.
     assert '<span aria-hidden="true">\U0001F1FA\U0001F1F8</span> United States' in html
@@ -400,9 +400,9 @@ def test_roles_grouped_by_region_country_then_city():
     out = _daily(_wide_payload())
     html = out["html"].split("New on employer job boards", 1)[1]
     text = out["text"].split("New on employer job boards", 1)[1]
-    us, gb = html.index("United States</h4>"), html.index("United Kingdom</h4>")
-    assert html.index("Seattle</p>") > us and html.index("Austin</p>") > us
-    assert "North America</h3>" in html and html.index("North America</h3>") < us < html.index("Europe</h3>") < gb
+    us, gb = html.index("United States</h5>"), html.index("United Kingdom</h5>")
+    assert html.index("Seattle</strong>") > us and html.index("Austin</strong>") > us
+    assert "North America</h4>" in html and html.index("North America</h4>") < us < html.index("Europe</h4>") < gb
     assert "\U0001F1FA\U0001F1F8 United States" in text and "  Seattle" in text
     assert "London" in html[gb:]
     assert "\u2014" not in out["html"] + out["text"]
