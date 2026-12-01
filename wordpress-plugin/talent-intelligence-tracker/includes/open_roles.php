@@ -250,42 +250,55 @@ function tit_open_roles_email_section($freq, $args = array()) {
     $text = "\nOpen roles now\n";
     $lead = number_format($n) . ' open roles' . $scope_txt . ' on the job boards of the ' . number_format($employers)
           . ' employers we track.';
-    $html .= '<p style="' . $p . '">' . $h($lead) . '</p>';
+    $html .= '<p style="' . $p . '"><strong style="font-size:22px;color:' . $acc . ';">' . $h(number_format($n)) . '</strong> '
+           . $h(substr($lead, strlen(number_format($n)) + 1)) . '</p>';
     $text .= $lead . "\n";
 
-    // Counts: where (country, or state and city inside a chosen country) and what.
+    // Top five by place and by role family. Each is its own small table: a bold
+    // name, a coloured figure, a divider line, and a link to the matching
+    // filtered page (todo#3364, DK 2026-12-01). Tables, not run-on sentences,
+    // so a reader can scan them on a phone.
+    $site = function_exists('home_url') ? home_url('/talent-intelligence-tracker/') : '';
+    $filter = function ($param, $value) use ($site, $link) {
+        return $site === '' ? '' : call_user_func($link, add_query_arg(array($param => (string) $value), $site));
+    };
     $where_rows = array();
     if ($country === 'US') {
-        foreach (tit_open_roles_top($d['by_state'] ?? array(), 5) as $r) $where_rows[] = array(tit_open_roles_state_name($r[0]), $r[1]);
+        foreach (tit_open_roles_top($d['by_state'] ?? array(), 5) as $r) $where_rows[] = array(tit_open_roles_state_name($r[0]), $r[1], '', '');
     } elseif ($country === '') {
-        foreach (tit_open_roles_top($d['by_country'] ?? array(), 5) as $r) $where_rows[] = array($cname($r[0]), $r[1], tit_open_roles_flag($r[0]));
+        foreach (tit_open_roles_top($d['by_country'] ?? array(), 5) as $r) $where_rows[] = array($cname($r[0]), $r[1], tit_open_roles_flag($r[0]), $filter('country', $r[0]));
     }
     $city_rows = array();
     $cities = $country !== '' ? (array) ($d['by_country_city'][$country] ?? array()) : (array) ($d['by_city'] ?? array());
-    foreach (tit_open_roles_top($cities, 5) as $r) $city_rows[] = $r;
+    foreach (tit_open_roles_top($cities, 5) as $r) $city_rows[] = array($r[0], $r[1], '', $filter('city', $r[0]));
     $fam_map = $country !== '' ? (array) ($d['by_country_family'][$country] ?? array()) : (array) ($d['by_family'] ?? array());
     $fam_rows = array();
-    foreach (tit_open_roles_top($fam_map, 5) as $r) $fam_rows[] = array(tit_open_roles_family_label($r[0], $d), $r[1]);
+    $cv = tit_open_roles_cv_url($freq);
+    foreach (tit_open_roles_top($fam_map, 5) as $r) {
+        $fam_rows[] = array(tit_open_roles_family_label($r[0], $d), $r[1], '',
+            call_user_func($link, add_query_arg(array('utm_term' => 'family-' . $r[0]), $cv)));
+    }
 
     $week = is_array($d['week_ago'] ?? null) ? $d['week_ago'] : null;
-    // Bullets, one per place or family (DK 2026-11-29, todo#3364). A country
-    // carries its flag AND its name: the flag is hidden from screen readers,
-    // the name is what they read (WCAG 1.1.1).
-    $blocks = array(array($country === 'US' ? 'By state' : 'By country', $where_rows),
-                    array('By city', $city_rows), array('By role family', $fam_rows));
+    $blocks = array(array($country === 'US' ? 'Top 5 states' : 'Top 5 countries', $where_rows),
+                    array('Top 5 cities', $city_rows), array('Top 5 role families', $fam_rows));
     foreach ($blocks as $blk) {
         if (!$blk[1]) continue;
-        $html .= '<p style="margin:10px 0 4px;font-size:13px;font-weight:700;color:' . $mut . ';">' . $h($blk[0]) . '</p>'
-               . '<ul style="margin:0 0 8px;padding:0 0 0 18px;">';
+        $html .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;margin:0 0 12px;">'
+               . '<tr><td colspan="2" style="padding:6px 10px;background-color:#e8f1fa;border-top:2px solid ' . $acc . ';font-size:13px;font-weight:700;'
+               . 'letter-spacing:.02em;color:#0b4f7c;">' . $h($blk[0]) . '</td></tr>';
         $text .= '  ' . $blk[0] . "\n";
         foreach ($blk[1] as $r) {
-            $flag = $r[2] ?? '';
-            $html .= '<li style="margin:0 0 2px;font-size:14px;line-height:1.45;color:' . $ink . ';">'
-                   . ($flag !== '' ? '<span aria-hidden="true">' . $flag . '</span> ' : '')
-                   . $h($r[0]) . ': ' . $h(number_format($r[1])) . '</li>';
-            $text .= '  - ' . ($flag !== '' ? $flag . ' ' : '') . $r[0] . ': ' . number_format($r[1]) . "\n";
+            $flag = $r[2];
+            $label = ($flag !== '' ? '<span aria-hidden="true">' . $flag . '</span> ' : '') . $h($r[0]);
+            if ($r[3] !== '') $label = '<a href="' . esc_url($r[3]) . '" style="' . $a . 'font-weight:700;">' . $label . '</a>';
+            else $label = '<strong>' . $label . '</strong>';
+            $html .= '<tr><td style="padding:7px 10px;border-bottom:1px solid #dde3ea;font-size:15px;line-height:1.35;color:' . $ink . ';">' . $label . '</td>'
+                   . '<td align="right" style="padding:7px 10px;border-bottom:1px solid #dde3ea;font-size:15px;font-weight:700;color:' . $acc . ';white-space:nowrap;">'
+                   . $h(number_format($r[1])) . '</td></tr>';
+            $text .= '  - ' . ($flag !== '' ? $flag . ' ' : '') . $r[0] . ': ' . number_format($r[1]) . ($r[3] !== '' ? ' ' . $r[3] : '') . "\n";
         }
-        $html .= '</ul>';
+        $html .= '</table>';
     }
 
     // Weekly only: the trend on the week, from the recorded daily counts.
@@ -329,37 +342,54 @@ function tit_open_roles_email_section($freq, $args = array()) {
             if ($other) foreach ($other as $r) $groups['Other roles'][] = array('', $r);
             $groups = array('' => $groups);
         } else {
-            // Daily (todo#3364): a heading per country (flag and name), largest
-            // first; inside the US a subheading per state where the row has one.
+            // Daily (todo#3364, DK 2026-12-01): region, then country (flag and
+            // name), then city, so a reader in Seattle skips Shanghai. Largest
+            // first inside each level; a row with no city sits under "Remote or
+            // city not stated" last.
             $byc = array();
             foreach ($roles as $r) {
                 $cc = strtoupper((string) ($r['country'] ?? ''));
-                $sub = '';
-                if ($cc === 'US') {
-                    $st = trim((string) ($r['state'] ?? ''));
-                    $sub = $st !== '' ? tit_open_roles_state_name($st) : 'State not stated';
-                }
+                $sub = trim((string) ($r['city'] ?? ''));
+                if ($sub === '') $sub = !empty($r['remote']) ? 'Remote' : 'City not stated';
                 $byc[$cc][$sub][] = array('', $r);
             }
-            uksort($byc, function ($a, $b) use ($byc) {
+            $region_of = function ($cc) use ($cname) {
+                if ($cc === '' || !function_exists('alt_digest_world_region')) return '';
+                $reg = alt_digest_world_region($cname($cc));
+                return $reg === 'Other' ? 'Other countries' : $reg;
+            };
+            $order = array('North America', 'Europe', 'Middle East', 'Asia-Pacific', 'Latin America', 'Africa', 'Other countries', '');
+            uksort($byc, function ($a, $b) use ($byc, $region_of, $order) {
+                $ra = array_search($region_of($a), $order, true); $rb = array_search($region_of($b), $order, true);
+                if ($ra !== $rb) return $ra - $rb;
                 $na = array_sum(array_map('count', $byc[$a])); $nb = array_sum(array_map('count', $byc[$b]));
                 return ($nb - $na) ?: strcmp($a === '' ? 'ZZZ' : $a, $b === '' ? 'ZZZ' : $b);
             });
             foreach ($byc as $cc => $subs) {
                 uksort($subs, function ($a, $b) use ($subs) {
-                    if ($a === 'State not stated') return 1;
-                    if ($b === 'State not stated') return -1;
+                    $last = array('City not stated', 'Remote');
+                    $la = in_array($a, $last, true); $lb = in_array($b, $last, true);
+                    if ($la !== $lb) return $la ? 1 : -1;
                     return (count($subs[$b]) - count($subs[$a])) ?: strcmp($a, $b);
                 });
                 $groups[$cc] = $subs;
             }
         }
+        $last_region = null;
         foreach ($groups as $cc => $subs) {
             $indent = '  ';
             if ($freq !== 'weekly' || $family !== '') {
                 $name = $cc !== '' ? $cname($cc) : 'Location not stated';
                 $flag = tit_open_roles_flag($cc);
-                $html .= '<h4 style="margin:14px 0 4px;font-size:15px;line-height:1.3;color:' . $ink . ';">'
+                $reg = $freq === 'weekly' ? '' : (function_exists('alt_digest_world_region') && $cc !== '' ? alt_digest_world_region($name) : '');
+                if ($reg === 'Other') $reg = 'Other countries';
+                if ($reg !== '' && $reg !== $last_region) {
+                    $html .= '<h3 style="margin:20px 0 4px;padding:4px 0;border-bottom:2px solid ' . $acc . ';font-size:16px;line-height:1.3;color:#0b4f7c;">'
+                           . $h($reg) . '</h3>';
+                    $text .= "\n" . $reg . "\n";
+                    $last_region = $reg;
+                }
+                $html .= '<h4 style="margin:12px 0 4px;font-size:15px;line-height:1.3;color:' . $ink . ';">'
                        . ($flag !== '' ? '<span aria-hidden="true">' . $flag . '</span> ' : '') . $h($name) . '</h4>';
                 $text .= "\n" . ($flag !== '' ? $flag . ' ' : '') . $name . "\n";
             }
@@ -374,7 +404,8 @@ function tit_open_roles_email_section($freq, $args = array()) {
                 foreach ($rs as $pair) {
                     $r = $pair[1];
                     $who = tit_open_roles_employer($r['company'] ?? '');
-                    $where = tit_open_roles_where($r);
+                    // The city is the sub-heading on the daily, so the line does not repeat it.
+                    $where = ($freq === 'weekly' && $family === '') ? tit_open_roles_where($r) : '';
                     $url = (string) $r['url'];
                     $html .= '<li style="margin:0 0 6px;font-size:15px;line-height:1.45;color:' . $ink . ';">'
                            . '<strong>' . $h($who) . '</strong>: '
@@ -393,7 +424,6 @@ function tit_open_roles_email_section($freq, $args = array()) {
         $text .= '  ' . $note . "\n";
     }
 
-    $cv = tit_open_roles_cv_url($freq);
     $html .= '<p style="margin:14px 0 4px;"><a href="' . esc_url(call_user_func($link, $cv)) . '" style="display:inline-block;'
            . 'background:' . $acc . ';color:#ffffff;font-size:15px;font-weight:700;line-height:1.2;text-decoration:none;'
            . 'padding:12px 18px;border-radius:6px;">See all matches for your resume</a></p>';

@@ -168,6 +168,7 @@ function wp_parse_url($u, $c = -1) { return parse_url($u, $c); }
 function add_query_arg($a, $u) { return $u . '?' . http_build_query($a); }
 function add_action() {}
 function sanitize_text_field($s) { return (string) $s; }
+function alt_digest_world_region($n) { return array('United States' => 'North America', 'United Kingdom' => 'Europe')[$n] ?? 'Other'; }
 function tit_state_names() { return array('TX' => 'Texas', 'WA' => 'Washington'); }
 function tit_country_name($c) { return array('US' => 'United States', 'GB' => 'United Kingdom')[$c] ?? $c; }
 """
@@ -220,7 +221,7 @@ def test_daily_email_section():
     html = out["html"]
     assert html.count("<h2") == 1 and ">Open roles now</h2>" in html
     assert html.split("New on employer job boards", 1)[1].count("<li ") <= 30
-    assert "By country" in html and "By role family" in html
+    assert "Top 5 countries" in html and "Top 5 role families" in html
     assert "utm_source=talent_tracker" in html and "utm_campaign=open-roles-daily" in html
     assert "See all matches for your resume" in html and "#start-intake" in html
     assert "See all matches for your resume" in out["text"]
@@ -250,8 +251,10 @@ def test_role_links_are_never_wrapped_in_tracking():
             "'link' => function ($u) { return 'https://asktherecruiter.com/blog/x?u=' . urlencode($u); })));")
     html = json.loads(_php(_payload(), expr))["html"]
     assert 'href="https://boards.greenhouse.io/acme/jobs/' in html
-    # Only the CV button goes through the composer's tracker.
-    assert html.count("asktherecruiter.com/blog/x?u=") == 1
+    # Our own links (CV button, role-family rows) go through the composer's
+    # tracker; an employer's posting never does.
+    assert "x?u=https%3A%2F%2Fboards.greenhouse.io" not in html
+    assert "x?u=" in html
 
 
 @needs_php
@@ -380,10 +383,12 @@ def test_daily_shows_up_to_thirty_roles():
 def test_counts_are_bullets_with_flag_and_name():
     out = _daily(_wide_payload())
     html, text = out["html"], out["text"]
-    for label in ("By country", "By city", "By role family"):
+    for label in ("Top 5 countries", "Top 5 cities", "Top 5 role families"):
         assert label in html and label in text
     head = html.split("New on employer job boards", 1)[0]
-    assert head.count("<ul") == 3
+    assert head.count("<table") == 3 and "<ul" not in head
+    # Every row has a bold name and a divider line (DK 2026-12-01).
+    assert head.count("border-bottom:1px solid") >= 6
     # The flag is decoration for sighted readers; the name carries the meaning
     # for a screen reader (WCAG 1.1.1), so the flag is hidden from it.
     assert '<span aria-hidden="true">\U0001F1FA\U0001F1F8</span> United States' in html
@@ -391,13 +396,14 @@ def test_counts_are_bullets_with_flag_and_name():
 
 
 @needs_php
-def test_roles_grouped_by_country_then_us_state():
+def test_roles_grouped_by_region_country_then_city():
     out = _daily(_wide_payload())
     html = out["html"].split("New on employer job boards", 1)[1]
     text = out["text"].split("New on employer job boards", 1)[1]
     us, gb = html.index("United States</h4>"), html.index("United Kingdom</h4>")
-    assert html.index("Texas</p>") > us and html.index("Washington</p>") > us
-    assert "\U0001F1FA\U0001F1F8 United States" in text and "  Texas" in text
+    assert html.index("Seattle</p>") > us and html.index("Austin</p>") > us
+    assert "North America</h3>" in html and html.index("North America</h3>") < us < html.index("Europe</h3>") < gb
+    assert "\U0001F1FA\U0001F1F8 United States" in text and "  Seattle" in text
     assert "London" in html[gb:]
     assert "\u2014" not in out["html"] + out["text"]
 
