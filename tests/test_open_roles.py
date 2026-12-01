@@ -220,7 +220,7 @@ def test_company_block_hides_when_none_or_stale():
 def test_daily_email_section():
     out = json.loads(_php(_payload(), f"echo json_encode(tit_open_roles_email_section('daily', array('now' => {NOW})));"))
     html = out["html"]
-    assert html.count("<h2") == 1 and ">Open roles now</h2>" in html
+    assert html.count("<h2") == 1 and "Open roles now</h2>" in html
     assert html.split("New on employer job boards", 1)[1].count("<li ") <= 30
     assert "Top 5 countries" in html and "Top 5 role families" in html
     assert "utm_source=talent_tracker" in html and "utm_campaign=open-roles-daily" in html

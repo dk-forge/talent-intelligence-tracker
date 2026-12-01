@@ -2,10 +2,17 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.12",
+   "date": "2026-12-01",
+   "tag": "Change",
+   "text": "Open roles email: section headings carry an icon, like the rest of the tracker emails."
+  },
+  {
    "version": "1.122.11",
    "date": "2026-12-01",
    "tag": "Change",
-   "text": "Open roles email: employer job links carry an Ask The Recruiter referral tag, and the company name links to the job."
+   "text": "Open roles email links carry our referral tag.",
+   "pr": 393
   },
   {
    "version": "1.122.10",
