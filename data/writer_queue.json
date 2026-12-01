@@ -249,6 +249,28 @@
   "tickets": [
     {
       "attempts": 0,
+      "dispatched_at": null,
+      "history": [
+        {
+          "at": "2026-12-01T07:55:41Z",
+          "detail": "scheduled link hygiene (50 7 * * 2)",
+          "event": "queued"
+        }
+      ],
+      "id": "20261201T075541Z-benchmark-diff",
+      "inputs": {
+        "dry_run": "false"
+      },
+      "priority": 0,
+      "reason": "scheduled link hygiene (50 7 * * 2)",
+      "requested_at": "2026-12-01T07:55:41Z",
+      "requested_by": "dakotta-labs",
+      "run_id": null,
+      "state": "queued",
+      "workflow": "benchmark-diff.yml"
+    },
+    {
+      "attempts": 0,
       "dispatched_at": "2026-11-21T16:33:06Z",
       "history": [
         {
