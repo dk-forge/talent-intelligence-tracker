@@ -246,7 +246,7 @@ function tit_open_roles_email_section($freq, $args = array()) {
     $small = 'margin:0 0 6px;font-size:13px;line-height:1.5;color:' . $mut . ';';
     $a = 'color:' . $lnk . ';text-decoration:underline;';
 
-    $html = '<h2 style="margin:24px 0 8px;font-size:20px;line-height:1.3;color:' . $ink . ';">Open roles now</h2>';
+    $html = '<h2 style="margin:24px 0 8px;font-size:20px;line-height:1.3;color:' . $ink . ';"><span aria-hidden="true">&#128269;</span> Open roles now</h2>';
     $text = "\nOpen roles now\n";
     $lead = number_format($n) . ' open roles' . $scope_txt . ' on the job boards of the ' . number_format($employers)
           . ' employers we track.';
@@ -332,7 +332,7 @@ function tit_open_roles_email_section($freq, $args = array()) {
     // The roles. One line each: company, role, city, a link to the employer's own page.
     if ($roles) {
         $hd = $freq === 'weekly' ? 'Roles to look at this week' : 'New on employer job boards';
-        $html .= '<h3 style="margin:16px 0 6px;font-size:16px;line-height:1.3;color:' . $ink . ';">' . $h($hd) . '</h3>';
+        $html .= '<h3 style="margin:16px 0 6px;font-size:16px;line-height:1.3;color:' . $ink . ';"><span aria-hidden="true">&#127381;</span> ' . $h($hd) . '</h3>';
         $text .= "\n" . $hd . "\n";
         $groups = array();
         if ($freq === 'weekly' && $family === '') {
