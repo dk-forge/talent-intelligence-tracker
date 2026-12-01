@@ -8,12 +8,12 @@
   "IT",
   "NL"
  ],
- "checked_at": "2026-11-24T11:28:10+00:00",
- "fetched_at": "2026-11-24T11:28:10+00:00",
+ "checked_at": "2026-12-01T11:33:41+00:00",
+ "fetched_at": "2026-12-01T11:33:41+00:00",
  "files": {
   "latest.json": {
    "bytes": 416229,
-   "sha256": "55804cb945500b58933e4e2780f1f839762eef3e07e81a7384d70e29a25e88fd"
+   "sha256": "9797431a08e9c08dc21ffff5abc692c6257ba43433d6df45d80967aebb595f8a"
   }
  },
  "licence": "CC BY 4.0",
