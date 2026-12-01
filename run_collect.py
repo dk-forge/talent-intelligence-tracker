@@ -524,7 +524,8 @@ _with_gate_labels = gate_ledger.around_run(
 def run_outcome(*, observed: int, everything_rejected: bool,
                 mostly_throttled: bool, running_degraded: bool,
                 mostly_errored: bool = False,
-                slots_throttled: bool = False) -> tuple[bool, bool]:
+                slots_throttled: bool = False,
+                gdelt_gate_only: bool = False) -> tuple[bool, bool]:
     """-> (health_is_degraded, the_run_failed). TWO QUESTIONS, TWO ANSWERS.
 
     "Is the page as deep as usual?" is the health status. "Does a human need to
@@ -550,8 +551,8 @@ def run_outcome(*, observed: int, everything_rejected: bool,
 
     Every genuine failure keeps its red, including DURING a degraded month:
     they are tested independently, so a degraded run that also read zero, or
-    that had everything rejected, or that was mostly throttled, is still a
-    broken collector and still exits non-zero.
+    that was mostly throttled still exits non-zero. Wholesale rejection is
+    also fatal except when GDELT screened every lead out at the relevance gate.
 
     `mostly_errored` joins them on 2026-08-04, and it is a GENUINE failure
     rather than a rationing: a gate that errored on a fifth of its candidates
@@ -570,9 +571,10 @@ def run_outcome(*, observed: int, everything_rejected: bool,
     observation. If EVERY slice was throttled then `observed == 0` and the run
     fails on that, which needs no threshold of its own.
     """
-    failed = bool(observed == 0 or everything_rejected or mostly_throttled
-                  or mostly_errored)
-    return (failed or bool(running_degraded) or bool(slots_throttled)), failed
+    failed = bool(observed == 0 or mostly_throttled or mostly_errored
+                  or (everything_rejected and not gdelt_gate_only))
+    degraded = failed or everything_rejected or running_degraded or slots_throttled
+    return degraded, failed
 
 
 @run_deadline.released
@@ -774,6 +776,7 @@ def run(*, dry_run: bool, offline: bool, run_index: int, limit: int | None,
     # seen. Counted apart from `rejected` for the reason set out at the
     # ClassifyError handler below.
     gate_errored = 0
+    gate_rejects_before = classify.STATS["gate_rejects"]
 
     def _stop_run(detail: str, exc: Exception) -> int:
         """End the run on a permanent condition, having recorded what it cost.
@@ -1343,13 +1346,23 @@ def run(*, dry_run: bool, offline: bool, run_index: int, limit: int | None,
     if throttled_slots:
         markers += f"THROTTLED: {throttled_slots} | "
 
+    # GDELT selects leads from broad news themes. On 2026-11-28 the gate
+    # judged every lead irrelevant, yet the completed batch failed CI.
+    # Preserve the health warning and keep failures at other stages visible.
+    gate_rejects = classify.STATS["gate_rejects"] - gate_rejects_before
+    gdelt_gate_only = (
+        source == "gdelt" and gdelt.STATS["files_read"] > 0
+        and gate_rejects > 0 and gate_rejects == len(kept) - skipped
+        and gate_rejects == rejected
+    )
     broken, failed = run_outcome(observed=observed,
                                  everything_rejected=everything_rejected,
                                  mostly_throttled=mostly_throttled,
                                  mostly_errored=mostly_errored,
                                  running_degraded=running_degraded,
                                  slots_throttled=bool(throttled_slots
-                                                      or deadline_stopped))
+                                                      or deadline_stopped),
+                                 gdelt_gate_only=gdelt_gate_only)
 
     # The health row is also the spend ledger now. Every number printed above
     # is persisted with it, so drift shows up the next time anyone runs
