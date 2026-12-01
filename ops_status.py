@@ -311,11 +311,13 @@ def _report_gate_classifier() -> list[str]:
               f"over {replay.get('days')} days")
     drift = status.get("drift") or {}
     if drift.get("open"):
-        print(f"     drift alarm OPEN since {drift.get('since')}, the "
-              "uncertain share is past the alarm line.")
-        print("     Measured 2026-09-09: this is the classifier's real")
-        print("     ceiling at the 99.5% recall bar, not a broken load and")
-        print("     not new-language drift. docs/TECHLOG.md 2026-09-09.")
+        since = drift.get("since")
+        if since == "2026-09-08":
+            print(f"     documented classifier ceiling at the 99.5% recall bar "
+                  f"(drift alarm since {since}, docs/TECHLOG.md 2026-09-09).")
+        else:
+            print(f"     drift alarm OPEN since {since}, the "
+                  "uncertain share is past the alarm line.")
     return problems
 
 
