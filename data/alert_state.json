@@ -34,13 +34,8 @@
       "first": 1787880119,
       "last": 1787880119,
       "subject": "Spend is at the monthly allowance"
-    },
-    "tests:main:e6976e2e6ad703e7": {
-      "first": 1796165702,
-      "last": 1796165702,
-      "subject": "CI RED: tests: assert 0 > 0"
     }
   },
-  "updated_at": "2026-12-01T22:55:03+00:00",
+  "updated_at": "2026-12-01T23:54:33+00:00",
   "version": 1
 }
