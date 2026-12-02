@@ -93,6 +93,23 @@ or directly with
 - `sec_execcomp` (5th, 09:30), `uk_paygap` (6th, 10:30), `singapore_acra` (7th, 10:30).
 - `singapore_acra` had **never** recorded a run as of 2026-09-24. It now shows up in `ops_status` as NEVER and gets queued by the catch-up. If it then fails, read its run log: data.gov.sg hands out a signed download URL, and a change to that flow is the likely break.
 
+### Collector cadence audit (dk-forge/todo#3477)
+
+The ages below are from the issue's 2026-12-01 snapshot. Cross-checked with
+`ops_status.py` at `b8499b7d`, the workflow triggers and the collector code.
+All eight were quiet by design at the time of the snapshot.
+
+| Collector | Age | Expected cadence and evidence |
+| --- | ---: | --- |
+| `primary_chase` | 1932h | Dispatch only. `collect.yml` accepts this source on dispatch and leaves it out of the cron sweep. `fill-landmarks.yml` can queue the worklist that `collectors/primary_chase.py` reads. |
+| `extraction_benchmark` | 1723h | Dispatch only. `extraction-benchmark.yml` runs `measure_extraction.py`, which samples the corpus and grades extraction against source evidence using a discretionary grant. |
+| `sec_execcomp` | 630h | Monthly on the 5th at 09:30 UTC. `collectors/sec_execcomp.py` reads SEC compensation frames, including late proxy filings. The November row recorded 1,337 found and 92 stored. |
+| `uk_paygap` | 605h | Monthly on the 6th at 10:30 UTC. `collectors/uk_paygap.py` reads reporting-year CSVs. The November run found 613 entries and all were already seen. |
+| `singapore_acra` | 581h | Monthly on the 7th at 10:30 UTC. `collectors/singapore_acra.py` reads monthly register snapshots with a 45-day window that overlaps refreshes. The November run stored 186. |
+| `sec_form_d_bulk` | 432h | Dispatch only, via `backfill-funding-bulk.yml`. `backfill_form_d_bulk.py` reads one published quarterly dataset per queued slice. The last slice was 2026 Q3. The current quarter is covered by the separate `sec_form_d` collector. |
+| `opendart_korea` | 155h | Wednesdays at 04:00 UTC. `collectors/opendart_korea.py` reads a seven-day filing window. [25 November](https://github.com/dk-forge/talent-intelligence-tracker/actions/runs/45543903787) found 19 and stored 17. |
+| `companies_house` | 131h | Thursdays at 04:00 UTC. `collectors/companies_house.py` polls one of four roster slices with a 42-day lookback. [26 November](https://github.com/dk-forge/talent-intelligence-tracker/actions/runs/45753677468) found 192 and stored 103. |
+
 ### Dormant by design: `denmark_cvr`, `israel_registrar`
 These have no cron and no health row, and that is correct. Arming either is a
 repository-variable change plus a cron line, and `staleness.MAX_AGE_HOURS`
