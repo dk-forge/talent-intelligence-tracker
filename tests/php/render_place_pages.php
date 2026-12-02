@@ -731,6 +731,15 @@ check(strpos($directory, '/country/israel/') === false,
       'and NOT the ones below the bar, which have no page to link to');
 check(strpos($directory, '/city/belfast/') === false, 'nor Belfast');
 check(strpos($directory, '/city/st-louis/') === false, 'nor a refused slug');
+$hub_links = tit_hub_geography_links_html();
+foreach (array('city', 'region', 'country') as $kind) {
+    foreach (tit_place_index($kind)['cells'] as $cell) {
+        $href = 'href="' . esc_url(tit_place_url($kind, $cell['key'])) . '"';
+        check((strpos($hub_links, $href) !== false) === $cell['gated'],
+              'the hub directly links all and only published geographic cells');
+    }
+}
+
 check(strpos($directory, 'Pages appear by themselves.') !== false,
       'and it says how a cell earns a page, in numbers');
 check(strpos($directory, '—') === false, 'no em-dash in the directory either');

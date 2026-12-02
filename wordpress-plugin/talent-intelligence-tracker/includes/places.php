@@ -1464,6 +1464,26 @@ function tit_place_render($kind, $cell, $facts) {
  * because a directory that lists 32 pages while the tracker holds 109 cells
  * invites the reading that the other 77 do not exist.
  */
+/** Direct HTML links to the same geographic pages the directory publishes. */
+function tit_hub_geography_links_html() {
+    $kinds = tit_place_kinds();
+    $lists = array();
+    foreach (array('city', 'region', 'country') as $kind) {
+        $items = '';
+        foreach (tit_place_published($kind) as $cell) {
+            $items .= '<li><a href="' . esc_url(tit_place_url($kind, $cell['key'])) . '">'
+                . esc_html($cell['name']) . '</a></li>';
+        }
+        if ($items !== '') {
+            $lists[] = '<h2 class="tit-place-h2">' . esc_html($kinds[$kind]['many']) . '</h2>'
+                . '<ul class="tit-place-list tit-place-grid">' . $items . '</ul>';
+        }
+    }
+    if (!$lists) return '';
+    return '<details class="tit-wrap tit-place"><summary>Browse by city, region or country</summary>'
+        . implode('', $lists) . '</details>';
+}
+
 function tit_places_template() {
     if (!get_query_var('tit_places')) return;
     tit_places_render();

@@ -130,6 +130,9 @@ function tit_dashboard_shortcode() {
         && function_exists('tit_table_name')) {
         $html .= tit_key_numbers_html(tit_dashboard_facts(tit_table_name()));
     }
+    if ($html !== '' && function_exists('tit_hub_geography_links_html')) {
+        $html .= tit_hub_geography_links_html();
+    }
     // Intro + FAQ (ai-layoff-tracker#446 items 2-3), copy in includes/page_faq.php.
     return function_exists('tit_page_faq_wrap_dashboard') ? tit_page_faq_wrap_dashboard($html) : $html;
 }
