@@ -206,3 +206,45 @@ def test_the_already_seen_counter_is_not_rebound_later_in_the_run():
         "the second-pass statistic must not rebind `skipped`")
     assert src.count("skipped += 1") == 1
     assert verdict > src.index("skipped += 1")
+
+
+@pytest.mark.parametrize(("gate_reject", "expected_exit"), [(True, 0), (False, 1)])
+def test_gdelt_all_gate_no_keeps_health_warning_without_failing(
+    conn, monkeypatch, tmp_path, gate_reject, expected_exit
+):
+    import run_collect
+    from pipeline import cheap_extract, classify, gate_ledger, schema
+
+    url = "https://example.org/news/council-hiring"
+    item = {
+        "headline": "Council debates hiring rules for the season",
+        "raw_text": "Council debates hiring rules for the season",
+        "source_url": url,
+        "discovery_url": url,
+    }
+
+    def collect(queries):
+        run_collect.gdelt.reset_stats()
+        run_collect.gdelt.STATS["files_read"] = 3
+        run_collect.gdelt.STATS["files_failed"] = 1
+        return [item]
+
+    def classify_item(item, **kwargs):
+        if gate_reject:
+            classify.STATS["gate_rejects"] += 1
+        return None
+
+    monkeypatch.setattr(schema, "connect", lambda: conn)
+    monkeypatch.setattr(run_collect.gdelt, "collect", collect)
+    monkeypatch.setattr(cheap_extract, "extract", lambda item: None)
+    monkeypatch.setattr(classify, "classify", classify_item)
+    monkeypatch.setattr(gate_ledger, "LEDGER_DIR", str(tmp_path / "labels"))
+    monkeypatch.setattr(classify, "STATS", classify.STATS.copy())
+    monkeypatch.setattr(run_collect.gdelt, "STATS", run_collect.gdelt.STATS.copy())
+
+    assert run_collect.run(dry_run=False, offline=False, run_index=1,
+                           limit=None, source="gdelt") == expected_exit
+    health = latest(conn)
+    assert health["status"] == "degraded"
+    assert "GDELT FILES FAILED: 1" in health["detail"]
+    assert "1 rejected" in health["detail"]
