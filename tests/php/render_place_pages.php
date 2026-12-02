@@ -736,6 +736,14 @@ check(strpos($directory, 'Pages appear by themselves.') !== false,
 check(strpos($directory, '—') === false, 'no em-dash in the directory either');
 
 $sitemap = tit_places_sitemap_xml();
+check(strpos($sitemap, '<loc>' . tit_methodology_url() . '</loc></url>') !== false,
+      'methodology is discoverable without a guessed lastmod');
+$expected_capture = gmdate('Y-m-d', strtotime($wpdb->pdo->query(
+    "SELECT MAX(captured_at) FROM wp_tit_signals WHERE is_current = 1 AND country = 'GB'"
+)->fetchColumn()));
+check(strpos($sitemap, '/country/united-kingdom/</loc><lastmod>' . $expected_capture . '</lastmod>') !== false,
+      'the country sitemap date tracks capture rather than source publication');
+
 check(strpos($sitemap, '<?xml version="1.0" encoding="UTF-8"?>') === 0, 'the sitemap is XML');
 check(strpos($sitemap, 'http://www.sitemaps.org/schemas/sitemap/0.9') !== false,
       'with the sitemap namespace');
@@ -756,7 +764,7 @@ check(strpos($sitemap, '/city/st-louis/') === false, 'nor a refused slug');
 preg_match_all('#<loc>([^<]+)</loc>#', $sitemap, $locs);
 $checked = 0;
 foreach ($locs[1] as $loc) {
-    if (strpos($loc, '/places/') !== false) continue;
+    if (strpos($loc, '/places/') !== false || $loc === tit_methodology_url()) continue;
     if (!preg_match('#/(country|city|industry|region|signal-type)/([^/]+)/#', $loc, $m)) {
         $failures[] = "unrecognised sitemap URL {$loc}";
         continue;

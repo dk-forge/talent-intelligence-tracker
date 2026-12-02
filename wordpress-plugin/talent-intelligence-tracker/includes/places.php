@@ -446,18 +446,18 @@ function tit_place_index($kind) {
     $table = tit_table_name();
     $expr = $kinds[$kind]['group'];
 
-    $rows = $wpdb->get_results(
+    $rows = $wpdb->get_results($wpdb->prepare(
         "SELECT {$expr} AS k,
                 COUNT(*) AS records,
                 COUNT(DISTINCT source_url) AS documents,
                 COUNT(DISTINCT company_key) AS employers,
                 COUNT(DISTINCT source_name) AS sources,
-                MAX(COALESCE(published_date, DATE(captured_at))) AS lastmod
+                MAX(CASE WHEN captured_at < %s THEN DATE(captured_at) END) AS lastmod
            FROM {$table}
           WHERE is_current = 1 AND {$expr} IS NOT NULL AND {$expr} <> ''
           GROUP BY k",
-        ARRAY_A
-    );
+        gmdate('Y-m-d', time() + DAY_IN_SECONDS)
+    ), ARRAY_A);
     $rows = is_array($rows) ? $rows : array();
 
     // Claims first, so a slug two keys want is known before either is stored.
@@ -1699,6 +1699,10 @@ function tit_places_sitemap_entries() {
     // The directory changes when any place does: its newest child's date,
     // not "today" on every fetch (SEO audit 2026-10-12 #2).
     $entries[0]['lastmod'] = $newest;
+    // This editorial route has no stored content timestamp.
+    if (function_exists('tit_methodology_url')) {
+        $entries[] = array('loc' => tit_methodology_url(), 'lastmod' => '');
+    }
     return $entries;
 }
 
@@ -1723,12 +1727,14 @@ function tit_places_sitemap_xml() {
     $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
          . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
     foreach (tit_places_sitemap_entries() as $entry) {
-        // A future-dated row (a fiscal year that has not ended) must not become
-        // a future lastmod: crawlers treat that as a broken date.
-        $lastmod = ($entry['lastmod'] && $entry['lastmod'] <= $today)
-                   ? $entry['lastmod'] : $today;
-        $xml .= '  <url><loc>' . esc_url($entry['loc']) . '</loc>'
-              . '<lastmod>' . esc_html($lastmod) . '</lastmod></url>' . "\n";
+        $xml .= '  <url><loc>' . esc_url($entry['loc']) . '</loc>';
+        $date = $entry['lastmod'];
+        if (preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $date, $parts)
+            && checkdate((int) $parts[2], (int) $parts[3], (int) $parts[1])
+            && $date <= $today) {
+            $xml .= '<lastmod>' . esc_html($date) . '</lastmod>';
+        }
+        $xml .= '</url>' . "\n";
     }
     return $xml . '</urlset>' . "\n";
 }
