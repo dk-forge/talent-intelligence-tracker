@@ -54,7 +54,7 @@ function tit_key_numbers_html(array $facts) {
     $asof = substr((string) ($facts['newest_run'] ?? ''), 0, 10);
     $ts = strtotime($asof . ' 00:00:00 UTC');
     $label = $ts ? gmdate('F j, Y', $ts) : $asof;
-    $out = '<section class="tit-key-numbers" aria-labelledby="tit-key-numbers-h">'
+    $out = '<section class="tit-wrap tit-key-numbers" aria-labelledby="tit-key-numbers-h">'
          . '<h2 id="tit-key-numbers-h">Key numbers (updated <time datetime="' . esc_attr($asof) . '">'
          . esc_html($label) . '</time>)</h2><ul>';
     foreach ($lines as $line) $out .= '<li>' . esc_html($line) . '</li>';
