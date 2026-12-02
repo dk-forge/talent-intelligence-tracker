@@ -647,6 +647,16 @@ preg_match('#<script type="application/ld\+json">(.*?)</script>#s', $html, $ld);
 check(!empty($ld[1]), 'the page emits JSON-LD');
 $data = json_decode($ld[1] ?? '{}', true);
 check(($data['@type'] ?? '') === 'CollectionPage', 'as a CollectionPage');
+$dataset = $data['hasPart'] ?? array();
+check(($dataset['@type'] ?? '') === 'Dataset' && $dataset['url'] === $data['url'],
+      'the collection describes the dataset at its canonical page');
+check(!empty($dataset['description']) && strpos($uk_page, esc_html($dataset['description'])) !== false,
+      'the dataset description is the visible summary');
+foreach ($dataset['citation'] ?? array() as $citation) {
+    check(strpos($uk_page, 'href="' . esc_url($citation) . '"') !== false,
+          'every dataset citation also appears as a visible source link');
+}
+
 check(($data['about']['@type'] ?? '') === 'Place', 'about a Place');
 check(strpos($ld[1] ?? '', 'FAQPage') === false, 'never FAQPage');
 $listed = $data['mainEntity']['itemListElement'] ?? array();

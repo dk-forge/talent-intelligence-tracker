@@ -208,6 +208,14 @@ function tit_methodology_links() {
     );
 }
 
+const TIT_METHODOLOGY_HEADING = 'Methodology';
+
+function tit_methodology_intro() {
+    return 'We wrote this for journalists and researchers who need to check a figure before they cite it. '
+        . 'Every published number traces back to a document, and that document is labelled for what it '
+        . 'is: a filing, an employer statement, a news report, or our own reading of a job board.';
+}
+
 function tit_methodology_render() {
     // Block theme: never get_header() directly. See tit_render_header().
     if (function_exists('tit_render_header')) tit_render_header(); else get_header();
@@ -216,13 +224,11 @@ function tit_methodology_render() {
     <div class="tit-wrap tit-corrections tit-methodology" id="tit-methodology">
       <?php if (function_exists('tit_breadcrumbs_html')) echo tit_breadcrumbs_html(tit_breadcrumbs_section_trail('Methodology', tit_methodology_url())); ?>
 
-      <h1>Methodology</h1>
+      <h1><?php echo esc_html(TIT_METHODOLOGY_HEADING); ?></h1>
       <?php if (function_exists('tit_page_faq_intro')) echo tit_page_faq_intro('methodology'); ?>
 
       <p class="tit-note">
-        We wrote this for journalists and researchers who need to check a figure before they cite it.
-        Every published number traces back to a document, and that document is labelled for what it
-        is: a filing, an employer statement, a news report, or our own reading of a job board.
+        <?php echo esc_html(tit_methodology_intro()); ?>
       </p>
 
       <ul class="tit-note">
@@ -277,5 +283,12 @@ function tit_methodology_head() {
         . 'is checked and deduplicated, how we measure what we miss, and what the tracker cannot see.'
     );
     echo '<link rel="canonical" href="' . esc_url(tit_methodology_url()) . '" />' . "\n";
+    echo '<script type="application/ld+json">' . wp_json_encode(array(
+        '@context' => 'https://schema.org',
+        '@type' => 'Article',
+        'headline' => TIT_METHODOLOGY_HEADING,
+        'description' => tit_methodology_intro(),
+        'url' => tit_methodology_url(),
+    ), JSON_HEX_TAG | JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
 }
 add_action('wp_head', 'tit_methodology_head', 1);
