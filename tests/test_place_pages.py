@@ -90,11 +90,13 @@ def test_all_five_routes_are_rewrite_rules_with_query_vars():
         assert f"$vars[] = '{var}';" in PLACES, var
 
 
-def test_the_three_paths_are_the_ones_that_were_asked_for():
+def test_the_paths_are_the_ones_that_were_asked_for():
     kinds = balanced_block(PLACES, "function tit_place_kinds() {", what="tit_place_kinds")
     for path in ("talent-intelligence-tracker/country",
                  "talent-intelligence-tracker/city",
-                 "talent-intelligence-tracker/industry"):
+                 "talent-intelligence-tracker/industry",
+                 "talent-intelligence-tracker/region",
+                 "talent-intelligence-tracker/signal-type"):
         assert f"'path'    => '{path}'" in kinds, path
 
 
@@ -573,7 +575,7 @@ def test_structured_data_describes_only_what_is_on_the_page():
 
 def test_an_industry_is_not_marked_up_as_a_place():
     kinds = balanced_block(PLACES, "function tit_place_kinds() {", what="tit_place_kinds")
-    assert kinds.count("'schema'  => 'Place'") == 2
+    assert kinds.count("'schema'  => 'Place'") == 3
     assert "'schema'  => 'Thing'" in kinds
 
 

@@ -2,10 +2,17 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.13",
+   "date": "2026-12-02",
+   "tag": "Change",
+   "text": "Add gated region and signal type landing pages with search metadata."
+  },
+  {
    "version": "1.122.12",
    "date": "2026-12-01",
    "tag": "Change",
-   "text": "Open roles email: section headings carry an icon, like the rest of the tracker emails."
+   "text": "Icons on the open roles email headings.",
+   "pr": 394
   },
   {
    "version": "1.122.11",
