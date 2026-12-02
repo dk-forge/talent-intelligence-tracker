@@ -1129,6 +1129,13 @@ function tit_place_render($kind, $cell, $facts) {
     $kinds = tit_place_kinds();
     $spec = $kinds[$kind];
     $heading = tit_place_heading($kind, $cell);
+    $summary = sprintf(
+        $spec['lede'] . ': %2$s from %3$s, across %4$s.',
+        tit_place_the($kind, $cell['name']) . $cell['name'],
+        sprintf(_n('%s update', '%s updates', $facts['records'], 'tit'), number_format_i18n($facts['records'])),
+        sprintf(_n('%s source', '%s sources', $facts['sources'], 'tit'), number_format_i18n($facts['sources'])),
+        sprintf(_n('%s employer', '%s employers', $facts['employers'], 'tit'), number_format_i18n($facts['employers']))
+    );
     $tiles = tit_place_stat_tiles($facts);
     $pillar_labels = function_exists('tit_company_pillar_labels')
         ? tit_company_pillar_labels() : array();
@@ -1176,16 +1183,7 @@ function tit_place_render($kind, $cell, $facts) {
       */
       ?>
       <p class="tit-note">
-        <?php printf(
-          esc_html($spec['lede'] . ': %2$s from %3$s, across %4$s.'),
-          esc_html(tit_place_the($kind, $cell['name']) . $cell['name']),
-          esc_html(sprintf(_n('%s update', '%s updates', $facts['records'], 'tit'),
-                           number_format_i18n($facts['records']))),
-          esc_html(sprintf(_n('%s source', '%s sources', $facts['sources'], 'tit'),
-                           number_format_i18n($facts['sources']))),
-          esc_html(sprintf(_n('%s employer', '%s employers', $facts['employers'], 'tit'),
-                           number_format_i18n($facts['employers'])))
-        ); ?>
+        <?php echo esc_html($summary); ?>
         Each one links to the filing or report that makes the claim. These are
         counts of documents we have read, so they measure what we have found and
         can cite, not everything that happened. They also include the routine
@@ -1414,11 +1412,25 @@ function tit_place_render($kind, $cell, $facts) {
     ?>
     <script type="application/ld+json"><?php
       $listed = $facts['recent'];
+      $url = tit_place_url($kind, $cell['key']);
+      $dataset = array(
+        '@type' => 'Dataset',
+        '@id' => $url . '#dataset',
+        'url' => $url,
+        'name' => $heading,
+        'description' => $summary,
+        'license' => 'https://creativecommons.org/licenses/by/4.0/',
+        'citation' => array_values(array_unique(array_filter(array_column($listed, 'source_url')))),
+      );
+      if ($spec['schema'] === 'Place') {
+          $dataset['spatialCoverage'] = array('@type' => 'Place', 'name' => $cell['name']);
+      }
       echo wp_json_encode(array(
         '@context' => 'https://schema.org',
         '@type'    => 'CollectionPage',
         'name'     => $heading,
-        'url'      => tit_place_url($kind, $cell['key']),
+        'url'      => $url,
+        'hasPart'  => $dataset,
         'about'    => array('@type' => $spec['schema'], 'name' => $cell['name']),
         'isPartOf' => array(
             '@type' => 'WebSite',
