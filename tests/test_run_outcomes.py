@@ -208,30 +208,40 @@ def test_the_already_seen_counter_is_not_rebound_later_in_the_run():
     assert verdict > src.index("skipped += 1")
 
 
-@pytest.mark.parametrize(("gate_reject", "expected_exit"), [(True, 0), (False, 1)])
+@pytest.mark.parametrize(("rejections", "expected_exit"), [
+    (("gate_rejects",), 0),
+    (("clf_irrelevant", "gate_rejects"), 0),
+    (("clf_irrelevant", "clf_irrelevant"), 0),
+    ((None,), 1),
+    (("clf_irrelevant", None), 1),
+])
 def test_gdelt_all_gate_no_keeps_health_warning_without_failing(
-    conn, monkeypatch, tmp_path, gate_reject, expected_exit
+    conn, monkeypatch, tmp_path, rejections, expected_exit
 ):
     import run_collect
     from pipeline import cheap_extract, classify, gate_ledger, schema
 
-    url = "https://example.org/news/council-hiring"
-    item = {
-        "headline": "Council debates hiring rules for the season",
-        "raw_text": "Council debates hiring rules for the season",
-        "source_url": url,
-        "discovery_url": url,
-    }
+    items = []
+    for i, rejection in enumerate(rejections):
+        url = f"https://example.org/news/council-hiring-{i}"
+        items.append({
+            "headline": f"Council debates hiring rules for season {i}",
+            "raw_text": f"Council debates hiring rules for season {i}",
+            "source_url": url,
+            "discovery_url": url,
+            "_test_rejection": rejection,
+        })
 
     def collect(queries):
         run_collect.gdelt.reset_stats()
         run_collect.gdelt.STATS["files_read"] = 3
         run_collect.gdelt.STATS["files_failed"] = 1
-        return [item]
+        return items
 
     def classify_item(item, **kwargs):
-        if gate_reject:
-            classify.STATS["gate_rejects"] += 1
+        rejection = item["_test_rejection"]
+        if rejection:
+            classify.STATS[rejection] += 1
         return None
 
     monkeypatch.setattr(schema, "connect", lambda: conn)
@@ -247,4 +257,4 @@ def test_gdelt_all_gate_no_keeps_health_warning_without_failing(
     health = latest(conn)
     assert health["status"] == "degraded"
     assert "GDELT FILES FAILED: 1" in health["detail"]
-    assert "1 rejected" in health["detail"]
+    assert f"{len(rejections)} rejected" in health["detail"]
