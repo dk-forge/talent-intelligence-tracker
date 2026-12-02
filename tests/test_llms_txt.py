@@ -1,5 +1,4 @@
-"""todo#1853 AI search: the hiring tracker's own llms.txt, quotable figures with
-an "as of" date and a source page, every number from the facts bundle."""
+"""The tracker-specific, figure-free llms.txt and the hub’s dated figures."""
 from __future__ import annotations
 
 import json
@@ -37,38 +36,13 @@ def _php(expr: str) -> str:
     return p.stdout
 
 
-def _txt(facts) -> str:
-    return _php("echo tit_llms_txt_content(json_decode(%s, true));" % json.dumps(json.dumps(facts)))
-
-
 @needs_php
-def test_quotable_sentences_carry_date_number_and_source():
-    out = _txt(FACTS)
-    assert "## Quotable figures (as of 2026-10-12)" in out
-    assert ("As of 2026-10-12, the Talent Intelligence Tracker by AskTheRecruiter.com holds 4,000 "
-            "sourced employer signals dated 2025-01-02 to 2026-10-11. "
-            "Source: https://example.org/blog/talent-intelligence-tracker/") in out
-    # the hub's wording: records FROM countries, never "covering" them
-    assert "900 employers, with records from 57 countries; measured coverage varies by country" in out
-    assert "cover 57" not in out and "covering" not in out.lower()
-    # the notable set's bounds (as the hub prints them), never the all-rows span
-    assert "2024-03-01" not in out
-    # the same floored share the hub prints (1234/4000 = 30.85 -> 30)
-    assert "at least 30% of them link a primary source" in out
-    share = next(l for l in out.splitlines() if "primary source" in l and l.startswith("- As of"))
-    # the hub prints the share; /sources/ does not
-    assert share.endswith("Source: https://example.org/blog/talent-intelligence-tracker/")
-    assert "/talent-intelligence-tracker/methodology/" in out and "/talent-intelligence-tracker/recall/" in out
-    assert "resume-score?utm_source=talent_tracker&utm_medium=cta&utm_campaign=llms_txt&utm_content=llms_txt" in out
-    for line in out.splitlines():
-        if line.startswith("- As of"):
-            assert "Source: https://" in line
-
-
-@needs_php
-def test_no_corpus_no_figures():
-    out = _txt({})
-    assert "Quotable figures" not in out and "## Key pages" in out
+def test_map_links_to_live_tracker_and_methodology_without_figures():
+    out = _php("echo tit_llms_txt_content();")
+    hub = "https://example.org/blog/talent-intelligence-tracker/"
+    assert f"[Live tracker]({hub})" in out
+    assert f"[Methodology]({hub}methodology/)" in out
+    assert not any(char.isdecimal() for char in out)
 
 
 @needs_php
@@ -88,16 +62,13 @@ def test_handler_runs_before_the_layoff_trackers_catch_all():
     assert "tit_require('includes/llms.php');" in (PLUGIN / "talent-intelligence-tracker.php").read_text()
 
 
-# todo#1881 item 10: the hub's "Key numbers" block uses the SAME sentences.
 @needs_php
-def test_hub_key_numbers_block_matches_llms_txt_and_is_dated():
+def test_hub_key_numbers_block_uses_dated_facts():
     html = _php("echo tit_key_numbers_html(json_decode(%s, true));" % json.dumps(json.dumps(FACTS)))
-    txt = _txt(FACTS)
     assert 'Key numbers (updated <time datetime="2026-10-12">October 12, 2026</time>)' in html
     lines = _php("echo json_encode(tit_key_number_lines(json_decode(%s, true)));" % json.dumps(json.dumps(FACTS)))
     for line in json.loads(lines):
-        assert line in txt
-        assert line.replace("%", "%") in html.replace("&#039;", "'")
+        assert line in html.replace("&#039;", "'")
     assert 'aria-labelledby="tit-key-numbers-h"' in html
 
 
