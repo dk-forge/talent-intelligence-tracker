@@ -595,7 +595,7 @@ def test_the_sitemap_url_does_not_redirect():
 def test_a_future_dated_row_never_becomes_a_future_lastmod():
     """A pay-versus-performance table is filed for a fiscal year that has not
     ended, so published_date is legitimately in the future."""
-    assert "$entry['lastmod'] <= $today" in PLACES
+    assert "$date <= $today" in PLACES
 
 
 def test_the_sitemap_is_a_string_so_its_urls_can_be_checked():
