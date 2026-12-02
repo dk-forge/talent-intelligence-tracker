@@ -249,71 +249,6 @@
   "tickets": [
     {
       "attempts": 0,
-      "dispatched_at": "2026-12-02T05:40:12Z",
-      "history": [
-        {
-          "at": "2026-12-02T05:38:45Z",
-          "detail": "scheduled link hygiene (30 5 * * *)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-02T05:40:12Z",
-          "detail": "",
-          "event": "dispatched"
-        }
-      ],
-      "id": "20261202T053845Z-link-check",
-      "inputs": {
-        "dry_run": "false"
-      },
-      "priority": 0,
-      "reason": "scheduled link hygiene (30 5 * * *)",
-      "requested_at": "2026-12-02T05:38:45Z",
-      "requested_by": "dakotta-labs",
-      "run_id": null,
-      "state": "dispatched",
-      "workflow": "link-check.yml"
-    },
-    {
-      "attempts": 0,
-      "dispatched_at": "2026-11-22T09:47:47Z",
-      "history": [
-        {
-          "at": "2026-11-22T09:42:42Z",
-          "detail": "scheduled link hygiene (40 9 * * *)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-11-22T09:47:47Z",
-          "detail": "",
-          "event": "dispatched"
-        },
-        {
-          "at": "2026-11-22T09:51:32Z",
-          "detail": "run 45009275578",
-          "event": "bound"
-        },
-        {
-          "at": "2026-11-22T09:51:32Z",
-          "detail": "run 45009275578",
-          "event": "landed"
-        }
-      ],
-      "id": "20261122T094242Z-enrich",
-      "inputs": {
-        "dry_run": "false"
-      },
-      "landed_at": "2026-11-22T09:51:32Z",
-      "priority": 0,
-      "reason": "scheduled link hygiene (40 9 * * *)",
-      "requested_at": "2026-11-22T09:42:42Z",
-      "requested_by": "dakotta-labs",
-      "run_id": "45009275578",
-      "state": "landed",
-      "workflow": "enrich.yml"
-    },
-    {
-      "attempts": 0,
       "dispatched_at": "2026-11-22T16:33:12Z",
       "history": [
         {
@@ -2565,6 +2500,44 @@
       "run_id": "46783760402",
       "state": "landed",
       "workflow": "archive-sources.yml"
+    },
+    {
+      "attempts": 0,
+      "dispatched_at": "2026-12-02T05:40:12Z",
+      "history": [
+        {
+          "at": "2026-12-02T05:38:45Z",
+          "detail": "scheduled link hygiene (30 5 * * *)",
+          "event": "queued"
+        },
+        {
+          "at": "2026-12-02T05:40:12Z",
+          "detail": "",
+          "event": "dispatched"
+        },
+        {
+          "at": "2026-12-02T05:47:02Z",
+          "detail": "run 46818803061",
+          "event": "bound"
+        },
+        {
+          "at": "2026-12-02T05:47:02Z",
+          "detail": "run 46818803061",
+          "event": "landed"
+        }
+      ],
+      "id": "20261202T053845Z-link-check",
+      "inputs": {
+        "dry_run": "false"
+      },
+      "landed_at": "2026-12-02T05:47:02Z",
+      "priority": 0,
+      "reason": "scheduled link hygiene (30 5 * * *)",
+      "requested_at": "2026-12-02T05:38:45Z",
+      "requested_by": "dakotta-labs",
+      "run_id": "46818803061",
+      "state": "landed",
+      "workflow": "link-check.yml"
     }
   ],
   "version": 1
