@@ -521,6 +521,11 @@ _with_gate_labels = gate_ledger.around_run(
     lambda kwargs: kwargs.get("source", "collect"))
 
 
+def gate_reject_count() -> int:
+    """Terminal relevance decisions from the paid gate and the local classifier."""
+    return classify.STATS["gate_rejects"] + classify.STATS["clf_irrelevant"]
+
+
 def run_outcome(*, observed: int, everything_rejected: bool,
                 mostly_throttled: bool, running_degraded: bool,
                 mostly_errored: bool = False,
@@ -776,7 +781,7 @@ def run(*, dry_run: bool, offline: bool, run_index: int, limit: int | None,
     # seen. Counted apart from `rejected` for the reason set out at the
     # ClassifyError handler below.
     gate_errored = 0
-    gate_rejects_before = classify.STATS["gate_rejects"]
+    gate_rejects_before = gate_reject_count()
 
     def _stop_run(detail: str, exc: Exception) -> int:
         """End the run on a permanent condition, having recorded what it cost.
@@ -1349,7 +1354,7 @@ def run(*, dry_run: bool, offline: bool, run_index: int, limit: int | None,
     # GDELT selects leads from broad news themes. On 2026-11-28 the gate
     # judged every lead irrelevant, yet the completed batch failed CI.
     # Preserve the health warning and keep failures at other stages visible.
-    gate_rejects = classify.STATS["gate_rejects"] - gate_rejects_before
+    gate_rejects = gate_reject_count() - gate_rejects_before
     gdelt_gate_only = (
         source == "gdelt" and gdelt.STATS["files_read"] > 0
         and gate_rejects > 0 and gate_rejects == len(kept) - skipped
