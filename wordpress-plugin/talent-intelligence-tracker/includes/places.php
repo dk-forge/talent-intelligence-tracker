@@ -5,11 +5,13 @@
  *   /talent-intelligence-tracker/country/{slug}/
  *   /talent-intelligence-tracker/city/{slug}/
  *   /talent-intelligence-tracker/industry/{slug}/
+ *   /talent-intelligence-tracker/region/{slug}/
+ *   /talent-intelligence-tracker/signal-type/{slug}/
  *   /talent-intelligence-tracker/places/            the crawlable directory
  *   /talent-intelligence-tracker/places-sitemap.xml
  *
- * ONE FILE AND ONE IMPLEMENTATION FOR THREE PAGE TYPES, deliberately. The three
- * differ in exactly one thing: which column decides membership. Everything else
+ * One implementation serves the geographic and topic landing pages.
+ * The route configuration decides membership. Everything else
  * (the gate, the slug, the aggregates, the caching, the SEO furniture) is the
  * same question asked of a different WHERE clause, so it is written once and the
  * differences live in tit_place_kinds() as data. Three near-identical files
@@ -175,8 +177,18 @@ function tit_place_forget() {
  * a = x OR (a IS NULL AND b = x). Verified against the live database for both
  * geography columns.
  */
+function tit_place_region_codes() {
+    $codes = array();
+    if (function_exists('tit_region_defs')) {
+        foreach (tit_region_defs() as [$name, $countries]) {
+            if ($countries !== '') $codes[$name] = $countries;
+        }
+    }
+    return $codes;
+}
+
 function tit_place_kinds() {
-    return array(
+    $kinds = array(
         'country' => array(
             'path'    => 'talent-intelligence-tracker/country',
             'var'     => 'tit_place',
@@ -220,6 +232,22 @@ function tit_place_kinds() {
             'title'      => "Who's hiring in %s: %s tracked %s, funding and open roles",
             'open_roles' => true,
         ),
+        'signal' => array(
+            'path'    => 'talent-intelligence-tracker/signal-type',
+            'group'   => 'pillar',
+            'where'   => 'pillar = %s',
+            'args'    => 1,
+            'param'   => 'pillar',
+            'one'     => 'topic',
+            'many'    => 'Update Topics',
+            'schema'  => 'Thing',
+            'cross'      => 'country',
+            'cross_n'    => 8,
+            'cross_head' => 'Countries With These Updates',
+            'lede'       => 'Updates classified as %1$s',
+            'heading'    => '%s: Talent Market Signals',
+            'title'      => '%s: %s tracked talent market %s',
+        ),
         'industry' => array(
             'path'    => 'talent-intelligence-tracker/industry',
             'var'     => 'tit_place',
@@ -241,6 +269,34 @@ function tit_place_kinds() {
             'title'      => '%s: %s tracked %s on hiring, funding and leadership',
         ),
     );
+
+    // Use the hub's country groups and the place pages' preferred location.
+    // The country codes and names come from the plugin's fixed vocabulary.
+    $cases = array();
+    foreach (tit_place_region_codes() as $name => $countries) {
+        $in = "'" . str_replace(',', "','", $countries) . "'";
+        $cases[] = "WHEN COALESCE(country, hq_country) IN ($in) THEN '$name'";
+    }
+    if ($cases) {
+        $expr = 'CASE ' . implode(' ', $cases) . ' END';
+        $kinds['region'] = array(
+            'path'    => 'talent-intelligence-tracker/region',
+            'group'   => $expr,
+            'where'   => "($expr) = %s",
+            'args'    => 1,
+            'param'   => 'country',
+            'one'     => 'region',
+            'many'    => 'Regions',
+            'schema'  => 'Place',
+            'cross'      => 'country',
+            'cross_n'    => 8,
+            'cross_head' => 'Countries In This Region',
+            'lede'       => 'Updates assigned to %1$s by their reported or headquarters country',
+            'heading'    => '%s: Hiring, Funding And Leadership Signals',
+            'title'      => '%s: %s tracked talent market %s',
+        );
+    }
+    return $kinds;
 }
 
 /**
@@ -271,6 +327,9 @@ function tit_place_meets_threshold($documents, $employers, $sources) {
 function tit_place_names($kind) {
     if ($kind === 'country') {
         return function_exists('tit_country_names') ? tit_country_names() : array();
+    }
+    if ($kind === 'signal') {
+        return function_exists('tit_company_pillar_labels') ? tit_company_pillar_labels() : array();
     }
     if ($kind === 'industry') {
         return function_exists('tit_industry_labels') ? tit_industry_labels() : array();
@@ -336,9 +395,10 @@ function tit_place_url($kind, $key) {
 function tit_place_dashboard_url($kind, $key) {
     $kinds = tit_place_kinds();
     if (!isset($kinds[$kind])) return home_url('/talent-intelligence-tracker/');
+    $value = $kind === 'region' ? (tit_place_region_codes()[$key] ?? '') : (string) $key;
     return add_query_arg(
         $kinds[$kind]['param'],
-        (string) $key,
+        $value,
         home_url('/talent-intelligence-tracker/')
     );
 }
@@ -714,7 +774,7 @@ function tit_place_cross_links($kind, array $rows) {
  * ---------------------------------------------------------------------------
  */
 /**
- * The five routes this file owns, as pattern => target.
+ * The routes this file owns, as pattern => target.
  *
  * Data rather than only registration, for the reason tit_company_rewrites()
  * gives: tit_verify_routes() checks these patterns against the rewrite rules
@@ -1093,7 +1153,7 @@ function tit_place_render($kind, $cell, $facts) {
       if (function_exists('tit_freshness_line'))
           echo tit_freshness_line($facts['span']['hi'], $facts['sources']);
       // Follow this cell by RSS (includes/feed.php); feed.php can land later mid-upload.
-      if (function_exists('tit_feed_follow_url'))
+      if (in_array($kind, array('city', 'country', 'industry'), true) && function_exists('tit_feed_follow_url'))
           echo tit_feed_follow_html($cell['name'], tit_feed_follow_url($spec['param'], $cell['key']));
       // Email follows ride the sibling's digest (includes/follow.php); cities only.
       if ($kind === 'city' && function_exists('tit_follow_form'))
@@ -1129,8 +1189,7 @@ function tit_place_render($kind, $cell, $facts) {
         Each one links to the filing or report that makes the claim. These are
         counts of documents we have read, so they measure what we have found and
         can cite, not everything that happened. They also include the routine
-        officer filings the tracker sets aside by default, so its figure for this
-        place is lower than the one above.
+        officer filings the tracker sets aside by default.
       </p>
 
       <?php if (function_exists('tit_span_note')) :
@@ -1332,7 +1391,7 @@ function tit_place_render($kind, $cell, $facts) {
       <p class="tit-cite">
         The read-through on each line is our interpretation. The headline and
         figures come from the linked source. Data licensed CC BY 4.0.
-        <a href="<?php echo esc_url(tit_places_url()); ?>">Every country, city and industry we cover</a>
+        <a href="<?php echo esc_url(tit_places_url()); ?>">Places, industries and topics</a>
         &middot;
         <a href="<?php echo esc_url(home_url('/talent-intelligence-tracker/sources/')); ?>">Every source</a>
         &middot;
@@ -1418,7 +1477,7 @@ function tit_places_render() {
     <div class="tit-wrap tit-place tit-directory">
       <?php if (function_exists('tit_breadcrumbs_html')) echo tit_breadcrumbs_html(tit_breadcrumbs_places_trail(tit_places_url())); ?>
 
-      <h1 data-tit-route-heading>Countries, Cities And Industries We Cover</h1>
+      <h1 data-tit-route-heading>Places And Topics We Cover</h1>
       <?php if (function_exists('tit_page_faq_intro')) echo tit_page_faq_intro('places'); ?>
       <?php // After the answer-first intro, so the first text under the H1 stays the
       // page's own summary; still inside the first screen.
@@ -1429,7 +1488,7 @@ function tit_places_render() {
           esc_html(number_format_i18n($pages)),
           esc_html(number_format_i18n($total))
         ); ?>
-        A country, city or industry earns one once we hold at least
+        A dedicated page is available once we hold at least
         <?php echo esc_html(number_format_i18n(TIT_PLACE_MIN_DOCS)); ?> source
         documents for it, from at least
         <?php echo esc_html(number_format_i18n(TIT_PLACE_MIN_SOURCES)); ?> sources
@@ -1526,7 +1585,7 @@ function tit_places_render() {
  */
 function tit_place_title($title) {
     if (get_query_var('tit_places')) {
-        return 'Countries, Cities And Industries We Cover · Talent Intelligence Tracker';
+        return 'Places And Topics We Cover · Talent Intelligence Tracker';
     }
     $current = tit_place_current();
     if (!$current) return $title;
@@ -1544,7 +1603,7 @@ add_filter('pre_get_document_title', 'tit_place_title');
 function tit_place_head() {
     if (get_query_var('tit_places')) {
         echo "\n" . '<meta name="description" content="'
-           . esc_attr('Every country, city and industry the Talent Intelligence '
+           . esc_attr('Every place, industry and topic the Talent Intelligence '
                       . 'Tracker holds enough on to publish a page, counted from '
                       . 'the database on request.') . '" />' . "\n";
         echo '<link rel="canonical" href="' . esc_url(tit_places_url()) . '" />' . "\n";
@@ -1587,7 +1646,7 @@ function tit_place_head() {
     echo "\n" . '<meta name="description" content="' . esc_attr($desc) . '" />' . "\n";
     echo '<link rel="canonical" href="'
        . esc_url(tit_place_url($current['kind'], $cell['key'])) . '" />' . "\n";
-    if (function_exists('tit_feed_follow_url'))
+    if (in_array($current['kind'], array('city', 'country', 'industry'), true) && function_exists('tit_feed_follow_url'))
         tit_feed_follow_link($cell['name'], tit_feed_follow_url($kinds[$current['kind']]['param'], $cell['key']));
     if (function_exists('tit_seo_og_echo')) tit_seo_og_echo($desc, tit_place_url($current['kind'], $cell['key']));
 }

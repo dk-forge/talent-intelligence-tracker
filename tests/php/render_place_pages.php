@@ -700,11 +700,23 @@ ob_start(); tit_places_render(); $directory = ob_get_clean();
 
 /* Marked data-tit-route-heading: this is the h1 that names the route in the
    site navigation, and places.php renders a second h1 for a place cell. */
-check(preg_match('#<h1[^>]*\bdata-tit-route-heading\b[^>]*>Countries, Cities And Industries We Cover</h1>#', $directory) === 1,
+check(preg_match('#<h1[^>]*\bdata-tit-route-heading\b[^>]*>Places And Topics We Cover</h1>#', $directory) === 1,
       'the directory has an h1, marked as the route heading');
 check(strpos($directory, '/country/united-kingdom/') !== false, 'and lists the gated cells');
 check(strpos($directory, '/city/london/') !== false, 'across all three kinds');
 check(strpos($directory, '/industry/technology/') !== false, 'including industries');
+foreach (array('region' => 'europe', 'signal' => 'growing-and-expanding') as $kind => $slug) {
+    $path = $kind === 'signal' ? 'signal-type' : $kind;
+    $page = render($kind, $slug);
+    ob_start(); tit_place_head(); $head = ob_get_clean();
+    check($page !== '' && strpos($directory, "/$path/$slug/") !== false,
+          "$kind landing page renders and is linked from the directory");
+    check(strpos($head, 'name="description"') !== false
+          && strpos($head, "/$path/$slug/") !== false
+          && tit_place_title('') !== '',
+          "$kind landing page has its own title, description and canonical");
+}
+
 check(strpos($directory, '/country/israel/') === false,
       'and NOT the ones below the bar, which have no page to link to');
 check(strpos($directory, '/city/belfast/') === false, 'nor Belfast');
@@ -735,12 +747,12 @@ preg_match_all('#<loc>([^<]+)</loc>#', $sitemap, $locs);
 $checked = 0;
 foreach ($locs[1] as $loc) {
     if (strpos($loc, '/places/') !== false) continue;
-    if (!preg_match('#/(country|city|industry)/([^/]+)/#', $loc, $m)) {
+    if (!preg_match('#/(country|city|industry|region|signal-type)/([^/]+)/#', $loc, $m)) {
         $failures[] = "unrecognised sitemap URL {$loc}";
         continue;
     }
     $checked++;
-    $decision = route($m[1], $m[2]);
+    $decision = route($m[1] === 'signal-type' ? 'signal' : $m[1], $m[2]);
     check($decision['action'] === 'render',
           "the sitemap lists {$loc}, so it must render and not answer "
           . ($decision['action'] === 'redirect' ? $decision['code'] : $decision['action']));
@@ -796,7 +808,8 @@ function budget_phase() {
           . $first['reads'] . trace($first));
 
     foreach (array('country' => 'united-kingdom', 'city' => 'london',
-                   'industry' => 'technology') as $kind => $slug) {
+                   'industry' => 'technology', 'region' => 'europe',
+                   'signal' => 'growing-and-expanding') as $kind => $slug) {
         $cold = cold_render($kind, $slug);
         check($cold['reads'] === TIT_PLACE_QUERY_BUDGET,
               "a cold {$kind} page must cost exactly " . TIT_PLACE_QUERY_BUDGET
