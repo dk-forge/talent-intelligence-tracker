@@ -446,18 +446,18 @@ function tit_place_index($kind) {
     $table = tit_table_name();
     $expr = $kinds[$kind]['group'];
 
-    $rows = $wpdb->get_results(
+    $rows = $wpdb->get_results($wpdb->prepare(
         "SELECT {$expr} AS k,
                 COUNT(*) AS records,
                 COUNT(DISTINCT source_url) AS documents,
                 COUNT(DISTINCT company_key) AS employers,
                 COUNT(DISTINCT source_name) AS sources,
-                MAX(COALESCE(published_date, DATE(captured_at))) AS lastmod
+                MAX(CASE WHEN captured_at < %s THEN DATE(captured_at) END) AS lastmod
            FROM {$table}
           WHERE is_current = 1 AND {$expr} IS NOT NULL AND {$expr} <> ''
           GROUP BY k",
-        ARRAY_A
-    );
+        gmdate('Y-m-d', time() + DAY_IN_SECONDS)
+    ), ARRAY_A);
     $rows = is_array($rows) ? $rows : array();
 
     // Claims first, so a slug two keys want is known before either is stored.
@@ -1129,6 +1129,13 @@ function tit_place_render($kind, $cell, $facts) {
     $kinds = tit_place_kinds();
     $spec = $kinds[$kind];
     $heading = tit_place_heading($kind, $cell);
+    $summary = sprintf(
+        $spec['lede'] . ': %2$s from %3$s, across %4$s.',
+        tit_place_the($kind, $cell['name']) . $cell['name'],
+        sprintf(_n('%s update', '%s updates', $facts['records'], 'tit'), number_format_i18n($facts['records'])),
+        sprintf(_n('%s source', '%s sources', $facts['sources'], 'tit'), number_format_i18n($facts['sources'])),
+        sprintf(_n('%s employer', '%s employers', $facts['employers'], 'tit'), number_format_i18n($facts['employers']))
+    );
     $tiles = tit_place_stat_tiles($facts);
     $pillar_labels = function_exists('tit_company_pillar_labels')
         ? tit_company_pillar_labels() : array();
@@ -1176,16 +1183,7 @@ function tit_place_render($kind, $cell, $facts) {
       */
       ?>
       <p class="tit-note">
-        <?php printf(
-          esc_html($spec['lede'] . ': %2$s from %3$s, across %4$s.'),
-          esc_html(tit_place_the($kind, $cell['name']) . $cell['name']),
-          esc_html(sprintf(_n('%s update', '%s updates', $facts['records'], 'tit'),
-                           number_format_i18n($facts['records']))),
-          esc_html(sprintf(_n('%s source', '%s sources', $facts['sources'], 'tit'),
-                           number_format_i18n($facts['sources']))),
-          esc_html(sprintf(_n('%s employer', '%s employers', $facts['employers'], 'tit'),
-                           number_format_i18n($facts['employers'])))
-        ); ?>
+        <?php echo esc_html($summary); ?>
         Each one links to the filing or report that makes the claim. These are
         counts of documents we have read, so they measure what we have found and
         can cite, not everything that happened. They also include the routine
@@ -1414,11 +1412,25 @@ function tit_place_render($kind, $cell, $facts) {
     ?>
     <script type="application/ld+json"><?php
       $listed = $facts['recent'];
+      $url = tit_place_url($kind, $cell['key']);
+      $dataset = array(
+        '@type' => 'Dataset',
+        '@id' => $url . '#dataset',
+        'url' => $url,
+        'name' => $heading,
+        'description' => $summary,
+        'license' => 'https://creativecommons.org/licenses/by/4.0/',
+        'citation' => array_values(array_unique(array_filter(array_column($listed, 'source_url')))),
+      );
+      if ($spec['schema'] === 'Place') {
+          $dataset['spatialCoverage'] = array('@type' => 'Place', 'name' => $cell['name']);
+      }
       echo wp_json_encode(array(
         '@context' => 'https://schema.org',
         '@type'    => 'CollectionPage',
         'name'     => $heading,
-        'url'      => tit_place_url($kind, $cell['key']),
+        'url'      => $url,
+        'hasPart'  => $dataset,
         'about'    => array('@type' => $spec['schema'], 'name' => $cell['name']),
         'isPartOf' => array(
             '@type' => 'WebSite',
@@ -1452,6 +1464,26 @@ function tit_place_render($kind, $cell, $facts) {
  * because a directory that lists 32 pages while the tracker holds 109 cells
  * invites the reading that the other 77 do not exist.
  */
+/** Direct HTML links to the same geographic pages the directory publishes. */
+function tit_hub_geography_links_html() {
+    $kinds = tit_place_kinds();
+    $lists = array();
+    foreach (array('city', 'region', 'country') as $kind) {
+        $items = '';
+        foreach (tit_place_published($kind) as $cell) {
+            $items .= '<li><a href="' . esc_url(tit_place_url($kind, $cell['key'])) . '">'
+                . esc_html($cell['name']) . '</a></li>';
+        }
+        if ($items !== '') {
+            $lists[] = '<h2 class="tit-place-h2">' . esc_html($kinds[$kind]['many']) . '</h2>'
+                . '<ul class="tit-place-list tit-place-grid">' . $items . '</ul>';
+        }
+    }
+    if (!$lists) return '';
+    return '<details class="tit-wrap tit-place"><summary>Browse by city, region or country</summary>'
+        . implode('', $lists) . '</details>';
+}
+
 function tit_places_template() {
     if (!get_query_var('tit_places')) return;
     tit_places_render();
@@ -1687,6 +1719,10 @@ function tit_places_sitemap_entries() {
     // The directory changes when any place does: its newest child's date,
     // not "today" on every fetch (SEO audit 2026-10-12 #2).
     $entries[0]['lastmod'] = $newest;
+    // This editorial route has no stored content timestamp.
+    if (function_exists('tit_methodology_url')) {
+        $entries[] = array('loc' => tit_methodology_url(), 'lastmod' => '');
+    }
     return $entries;
 }
 
@@ -1711,12 +1747,14 @@ function tit_places_sitemap_xml() {
     $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
          . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
     foreach (tit_places_sitemap_entries() as $entry) {
-        // A future-dated row (a fiscal year that has not ended) must not become
-        // a future lastmod: crawlers treat that as a broken date.
-        $lastmod = ($entry['lastmod'] && $entry['lastmod'] <= $today)
-                   ? $entry['lastmod'] : $today;
-        $xml .= '  <url><loc>' . esc_url($entry['loc']) . '</loc>'
-              . '<lastmod>' . esc_html($lastmod) . '</lastmod></url>' . "\n";
+        $xml .= '  <url><loc>' . esc_url($entry['loc']) . '</loc>';
+        $date = $entry['lastmod'];
+        if (preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $date, $parts)
+            && checkdate((int) $parts[2], (int) $parts[3], (int) $parts[1])
+            && $date <= $today) {
+            $xml .= '<lastmod>' . esc_html($date) . '</lastmod>';
+        }
+        $xml .= '</url>' . "\n";
     }
     return $xml . '</urlset>' . "\n";
 }

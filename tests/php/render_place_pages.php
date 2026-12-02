@@ -647,6 +647,16 @@ preg_match('#<script type="application/ld\+json">(.*?)</script>#s', $html, $ld);
 check(!empty($ld[1]), 'the page emits JSON-LD');
 $data = json_decode($ld[1] ?? '{}', true);
 check(($data['@type'] ?? '') === 'CollectionPage', 'as a CollectionPage');
+$dataset = $data['hasPart'] ?? array();
+check(($dataset['@type'] ?? '') === 'Dataset' && $dataset['url'] === $data['url'],
+      'the collection describes the dataset at its canonical page');
+check(!empty($dataset['description']) && strpos($uk_page, esc_html($dataset['description'])) !== false,
+      'the dataset description is the visible summary');
+foreach ($dataset['citation'] ?? array() as $citation) {
+    check(strpos($uk_page, 'href="' . esc_url($citation) . '"') !== false,
+          'every dataset citation also appears as a visible source link');
+}
+
 check(($data['about']['@type'] ?? '') === 'Place', 'about a Place');
 check(strpos($ld[1] ?? '', 'FAQPage') === false, 'never FAQPage');
 $listed = $data['mainEntity']['itemListElement'] ?? array();
@@ -721,11 +731,28 @@ check(strpos($directory, '/country/israel/') === false,
       'and NOT the ones below the bar, which have no page to link to');
 check(strpos($directory, '/city/belfast/') === false, 'nor Belfast');
 check(strpos($directory, '/city/st-louis/') === false, 'nor a refused slug');
+$hub_links = tit_hub_geography_links_html();
+foreach (array('city', 'region', 'country') as $kind) {
+    foreach (tit_place_index($kind)['cells'] as $cell) {
+        $href = 'href="' . esc_url(tit_place_url($kind, $cell['key'])) . '"';
+        check((strpos($hub_links, $href) !== false) === $cell['gated'],
+              'the hub directly links all and only published geographic cells');
+    }
+}
+
 check(strpos($directory, 'Pages appear by themselves.') !== false,
       'and it says how a cell earns a page, in numbers');
 check(strpos($directory, '—') === false, 'no em-dash in the directory either');
 
 $sitemap = tit_places_sitemap_xml();
+check(strpos($sitemap, '<loc>' . tit_methodology_url() . '</loc></url>') !== false,
+      'methodology is discoverable without a guessed lastmod');
+$expected_capture = gmdate('Y-m-d', strtotime($wpdb->pdo->query(
+    "SELECT MAX(captured_at) FROM wp_tit_signals WHERE is_current = 1 AND country = 'GB'"
+)->fetchColumn()));
+check(strpos($sitemap, '/country/united-kingdom/</loc><lastmod>' . $expected_capture . '</lastmod>') !== false,
+      'the country sitemap date tracks capture rather than source publication');
+
 check(strpos($sitemap, '<?xml version="1.0" encoding="UTF-8"?>') === 0, 'the sitemap is XML');
 check(strpos($sitemap, 'http://www.sitemaps.org/schemas/sitemap/0.9') !== false,
       'with the sitemap namespace');
@@ -746,7 +773,7 @@ check(strpos($sitemap, '/city/st-louis/') === false, 'nor a refused slug');
 preg_match_all('#<loc>([^<]+)</loc>#', $sitemap, $locs);
 $checked = 0;
 foreach ($locs[1] as $loc) {
-    if (strpos($loc, '/places/') !== false) continue;
+    if (strpos($loc, '/places/') !== false || $loc === tit_methodology_url()) continue;
     if (!preg_match('#/(country|city|industry|region|signal-type)/([^/]+)/#', $loc, $m)) {
         $failures[] = "unrecognised sitemap URL {$loc}";
         continue;

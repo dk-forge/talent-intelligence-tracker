@@ -1,15 +1,8 @@
 <?php
 /**
  * /blog/talent-intelligence-tracker/llms.txt: this tracker's own llms.txt
- * (dk-forge/todo#1853, AI search). The site-wide /blog/llms.txt is the
- * layoff tracker's; without this handler that plugin answered every
- * ".../llms.txt" path with the site file, so answer engines had no
- * hiring-tracker map and no figure to quote.
- *
- * Every number comes from tit_dashboard_facts() (the hero's own bundle), each
- * quotable sentence carries its "as of" date and the page it can be checked
- * on, and the primary-source share is the same floored figure the hub prints.
- * No corpus, no figures: an empty table prints the map without numbers.
+ * The site-wide file is handled separately. This route points readers and
+ * crawlers to the live tracker for current data and to its methodology.
  *
  * Runs at init priority -1, before the layoff tracker's catch-all at 0.
  * Guard: tests/test_llms_txt.py.
@@ -18,8 +11,7 @@ if (!defined('ABSPATH')) exit;
 
 /**
  * PURE. The tracker's quotable figures as plain sentences, each opening with
- * its "as of" date. ONE builder for llms.txt and the hub's "Key numbers"
- * block (todo#1881 item 10), so the two can never print different numbers.
+ * its "as of" date. Used by the hub's "Key numbers" block.
  * Empty when the corpus is empty.
  */
 function tit_key_number_lines(array $facts) {
@@ -62,7 +54,7 @@ function tit_key_numbers_html(array $facts) {
     $asof = substr((string) ($facts['newest_run'] ?? ''), 0, 10);
     $ts = strtotime($asof . ' 00:00:00 UTC');
     $label = $ts ? gmdate('F j, Y', $ts) : $asof;
-    $out = '<section class="tit-key-numbers" aria-labelledby="tit-key-numbers-h">'
+    $out = '<section class="tit-wrap tit-key-numbers" aria-labelledby="tit-key-numbers-h">'
          . '<h2 id="tit-key-numbers-h">Key numbers (updated <time datetime="' . esc_attr($asof) . '">'
          . esc_html($label) . '</time>)</h2><ul>';
     foreach ($lines as $line) $out .= '<li>' . esc_html($line) . '</li>';
@@ -71,33 +63,22 @@ function tit_key_numbers_html(array $facts) {
     return $out;
 }
 
-/** PURE. The llms.txt body from the facts bundle. */
-function tit_llms_txt_content(array $facts) {
+/** The tracker map contains durable links. The hub carries current figures. */
+function tit_llms_txt_content() {
     $hub = home_url('/talent-intelligence-tracker/');
     $out  = "# Talent Intelligence Tracker (AskTheRecruiter.com)\n\n";
-    $out .= "> A daily-updated, source-linked record of hiring, funding, leadership and pay signals from employers worldwide. "
-          . "Each record links to the document behind it. License: CC BY 4.0. "
-          . "Attribute to \"the Talent Intelligence Tracker by AskTheRecruiter.com\".\n\n";
-    $asof  = substr((string) ($facts['newest_run'] ?? ''), 0, 10);
-    $lines = tit_key_number_lines($facts);
-    if ($lines) {
-        $out .= "## Quotable figures (as of $asof)\n";
-        foreach ($lines as $line) $out .= "- $line Source: $hub\n";
-        $out .= "\n";
-    }
+    $out .= "> A source-linked record of hiring, funding, leadership and pay signals from employers. "
+          . "Each record links to the document behind it. The data is available under a Creative Commons Attribution licence.\n\n";
     $out .= "## Key pages\n";
-    $out .= "- Live tracker: $hub\n";
-    $out .= "- Places (countries, cities, industries): " . home_url('/talent-intelligence-tracker/places/') . "\n";
-    $out .= "- Sources: " . home_url('/talent-intelligence-tracker/sources/') . "\n";
-    $out .= "- Methodology: " . home_url('/talent-intelligence-tracker/methodology/') . "\n";
-    $out .= "- Recall (how much we catch, by market): " . home_url('/talent-intelligence-tracker/recall/') . "\n";
-    $out .= "- Corrections: " . home_url('/talent-intelligence-tracker/corrections/') . "\n\n";
-    if (function_exists('tit_atr_cta_url')) {
-        $out .= "## For job seekers\n- Free resume match check: " . tit_atr_cta_url('llms_txt', 'llms_txt') . "\n\n";
-    }
+    $out .= "- [Live tracker]($hub): Current entries and links to source documents.\n";
+    $out .= "- [Methodology]({$hub}methodology/): How signals are collected, checked and corrected.\n";
+    $out .= "- [Places and topics]({$hub}places/): Browse the public landing pages.\n";
+    $out .= "- [Sources]({$hub}sources/): Documents and feeds used by the tracker.\n";
+    $out .= "- [Recall]({$hub}recall/): How the tracker measures coverage.\n";
+    $out .= "- [Corrections]({$hub}corrections/): Changes to published records.\n\n";
     $out .= "## How to cite\n";
-    $out .= "\"According to the Talent Intelligence Tracker by AskTheRecruiter.com.\" "
-          . "Figures are live, are a documented floor rather than a census, and change as new sources are added.\n";
+    $out .= "Attribute to the Talent Intelligence Tracker by AskTheRecruiter.com. "
+          . "Link to the relevant tracker page and give the date you accessed it.\n";
     return $out;
 }
 
@@ -109,14 +90,9 @@ function tit_llms_is_request($uri) {
 
 function tit_serve_llms_txt() {
     if (!tit_llms_is_request($_SERVER['REQUEST_URI'] ?? '')) return;
-    $facts = array();
-    if (function_exists('tit_dashboard_facts') && function_exists('tit_table_name')) {
-        $f = tit_dashboard_facts(tit_table_name());
-        if (is_array($f)) $facts = $f;
-    }
     header('Content-Type: text/plain; charset=utf-8');
     header('X-Robots-Tag: noindex');
-    echo tit_llms_txt_content($facts);
+    echo tit_llms_txt_content();
     exit;
 }
 add_action('init', 'tit_serve_llms_txt', -1);

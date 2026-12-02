@@ -2,6 +2,36 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.18",
+   "date": "2026-12-02",
+   "tag": "Fix",
+   "text": "Apply tracker contrast styles to the hub citation block."
+  },
+  {
+   "version": "1.122.17",
+   "date": "2026-12-02",
+   "tag": "Change",
+   "text": "Link every published geographic landing page from the hub."
+  },
+  {
+   "version": "1.122.16",
+   "date": "2026-12-02",
+   "tag": "Fix",
+   "text": "Keep the plugin llms.txt figure-free and link citation pages."
+  },
+  {
+   "version": "1.122.15",
+   "date": "2026-12-02",
+   "tag": "Fix",
+   "text": "Use recorded capture dates for tracker sitemap lastmod."
+  },
+  {
+   "version": "1.122.14",
+   "date": "2026-12-02",
+   "tag": "Change",
+   "text": "Describe tracker landing datasets and methodology in structured data."
+  },
+  {
    "version": "1.122.13",
    "date": "2026-12-02",
    "tag": "Change",

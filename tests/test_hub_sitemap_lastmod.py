@@ -34,8 +34,8 @@ def test_hub_gets_newest_run_date():
 
 
 @needs_php
-def test_future_run_is_clamped_to_today():
-    assert _run("array('loc' => '%s', 'mod' => '')" % HUB, "2027-01-01") == "2026-11-18T00:00:00+00:00"
+def test_future_capture_does_not_replace_a_real_edit_date():
+    assert _run("array('loc' => '%s', 'mod' => '2026-11-13')" % HUB, "2027-01-01") == "2026-11-13"
 
 
 @needs_php
