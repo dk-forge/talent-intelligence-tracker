@@ -98,6 +98,14 @@ def test_figures_and_year_come_from_facts():
 
 
 @needs_php
+@pytest.mark.parametrize("key", ["dashboard", "press"])
+def test_intro_describes_verified_updates_as_primary_sourced(key):
+    intro = content(key, FULL)["intro"]
+    assert "1,234 of them come from primary sources" in intro
+    assert "official filing" not in intro
+
+
+@needs_php
 @pytest.mark.parametrize("key", PAGES)
 def test_unreadable_figure_drops_its_sentence(key):
     c = content(key, EMPTY)
