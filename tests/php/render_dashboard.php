@@ -1329,8 +1329,10 @@ check(strpos($html, 'class="tit-fstat tit-fstat-money"') !== false
       . 'current year');
 check(strpos($html, 'updates in ' . $fx_year . '</span>') !== false
       && strpos($html, 'employers in ' . $fx_year . '</span>') !== false
-      && strpos($html, 'official filings in ' . $fx_year . '</span>') !== false,
+      && strpos($html, 'verified updates in ' . $fx_year . '</span>') !== false,
       'each freshness stat leads with the current year, derived from the clock');
+check(strpos($html, 'updates in this view come from primary sources.') !== false,
+      'the trust panel describes the verified count as primary-sourced');
 check(substr_count($html, ' all time</span>') >= 4,
       'and every one of the four keeps its all-time figure beneath the pair');
 $ytd_notable = (int) $wpdb->get_var(
