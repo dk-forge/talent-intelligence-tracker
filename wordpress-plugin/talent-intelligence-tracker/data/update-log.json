@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.20",
+   "date": "2026-12-03",
+   "tag": "Fix",
+   "text": "Fix search titles and help readers find company and place profiles."
+  },
+  {
    "version": "1.122.19",
    "date": "2026-12-03",
    "tag": "Change",

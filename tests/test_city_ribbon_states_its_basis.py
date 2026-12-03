@@ -134,7 +134,8 @@ class TheHelperBehaves(unittest.TestCase):
     """Driven in a real PHP, because the branches are the whole safety of it."""
 
     def setUp(self):
-        if not shutil.which("php"):
+        self.php = shutil.which("php")
+        if not self.php:
             self.skipTest("no php on PATH, so this cannot be measured. "
                           "Absence of a signal is not a pass.")
 
@@ -153,8 +154,8 @@ class TheHelperBehaves(unittest.TestCase):
             fh.write(harness)
             path = fh.name
         out = subprocess.run(
-            ["php", path], capture_output=True, text=True,
-            env={"TIT_SHORTCODES": str(SHORTCODES_PHP), "PATH": "/usr/bin:/bin:/usr/local/bin:/opt/homebrew/bin"},
+            [self.php, path], capture_output=True, text=True,
+            env={"TIT_SHORTCODES": str(SHORTCODES_PHP)},
         )
         self.assertEqual(out.returncode, 0, out.stderr)
         return out.stdout

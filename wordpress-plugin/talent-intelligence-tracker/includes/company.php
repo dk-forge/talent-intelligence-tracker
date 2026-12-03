@@ -1165,6 +1165,8 @@ function tit_company_render($rows, $key, $profile) {
       if (function_exists('tit_follow_form')) echo tit_follow_form('company', $company_key, $name); ?>
       </section>
 
+      <?php if ($profile['indexable']) echo tit_company_directory_html($company_key); ?>
+
       <?php if (function_exists('tit_company_method_html')) {
           echo tit_company_method_html($name, home_url('/talent-intelligence-tracker/'),
               home_url('/talent-intelligence-tracker/sources/'), tit_company_cta_url($name));  // escaped there
@@ -1208,7 +1210,7 @@ function tit_company_jsonld($name, $url, $visible, $lei = '') {
     $items = array_map('tit_news_item_node', (array) $visible);
     $dates = array();
     foreach ($items as $it) if (!empty($it['dateModified'])) $dates[] = $it['dateModified'];
-    $page = array('@type' => 'WebPage', 'url' => $url, 'name' => tit_company_display_name($name),
+    $page = array('@type' => 'WebPage', 'url' => $url, 'name' => $name,
                   'about' => array('@id' => $url . '#employer'), 'publisher' => tit_publisher_org());
     if ($dates) $page['dateModified'] = max($dates);
     $org = array('@type' => 'Organization', '@id' => $url . '#employer', 'name' => $name,
@@ -1236,15 +1238,10 @@ function tit_company_title($title) {
     $current = tit_company_current();
     if (!$current) return $title;
     $p = $current['profile'];
-    // Title-cased, legal suffix dropped, at most 60 characters (SEO audit
-    // 2026-10-12 #3): registry names arrive as "2 SISTERS FOOD GROUP LIMITED".
-    if (function_exists('tit_company_seo_title')) return tit_company_seo_title($p['name'], $p['updates']);
-    return sprintf(
-        '%s: %s tracked %s on hiring, funding and leadership',
-        $p['name'],
-        number_format_i18n($p['updates']),
-        $p['updates'] === 1 ? 'update' : 'updates'
-    );
+    // Title-cased with the legal suffix dropped when the SEO helpers are loaded.
+    $text = function_exists('tit_company_seo_title') ? tit_company_seo_title($p['name'], $p['updates'])
+          : mb_substr($p['name'], 0, 59, 'UTF-8');
+    return esc_html($text);
 }
 add_filter('pre_get_document_title', 'tit_company_title');
 
@@ -1294,9 +1291,9 @@ function tit_company_head() {
     ))) . '.';
     // Search results cut a description around 160 characters; a sentence that
     // ends mid-figure is worse than a shorter one.
-    // Capped at 155 at a word boundary (SEO audit 2026-10-12 #10).
+    // Keep the description under 155 characters.
     $desc = function_exists('tit_seo_cap_description') ? tit_seo_cap_description($desc)
-          : (strlen($desc) > 155 ? rtrim(substr($desc, 0, 152)) . '...' : $desc);
+          : mb_substr($desc, 0, 154, 'UTF-8');
 
     echo "\n" . '<meta name="description" content="' . esc_attr($desc) . '" />' . "\n";
     echo '<link rel="canonical" href="' . esc_url(tit_company_url($current['rows'][0]['company_key'])) . '" />' . "\n";
@@ -1365,7 +1362,7 @@ function tit_company_sitemap_entries() {
     global $wpdb;
     $table = tit_table_name();
     $rows = $wpdb->get_results(
-        "SELECT company_key,
+        "SELECT company_key, MAX(company) AS name,
                 MAX(COALESCE(published_date, DATE(captured_at))) AS lastmod
            FROM {$table}
           WHERE is_current = 1 AND company_key IS NOT NULL AND company_key <> ''
@@ -1389,6 +1386,28 @@ function tit_company_sitemap_entries() {
     // every tit_ transient on any write, so a real change is not waited for.
     set_transient('tit_company_sitemap', $rows, 2 * HOUR_IN_SECONDS);
     return $rows;
+}
+
+/** Crawlable links from the tracker directory and between nearby entries in it. */
+function tit_company_directory_html($company_key = null) {
+    $entries = tit_company_sitemap_entries();
+    if ($company_key !== null) {
+        $position = array_search($company_key, array_column($entries, 'company_key'), true);
+        if ($position === false) return '';
+        $entries = array_slice($entries, max(0, $position - 2), 5);
+    }
+
+    $items = '';
+    foreach ($entries as $entry) {
+        if ($entry['company_key'] === $company_key) continue;
+        $items .= '<li><a href="' . esc_url(tit_company_url($entry['company_key'])) . '">'
+            . esc_html($entry['name'] ?? $entry['company_key']) . '</a></li>';
+    }
+    if ($items === '') return '';
+
+    $heading = $company_key === null ? 'Company Profiles' : 'More Company Profiles';
+    return '<h2 class="tit-place-h2">' . esc_html($heading) . '</h2>'
+        . '<ul class="tit-place-list tit-place-grid">' . $items . '</ul>';
 }
 
 /**

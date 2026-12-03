@@ -93,6 +93,8 @@ function get_transient($k) { return $GLOBALS['tit_transients'][$k] ?? false; }
 function set_transient($k, $v, $t = 0) { $GLOBALS['tit_transients'][$k] = $v; return true; }
 
 function get_query_var($v) { return $GLOBALS['tit_query_vars'][$v] ?? ''; }
+function is_page($slug) { return $slug === ($GLOBALS['tit_current_page'] ?? ''); }
+function get_queried_object_id() { return 100; }
 
 function add_query_arg($key, $value, $url) {
     return $url . (strpos($url, '?') === false ? '?' : '&')
@@ -633,6 +635,12 @@ check(strpos($head, 'name="robots"') === false,
 $title = tit_place_title('fallback');
 check(strpos($title, 'United Kingdom') !== false && strpos($title, (string) GB_DOCS) !== false,
       'the title carries a live figure: got ' . $title);
+check(mb_strlen($title) < 60, 'the country title is under 60 characters');
+preg_match('/<meta name="description" content="([^"]+)"/', $head, $description);
+check(mb_strlen(html_entity_decode($description[1] ?? '', ENT_QUOTES, 'UTF-8')) < 155,
+      'the country description is under 155 characters');
+check(strpos($uk_page, 'href="' . tit_place_url('country', 'US') . '"') !== false,
+      'a country page links directly to another indexable country');
 
 // A below-threshold cell must not get head tags either: it has no page for them
 // to describe.
@@ -719,6 +727,49 @@ foreach (array($directory, $uk_page, $city_page, $industry_page) as $page) {
 check(strpos($directory, '/country/united-kingdom/') !== false, 'and lists the gated cells');
 check(strpos($directory, '/city/london/') !== false, 'across all three kinds');
 check(strpos($directory, '/industry/technology/') !== false, 'including industries');
+$company_entries = tit_company_sitemap_entries();
+check(count($company_entries) > 0, 'the company directory coverage check has indexable companies');
+foreach ($company_entries as $entry) {
+    check(strpos($directory, 'href="' . esc_url(tit_company_url($entry['company_key'])) . '"') !== false,
+          'every indexable company has a crawlable directory link: ' . $entry['company_key']);
+}
+check(strpos($directory, '/company/austin-press-employer/') === false,
+      'a thin company is excluded from the company directory');
+$company_key = $company_entries[0]['company_key'];
+$company_slug = tit_company_canonical_slug($company_key);
+$GLOBALS['tit_query_vars'] = array('tit_company' => $company_slug);
+$company = tit_company_current();
+ob_start(); tit_company_render($company['rows'], $company_slug, $company['profile']); $company_page = ob_get_clean();
+$company_url = tit_company_url($company_key);
+$peer_url = tit_company_url($company_entries[1]['company_key']);
+check(strpos($company_page, 'href="' . esc_url($peer_url) . '"') !== false
+      && strpos($company_page, $hub_link) !== false, 'a company links to another company and the hub');
+preg_match('#<script type="application/ld\+json">(.*?)</script>#s', $company_page, $company_schema);
+$company_graph = json_decode($company_schema[1] ?? '{}', true)['@graph'] ?? array();
+check(substr_count($company_page, '<h1') === 1
+      && strpos($company_page, '<h1>' . esc_html($company_graph[1]['name'] ?? '') . '</h1>') !== false
+      && ($company_graph[1]['url'] ?? '') === $company_url,
+      'the company schema uses the visible company heading and canonical URL');
+ob_start(); tit_company_head(); $head = ob_get_clean();
+preg_match('/<meta name="description" content="([^"]+)"/', $head, $description);
+check(substr_count($head, 'rel="canonical"') === 1
+      && strpos($head, 'href="' . esc_url($company_url) . '"') !== false
+      && mb_strlen(html_entity_decode($description[1] ?? '', ENT_QUOTES, 'UTF-8')) < 155
+      && mb_strlen(html_entity_decode(tit_company_title(''), ENT_QUOTES, 'UTF-8')) < 60,
+      'the company head uses the canonical URL and strict search lengths');
+
+$GLOBALS['tit_current_page'] = TIT_PAGE_SLUG;
+$target = 'Talent Market Signals and Hiring Signals by City';
+$theme_title = tit_dashboard_heading('<h1>Tracker</h1>', array(), (object) array('context' => array('postId' => 100)));
+check($theme_title === '<h1>' . $target . '</h1>'
+      && tit_dashboard_title('') === $target && mb_strlen($target) < 60,
+      'the hub title and single theme heading use the target queries');
+check(mb_strlen(tit_dashboard_description('')) < 155, 'the hub description is under 155 characters');
+check(tit_dashboard_canonical('https://example.test/other/') === home_url('/talent-intelligence-tracker/'),
+      'the hub canonical matches the tracker route');
+check(tit_dashboard_canonical('https://example.test/other/', (object) array('ID' => 200)) === 'https://example.test/other/',
+      'the hub canonical filter leaves other posts alone');
+unset($GLOBALS['tit_current_page']);
 foreach (array('region' => 'europe', 'signal' => 'growing-and-expanding') as $kind => $slug) {
     $path = $kind === 'signal' ? 'signal-type' : $kind;
     $page = render($kind, $slug);

@@ -4,8 +4,8 @@
  *
  *  - Company names stored in a registry's ALL-CAPS legal form
  *    ("2 SISTERS FOOD GROUP LIMITED") are shown title-cased with the legal
- *    suffix dropped in titles; titles are capped at 60 characters.
- *  - Generated meta descriptions are capped at 155 characters, cut at a word.
+ *    suffix dropped in titles; titles are capped at 59 characters.
+ *  - Generated meta descriptions are capped at 154 characters, cut at a word.
  *  - The page publisher is the Organization "Ask The Recruiter", never a
  *    person. Third-party news items carry datePublished + dateModified.
  *
@@ -21,7 +21,7 @@ function tit_publisher_org() {
 }
 
 /** PURE. Description capped at $max chars at a word boundary, with an ellipsis. */
-function tit_seo_cap_description($text, $max = 155) {
+function tit_seo_cap_description($text, $max = 154) {
     $text = trim(preg_replace('/\s+/u', ' ', (string) $text));
     if ($text === '' || mb_strlen($text, 'UTF-8') <= $max) return $text;
     $cut = mb_substr($text, 0, $max - 1, 'UTF-8');
@@ -64,7 +64,7 @@ function tit_company_display_name($name) {
 }
 
 /** PURE. A title no longer than $max characters, cut at a word. */
-function tit_seo_cap_title($title, $max = 60) {
+function tit_seo_cap_title($title, $max = 59) {
     $title = trim((string) $title);
     if (mb_strlen($title, 'UTF-8') <= $max) return $title;
     $cut = mb_substr($title, 0, $max - 1, 'UTF-8');
@@ -75,7 +75,7 @@ function tit_seo_cap_title($title, $max = 60) {
 
 /**
  * PURE. The company page title: "<Name>: N tracked updates on hiring,
- * funding and leadership" when it fits in 60, else "<Name>: N tracked
+ * funding and leadership" when it fits, else "<Name>: N tracked
  * updates", else the name cut to fit.
  */
 function tit_company_seo_title($name, $updates) {
@@ -83,10 +83,10 @@ function tit_company_seo_title($name, $updates) {
     $n = number_format((int) $updates);
     $noun = ((int) $updates === 1) ? 'update' : 'updates';
     $long = sprintf('%s: %s tracked %s on hiring, funding and leadership', $display, $n, $noun);
-    if (mb_strlen($long, 'UTF-8') <= 60) return $long;
+    if (mb_strlen($long, 'UTF-8') < 60) return $long;
     $short = sprintf('%s: %s tracked %s', $display, $n, $noun);
-    if (mb_strlen($short, 'UTF-8') <= 60) return $short;
-    return tit_seo_cap_title($display, 60);
+    if (mb_strlen($short, 'UTF-8') < 60) return $short;
+    return tit_seo_cap_title($display);
 }
 
 /**

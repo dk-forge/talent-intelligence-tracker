@@ -1312,6 +1312,21 @@ function tit_place_render($kind, $cell, $facts) {
         </ul>
       <?php endif; ?>
 
+      <?php
+      // The current route has already loaded this kind's index.
+      $siblings = tit_place_published($kind);
+      unset($siblings[tit_place_slug($kind, $cell['key'])]);
+      $siblings = array_slice($siblings, 0, 3);
+      if ($siblings) : ?>
+        <h2 class="tit-place-h2">More <?php echo esc_html($spec['many']); ?></h2>
+        <ul class="tit-place-list">
+          <?php foreach ($siblings as $sibling) : ?>
+            <li><a href="<?php echo esc_url(tit_place_url($kind, $sibling['key'])); ?>"><?php
+              echo esc_html($sibling['name']); ?></a></li>
+          <?php endforeach; ?>
+        </ul>
+      <?php endif; ?>
+
       <h2 class="tit-place-h2">Recent Updates</h2>
       <p class="tit-note">
         The <?php echo esc_html(number_format_i18n(count($facts['recent']))); ?>
@@ -1584,6 +1599,8 @@ function tit_places_render() {
         <?php endif; ?>
       <?php endforeach; ?>
 
+      <?php if (function_exists('tit_company_directory_html')) echo tit_company_directory_html(); ?>
+
       <p class="tit-cite">
         Every figure here is counted from the tracker's own table on render.
         <a href="<?php echo esc_url(home_url('/talent-intelligence-tracker/sources/')); ?>">Every source</a>
@@ -1620,24 +1637,30 @@ function tit_place_title($title) {
         return 'Places And Topics We Cover · Talent Intelligence Tracker';
     }
     $current = tit_place_current();
-    if (!$current) return $title;
+    if (!$current || !$current['cell']['gated']) return $title;
     $facts = tit_place_facts($current['kind'], $current['cell']['key']);
     $kinds = tit_place_kinds();
-    return sprintf(
+    $name = $current['cell']['name'];
+    $count = number_format_i18n($facts['records']);
+    $noun = $facts['records'] === 1 ? 'update' : 'updates';
+    $text = sprintf(
         $kinds[$current['kind']]['title'] ?? '%s: %s tracked %s on hiring, funding and leadership',
-        $current['cell']['name'],
-        number_format_i18n($facts['records']),
-        $facts['records'] === 1 ? 'update' : 'updates'
+        $name, $count, $noun
     );
+    if (mb_strlen($text, 'UTF-8') >= 60) {
+        $format = $current['kind'] === 'city' ? "Who's hiring in %s: %s %s" : '%s: %s tracked %s';
+        $text = sprintf($format, $name, $count, $noun);
+    }
+    return esc_html(function_exists('tit_seo_cap_title') ? tit_seo_cap_title($text)
+        : mb_substr($text, 0, 59, 'UTF-8'));
 }
 add_filter('pre_get_document_title', 'tit_place_title');
 
 function tit_place_head() {
     if (get_query_var('tit_places')) {
         echo "\n" . '<meta name="description" content="'
-           . esc_attr('Every place, industry and topic the Talent Intelligence '
-                      . 'Tracker holds enough on to publish a page, counted from '
-                      . 'the database on request.') . '" />' . "\n";
+           . esc_attr('Browse Talent Intelligence Tracker profiles by place, industry, update topic or company. Each profile links to its sources.')
+           . '" />' . "\n";
         echo '<link rel="canonical" href="' . esc_url(tit_places_url()) . '" />' . "\n";
         return;
     }
@@ -1671,9 +1694,9 @@ function tit_place_head() {
     $desc = implode('. ', $bits) . '.';
     // Search results cut a description around 160 characters; a sentence that
     // ends mid-figure is worse than a shorter one.
-    // Capped at 155 at a word boundary (SEO audit 2026-10-12 #10).
+    // Keep the description under 155 characters.
     $desc = function_exists('tit_seo_cap_description') ? tit_seo_cap_description($desc)
-          : (strlen($desc) > 155 ? rtrim(substr($desc, 0, 152)) . '...' : $desc);
+          : mb_substr($desc, 0, 154, 'UTF-8');
 
     echo "\n" . '<meta name="description" content="' . esc_attr($desc) . '" />' . "\n";
     echo '<link rel="canonical" href="'
