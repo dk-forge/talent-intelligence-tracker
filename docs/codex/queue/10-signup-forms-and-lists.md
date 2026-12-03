@@ -12,3 +12,5 @@ Mockups: docs/codex/mockups/S1-tracker-and-blog-signup-form.html and S2-atr-acco
 Acceptance: a test per consent state, a rendered page check at desktop and 375px, no horizontal overflow, flags as images not emoji.
 
 Also (Dakotta approved): right after confirmation, send one short "Your first edition is ready" email linking to the living page for the subscriber's place, so the first open does not wait for the Monday send.
+
+Replace the old forms (Dakotta, 3 Dec): S1 replaces every existing sitewide sign-up on the blog at asktherecruiter.com/blog (the WordPress plugin, header, footer and in-article placements) as well as the tracker pages. Find every current sign-up placement and list it in the PR body. S2 replaces the sign-up on the ATR app (that part is in the asktherecruiter-sandbox repo: its own brief and PR there, sandbox first). Target: both swapped on 8 Dec; the blog and tracker side goes live on merge, the ATR side goes to sandbox for Dakotta to try.
