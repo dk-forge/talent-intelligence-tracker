@@ -94,7 +94,7 @@ function tit_company_method_html($name, $tracker_url, $sources_url, $tools_url) 
         . ' figures come from the linked source. We only publish what we have read on a primary'
         . ' source and can link to, and we never fill a profile from an estimate. Data licensed CC BY 4.0. '
         . '<a href="' . esc_url($sources_url) . '">How we collect</a> · '
-        . '<a href="' . esc_url($tracker_url) . '">Back to the tracker</a></p>';
+        . '<a href="' . esc_url($tracker_url) . '">talent market signals tracker</a></p>';
     $h .= '</section>';
     $h .= '<section class="tit-co-cta" aria-labelledby="tit-co-cta-h">';
     $h .= '<h2 id="tit-co-cta-h" class="tit-co-h2">Is ' . esc_html($name) . ' hiring?</h2>';

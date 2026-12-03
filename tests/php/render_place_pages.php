@@ -712,12 +712,17 @@ ob_start(); tit_places_render(); $directory = ob_get_clean();
    site navigation, and places.php renders a second h1 for a place cell. */
 check(preg_match('#<h1[^>]*\bdata-tit-route-heading\b[^>]*>Places And Topics We Cover</h1>#', $directory) === 1,
       'the directory has an h1, marked as the route heading');
+$hub_link = '<a href="' . home_url('/talent-intelligence-tracker/') . '">talent market signals tracker</a>';
+foreach (array($directory, $uk_page, $city_page, $industry_page) as $page) {
+    check(substr_count($page, $hub_link) === 1, 'exactly one link with the hub anchor');
+}
 check(strpos($directory, '/country/united-kingdom/') !== false, 'and lists the gated cells');
 check(strpos($directory, '/city/london/') !== false, 'across all three kinds');
 check(strpos($directory, '/industry/technology/') !== false, 'including industries');
 foreach (array('region' => 'europe', 'signal' => 'growing-and-expanding') as $kind => $slug) {
     $path = $kind === 'signal' ? 'signal-type' : $kind;
     $page = render($kind, $slug);
+    check(substr_count($page, $hub_link) === 1, "$kind has exactly one link with the hub anchor");
     ob_start(); tit_place_head(); $head = ob_get_clean();
     check($page !== '' && strpos($directory, "/$path/$slug/") !== false,
           "$kind landing page renders and is linked from the directory");

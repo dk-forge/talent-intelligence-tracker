@@ -809,12 +809,7 @@ function tit_dashboard_html() {
             ahead of everyone else, for a job seeker it is applying before the
             flood. That is the product, and it now says so.
 
-            Deliberately an h2 and not an h1, though the copy is the page's
-            headline: the theme already renders "Talent Intelligence Tracker"
-            as the h1, that is the keyword-bearing heading we were asked to
-            keep for search, and a second h1 would split the signal it exists
-            to carry. It is styled as the dominant heading, which is what
-            actually matters to a reader.
+            The theme renders the hub H1 (see includes/page.php).
 
             No superlatives here or anywhere else on the page: "most advanced"
             and its family are the one class of claim a skeptic can disprove in
@@ -836,8 +831,8 @@ function tit_dashboard_html() {
           ?>
           <div class="tit-hero-head">
             <h2>Know who's hiring before the job ad appears.</h2>
-            <p class="tit-hero-sub">Every update links to the filing or report it
-              came from; nothing here is inferred, modelled or estimated.</p>
+            <p class="tit-hero-sub">This talent market signals tracker brings together hiring signals by city,
+              funding updates and leadership changes. Every update links to the filing or report it came from.</p>
             <div class="tit-hero-cta">
               <?php /* A button, not a link: it focuses the employer search in
                        the filter bar, which is state, not navigation. The

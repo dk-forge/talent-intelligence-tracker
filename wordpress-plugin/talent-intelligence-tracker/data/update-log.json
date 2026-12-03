@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.19",
+   "date": "2026-12-03",
+   "tag": "Change",
+   "text": "Describe talent market signals and hiring signals by city on the hub and link to it from company and place pages."
+  },
+  {
    "version": "1.122.18",
    "date": "2026-12-02",
    "tag": "Fix",

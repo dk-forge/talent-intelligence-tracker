@@ -137,41 +137,46 @@ function tit_head_description($description) {
     echo '<meta property="og:description" content="' . esc_attr($text) . '" />' . "\n";
 }
 
-/**
- * The dashboard's own description, computed from what the page is showing.
- *
- * Read out of the same cached bundle the page renders from, so it costs no
- * query: tit_dashboard_facts() has already run for this request by the time
- * wp_head fires on a page whose content contains the shortcode -- and when it
- * has not, get_transient returns the warm bundle. A figure typed here would be
- * stale within a day, which is the whole reason the page computes its own.
- */
-function tit_dashboard_head() {
-    if (!is_page(TIT_PAGE_SLUG)) return;
-    // ONE DESCRIPTION, AND THE OWNER'S. The dashboard is a real WordPress page,
-    // so an active SEO plugin already prints its description and og:description
-    // (set by hand in Rank Math). Printing ours too gave the page two of each
-    // and share cards picked one at random (owner's SEO pass, 2026-10-01).
-    // Without an SEO plugin this live-count line is the only description, so it
-    // still prints. Scoped to the dashboard: the routed pages (sources, recall,
-    // corrections, company, place) are not WordPress pages and keep theirs.
-    if (defined('RANK_MATH_VERSION') || defined('WPSEO_VERSION')) return;
-    if (!function_exists('tit_dashboard_facts') || !function_exists('tit_table_name')) return;
+function tit_dashboard_title($title) {
+    return is_page(TIT_PAGE_SLUG) ? 'Talent Market Signals and Hiring Signals by City' : $title;
+}
+add_filter('pre_get_document_title', 'tit_dashboard_title');
+add_filter('rank_math/frontend/title', 'tit_dashboard_title');
+add_filter('rank_math/opengraph/facebook/title', 'tit_dashboard_title');
+add_filter('rank_math/opengraph/twitter/title', 'tit_dashboard_title');
+add_filter('wpseo_title', 'tit_dashboard_title');
+add_filter('wpseo_opengraph_title', 'tit_dashboard_title');
+add_filter('wpseo_twitter_title', 'tit_dashboard_title');
 
-    $facts = tit_dashboard_facts(tit_table_name());
-    $bits = array(sprintf(
-        'Hiring, funding and leadership updates from %s %s across %s %s and %s %s',
-        number_format_i18n((int) $facts['notable']),
-        ((int) $facts['notable']) === 1 ? 'tracked update' : 'tracked updates',
-        number_format_i18n((int) $facts['companies']),
-        ((int) $facts['companies']) === 1 ? 'employer' : 'employers',
-        number_format_i18n((int) $facts['countries']),
-        ((int) $facts['countries']) === 1 ? 'country' : 'countries'
-    ));
-    $bits[] = 'Every update links to the filing or report that makes the claim';
-    tit_head_description(implode('. ', $bits) . '.');
+function tit_dashboard_description($description) {
+    return is_page(TIT_PAGE_SLUG)
+        ? 'Track talent market signals from filings and reports. Explore hiring signals by city alongside funding and leadership updates.'
+        : $description;
+}
+add_filter('rank_math/frontend/description', 'tit_dashboard_description');
+add_filter('rank_math/opengraph/facebook/description', 'tit_dashboard_description');
+add_filter('rank_math/opengraph/twitter/description', 'tit_dashboard_description');
+add_filter('wpseo_metadesc', 'tit_dashboard_description');
+add_filter('wpseo_opengraph_desc', 'tit_dashboard_description');
+add_filter('wpseo_twitter_description', 'tit_dashboard_description');
+
+function tit_dashboard_head() {
+    // When an SEO plugin owns the head, supply its copy through the filters.
+    if (!is_page(TIT_PAGE_SLUG) || defined('RANK_MATH_VERSION') || defined('WPSEO_VERSION')) return;
+    tit_head_description(tit_dashboard_description(''));
 }
 add_action('wp_head', 'tit_dashboard_head', 1);
+
+/** Replace the hub's title block in the theme, keeping the theme's single H1. */
+function tit_dashboard_heading($html, $block, $instance) {
+    if (!is_page(TIT_PAGE_SLUG)
+        || (int) ($instance->context['postId'] ?? 0) !== get_queried_object_id()) return $html;
+
+    return preg_replace_callback('/(<h1\b[^>]*>).*?(<\/h1>)/is', function ($match) {
+        return $match[1] . esc_html(tit_dashboard_title('')) . $match[2];
+    }, $html, 1);
+}
+add_filter('render_block_core/post-title', 'tit_dashboard_heading', 10, 3);
 
 /**
  * THE THEME STAMP, AND WHY IT IS A BLOCKING INLINE SCRIPT IN THE HEAD.

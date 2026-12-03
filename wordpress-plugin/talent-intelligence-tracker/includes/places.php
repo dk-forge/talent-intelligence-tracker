@@ -1393,7 +1393,7 @@ function tit_place_render($kind, $cell, $facts) {
         &middot;
         <a href="<?php echo esc_url(home_url('/talent-intelligence-tracker/sources/')); ?>">Every source</a>
         &middot;
-        <a href="<?php echo esc_url(home_url('/talent-intelligence-tracker/')); ?>">Back to the tracker</a>
+        <a href="<?php echo esc_url(home_url('/talent-intelligence-tracker/')); ?>">talent market signals tracker</a>
       </p>
     </div>
 
@@ -1590,7 +1590,7 @@ function tit_places_render() {
         &middot;
         <a href="<?php echo esc_url(home_url('/talent-intelligence-tracker/recall/')); ?>">What we miss, measured</a>
         &middot;
-        <a href="<?php echo esc_url(home_url('/talent-intelligence-tracker/')); ?>">Back to the tracker</a>
+        <a href="<?php echo esc_url(home_url('/talent-intelligence-tracker/')); ?>">talent market signals tracker</a>
       </p>
     </div>
     <?php

@@ -128,6 +128,13 @@ def test_every_page_links_data_sources_except_sources():
 
 
 @needs_php
+@pytest.mark.parametrize("route", ["company", "place", "places"])
+def test_related_row_does_not_repeat_the_hub_link(route):
+    hrefs, _ = _hrefs(route)
+    assert "https://example.org/blog/talent-intelligence-tracker/" not in hrefs
+
+
+@needs_php
 def test_row_markup_and_unknown_key():
     hrefs, out = _hrefs("dashboard")
     assert 'class="tit-related"' in out and 'aria-label="Related pages"' in out

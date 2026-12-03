@@ -1,15 +1,7 @@
-"""The dashboard prints exactly one meta description.
+"""Check the dashboard metadata through the registered WordPress hooks."""
 
-2026-10-01, found by the owner's SEO pass: /blog/talent-intelligence-tracker/
-carried two `meta[name=description]` and two `og:description` tags, Rank
-Math's and the plugin's live-count line, so share cards picked one at random.
-The dashboard is a real WordPress page that Rank Math describes, so when an
-SEO plugin is active the plugin stays silent there. Without one, the live-count
-fallback still prints, so the page is never left with no description.
-
-Runs the real page.php under php with WordPress stubbed. Without php on PATH
-this SKIPS, which is UNKNOWN and not a pass.
-"""
+import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -19,43 +11,77 @@ import pytest
 PAGE = (Path(__file__).resolve().parents[1]
         / "wordpress-plugin" / "talent-intelligence-tracker" / "includes" / "page.php")
 PHP = shutil.which("php")
+pytestmark = pytest.mark.skipif(PHP is None, reason="php not on PATH")
 
 HARNESS = r"""
 define('ABSPATH', '/');
 define('TIT_VERSION', 'test');
 %(seo)s
+$hub = %(hub)s;
+$filters = array();
 function add_action(...$a) {}
-function add_filter(...$a) {}
-function is_page($s = null) { return true; }
-function tit_table_name() { return 't'; }
-function tit_dashboard_facts($t) { return array('notable' => 35049, 'companies' => 900, 'countries' => 40); }
-function number_format_i18n($n) { return number_format($n); }
+function add_filter($hook, $callback, ...$args) { $GLOBALS['filters'][$hook] = $callback; }
+function is_page($slug) { return $GLOBALS['hub'] && $slug === 'talent-intelligence-tracker'; }
+function get_queried_object_id() { return 7; }
 function esc_attr($s) { return htmlspecialchars($s, ENT_QUOTES); }
+function esc_html($s) { return esc_attr($s); }
 require '%(page)s';
+
+ob_start();
 tit_dashboard_head();
+$head = ob_get_clean();
+$output = array('head' => $head);
+foreach (array('pre_get_document_title', 'rank_math/frontend/title', 'wpseo_title',
+               'rank_math/frontend/description', 'wpseo_metadesc',
+               'rank_math/opengraph/facebook/description', 'wpseo_opengraph_desc') as $hook) {
+    $output[$hook] = $filters[$hook]('Original copy');
+}
+$heading = $filters['render_block_core/post-title'];
+$html = '<h1 class="wp-block-post-title">Original copy</h1>';
+$output['heading'] = $heading($html, array(), (object) array('context' => array('postId' => 7)));
+$output['other_heading'] = $heading($html, array(), (object) array('context' => array('postId' => 8)));
+$h2 = '<h2 class="wp-block-post-title">Original copy</h2>';
+$output['h2'] = $heading($h2, array(), (object) array('context' => array('postId' => 7)));
+echo json_encode($output);
 """
 
 
-def render(seo_define: str) -> str:
-    code = HARNESS % {"seo": seo_define, "page": PAGE}
+def render(seo="", hub=True):
+    code = HARNESS % {"seo": seo, "hub": str(hub).lower(), "page": PAGE}
     out = subprocess.run([PHP, "-r", code], capture_output=True, text=True, check=True)
-    return out.stdout
+    return json.loads(out.stdout)
 
 
-@pytest.mark.skipif(PHP is None, reason="php not on PATH: UNKNOWN, not a pass")
-@pytest.mark.parametrize("define", [
-    "define('RANK_MATH_VERSION', '1.0');",
-    "define('WPSEO_VERSION', '1.0');",
-])
-def test_silent_when_an_seo_plugin_describes_the_page(define):
-    html = render(define)
-    assert 'name="description"' not in html
-    assert "og:description" not in html
+@pytest.mark.parametrize("seo", ["", "RANK_MATH_VERSION", "WPSEO_VERSION"])
+def test_hub_copy_and_single_description(seo):
+    rendered = render(f"define('{seo}', '1.0');" if seo else "")
+    title = rendered["pre_get_document_title"]
+    description = rendered["rank_math/frontend/description"]
+    assert len(title) < 60
+    assert len(description) < 155
+    for copy in (title, description):
+        assert "talent market signals" in copy.lower()
+        assert "hiring signals by city" in copy.lower()
+        assert not re.search(r"\d", copy)
+    assert rendered["rank_math/frontend/title"] == rendered["wpseo_title"] == title
+    assert rendered["wpseo_metadesc"] == description
+    assert rendered["rank_math/opengraph/facebook/description"] == description
+    assert rendered["wpseo_opengraph_desc"] == description
+    assert rendered["heading"] == f'<h1 class="wp-block-post-title">{title}</h1>'
+    assert "Original copy" in rendered["other_heading"]
+    assert "Original copy" in rendered["h2"]
+    head = rendered["head"]
+    if seo:
+        assert head == ""
+    else:
+        assert head.count('name="description"') == head.count("og:description") == 1
+        assert head.count(description) == 2
 
 
-@pytest.mark.skipif(PHP is None, reason="php not on PATH: UNKNOWN, not a pass")
-def test_live_count_fallback_without_an_seo_plugin():
-    html = render("")
-    assert html.count('name="description"') == 1
-    assert html.count("og:description") == 1
-    assert "35,049" in html
+def test_hub_hooks_leave_other_pages_alone():
+    rendered = render(hub=False)
+    assert rendered.pop("head") == ""
+    assert "Original copy" in rendered.pop("heading")
+    assert "Original copy" in rendered.pop("other_heading")
+    assert "Original copy" in rendered.pop("h2")
+    assert set(rendered.values()) == {"Original copy"}

@@ -26,7 +26,10 @@ function tit_related_links_targets() {
     );
 }
 
-/** Page key => ordered target keys. Data Sources is appended where missing. */
+/**
+ * Page key => ordered target keys. Data Sources is appended where missing.
+ * Company and place pages already link to the hub in their citation lines.
+ */
 function tit_related_links_map() {
     return array(
         'dashboard'   => array('places', 'roles', 'recall'),
@@ -36,11 +39,11 @@ function tit_related_links_map() {
         'corrections' => array('dashboard', 'recall', 'update_log'),
         'methodology' => array('dashboard', 'recall', 'corrections'),
         'update_log'  => array('dashboard', 'methodology', 'corrections'),
-        'places'      => array('dashboard', 'roles'),
-        'place'       => array('places', 'dashboard'),
+        'places'      => array('roles'),
+        'place'       => array('places'),
         'roles'       => array('dashboard', 'places'),
         'role'        => array('roles', 'dashboard'),
-        'company'     => array('dashboard', 'places'),
+        'company'     => array('places'),
     );
 }
 
