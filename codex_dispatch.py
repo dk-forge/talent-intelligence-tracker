@@ -18,10 +18,10 @@ import json
 import os
 import re
 import sys
-import urllib.request
+import subprocess
 from pathlib import Path
 
-API = "https://api.github.com"
+API = ""
 BOT = "github-actions[bot]"
 QUEUE = Path("docs/codex/queue")
 _MARKER = "<!-- codex-dispatch brief={name} -->"
@@ -107,18 +107,17 @@ def choose(all_briefs, open_prs, comments, per_run, cap):
     return picks, "ok" if picks else "no brief is ready"
 
 
-def _headers(token):
-    return {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
-            "User-Agent": "codex-dispatch"}
+def _gh(args, token, stdin=None):
+    env = dict(os.environ, GH_TOKEN=token)
+    return subprocess.run(["gh", "api"] + args, input=stdin, capture_output=True, text=True,
+                          env=env, timeout=60, check=True).stdout
 
 
 def _get_all(url, token):
     out, page = [], 1
     while True:
         sep = "&" if "?" in url else "?"
-        req = urllib.request.Request(f"{url}{sep}per_page=100&page={page}", headers=_headers(token))
-        with urllib.request.urlopen(req, timeout=30) as r:
-            batch = json.load(r)
+        batch = json.loads(_gh([f"{url}{sep}per_page=100&page={page}"], token))
         out += batch
         if len(batch) < 100:
             return out
@@ -126,10 +125,7 @@ def _get_all(url, token):
 
 
 def _post(url, token, body):
-    req = urllib.request.Request(url, data=json.dumps({"body": body}).encode(), method="POST",
-                                 headers=_headers(token))
-    with urllib.request.urlopen(req, timeout=30):
-        pass
+    _gh(["-X", "POST", url, "--input", "-"], token, stdin=json.dumps({"body": body}))
 
 
 def run(env=None, get_all=_get_all, post=_post, queue=QUEUE):
