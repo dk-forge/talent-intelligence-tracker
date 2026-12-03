@@ -11,3 +11,5 @@ Mockups: the T1-hiring-* files in docs/codex/mockups/. Needs briefs 09 and 10, a
 - Send through the existing ops-mail transport rules for reader mail (never the ops sender). The first live send is Dakotta's only to verify; there are no subscribers yet.
 
 Acceptance: a test edition rendered, screenshotted at desktop and 375px, and a real Gmail delivery copy checked, all attached to the PR.
+
+Also (Dakotta approved): first line of every email states the reader's own settings in plain words ("You get: weekly · San Francisco · Technology · Data engineer"); the footer has a "Forward to a friend" link that opens the sign-up form with the place pre-filled.

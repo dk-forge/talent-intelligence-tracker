@@ -10,3 +10,5 @@ Mockups: docs/codex/mockups/S1-tracker-and-blog-signup-form.html and S2-atr-acco
 - Plugin deploy is not armed: bump the plugin version and the update log, then stop at "pushed, not deployed"; the session deploys.
 
 Acceptance: a test per consent state, a rendered page check at desktop and 375px, no horizontal overflow, flags as images not emoji.
+
+Also (Dakotta approved): right after confirmation, send one short "Your first edition is ready" email linking to the living page for the subscriber's place, so the first open does not wait for the Monday send.
