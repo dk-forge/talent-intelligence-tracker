@@ -275,6 +275,8 @@ $wpdb->reset_reads();
 press_render();
 check($wpdb->reads === 0,
       'and a warm one must cost none at all, and cost ' . $wpdb->reads);
+check(strpos($html, '/talent-intelligence-tracker/month/' . current_time('Y-m') . '/') !== false,
+      'the press archive links its current populated month');
 
 /* --------------------------------------------------- the page's own claims -- */
 

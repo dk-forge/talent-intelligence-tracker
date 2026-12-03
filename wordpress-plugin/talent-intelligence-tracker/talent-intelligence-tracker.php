@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Talent Intelligence Tracker
  * Description: Hiring, leadership, compensation and location signals, sourced to primary documents.
- * Version: 1.122.21
+ * Version: 1.122.22
  * Author: dk-forge
  * License: MIT
  *
@@ -18,7 +18,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('TIT_VERSION', '1.122.21');
+define('TIT_VERSION', '1.122.22');
 define('TIT_PATH', plugin_dir_path(__FILE__));
 define('TIT_URL', plugin_dir_url(__FILE__));
 define('TIT_TABLE_SUFFIX', 'tit_signals');
@@ -92,6 +92,7 @@ tit_require('includes/recall.php');
 tit_require('includes/press.php');
 // The weekly "Funded this week, now hiring" roundup. Read only, rendered live.
 tit_require('includes/funded_week.php');
+tit_require('includes/months.php');
 // Intro + FAQ + FAQPage JSON-LD on the tracker page and the static routes
 // (1.105.0, ai-layoff-tracker#446 items 2-3). Callers check function_exists.
 tit_require('includes/page_faq.php');
@@ -409,7 +410,7 @@ function tit_verify_schema() {
  */
 function tit_route_modules() {
     return array('tit_company_rewrites', 'tit_places_rewrites', 'tit_roles_rewrites', 'tit_embed_rewrites',
-                 'tit_funded_week_rewrites');
+                 'tit_funded_week_rewrites', 'tit_month_rewrites');
 }
 
 /**
