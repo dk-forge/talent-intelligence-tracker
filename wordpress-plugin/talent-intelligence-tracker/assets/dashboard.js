@@ -1269,7 +1269,7 @@
   }
 
   // Mirrors tit_fresh_stats_html() in shortcodes.php: the freshness panel's
-  // four figures, updates / employers / dollars raised / official filings. The
+  // four figures, updates / employers / dollars raised / verified updates. The
   // dollar figure keeps its link-plus-title honesty so the sum never travels
   // without its caveat.
   //
@@ -1316,11 +1316,11 @@
     }
     if (ytd) {
       return h + '<span class="tit-fstat"><b>' + nfmt(ytd.verified) +
-        '</b><span>official filings in ' + year + '</span>' +
+        '</b><span>verified updates in ' + year + '</span>' +
         all(nfmt(data.verified)) + '</span>';
     }
     return h + '<span class="tit-fstat"><b>' + nfmt(data.verified) +
-      '</b><span>from official filings</span></span>';
+      '</b><span>verified updates</span></span>';
   }
 
   function matrixHtml(m) {

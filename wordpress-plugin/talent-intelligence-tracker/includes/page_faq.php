@@ -84,7 +84,7 @@ function tit_page_faq_content($key, $f, $u) {
 
     $ytd = $has_ytd ? 'So far in ' . $y . ', the tracker holds ' . $nf($f['upd_y']) . ' hiring updates from '
         . $nf($f['emp_y']) . ' employers.' : '';
-    $ver = ($has_ytd && $f['ver_y'] > 0) ? $nf($f['ver_y']) . ' of them come straight from an official filing.' : '';
+    $ver = ($has_ytd && $f['ver_y'] > 0) ? $nf($f['ver_y']) . ' of them come from primary sources such as regulatory filings and employer announcements.' : '';
     $all = ($f['all_n'] > 0 && $f['all_c'] > 0 && $f['countries'] > 0)
         ? 'In all, it holds ' . $nf($f['all_n']) . ' updates from ' . $nf($f['all_c']) . ' employers in '
           . $nf($f['countries']) . ' countries.' : '';

@@ -23,7 +23,7 @@ if (!defined('ABSPATH')) exit;
  * something nothing else does:
  *
  *   1  every scalar the page prints, in one pass (the total, both sides of the
- *      detail control, employers, official filings, both date spans, the newest
+ *      detail control, employers, verified updates, both date spans, the newest
  *      capture)
  *   1  what kind of update, for the first ranking
  *   1  which way headcount is going, for the third, and the toggle's own figure
@@ -2584,7 +2584,7 @@ function tit_trust_panel_html(array $facts) {
         array('Sourced', sprintf(
             'Every line links to the filing or report behind it, and a record '
             . 'with no source URL is rejected rather than published. %s of the '
-            . '%s updates in this view come straight from an official filing.',
+            . '%s updates in this view come from primary sources.',
             $n($verified), $n($notable))),
         array('Unconverted', sprintf(
             'Amounts stated in another currency are left out of the totals '
@@ -4022,7 +4022,7 @@ function tit_board_date_label() {
 
 /**
  * The freshness panel's four figures: updates, employers, dollars raised,
- * official filings. dashboard.js (freshStatsHtml) mirrors this markup and
+ * verified updates. dashboard.js (freshStatsHtml) mirrors this markup and
  * repaints it under the active filters, the same contract renderRow has with
  * the table, so the panel never describes a set the page is not showing.
  *
@@ -4082,11 +4082,11 @@ function tit_fresh_stats_html($total, $companies, array $money, $verified, $ytd 
     if ($pair) {
         $v = (int) $ytd['verified'];
         $out .= '<span class="tit-fstat"><b>' . esc_html(number_format_i18n($v)) . '</b>'
-              . '<span>' . esc_html('official filings in ' . $year) . '</span>'
+              . '<span>' . esc_html('verified updates in ' . $year) . '</span>'
               . $all(esc_html(number_format_i18n($verified))) . '</span>';
     } else {
         $out .= '<span class="tit-fstat"><b>' . esc_html(number_format_i18n($verified)) . '</b>'
-              . '<span>from official filings</span></span>';
+              . '<span>verified updates</span></span>';
     }
     return $out;
 }
