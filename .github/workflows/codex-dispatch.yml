@@ -2,8 +2,7 @@ name: Codex dispatch
 
 # Every 6 hours: ask Codex (comment "@codex <brief>") to do the next ready brief in
 # docs/codex/queue/. DORMANT until the repo variable CODEX_DISPATCH_ENABLED is
-# "true", which needs a Codex environment for this repo first and the variable
-# CODEX_DISPATCH_ISSUE (the issue number to comment on). Scheduled runs are
+# "true"; it defaults to on, with the dispatch issue hard-coded below. Repo variables only override.
 # real runs; a manual dispatch is a dry run unless dry_run is set to false.
 # Logic: codex_dispatch.py; tests: tests/test_codex_dispatch.py.
 
@@ -40,8 +39,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          CODEX_DISPATCH_ENABLED: ${{ vars.CODEX_DISPATCH_ENABLED }}
-          CODEX_DISPATCH_ISSUE: ${{ vars.CODEX_DISPATCH_ISSUE }}
+          CODEX_DISPATCH_ENABLED: ${{ vars.CODEX_DISPATCH_ENABLED || 'true' }}
+          CODEX_DISPATCH_ISSUE: ${{ vars.CODEX_DISPATCH_ISSUE || '408' }}
           CODEX_DISPATCH_PER_RUN: ${{ vars.CODEX_DISPATCH_PER_RUN }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
         run: python3 codex_dispatch.py
