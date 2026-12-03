@@ -218,6 +218,7 @@ class WP_REST_Response {
     public function __construct($data) { $this->data = $data; }
     public function header($key, $value) {}
 }
+function is_wp_error($data) { return $data instanceof WP_Error; }
 function rest_ensure_response($data) {
     return $data instanceof WP_REST_Response ? $data : new WP_REST_Response($data);
 }

@@ -83,6 +83,14 @@ def test_description_cap():
     assert _php("echo tit_seo_cap_description('Short.');") == "Short."
 
 
+@needs_php
+def test_search_length_limits_are_strict_and_unicode_safe():
+    title = _php("echo tit_seo_cap_title(str_repeat('é', 60));")
+    description = _php("echo tit_seo_cap_description(str_repeat('é', 155));")
+    assert len(title) == 59 and title.endswith("…")
+    assert len(description) == 154 and description.endswith("…")
+
+
 def test_head_descriptions_capped():
     for path, fn in ((COMPANY, "tit_company_head"), (PLACES, "tit_place_head")):
         body = _fn(path, fn)
@@ -105,6 +113,7 @@ def test_company_jsonld_dates_and_publisher():
     assert page["publisher"]["@type"] == "Organization"
     assert page["publisher"]["name"] == "Ask The Recruiter"
     assert page["dateModified"] == "2026-10-02"
+    assert page["name"] == org["name"] == "ACME LIMITED"
 
 
 @needs_php

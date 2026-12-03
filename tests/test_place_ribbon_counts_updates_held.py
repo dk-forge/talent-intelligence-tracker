@@ -138,10 +138,10 @@ def _run_harness():
     env = dict(os.environ, TIT_DUMP_HTML=frag_path, TIT_DUMP_AGGREGATE=agg_path)
     proc = subprocess.run([php, str(HARNESS)], cwd=str(ROOT), env=env,
                           capture_output=True, text=True)
-    if not os.path.exists(frag_path) or not os.path.exists(agg_path):
-        raise unittest.SkipTest(
-            'render_dashboard.php produced no markup or no /aggregate dump: %s'
-            % (proc.stderr[-400:],))
+    if proc.returncode or not os.path.exists(frag_path) or not os.path.exists(agg_path):
+        raise AssertionError(
+            'render_dashboard.php failed to produce markup and an /aggregate dump '
+            f'(exit {proc.returncode}):\n{proc.stdout[-1000:]}\n{proc.stderr[-1000:]}')
     frag = open(frag_path, encoding='utf-8').read()
     agg = json.load(open(agg_path, encoding='utf-8'))
     os.unlink(frag_path)

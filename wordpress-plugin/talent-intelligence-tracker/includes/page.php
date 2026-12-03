@@ -160,6 +160,17 @@ add_filter('wpseo_metadesc', 'tit_dashboard_description');
 add_filter('wpseo_opengraph_desc', 'tit_dashboard_description');
 add_filter('wpseo_twitter_description', 'tit_dashboard_description');
 
+/** Use the tracker URL for the dashboard even when filters are in the query string. */
+function tit_dashboard_canonical($canonical, $post = null) {
+    if (!is_page(TIT_PAGE_SLUG) || ($post && (int) $post->ID !== get_queried_object_id())) {
+        return $canonical;
+    }
+    return home_url('/' . TIT_PAGE_SLUG . '/');
+}
+add_filter('get_canonical_url', 'tit_dashboard_canonical', 10, 2);
+add_filter('rank_math/frontend/canonical', 'tit_dashboard_canonical');
+add_filter('wpseo_canonical', 'tit_dashboard_canonical');
+
 function tit_dashboard_head() {
     // When an SEO plugin owns the head, supply its copy through the filters.
     if (!is_page(TIT_PAGE_SLUG) || defined('RANK_MATH_VERSION') || defined('WPSEO_VERSION')) return;
