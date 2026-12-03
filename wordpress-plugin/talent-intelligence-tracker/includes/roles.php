@@ -102,6 +102,7 @@ function tit_role_cell($row, $i, $key, $name) {
     $e = (int) ($row["e{$i}"] ?? 0);
     $s = (int) ($row["s{$i}"] ?? 0);
     return array('key' => (string) $key, 'name' => (string) $name, 'documents' => $d,
+                 'records' => (int) ($row["n{$i}"] ?? 0),
                  'employers' => $e, 'sources' => $s, 'lastmod' => (string) ($row["l{$i}"] ?? ''),
                  'gated' => function_exists('tit_place_meets_threshold')
                             && tit_place_meets_threshold($d, $e, $s));
@@ -126,6 +127,7 @@ function tit_role_index() {
     $cols = array();
     foreach ($tokens as $i => $t) {
         $m = tit_role_match_sql($t);
+        $cols[] = "COUNT(CASE WHEN {$m} THEN 1 END) AS n{$i}";
         $cols[] = "COUNT(DISTINCT CASE WHEN {$m} THEN source_url END) AS d{$i}";
         $cols[] = "COUNT(DISTINCT CASE WHEN {$m} THEN company_key END) AS e{$i}";
         $cols[] = "COUNT(DISTINCT CASE WHEN {$m} THEN source_name END) AS s{$i}";
@@ -244,12 +246,36 @@ function tit_role_template() {
         wp_safe_redirect($route['url'], $route['code']);
         exit;
     }
+    $city = $current['city']['key'] ?? '';
+    $facts = tit_role_facts($current['role']['key'], $city);
+    if (!tit_role_content_indexable($facts['recent'], $facts)) {
+        header('X-Robots-Tag: noindex, follow', true);
+    }
     tit_role_render($current);
     exit;
 }
 add_action('template_redirect', 'tit_role_template');
 
 /* --- the page ------------------------------------------------------------ */
+
+function tit_role_recent_sql($token, $city) {
+    global $wpdb;
+    $table = tit_table_name();
+    $where = 'is_current = 1 AND ' . tit_role_match_sql($token);
+    if ($city !== '') $where .= ' AND (city = %s OR (city IS NULL AND hq_city = %s))';
+    $sql = "SELECT headline, company, company_key, city, hq_city,
+                source_url, source_name, published_date, captured_at, language
+           FROM {$table} WHERE {$where}
+          ORDER BY COALESCE(published_date, DATE(captured_at)) DESC, row_id DESC
+          LIMIT " . (int) TIT_ROLE_RECENT;
+    return $city !== '' ? $wpdb->prepare($sql, array($city, $city)) : $sql;
+}
+
+function tit_role_content_indexable($recent, $counts) {
+    return function_exists('tit_generated_page_indexable')
+        && tit_generated_page_indexable($recent, array('headline'),
+                                        array($counts['records'], $counts['employers'], $counts['sources']));
+}
 
 /** Three queries per cold render: the scalars, the employers, recent updates. */
 function tit_role_facts($token, $city) {
@@ -277,11 +303,7 @@ function tit_role_facts($token, $city) {
     $employers = $wpdb->get_results($q("SELECT company_key, MAX(company) AS company, COUNT(*) AS n
            FROM {$table} WHERE {$where} GROUP BY company_key
           ORDER BY n DESC, company_key ASC LIMIT " . (int) TIT_ROLE_TOP_EMPLOYERS), ARRAY_A) ?: array();
-    $recent = $wpdb->get_results($q("SELECT headline, company, company_key, city, hq_city,
-                source_url, source_name, published_date, captured_at, language
-           FROM {$table} WHERE {$where}
-          ORDER BY COALESCE(published_date, DATE(captured_at)) DESC, row_id DESC
-          LIMIT " . (int) TIT_ROLE_RECENT), ARRAY_A) ?: array();
+    $recent = $wpdb->get_results(tit_role_recent_sql($token, $city), ARRAY_A) ?: array();
 
     $facts = array(
         'records'   => (int) ($s['records'] ?? 0),
@@ -461,23 +483,45 @@ function tit_role_head() {
 }
 add_action('wp_head', 'tit_role_head', 1);
 
-function tit_roles_sitemap_xml() {
-    $today = gmdate('Y-m-d');
+function tit_roles_sitemap_entries() {
+    $cache_key = 'tit_roles_sitemap_' . md5(TIT_VERSION);
+    $cached = get_transient($cache_key);
+    if (is_array($cached)) return $cached;
+
     $index = tit_role_index();
-    $entries = array();
     $newest = '';
+    $candidates = array();
+    $queries = array();
     foreach ($index['roles'] as $slug => $r) {
         if (!$r['gated']) continue;
-        $entries[] = array(tit_role_url($r['key']), $r['lastmod']);
+        $candidates[] = array(tit_role_url($r['key']), $r);
+        $queries[] = tit_role_recent_sql($r['key'], '');
         if ($r['lastmod'] > $newest) $newest = $r['lastmod'];
         foreach ($index['cities'][$slug] ?? array() as $c) {
-            if ($c['gated']) $entries[] = array(tit_role_url($r['key'], $c['key']), $c['lastmod']);
+            if (!$c['gated']) continue;
+            $candidates[] = array(tit_role_url($r['key'], $c['key']), $c);
+            $queries[] = tit_role_recent_sql($r['key'], $c['key']);
         }
     }
-    array_unshift($entries, array(tit_roles_url(), $newest));
+
+    $entries = array(array(tit_roles_url(), $newest));
+    if (!function_exists('tit_generated_recent_by_page')) return $entries;
+    $recent = tit_generated_recent_by_page($queries);
+    if ($recent === null) return $entries;
+    foreach ($candidates as $id => list($url, $cell)) {
+        if (tit_role_content_indexable($recent[$id] ?? array(), $cell)) {
+            $entries[] = array($url, $cell['lastmod']);
+        }
+    }
+    set_transient($cache_key, $entries, defined('TIT_CACHE_TTL') ? TIT_CACHE_TTL : 300);
+    return $entries;
+}
+
+function tit_roles_sitemap_xml() {
+    $today = gmdate('Y-m-d');
     $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
          . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
-    foreach ($entries as $e) {
+    foreach (tit_roles_sitemap_entries() as $e) {
         if ($e[0] === '') continue;
         // A future-dated row never becomes a future lastmod (places.php rule).
         $lastmod = ($e[1] && $e[1] <= $today) ? $e[1] : $today;

@@ -210,7 +210,7 @@ class PlaceHarnessDb {
             'signal_id' => 'sig' . $n,
             'revision' => 1, 'is_current' => 1,
             'headline' => 'An update numbered ' . $n,
-            'talent_readthrough' => 'What it means for hiring.',
+            'talent_readthrough' => 'The employer expanded recruiting across its regional operations after opening a manufacturing site.',
             'company' => 'Employer ' . $n,
             'company_key' => 'employer ' . $n,
             'pillar' => 'company_development',
@@ -630,8 +630,7 @@ check(strpos($head, '<link rel="alternate" type="application/rss+xml"') !== fals
       && strpos($head, 'href="https://example.test/blog/wp-json/talent/v1/feed?country=GB"') !== false,
       'the head advertises the same filtered feed to feed readers');
 check(strpos($head, 'name="robots"') === false,
-      'and NO robots tag: every place page that exists is indexable, so a tag '
-      . 'saying so could only duplicate or contradict the site default');
+      'the indexable country leaves robots metadata to the site default');
 $title = tit_place_title('fallback');
 check(strpos($title, 'United Kingdom') !== false && strpos($title, (string) GB_DOCS) !== false,
       'the title carries a live figure: got ' . $title);
@@ -800,7 +799,31 @@ check(strpos($directory, 'Pages appear by themselves.') !== false,
       'and it says how a cell earns a page, in numbers');
 check(strpos($directory, '—') === false, 'no em-dash in the directory either');
 
+// Plenty of documents, employers and sources, but the rendered text is generic.
+seed_cell(array('city' => 'Fixture Thin City', 'headline' => 'Update',
+                'talent_readthrough' => ''),
+          30, 6, array('SEC EDGAR', 'Reuters'), 'qualitythin');
+$GLOBALS['tit_transients'] = array();
+tit_place_forget();
+$GLOBALS['tit_query_vars'] = array('tit_place_kind' => 'city', 'tit_place' => 'fixture-thin-city');
+$thin_place = tit_place_current();
+$thin_facts = tit_place_facts('city', 'Fixture Thin City');
+check(tit_place_route($thin_place)['action'] === 'render'
+      && !tit_place_content_indexable($thin_facts['recent'], $thin_facts),
+      'the new quality gate marks a coverage-qualified city noindex without redirecting it');
+check(strpos(render('city', 'fixture-thin-city'), 'https://example.test/qualitythin/') !== false,
+      'the thin city still renders its sourced updates');
+$thin_company = tit_company_current('qualitythin-employer-0');
+check($thin_company
+      && tit_company_meets_threshold($thin_company['profile']['documents'], $thin_company['profile']['kinds'])
+      && !$thin_company['profile']['indexable'],
+      'the thin company clears coverage and fails the new quality gate');
+check(!in_array('qualitythin employer 0', array_column(tit_company_sitemap_entries(), 'company_key'), true),
+      'the same thin company is excluded from the company sitemap');
+
 $sitemap = tit_places_sitemap_xml();
+check(strpos($sitemap, '/city/fixture-thin-city/') === false,
+      'the same thin city is excluded from the places sitemap');
 check(strpos($sitemap, '<loc>' . tit_methodology_url() . '</loc></url>') !== false,
       'methodology is discoverable without a guessed lastmod');
 $expected_capture = gmdate('Y-m-d', strtotime($wpdb->pdo->query(
@@ -929,8 +952,13 @@ function budget_phase() {
 
     $wpdb->reset_reads();
     tit_places_sitemap_xml();
+    check($wpdb->reads === 1,
+          'a cold sitemap with warm indexes batches the visible timelines into one query: cost ' . $wpdb->reads);
+
+    $wpdb->reset_reads();
+    tit_places_sitemap_xml();
     check($wpdb->reads === 0,
-          'and so must the sitemap, off the same three: cost ' . $wpdb->reads);
+          'a warm sitemap must cost no queries at all: cost ' . $wpdb->reads);
 }
 
 /**

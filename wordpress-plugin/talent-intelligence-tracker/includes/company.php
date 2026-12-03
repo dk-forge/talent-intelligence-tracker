@@ -726,9 +726,17 @@ function tit_company_rows($slug) {
     ), ARRAY_A) ?: array();
 }
 
+/** Figures come from the same timeline and freshness line shown on the profile. */
+function tit_company_content_indexable($rows) {
+    $sources = array_filter(array_column($rows, 'source_name'));
+    return function_exists('tit_generated_page_indexable')
+        && tit_generated_page_indexable($rows, array('headline', 'talent_readthrough'),
+                                        array(count($rows), count(array_unique($sources))));
+}
+
 /**
  * Everything the page, its title, its description and the gate need, derived
- * from the rows we already have. One pass, no second query.
+ * from the rows we already have without another query.
  *
  * Every figure here is a sum or a count of stored rows. Nothing is inferred and
  * nothing is carried over from a previous render.
@@ -804,7 +812,8 @@ function tit_company_profile($rows) {
         'last_updated'  => $last_updated,
         'place'         => $latest_place,
         'indexable'     => tit_company_meets_threshold($n_docs, $n_kinds)
-                           && tit_company_servable_slug($rows ? $rows[0]['company_key'] : ''),
+                           && tit_company_servable_slug($rows ? $rows[0]['company_key'] : '')
+                           && tit_company_content_indexable($rows),
     );
 }
 
@@ -1351,12 +1360,12 @@ add_action('wp_head', 'tit_company_head_close', 9999);
  * ---------------------------------------------------------------------------
  *
  * /talent-intelligence-tracker/company-sitemap.xml, generated on request from
- * the live table through tit_company_gate_having() — the same gate the page
- * itself is indexed by. Nothing is written to disk, so it cannot go stale, and
- * a URL cannot be listed here while the page it points at says noindex.
+ * the current table. The SQL coverage check selects candidates and the profile
+ * content check screens their timelines. The cache is cleared on writes.
  */
 function tit_company_sitemap_entries() {
-    $cached = get_transient('tit_company_sitemap');
+    $cache_key = 'tit_company_sitemap_' . md5(TIT_VERSION);
+    $cached = get_transient($cache_key);
     if (is_array($cached)) return $cached;
 
     global $wpdb;
@@ -1381,11 +1390,35 @@ function tit_company_sitemap_entries() {
         return tit_company_servable_slug($r['company_key']);
     }));
 
+    if (!function_exists('tit_generated_page_indexable')) return array();
+
+    // Read timeline fields for coverage-qualified companies only. Batch keys
+    // to cap the result size without issuing a query for every profile.
+    $entries = array();
+    foreach (array_chunk($rows, 100) as $batch) {
+        $keys = array_column($batch, 'company_key');
+        $slots = implode(', ', array_fill(0, count($keys), '%s'));
+        $content = $wpdb->get_results($wpdb->prepare(
+            "SELECT company_key, headline, talent_readthrough, source_name, source_url
+               FROM {$table} WHERE is_current = 1 AND company_key IN ({$slots})",
+            $keys
+        ), ARRAY_A);
+        if (!is_array($content) || !empty($wpdb->last_error)) return array();
+
+        $by_key = array();
+        foreach ($content as $row) $by_key[$row['company_key']][] = $row;
+        foreach ($batch as $entry) {
+            if (tit_company_content_indexable($by_key[$entry['company_key']] ?? array())) {
+                $entries[] = $entry;
+            }
+        }
+    }
+
     // Two hours. The gate needs several documents to move, so this set changes
     // slowly, and the query groups the whole table. tit_flush_caches() drops
     // every tit_ transient on any write, so a real change is not waited for.
-    set_transient('tit_company_sitemap', $rows, 2 * HOUR_IN_SECONDS);
-    return $rows;
+    set_transient($cache_key, $entries, 2 * HOUR_IN_SECONDS);
+    return $entries;
 }
 
 /** Crawlable links from the tracker directory and between nearby entries in it. */

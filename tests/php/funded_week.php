@@ -279,6 +279,13 @@ check(strpos($intro, '—') === false, 'no em-dash in reader copy');
 $empty = tit_funded_week_facts('wp_tit_signals', '2026-09-28');
 check($empty['n'] === 0 && strpos(tit_funded_week_intro($empty), 'no company raise') !== false, 'empty week says so');
 
+check(!tit_funded_week_indexable($empty), 'an empty completed week is noindex');
+$thick = $f;
+$thick['rows'][0]['company'] = 'TEST FIXTURE Atlantic Advanced Manufacturing';
+$thick['rows'][1]['company'] = 'TEST FIXTURE Riverview Photon Research';
+$thick['rows'][2]['company'] = 'TEST FIXTURE Northfield Marine Systems';
+check(tit_funded_week_indexable($thick), 'a roundup with sourced, distinct visible text and figures can index');
+
 // --- JSON-LD -------------------------------------------------------------------
 $ld = tit_funded_week_jsonld($f, tit_funded_week_url('2026-10-12'));
 check(preg_match('#<script type="application/ld\+json">(.*)</script>#s', $ld, $m) === 1, 'json-ld block');

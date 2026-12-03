@@ -229,11 +229,15 @@ function check($condition, $message) {
 }
 
 /** $docs rows for one role in one city, over $employers employers and $sources. */
-function seed_role($functions, $city, $country, $docs, $employers, array $sources, $prefix) {
+function seed_role(
+    $functions, $city, $country, $docs, $employers, array $sources, $prefix,
+    $headline = 'Local employers are recruiting specialists to expand their regional operations and build research teams'
+) {
     global $wpdb;
     for ($i = 0; $i < $docs; $i++) {
         $wpdb->insert_row(array(
             'functions'   => json_encode($functions),
+            'headline' => $headline,
             'city' => $city, 'country' => $country,
             'company'     => ucfirst($prefix) . ' Employer ' . ($i % $employers),
             'company_key' => $prefix . ' employer ' . ($i % $employers),
@@ -337,11 +341,19 @@ check(strpos($role_page, '/role/engineering/london/') !== false,
 check(strpos($role_page, '/role/engineering/leeds/') === false,
       'and never a city page that would redirect');
 
+seed_role(array('design'), 'Leeds', 'GB', 30, 6, array('SEC EDGAR', 'Reuters'), 'thin-design', 'Update');
+$GLOBALS['tit_transients'] = array();
+check(role_route('design', 'leeds')['action'] === 'render',
+      'a content-thin role in a city still renders when it clears the coverage gate');
+$thin_facts = tit_role_facts('design', 'Leeds');
+check(!tit_role_content_indexable($thin_facts['recent'], $thin_facts), 'the thin role city is noindex');
+
 $xml = tit_roles_sitemap_xml();
 check(strpos($xml, '/role/engineering/</loc><lastmod>') !== false, 'gated role in the sitemap with lastmod');
 check(strpos($xml, '/role/engineering/london/</loc><lastmod>') !== false, 'gated role x city in the sitemap');
 check(strpos($xml, 'leeds') === false && strpos($xml, 'data-and-ai') === false,
       'nothing below the bar is in the sitemap');
+check(strpos($xml, '/role/design/') === false, 'thin role and role city omitted from sitemap');
 check(preg_match_all('/<lastmod>/', $xml) === preg_match_all('/<loc>/', $xml),
       'every sitemap URL carries a lastmod');
 
