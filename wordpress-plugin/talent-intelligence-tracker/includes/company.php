@@ -1172,7 +1172,7 @@ function tit_company_render($rows, $key, $profile) {
       <p class="tit-cite">
         The read-through on each line is our interpretation. The headline and
         figures come from the linked source. Data licensed CC BY 4.0.
-        <a href="<?php echo esc_url(home_url('/talent-intelligence-tracker/')); ?>">Back to the tracker</a>
+        <a href="<?php echo esc_url(home_url('/talent-intelligence-tracker/')); ?>">talent market signals tracker</a>
       </p>
       <?php } ?>
     </div>

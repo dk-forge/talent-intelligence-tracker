@@ -83,6 +83,8 @@ $fails = array();
 $check = function ($ok, $why) use (&$fails) { if (!$ok) $fails[] = $why; };
 
 $check(substr_count($html, '<h1') === 1, 'exactly one h1');
+$hub_link = '<a href="' . home_url('/talent-intelligence-tracker/') . '">talent market signals tracker</a>';
+$check(substr_count($html, $hub_link) === 1, 'exactly one link with the hub anchor');
 $check(preg_match('#<header class="tit-co-head">.*?<h1>Blue Arbor Technologies</h1>#s', $html) === 1,
        'the h1 sits in the header card');
 $check(strpos($html, 'class="tit-co-avatar" aria-hidden="true">BA<') !== false, 'decorative initials avatar');

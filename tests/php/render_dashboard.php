@@ -1723,6 +1723,11 @@ check(($GLOBALS['tit_enqueued']['script_data']['tit-dashboard']['strategy'] ?? '
 $GLOBALS['tit_bytes'] = measure_bytes($html);
 // The full-corpus render, kept for the optional browser dump in finish(). Not
 // the trimmed one below it, which exists only to prove a suppression.
+check(preg_match('/<p class="tit-hero-sub">([^<]+)<\/p>/', $html, $intro) === 1
+      && strpos($intro[1], 'talent market signals') !== false
+      && strpos($intro[1], 'hiring signals by city') !== false
+      && !preg_match('/[0-9]/', $intro[1]),
+      'the introductory paragraph names both target queries without figures');
 $GLOBALS['tit_dump_html'] = $html;
 
 /* --- Title Case on control labels, as an assertion ----------------------- */
