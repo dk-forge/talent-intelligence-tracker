@@ -8,3 +8,5 @@ Build S1 as a WordPress plugin shortcode/block in this repo's plugin and place i
 - Plugin deploy is not armed: bump the version and the update log, stop at "pushed, not deployed".
 
 Acceptance: rendered at desktop and 375px with screenshots attached, no overflow, a test per consent state, honest list of what is dormant.
+
+Update (3 Dec, 16:50Z): the Listmonk secrets now exist, but in the protected `listmonk` environment on dk-forge/ai-layoff-tracker (API user trackers-signup-20261203, lists 9/16/4), and each run needs Dakotta's approval. Do not copy a secret into this repo. Build the server-side subscribe call to read its settings from the WordPress side (the mirror in ai-layoff-tracker PR 760 holds them) and state in the PR body which route you used. Dormant is no longer the default; keep it only for the part that is genuinely not reachable.
