@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Talent Intelligence Tracker
  * Description: Hiring, leadership, compensation and location signals, sourced to primary documents.
- * Version: 1.122.21
+ * Version: 1.122.22
  * Author: dk-forge
  * License: MIT
  *
@@ -11,14 +11,14 @@
  * on one bad require, and the layoff tracker is live — a shared file would mean
  * one mistake takes down both products.
  *
- * Everything here is prefixed tit_ / TIT_ and writes only to {prefix}tit_signals.
+ * Everything here is prefixed tit_ / TIT_ and writes only to its own WordPress tables.
  * If you are editing this file and see the sibling's prefix anywhere, you are
  * in the wrong plugin.
  */
 
 if (!defined('ABSPATH')) exit;
 
-define('TIT_VERSION', '1.122.21');
+define('TIT_VERSION', '1.122.22');
 define('TIT_PATH', plugin_dir_path(__FILE__));
 define('TIT_URL', plugin_dir_url(__FILE__));
 define('TIT_TABLE_SUFFIX', 'tit_signals');
@@ -48,6 +48,7 @@ tit_require('includes/freshness.php');
 tit_require('includes/tiers.php');
 tit_require('includes/api.php');
 tit_require('includes/public-rate-limits.php');
+tit_require('includes/signup.php');
 tit_require('includes/export.php');
 // After export.php: the CRM presets reuse its walker, its guard and its
 // throttle, and refuse politely rather than fatalling when the FTP race has
@@ -175,9 +176,16 @@ function tit_render_header() {
     block_template_part('header');
     $tit_header_html = (string) ob_get_clean();
     if (function_exists('tit_header_cta_retag')) $tit_header_html = tit_header_cta_retag($tit_header_html);
+    if (function_exists('tit_signup_header')) {
+        $tit_header_html = tit_signup_header($tit_header_html, array('attrs' => array('slug' => 'header')));
+    }
     ob_start();
     block_template_part('footer');
-    $GLOBALS['tit_prerendered_footer'] = (string) ob_get_clean();
+    $footer = (string) ob_get_clean();
+    if (function_exists('tit_signup_footer')) {
+        $footer = tit_signup_footer($footer, array('attrs' => array('slug' => 'footer')));
+    }
+    $GLOBALS['tit_prerendered_footer'] = $footer;
     ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>

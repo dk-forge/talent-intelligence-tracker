@@ -858,22 +858,9 @@ function tit_dashboard_html() {
                        and 31,707px down at 375, and the fix that worked
                        there was a button in the hero.
 
-                       THE LABEL IS THE SIGNUP'S OWN H2, "Email digest",
-                       behind a "Weekly or daily" tag that answers the first
-                       question anybody asks of a signup, in the same words
-                       its own radio buttons use. Not "Subscribe to our
-                       newsletter": nobody wants a newsletter, and the thing
-                       on offer is a digest.
-
-                       THE JUMP LANDS, and that is measured rather than
-                       assumed. On this page #alt-digest takes no scroll
-                       offset (nothing here declares one, and the existing
-                       "How this is built" jump to #tit-trust does the same),
-                       so the section arrives at the top of the screen: with
-                       the page settled, the email field ends 697px down at
-                       375x812 and 474px down at 1280x900. The sibling's
-                       press page shipped a jump menu that ended 847px down
-                       an 812px screen, so this half is not optional.
+                       The Weekly tag matches the three S1 choices. The
+                       #alt-digest jump opens the form on demand, so
+                       the choices do not add to the first render.
 
                        COST TO THE FIRST SCREEN, measured rather than
                        claimed: 0px at 1280, where the three actions still
@@ -886,7 +873,7 @@ function tit_dashboard_html() {
                        by moving the route back down the page, which is the
                        defect. The hero heading is above it and does not
                        move at any width. */ ?>
-              <a class="tit-cta tit-cta-digest" id="tit-cta-digest" href="#alt-digest"><span class="tit-cta-tag">Weekly or daily</span> Email digest</a>
+              <a class="tit-cta tit-cta-digest" id="tit-cta-digest" href="#alt-digest"><span class="tit-cta-tag">Weekly</span> Email digest</a>
             </div>
           </div>
           <?php
@@ -2472,15 +2459,11 @@ function tit_dashboard_html() {
 
       <?php echo tit_trust_panel_html($facts); ?>
 
-      <?php /* Shared email digest signup. The subscriber store, the consent
-               flow and the sender live in the SIBLING plugin (AI Layoff
-               Tracker, includes/subscribe.php): one WordPress install, one
-               subscriber list, one consent record per person. This call is
-               deliberately function_exists-guarded and never a require, so
-               the isolation promise at the top of this plugin holds: if the
-               sibling is missing or mid-deploy, nothing renders and nothing
-               fatals. */
-      if (function_exists('alt_digest_subscribe_form')) {
+      <?php
+      $signup = function_exists('tit_signup_launcher') ? tit_signup_launcher('tracker') : '';
+      if ($signup !== '') {
+          echo $signup;
+      } elseif (function_exists('alt_digest_subscribe_form')) {
           echo alt_digest_subscribe_form('talent');
       } ?>
 

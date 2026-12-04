@@ -1,0 +1,65 @@
+{
+  "as_of": "2026-12-04",
+  "dated_roles_available": false,
+  "places": {
+    "CA": {
+      "country": "CA",
+      "label": "Canada",
+      "city": ""
+    },
+    "IN": {
+      "country": "IN",
+      "label": "India",
+      "city": ""
+    },
+    "GB": {
+      "country": "GB",
+      "label": "United Kingdom",
+      "city": ""
+    },
+    "US": {
+      "country": "US",
+      "label": "United States",
+      "city": ""
+    }
+  },
+  "industry": {
+    "technology": "Technology",
+    "financial_services": "Financial services",
+    "healthcare": "Healthcare",
+    "pharma_biotech": "Pharma biotech",
+    "retail_ecommerce": "Retail ecommerce",
+    "manufacturing": "Manufacturing",
+    "energy_utilities": "Energy utilities",
+    "telecom": "Telecom",
+    "media_entertainment": "Media entertainment",
+    "transport_logistics": "Transport logistics",
+    "professional_services": "Professional services",
+    "public_sector": "Public sector",
+    "hospitality_travel": "Hospitality travel",
+    "education": "Education",
+    "food_beverage": "Food beverage",
+    "automotive": "Automotive",
+    "aerospace_defence": "Aerospace defence",
+    "real_estate_construction": "Real estate construction"
+  },
+  "role": {
+    "engineering": "Engineering",
+    "data_ai": "Data & AI",
+    "it_infrastructure": "IT & infrastructure",
+    "product": "Product",
+    "design": "Design",
+    "finance": "Finance",
+    "hr_people": "HR & people",
+    "sales": "Sales",
+    "marketing": "Marketing",
+    "customer_support": "Customer support",
+    "operations": "Operations",
+    "supply_chain": "Supply chain",
+    "manufacturing": "Manufacturing",
+    "legal_compliance": "Legal & compliance",
+    "research": "Research",
+    "clinical_healthcare": "Clinical & healthcare",
+    "executive": "Executive"
+  }
+}
