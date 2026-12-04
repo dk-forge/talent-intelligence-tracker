@@ -1,5 +1,5 @@
 {
-  "_committed_at": "2026-12-03T21:38:42+00:00",
+  "_committed_at": "2026-12-04T03:49:19+00:00",
   "announced": false,
   "consecutive_failures": 0,
   "history": [
@@ -89,9 +89,9 @@
       "state": "up"
     }
   ],
-  "last_detail": "HTTP 200 in 587ms",
-  "last_ok_at": "2026-12-03T21:38:42+00:00",
-  "last_probe_at": "2026-12-03T21:38:42+00:00",
+  "last_detail": "HTTP 200 in 323ms",
+  "last_ok_at": "2026-12-04T03:49:19+00:00",
+  "last_probe_at": "2026-12-04T03:49:19+00:00",
   "origins": {
     "sandbox-backend": {
       "announced": false,
@@ -123,9 +123,9 @@
           "state": "up"
         }
       ],
-      "last_detail": "HTTP 200 status=ok version=v1.0.2643 in 146ms",
-      "last_ok_at": "2026-12-03T21:38:42+00:00",
-      "last_probe_at": "2026-12-03T21:38:42+00:00",
+      "last_detail": "HTTP 200 status=ok version=v1.0.2643 in 112ms",
+      "last_ok_at": "2026-12-04T03:49:19+00:00",
+      "last_probe_at": "2026-12-04T03:49:19+00:00",
       "since": "2026-11-16T09:16:45+00:00",
       "state": "up"
     },
@@ -149,9 +149,9 @@
           "state": "up"
         }
       ],
-      "last_detail": "HTTP 200 status=ok version=v1.0.2643 in 139ms",
-      "last_ok_at": "2026-12-03T21:38:42+00:00",
-      "last_probe_at": "2026-12-03T21:38:42+00:00",
+      "last_detail": "HTTP 200 status=ok version=v1.0.2643 in 111ms",
+      "last_ok_at": "2026-12-04T03:49:19+00:00",
+      "last_probe_at": "2026-12-04T03:49:19+00:00",
       "since": "2026-11-16T09:16:45+00:00",
       "state": "up"
     }
