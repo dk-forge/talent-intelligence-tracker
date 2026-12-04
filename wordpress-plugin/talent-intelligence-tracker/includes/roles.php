@@ -124,12 +124,13 @@ function tit_role_index() {
     $table = tit_table_name();
     $tokens = array_keys(tit_role_labels());
     $cols = array();
+    $today = gmdate('Y-m-d');
     foreach ($tokens as $i => $t) {
         $m = tit_role_match_sql($t);
         $cols[] = "COUNT(DISTINCT CASE WHEN {$m} THEN source_url END) AS d{$i}";
         $cols[] = "COUNT(DISTINCT CASE WHEN {$m} THEN company_key END) AS e{$i}";
         $cols[] = "COUNT(DISTINCT CASE WHEN {$m} THEN source_name END) AS s{$i}";
-        $cols[] = "MAX(CASE WHEN {$m} THEN COALESCE(published_date, DATE(captured_at)) END) AS l{$i}";
+        $cols[] = "MAX(CASE WHEN {$m} AND DATE(captured_at) <= '{$today}' THEN DATE(captured_at) END) AS l{$i}";
     }
     $select = implode(",\n ", $cols);
     $base = "FROM {$table} WHERE is_current = 1 AND functions IS NOT NULL AND functions <> ''";
@@ -479,9 +480,10 @@ function tit_roles_sitemap_xml() {
          . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
     foreach ($entries as $e) {
         if ($e[0] === '') continue;
-        // A future-dated row never becomes a future lastmod (places.php rule).
-        $lastmod = ($e[1] && $e[1] <= $today) ? $e[1] : $today;
-        $xml .= '  <url><loc>' . esc_url($e[0]) . '</loc><lastmod>' . esc_html($lastmod) . '</lastmod></url>' . "\n";
+        $lastmod = function_exists('tit_sitemap_lastmod') ? tit_sitemap_lastmod($e[1], $today) : '';
+        $xml .= '  <url><loc>' . esc_url($e[0]) . '</loc>';
+        if ($lastmod !== '') $xml .= '<lastmod>' . esc_html($lastmod) . '</lastmod>';
+        $xml .= '</url>' . "\n";
     }
     return $xml . '</urlset>' . "\n";
 }

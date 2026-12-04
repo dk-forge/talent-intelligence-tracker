@@ -736,6 +736,12 @@ foreach ($company_entries as $entry) {
 check(strpos($directory, '/company/austin-press-employer/') === false,
       'a thin company is excluded from the company directory');
 $company_key = $company_entries[0]['company_key'];
+$company_capture = $wpdb->get_var($wpdb->prepare(
+    'SELECT MAX(DATE(captured_at)) FROM wp_tit_signals WHERE is_current = 1 AND company_key = %s',
+    $company_key
+));
+check($company_entries[0]['lastmod'] === $company_capture,
+      'the company sitemap uses the latest capture of a current company row');
 $company_slug = tit_company_canonical_slug($company_key);
 $GLOBALS['tit_query_vars'] = array('tit_company' => $company_slug);
 $company = tit_company_current();

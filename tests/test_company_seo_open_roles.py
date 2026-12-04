@@ -50,7 +50,7 @@ def test_both_sitemaps_are_in_the_seo_plugins_index():
     assert "<sitemap><loc>" in body and "esc_url(" in body
     # Appends, never replaces what the SEO plugin built, and never twice.
     assert "return $xml . $add;" in body
-    assert "strpos((string) $xml, $url) !== false" in body
+    assert "preg_match('~<loc>\\s*' . preg_quote($loc, '~') . '\\s*</loc>~', (string) $xml)" in body
 
 
 def test_the_plugin_hooks_stay_out_of_the_page_files():

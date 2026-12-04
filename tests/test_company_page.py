@@ -362,10 +362,10 @@ def test_the_sitemap_lists_only_gated_employers_and_says_when_they_changed():
 
 
 def test_a_future_dated_row_never_becomes_a_future_lastmod():
-    """A pay-versus-performance table is filed for a fiscal year that has not
-    ended, so published_date is legitimately in the future. A crawler reads a
-    future lastmod as a broken date."""
-    assert "$e['lastmod'] <= $today" in COMPANY
+    """Use captures rather than source dates, and exclude future captures."""
+    assert "MAX(CASE WHEN DATE(captured_at) <= '{$today}' THEN DATE(captured_at) END) AS lastmod" in COMPANY
+    assert "tit_sitemap_lastmod($e['lastmod'], $today)" in COMPANY
+    assert "if ($lastmod !== '') echo '<lastmod>'" in COMPANY
 
 
 def test_the_sitemap_is_xml_and_is_itself_noindex():

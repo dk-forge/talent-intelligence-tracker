@@ -338,8 +338,8 @@ check(strpos($role_page, '/role/engineering/leeds/') === false,
       'and never a city page that would redirect');
 
 $xml = tit_roles_sitemap_xml();
-check(strpos($xml, '/role/engineering/</loc><lastmod>') !== false, 'gated role in the sitemap with lastmod');
-check(strpos($xml, '/role/engineering/london/</loc><lastmod>') !== false, 'gated role x city in the sitemap');
+check(strpos($xml, '/role/engineering/</loc><lastmod>2026-07-20</lastmod>') !== false, 'gated role in the sitemap with lastmod');
+check(strpos($xml, '/role/engineering/london/</loc><lastmod>2026-07-20</lastmod>') !== false, 'gated role x city in the sitemap');
 check(strpos($xml, 'leeds') === false && strpos($xml, 'data-and-ai') === false,
       'nothing below the bar is in the sitemap');
 check(preg_match_all('/<lastmod>/', $xml) === preg_match_all('/<loc>/', $xml),

@@ -1356,14 +1356,16 @@ add_action('wp_head', 'tit_company_head_close', 9999);
  * a URL cannot be listed here while the page it points at says noindex.
  */
 function tit_company_sitemap_entries() {
-    $cached = get_transient('tit_company_sitemap');
+    $cache_key = 'tit_company_sitemap_' . md5(TIT_VERSION);
+    $cached = get_transient($cache_key);
     if (is_array($cached)) return $cached;
 
     global $wpdb;
     $table = tit_table_name();
+    $today = gmdate('Y-m-d');
     $rows = $wpdb->get_results(
         "SELECT company_key, MAX(company) AS name,
-                MAX(COALESCE(published_date, DATE(captured_at))) AS lastmod
+                MAX(CASE WHEN DATE(captured_at) <= '{$today}' THEN DATE(captured_at) END) AS lastmod
            FROM {$table}
           WHERE is_current = 1 AND company_key IS NOT NULL AND company_key <> ''
           GROUP BY company_key
@@ -1384,7 +1386,7 @@ function tit_company_sitemap_entries() {
     // Two hours. The gate needs several documents to move, so this set changes
     // slowly, and the query groups the whole table. tit_flush_caches() drops
     // every tit_ transient on any write, so a real change is not waited for.
-    set_transient('tit_company_sitemap', $rows, 2 * HOUR_IN_SECONDS);
+    set_transient($cache_key, $rows, 2 * HOUR_IN_SECONDS);
     return $rows;
 }
 
@@ -1435,11 +1437,10 @@ function tit_company_sitemap_template() {
     echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
     echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
     foreach ($entries as $e) {
-        // A future-dated row (a fiscal year that has not ended) must not become
-        // a future lastmod: crawlers treat that as a broken date.
-        $lastmod = $e['lastmod'] && $e['lastmod'] <= $today ? $e['lastmod'] : $today;
-        echo '  <url><loc>' . esc_url(tit_company_url($e['company_key'])) . '</loc>'
-           . '<lastmod>' . esc_html($lastmod) . '</lastmod></url>' . "\n";
+        $lastmod = function_exists('tit_sitemap_lastmod') ? tit_sitemap_lastmod($e['lastmod'], $today) : '';
+        echo '  <url><loc>' . esc_url(tit_company_url($e['company_key'])) . '</loc>';
+        if ($lastmod !== '') echo '<lastmod>' . esc_html($lastmod) . '</lastmod>';
+        echo '</url>' . "\n";
     }
     echo '</urlset>' . "\n";
     exit;

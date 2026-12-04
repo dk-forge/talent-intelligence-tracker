@@ -279,6 +279,30 @@ check(strpos($intro, '—') === false, 'no em-dash in reader copy');
 $empty = tit_funded_week_facts('wp_tit_signals', '2026-09-28');
 check($empty['n'] === 0 && strpos(tit_funded_week_intro($empty), 'no company raise') !== false, 'empty week says so');
 
+// --- Sitemap -----------------------------------------------------------------
+$row(array('published_date' => '2026-07-06', 'funding_amount_usd' => 1000000));
+$sitemap = tit_tracker_pages_sitemap_xml();
+$expected = array(tit_press_url(), tit_sources_url(), tit_recall_url(), tit_corrections_url(),
+    tit_update_log_url(), tit_funded_week_url('2026-07-06'), tit_funded_week_url('2026-10-05'),
+    tit_funded_week_url('2026-10-12'));
+preg_match_all('#<loc>([^<]+)</loc>#', $sitemap, $locs);
+check(count($locs[1]) === count($expected) && !array_diff($expected, $locs[1]),
+    'sitemap includes the five public pages and every completed nonempty canonical week');
+check(strpos($sitemap, '/funded-this-week/2026-10-12/</loc><lastmod>2026-10-17</lastmod>') !== false,
+    'weekly lastmod follows the newest qualifying capture, not the latest source date');
+$index = tit_sitemap_index_entries('');
+check(substr_count($index, '<loc>') === 4 && strpos($index, tit_tracker_pages_sitemap_url()) !== false,
+    'the site index advertises all four tracker sitemaps');
+check(tit_sitemap_index_entries($index) === $index, 'the index filter is idempotent');
+$similar = '<sitemap><loc>' . tit_tracker_pages_sitemap_url() . '.gz</loc></sitemap>';
+check(strpos(tit_sitemap_index_entries($similar), '<loc>' . tit_tracker_pages_sitemap_url() . '</loc>') !== false,
+    'a different URL with the same prefix cannot suppress the tracker pages sitemap');
+check(in_array('tit_tracker_pages_sitemap_rewrites', tit_route_modules(), true),
+    'the tracker pages sitemap rewrite can be repaired');
+check(tit_sitemap_lastmod('2026-02-30', '2026-10-21') === ''
+    && tit_sitemap_lastmod('2026-10-22', '2026-10-21') === '',
+    'invalid or future dates are omitted');
+
 // --- JSON-LD -------------------------------------------------------------------
 $ld = tit_funded_week_jsonld($f, tit_funded_week_url('2026-10-12'));
 check(preg_match('#<script type="application/ld\+json">(.*)</script>#s', $ld, $m) === 1, 'json-ld block');

@@ -63,11 +63,16 @@ function tit_funded_week_url($monday = '') {
     return home_url('/' . TIT_FUNDED_WEEK_PATH . '/' . ($monday !== '' ? $monday . '/' : ''));
 }
 
+/** Monday of the week containing this date. */
+function tit_funded_week_monday($date) {
+    $t = strtotime($date . ' 00:00:00 UTC');
+    $dow = (int) gmdate('N', $t);                       // 1 = Monday
+    return gmdate('Y-m-d', $t - ($dow - 1) * DAY_IN_SECONDS);
+}
+
 /** Monday of the last completed Monday-to-Sunday week, for a Y-m-d "today". */
 function tit_funded_week_latest($today) {
-    $t = strtotime($today . ' 00:00:00 UTC');
-    $dow = (int) gmdate('N', $t);                       // 1 = Monday
-    return gmdate('Y-m-d', $t - ($dow - 1 + 7) * DAY_IN_SECONDS);
+    return tit_funded_week_monday(gmdate('Y-m-d', strtotime($today . ' 00:00:00 UTC') - 7 * DAY_IN_SECONDS));
 }
 
 /**
@@ -95,6 +100,37 @@ function tit_funded_week_mondays($today, $max = 12) {
     return $out;
 }
 
+/** The qualifying raises counted in a roundup and listed in the sitemap. */
+function tit_funded_week_raise_filter($where) {
+    $money = tit_money_where();
+    return "{$where} AND {$money} AND funding_amount_usd > 0";
+}
+
+/** Completed, nonempty weeks and their most recent qualifying capture. */
+function tit_funded_week_sitemap_dates($table, $today) {
+    global $wpdb;
+    $latest = tit_funded_week_latest($today);
+    if ($latest < TIT_FUNDED_WEEK_FIRST) return array();
+    $sunday = gmdate('Y-m-d', strtotime($latest . ' 00:00:00 UTC') + 6 * DAY_IN_SECONDS);
+    $params = array();
+    $where = tit_funded_week_raise_filter(tit_build_where(new WP_REST_Request('GET'), $params));
+    $date_expr = tit_signal_date_expr();
+    $rows = $wpdb->get_results($wpdb->prepare(
+        "SELECT {$date_expr} AS signal_date,
+                MAX(CASE WHEN DATE(captured_at) <= %s THEN DATE(captured_at) END) AS newest
+           FROM {$table}
+          WHERE {$where} AND {$date_expr} BETWEEN %s AND %s
+          GROUP BY signal_date",
+        array_merge(array(gmdate('Y-m-d')), $params, array(TIT_FUNDED_WEEK_FIRST, $sunday))), ARRAY_A);
+    $weeks = array();
+    foreach ((array) $rows as $row) {
+        $week = tit_funded_week_monday($row['signal_date']);
+        $weeks[$week] = max($weeks[$week] ?? '', (string) $row['newest']);
+    }
+    krsort($weeks);
+    return $weeks;
+}
+
 /**
  * One week's roundup: the rows, largest first, and the figures the intro
  * states. Cached per week and version; the latest week also per day, because
@@ -114,7 +150,7 @@ function tit_funded_week_facts($table, $monday) {
     // passed array() here and real WordPress fataled (strtoupper on an array);
     // tests/php/funded_week.php now stubs the real signature.
     $where = tit_build_where(new WP_REST_Request('GET'), $params);
-    $money = tit_money_where();
+    $raise_filter = tit_funded_week_raise_filter($where);
     $date_expr = tit_signal_date_expr();
 
     $rows = tit_raises_between($table, $where, $params, $monday, $sunday, TIT_FUNDED_WEEK_LIMIT);
@@ -125,8 +161,7 @@ function tit_funded_week_facts($table, $monday) {
                 COUNT(DISTINCT " . tit_country_expr() . ") AS countries,
                 MAX(captured_at) AS newest
            FROM {$table}
-          WHERE {$where} AND {$money} AND funding_amount_usd IS NOT NULL
-            AND funding_amount_usd > 0 AND {$date_expr} >= %s AND {$date_expr} <= %s",
+          WHERE {$raise_filter} AND {$date_expr} >= %s AND {$date_expr} <= %s",
         array_merge($params, array($monday, $sunday))), ARRAY_A) ?: array();
 
     $facts = array(
