@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Talent Intelligence Tracker
  * Description: Hiring, leadership, compensation and location signals, sourced to primary documents.
- * Version: 1.122.21
+ * Version: 1.122.22
  * Author: dk-forge
  * License: MIT
  *
@@ -18,7 +18,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('TIT_VERSION', '1.122.21');
+define('TIT_VERSION', '1.122.22');
 define('TIT_PATH', plugin_dir_path(__FILE__));
 define('TIT_URL', plugin_dir_url(__FILE__));
 define('TIT_TABLE_SUFFIX', 'tit_signals');
@@ -75,7 +75,7 @@ tit_require('includes/places.php');
 // Email follows: answers the sibling's questions, stores nobody.
 tit_require('includes/follow.php');
 tit_require('includes/roles.php');
-// Lists the company and places sitemaps in the SEO plugin's sitemap index.
+// Lists tracker sitemaps in the SEO plugin's sitemap index.
 tit_require('includes/sitemap_index.php');
 // IndexNow on publish through the sibling's /blog key (SEO audit 2026-10-15).
 tit_require('includes/indexnow.php');
@@ -409,7 +409,7 @@ function tit_verify_schema() {
  */
 function tit_route_modules() {
     return array('tit_company_rewrites', 'tit_places_rewrites', 'tit_roles_rewrites', 'tit_embed_rewrites',
-                 'tit_funded_week_rewrites');
+                 'tit_funded_week_rewrites', 'tit_tracker_pages_sitemap_rewrites');
 }
 
 /**
