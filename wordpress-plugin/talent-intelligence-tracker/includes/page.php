@@ -82,6 +82,7 @@ function tit_is_our_page() {
         // came for. Same argument as every other route this plugin owns.
         || get_query_var('tit_press')
         || get_query_var('tit_funded_week')
+        || get_query_var('tit_month')
         || get_query_var('tit_places')
         || get_query_var('tit_place')
         || is_page(TIT_PAGE_SLUG);

@@ -130,7 +130,7 @@ function tit_press_facts($table) {
     // follows a link from here counts the same rows this page told them about.
     $notable = function_exists('tit_notable_where') ? tit_notable_where() : '1 = 1';
     $base = "is_current = 1 AND {$notable}";
-    $date_expr = 'COALESCE(published_date, DATE(captured_at))';
+    $date_expr = function_exists('tit_signal_date_expr') ? tit_signal_date_expr() : 'COALESCE(published_date, DATE(captured_at))';
 
     // The one definition of what a "money raised" figure may contain. A local
     // fallback because this file also renders against a plugin mid-upload, and
@@ -222,13 +222,15 @@ function tit_press_facts($table) {
       collectors here started in July 2026, so every earlier month would be a
       row of zeroes reading as "nothing happened" rather than "we were not there".
     */
-    $facts['archive'] = $wpdb->get_results(
+    $month_source = function_exists('tit_month_source_where') ? tit_month_source_where() : '1 = 0';
+    $facts['archive'] = $wpdb->get_results($wpdb->prepare(
         "SELECT SUBSTR({$date_expr}, 1, 7) AS m, COUNT(*) AS n,
                 COUNT(DISTINCT company_key) AS c,
                 SUM(confidence = 'verified') AS v,
-                COALESCE(SUM({$money_sum}), 0) AS money
+                COALESCE(SUM({$money_sum}), 0) AS money,
+                MAX(CASE WHEN {$month_source} AND {$date_expr} <= %s THEN 1 ELSE 0 END) AS has_page
            FROM {$table} WHERE {$base} AND {$date_expr} IS NOT NULL
-          GROUP BY m HAVING n > 0 ORDER BY m DESC LIMIT 24", ARRAY_A) ?: array();
+          GROUP BY m HAVING n > 0 ORDER BY m DESC LIMIT 24", $today), ARRAY_A) ?: array();
 
     $country_expr = function_exists('tit_country_expr') ? tit_country_expr() : 'COALESCE(country, hq_country)';
     $year_start = date('Y-01-01', strtotime($today));
@@ -441,7 +443,12 @@ function tit_press_render(array $f) {
             $since = $m['m'] . '-01';
             $until = date('Y-m-t', strtotime($since)); ?>
             <tr>
-              <th scope="row"><?php echo esc_html(date_i18n('F Y', strtotime($since . ' 00:00:00 UTC'))); ?></th>
+              <th scope="row">
+                <?php $label = date_i18n('F Y', strtotime($since . ' 00:00:00 UTC')); ?>
+                <?php if (!empty($m['has_page']) && function_exists('tit_month_valid') && tit_month_valid($m['m'])) : ?>
+                  <a href="<?php echo esc_url(tit_month_url($m['m'])); ?>"><?php echo esc_html($label); ?></a>
+                <?php else : echo esc_html($label); endif; ?>
+              </th>
               <td data-label="Updates"><?php echo esc_html($n($m['n'])); ?></td>
               <td data-label="Employers"><?php echo esc_html($n($m['c'])); ?></td>
               <td data-label="From Official Filings"><?php echo esc_html($n($m['v'])); ?></td>

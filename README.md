@@ -78,6 +78,16 @@ Every source funnels through the same classify/validate/store path, so every
 guard applies exactly once. A new collector is about 40 lines, not a new
 pipeline.
 
+The press archive links to month pages at `/talent-intelligence-tracker/month/YYYY-MM/`.
+Each page lists up to 50 current, notable updates with source links. Dates use
+the source's publication date and fall back to the capture date.
+
+A month enters `month-sitemap.xml` when its displayed rows have at least five
+distinct source URLs, 100 words of distinct headline and summary text, and two
+distinct positive figures. Figures are keyed by unit and value and cover reported
+headcount and US dollar company raises. Populated months below any threshold
+remain readable and carry `noindex, follow`.
+
 ## Running it
 
 ```bash

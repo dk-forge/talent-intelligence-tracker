@@ -1,6 +1,6 @@
 <?php
 /**
- * List the tracker's two sitemaps in the site's sitemap index.
+ * List the tracker's sitemaps in the site's sitemap index.
  *
  * /blog/robots.txt names exactly one sitemap, /blog/sitemap_index.xml, which
  * the site's SEO plugin builds. Measured 2026-10-12: that index carried the
@@ -22,6 +22,7 @@ function tit_sitemap_index_entries($xml) {
     if (function_exists('tit_company_sitemap_url')) $urls[] = tit_company_sitemap_url();
     if (function_exists('tit_places_sitemap_url'))  $urls[] = tit_places_sitemap_url();
     if (function_exists('tit_roles_sitemap_url'))   $urls[] = tit_roles_sitemap_url();
+    if (function_exists('tit_month_sitemap_url'))   $urls[] = tit_month_sitemap_url();
     $add = '';
     foreach ($urls as $url) {
         // Never twice, whichever plugin or filter order put it there first.

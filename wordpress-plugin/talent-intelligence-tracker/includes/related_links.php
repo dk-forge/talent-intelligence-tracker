@@ -44,6 +44,7 @@ function tit_related_links_map() {
         'roles'       => array('dashboard', 'places'),
         'role'        => array('roles', 'dashboard'),
         'company'     => array('places'),
+        'month'       => array('corrections'),
     );
 }
 
