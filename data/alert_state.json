@@ -30,17 +30,12 @@
       "last": 1795036827,
       "subject": "CI RED: Finish line (weekly): Finish line not met; see the summary above."
     },
-    "runner-heartbeat:main:1f70fd7285063f06": {
-      "first": 1796346232,
-      "last": 1796346232,
-      "subject": "CI SELF-TIMEOUT: runner heartbeat: the job cancelled ITSELF on timeout-minutes: it exceeded the maximum execution time of 2m0s"
-    },
     "spend-ceiling:2026-08": {
       "first": 1787880119,
       "last": 1787880119,
       "subject": "Spend is at the monthly allowance"
     }
   },
-  "updated_at": "2026-12-04T01:03:53+00:00",
+  "updated_at": "2026-12-04T03:04:38+00:00",
   "version": 1
 }
