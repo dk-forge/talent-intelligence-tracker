@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.23",
+   "date": "2026-12-04",
+   "tag": "Fix",
+   "text": "Fix sign-up form text contrast in light and dark themes."
+  },
+  {
    "version": "1.122.22",
    "date": "2026-12-04",
    "tag": "Change",

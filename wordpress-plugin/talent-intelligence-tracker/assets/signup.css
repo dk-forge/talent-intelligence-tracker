@@ -8,6 +8,7 @@
     border: 1px solid #d6e2d8;
     border-radius: 12px;
     color: #1d2a24;
+    color-scheme: light;
     font: 1rem/1.5 system-ui, sans-serif;
     overflow-wrap: anywhere;
 }
@@ -99,20 +100,34 @@
 .tit-signup .tit-signup-honey { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 .tit-signup :focus-visible { outline: 2px solid #2e6e51; outline-offset: 2px; }
 
-/* The blog applies its own important heading and paragraph colours. */
-.entry-content .tit-signup .tit-signup-heading h2,
-.wp-block-post-content .tit-signup .tit-signup-heading h2 {
-    color: #fff !important;
+/* Keep the light card's ink independent of the page theme. Match the post
+   content scope and .tit-wrap used by the dashboard colour rules. The form
+   also appears in articles without a tracker wrapper. */
+:root :is(.entry-content, .wp-block-post-content) :is(.tit-wrap .tit-signup, .tit-signup),
+:root :is(.entry-content, .wp-block-post-content) :is(.tit-wrap .tit-signup, .tit-signup) form,
+:root :is(.entry-content, .wp-block-post-content) :is(.tit-wrap .tit-signup, .tit-signup) :is(input:not([type=checkbox]), select, option) {
+    color: #1d2a24 !important;
+}
+:root :is(.entry-content, .wp-block-post-content) :is(.tit-wrap .tit-signup, .tit-signup) .tit-signup-heading h2 {
     border: 0 !important;
 }
-.entry-content .tit-signup .tit-signup-heading p,
-.wp-block-post-content .tit-signup .tit-signup-heading p { color: #fff !important; }
-.entry-content .tit-signup form .tit-signup-error,
-.wp-block-post-content .tit-signup form .tit-signup-error { color: #9c2520 !important; }
-.entry-content .tit-signup form .tit-signup-note,
-.entry-content .tit-signup form .tit-signup-result,
-.wp-block-post-content .tit-signup form .tit-signup-note,
-.wp-block-post-content .tit-signup form .tit-signup-result { color: #1d2a24 !important; }
+:root :is(.entry-content, .wp-block-post-content) :is(.tit-wrap .tit-signup, .tit-signup) .tit-signup-heading :is(h2, p),
+:root :is(.entry-content, .wp-block-post-content) :is(.tit-wrap .tit-signup, .tit-signup) .tit-signup-submit,
+:root :is(.entry-content, .wp-block-post-content) .tit-wrap .tit-signup-launch > .tit-signup-submit {
+    color: #fff !important;
+}
+:root :is(.entry-content, .wp-block-post-content) :is(.tit-wrap .tit-signup, .tit-signup) :is(form, noscript) :is(p, span, li) {
+    color: inherit !important;
+}
+:root :is(.entry-content, .wp-block-post-content) :is(.tit-wrap .tit-signup, .tit-signup) :is(label, legend) {
+    color: #263d30 !important;
+}
+:root :is(.entry-content, .wp-block-post-content) :is(.tit-wrap .tit-signup, .tit-signup) :is(.tit-signup-note a, .tit-signup-link, .tit-signup-chips button) {
+    color: #1f4d3a !important;
+}
+:root :is(.entry-content, .wp-block-post-content) :is(.tit-wrap .tit-signup, .tit-signup) .tit-signup-error {
+    color: #9c2520 !important;
+}
 .tit-signup-launch { max-width: 37.5rem; margin: 1.5rem auto; }
 .tit-signup-launch > .tit-signup-submit {
     min-height: 44px;
