@@ -1,0 +1,127 @@
+.tit-signup {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 37.5rem;
+    min-width: 0;
+    margin: 1.5rem auto;
+    background: #fafaf8;
+    border: 1px solid #d6e2d8;
+    border-radius: 12px;
+    color: #1d2a24;
+    font: 1rem/1.5 system-ui, sans-serif;
+    overflow-wrap: anywhere;
+}
+.tit-signup *, .tit-signup *::before, .tit-signup *::after { box-sizing: border-box; }
+.tit-signup [hidden] { display: none !important; }
+.tit-signup .tit-signup-heading {
+    padding: 1.125rem clamp(0.875rem, 4vw, 1.375rem);
+    border-radius: 11px 11px 0 0;
+    background: #1f4d3a;
+    color: #fff;
+}
+.tit-signup .tit-signup-heading h2 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: 700 1.375rem/1.25 system-ui, sans-serif;
+}
+.tit-signup .tit-signup-heading p { margin: 0.375rem 0 0; color: inherit; }
+.tit-signup form { margin: 0; padding: 1rem clamp(0.875rem, 4vw, 1.375rem); }
+.tit-signup fieldset { border: 0; padding: 0; margin: 0.875rem 0; min-width: 0; }
+.tit-signup label, .tit-signup legend { display: block; color: #263d30; font: 700 0.9375rem/1.5 system-ui, sans-serif; }
+.tit-signup legend span { font-weight: 400; }
+.tit-signup .tit-signup-picker { margin: 0 0 0.625rem; }
+.tit-signup input:not([type=checkbox]), .tit-signup select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.375rem 0.625rem;
+    border: 1px solid #718478;
+    border-radius: 8px;
+    margin: 0.25rem 0 0;
+    background: #fff;
+    color: #1d2a24;
+    font: inherit;
+}
+.tit-signup .tit-signup-select { display: flex; align-items: center; gap: 0.5rem; }
+.tit-signup .tit-signup-select img, .tit-signup-chips img { flex: 0 0 20px; object-fit: contain; }
+.tit-signup .tit-signup-tell { margin-top: 0.5rem; }
+.tit-signup .tit-signup-link, .tit-signup .tit-signup-chips button {
+    border: 0;
+    min-height: 44px;
+    background: transparent;
+    color: #1f4d3a;
+    cursor: pointer;
+    font: inherit;
+}
+.tit-signup .tit-signup-link { padding: 0 0.25rem; text-decoration: underline; }
+.tit-signup .tit-signup-chips { display: flex; flex-wrap: wrap; gap: 0.375rem; padding: 0; margin: 0.375rem 0 0; }
+.tit-signup .tit-signup-chips li {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    gap: 0.25rem;
+    padding-left: 0.625rem;
+    border: 1px solid #bcd0c0;
+    border-radius: 1.25rem;
+    background: #e6ede6;
+    font-size: 0.875rem;
+}
+.tit-signup .tit-signup-chips button { min-width: 44px; padding: 0; font-size: 1.125rem; }
+.tit-signup .tit-signup-consent {
+    display: flex;
+    gap: 0.625rem;
+    align-items: flex-start;
+    min-height: 44px;
+    padding: 0.4375rem 0;
+    font-weight: 400;
+    cursor: pointer;
+}
+.tit-signup .tit-signup-consent input { flex: 0 0 1.125rem; width: 1.125rem; height: 1.125rem; margin: 0.125rem 0 0; accent-color: #1f4d3a; }
+.tit-signup .tit-signup-note, .tit-signup .tit-signup-error, .tit-signup .tit-signup-result { margin: 0.5rem 0; font-size: 0.875rem; }
+.tit-signup .tit-signup-error { color: #9c2520; font-weight: 700; }
+.tit-signup .tit-signup-note a { color: #1f4d3a; text-decoration: underline; }
+.tit-signup .tit-signup-submit {
+    min-height: 44px;
+    width: 100%;
+    border: 0;
+    border-radius: 8px;
+    padding: 0.625rem;
+    background: #1f4d3a;
+    color: #fff;
+    font: 700 1rem/1.4 system-ui, sans-serif;
+    cursor: pointer;
+}
+.tit-signup .tit-signup-submit:disabled { opacity: 0.72; cursor: wait; }
+.tit-signup .tit-signup-honey { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.tit-signup :focus-visible { outline: 2px solid #2e6e51; outline-offset: 2px; }
+
+/* The blog applies its own important heading and paragraph colours. */
+.entry-content .tit-signup .tit-signup-heading h2,
+.wp-block-post-content .tit-signup .tit-signup-heading h2 {
+    color: #fff !important;
+    border: 0 !important;
+}
+.entry-content .tit-signup .tit-signup-heading p,
+.wp-block-post-content .tit-signup .tit-signup-heading p { color: #fff !important; }
+.entry-content .tit-signup form .tit-signup-error,
+.wp-block-post-content .tit-signup form .tit-signup-error { color: #9c2520 !important; }
+.entry-content .tit-signup form .tit-signup-note,
+.entry-content .tit-signup form .tit-signup-result,
+.wp-block-post-content .tit-signup form .tit-signup-note,
+.wp-block-post-content .tit-signup form .tit-signup-result { color: #1d2a24 !important; }
+.tit-signup-launch { max-width: 37.5rem; margin: 1.5rem auto; }
+.tit-signup-launch > .tit-signup-submit {
+    min-height: 44px;
+    border: 0;
+    border-radius: 8px;
+    padding: 0.625rem 1rem;
+    background: #1f4d3a;
+    color: #fff;
+    font: 700 1rem/1.4 system-ui, sans-serif;
+    cursor: pointer;
+}
+.tit-signup-launch > [role=status]:empty { display: none; }

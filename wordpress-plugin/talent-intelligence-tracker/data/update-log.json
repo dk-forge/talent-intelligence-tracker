@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.22",
+   "date": "2026-12-04",
+   "tag": "Change",
+   "text": "Add the S1 signup form for hiring, layoffs and blog emails."
+  },
+  {
    "version": "1.122.21",
    "date": "2026-12-03",
    "tag": "Fix",

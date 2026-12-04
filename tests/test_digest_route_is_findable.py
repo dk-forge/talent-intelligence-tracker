@@ -21,8 +21,8 @@ headless Chrome render of the real shortcode:
     1280x900. This is the assertion that fails on the pre-fix tree;
   * it is a control a thumb can hit: 44x44 at 375 and at 414, 8px clear of
     its neighbours;
-  * it says "Email digest", which is the h2 of the thing it opens, behind a
-    tag saying how often. Found by rendered innerText, never by class;
+  * it says "Weekly Email digest" so the reader sees the cadence and delivery
+    method before opening the form. Measured from rendered innerText;
   * its boundary clears 3:1 and its two pieces of text clear 4.5:1, measured
     COMPOSITED against what is actually painted behind them, in light,
     dark-by-choice and dark-by-OS, with the pointer off the control and with
@@ -34,22 +34,8 @@ headless Chrome render of the real shortcode:
     the page opens with;
   * no horizontal document overflow at 375, 414, 768, 1024 or 1280.
 
-WHAT THIS FILE DELIBERATELY DOES NOT MEASURE, and where it is measured
-instead. The signup itself is the SIBLING plugin's component: this repo holds
-a `function_exists`-guarded call and no markup, by the isolation promise at
-the top of talent-intelligence-tracker.php, so the harness renders a page with
-no #alt-digest on it and any landing assertion here would be measuring a
-fixture nobody is served. The landing was measured on the LIVE dashboard
-instead, at 2026-08-14, by following the hash with the page settled:
-
-    375 x 812   section top 0px, email field ends 697px down
-    1280 x 900  section top 0px, email field ends 474px down
-
-That is the check the sibling's press page failed when its own jump menu
-ended 847px down an 812px screen, and it is why the anchor takes no scroll
-offset here: nothing on this page declares one, and the existing "How this is
-built" jump to #tit-trust behaves identically. The signup's own height budget
-is pinned in the sibling's test of the same name.
+The S1 form loads on demand at #alt-digest. The signup fixtures exercise its
+preferences, inline consent error and submission separately.
 
 NO PHP OR NO CHROME MEANS SKIP, LOUDLY. Absence of a signal is not a pass.
 
@@ -90,13 +76,9 @@ MIN_GAP = 8.0
 MIN_BOUNDARY = 3.0    # WCAG 1.4.11
 MIN_TEXT = 4.5        # WCAG 1.4.3
 
-#: What the button has to say. The first is the h2 of the shared signup this
-#: opens (sibling plugin, includes/subscribe.php); the second is the answer to
-#: the first question anybody asks of a signup, in the words its own radio
-#: buttons use. Cross-repo, so it is a constant here and the sibling's test of
-#: the same name reads it off the component.
+#: The dashboard entry preserves the digest label and states S1’s cadence.
 LABEL = "email digest"
-CADENCE = "weekly or daily"
+CADENCE = "weekly"
 ANCHOR = "#alt-digest"
 
 #: Every laid-out control on the page, with the two things a reader has: where
@@ -351,30 +333,23 @@ class TheDigestRouteIsAControlAThumbCanHit(_Rendered):
 
 class TheDigestRouteSaysWhatItOpens(_Rendered):
 
-    def test_it_carries_the_signups_own_heading(self):
+    def test_it_keeps_the_email_digest_label(self):
         ctl, _ = self.route(1280, 900)
         self.assertIn(
             LABEL, ctl["text"].lower(),
-            "the digest route reads %r. The thing it opens is headed 'Email "
-            "digest'; a second name for one destination is how a reader "
-            "concludes they are two." % ctl["text"])
+            "the digest route reads %r and must identify email delivery." % ctl["text"])
 
     def test_it_says_how_often_without_renaming_the_signup(self):
         ctl, _ = self.route(1280, 900)
-        self.assertIn(
-            CADENCE, ctl["text"].lower(),
-            "the button reads %r. 'How often will you email me' is the first "
-            "question anybody asks of a signup, and the answer is a choice "
-            "the form already offers." % ctl["text"])
+        self.assertEqual(
+            f"{CADENCE} {LABEL}", ctl["text"].lower(),
+            "the digest route must advertise the cadence S1 offers: %r" % ctl["text"])
 
     def test_it_points_at_the_shared_signups_anchor(self):
         ctl, _ = self.route(1280, 900)
         self.assertEqual(
             ANCHOR, ctl["href"],
-            "the digest route points at %r. The shared signup renders as "
-            "<section id=\"alt-digest\"> (sibling plugin, "
-            "includes/subscribe.php), so any other target is a jump to "
-            "nothing." % ctl["href"])
+            "the digest route points at %r instead of the S1 launcher." % ctl["href"])
 
     def test_the_copy_carries_no_dash_a_style_check_would_miss(self):
         """style_check.py needs a length and a word count before a string is
