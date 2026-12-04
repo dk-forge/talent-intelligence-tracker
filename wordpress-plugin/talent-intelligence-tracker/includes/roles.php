@@ -101,7 +101,8 @@ function tit_role_cell($row, $i, $key, $name) {
     $d = (int) ($row["d{$i}"] ?? 0);
     $e = (int) ($row["e{$i}"] ?? 0);
     $s = (int) ($row["s{$i}"] ?? 0);
-    return array('key' => (string) $key, 'name' => (string) $name, 'documents' => $d,
+    return array('key' => (string) $key, 'name' => (string) $name,
+                 'records' => (int) ($row["n{$i}"] ?? 0), 'documents' => $d,
                  'employers' => $e, 'sources' => $s, 'lastmod' => (string) ($row["l{$i}"] ?? ''),
                  'gated' => function_exists('tit_place_meets_threshold')
                             && tit_place_meets_threshold($d, $e, $s));
@@ -126,6 +127,7 @@ function tit_role_index() {
     $cols = array();
     foreach ($tokens as $i => $t) {
         $m = tit_role_match_sql($t);
+        $cols[] = "COUNT(CASE WHEN {$m} THEN 1 END) AS n{$i}";
         $cols[] = "COUNT(DISTINCT CASE WHEN {$m} THEN source_url END) AS d{$i}";
         $cols[] = "COUNT(DISTINCT CASE WHEN {$m} THEN company_key END) AS e{$i}";
         $cols[] = "COUNT(DISTINCT CASE WHEN {$m} THEN source_name END) AS s{$i}";

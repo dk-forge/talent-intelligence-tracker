@@ -78,6 +78,23 @@ Every source funnels through the same classify/validate/store path, so every
 guard applies exactly once. A new collector is about 40 lines, not a new
 pipeline.
 
+### Daily scorecard feed
+
+`GET /blog/wp-json/talent/v1/scorecard` returns public JSON for the morning
+scorecard in `dk-forge/todo`.
+
+- `pages_per_type` counts generated detail pages by type. Canonical company
+  profiles include those marked `noindex`. Place and role cells that redirect
+  are excluded. The tracker hub, directories, and editorial pages are outside
+  this inventory.
+- `indexable_pages` counts generated detail pages eligible for the tracker's
+  sitemaps. Search engine indexing is measured separately.
+- `newest_data_date` is the latest UTC capture date among current signal
+  records (`YYYY-MM-DD`), or `null` when the tracker has no current records.
+- `top_pages_by_entries` returns up to ten indexable detail pages with `type`,
+  canonical `url`, and `entries`. Entries count current signal records for the
+  page. Results sort by descending entry count, with ties ordered by URL.
+
 ## Running it
 
 ```bash
