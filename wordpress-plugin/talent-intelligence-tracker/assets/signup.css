@@ -83,7 +83,11 @@
 .tit-signup .tit-signup-consent input { flex: 0 0 1.125rem; width: 1.125rem; height: 1.125rem; margin: 0.125rem 0 0; accent-color: #1f4d3a; }
 .tit-signup .tit-signup-note, .tit-signup .tit-signup-error, .tit-signup .tit-signup-result { margin: 0.5rem 0; font-size: 0.875rem; }
 .tit-signup .tit-signup-error { color: #9c2520; font-weight: 700; }
-.tit-signup .tit-signup-note a { color: #1f4d3a; text-decoration: underline; }
+/* The footer placement's own `footer.wp-block-template-part a { color:
+   var(--atr-text) !important }` out-specifies this (one class short of
+   ours) but is `!important` and this was not, so it still won. Matching
+   importance is the fix; this selector already out-specifies that one. */
+.tit-signup .tit-signup-note a { color: #1f4d3a !important; text-decoration: underline; }
 .tit-signup .tit-signup-submit {
     min-height: 44px;
     width: 100%;
@@ -99,9 +103,21 @@
 .tit-signup .tit-signup-honey { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 .tit-signup :focus-visible { outline: 2px solid #2e6e51; outline-offset: 2px; }
 
-/* The blog applies its own important heading and paragraph colours. */
-.entry-content .tit-signup .tit-signup-heading h2,
-.wp-block-post-content .tit-signup .tit-signup-heading h2 {
+/* The blog applies its own important heading colour, and not only inside
+   .entry-content/.wp-block-post-content: the footer placement (`footer`
+   replacement in signup.php) mounts this section under
+   footer.wp-block-template-part, which those two scopes never reach. The
+   live rule is a bare `h1, h2, .wp-block-post-title, .wp-block-query-title
+   { color: var(--atr-text-strong) !important }`, measured via the
+   browser's own matched-rule list -- no ancestor scope at all. Our two
+   classes already out-specify a bare element selector, so the extra
+   .entry-content/.wp-block-post-content scoping was not just insufficient
+   for the footer placement, it was never required for light/dark to win
+   either. Dropping it (rather than adding a third scope) is the "raise,
+   don't widen" rule applied correctly: this selector cannot reach markup
+   it was not already reaching, since .tit-signup-heading is our own
+   class, not a wider one. */
+.tit-signup .tit-signup-heading h2 {
     color: #fff !important;
     border: 0 !important;
 }
