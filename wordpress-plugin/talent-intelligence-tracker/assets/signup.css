@@ -111,7 +111,10 @@
 :root :is(.entry-content, .wp-block-post-content) :is(.tit-wrap .tit-signup, .tit-signup) .tit-signup-heading h2 {
     border: 0 !important;
 }
-:root :is(.entry-content, .wp-block-post-content) :is(.tit-wrap .tit-signup, .tit-signup) .tit-signup-heading :is(h2, p),
+/* The blog launchers sit in .wp-site-blocks outside the post content, where
+   the theme's important h2 colour still applies. */
+:root body :is(.entry-content, .wp-block-post-content, .wp-site-blocks) :is(.tit-wrap .tit-signup, .tit-signup) .tit-signup-heading h2,
+:root :is(.entry-content, .wp-block-post-content) :is(.tit-wrap .tit-signup, .tit-signup) .tit-signup-heading p,
 :root :is(.entry-content, .wp-block-post-content) :is(.tit-wrap .tit-signup, .tit-signup) .tit-signup-submit,
 :root :is(.entry-content, .wp-block-post-content) .tit-wrap .tit-signup-launch > .tit-signup-submit {
     color: #fff !important;
