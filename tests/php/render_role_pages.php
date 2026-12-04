@@ -28,13 +28,16 @@ define('ARRAY_A', 'ARRAY_A');
 $GLOBALS['tit_query_vars'] = array();
 $GLOBALS['tit_transients'] = array();
 
-function add_action($h, $f, $p = 10, $a = 1) {}
+function add_action($h, $f, $p = 10, $a = 1) {
+    if ($h === 'rest_api_init') $GLOBALS['tit_rest_hooks'][] = $f;
+}
 function add_filter($h, $f, $p = 10, $a = 1) {}
 function add_shortcode($t, $f) {}
 function apply_filters($h, $v) { return $v; }
 function has_action($h) { return false; }
 function do_action($h) {}
-function register_rest_route($ns, $route, $args) {}
+function register_rest_route($ns, $route, $args) { $GLOBALS['tit_rest_routes'][$ns . $route] = $args; }
+function __return_true() { return true; }
 function add_rewrite_rule($r, $q, $w = 'bottom') {}
 function flush_rewrite_rules($hard = true) {}
 function home_url($path = '') { return 'https://example.test/blog' . $path; }
@@ -253,6 +256,31 @@ seed_role(array('finance_ops_fake'), 'Austin', 'US', 30, 6, array('SEC EDGAR', '
 // A withdrawn row counts towards nothing.
 $wpdb->insert_row(array('functions' => '["sales"]', 'city' => 'London', 'country' => 'GB',
     'is_current' => 0, 'source_url' => 'https://example.test/retracted/1'));
+
+if (($argv[1] ?? '') === 'scorecard') {
+    // Two entries from one document count twice in the rankings. The older
+    // document was captured later, while the newest capture was withdrawn.
+    $wpdb->insert_row(array('functions' => '["engineering"]', 'city' => 'London', 'country' => 'GB',
+        'company_key' => 'lon employer 0', 'source_url' => 'https://example.test/lon/0',
+        'source_name' => 'SEC EDGAR', 'published_date' => '2025-01-01',
+        'captured_at' => '2026-07-21 01:00:00'));
+    $wpdb->insert_row(array('is_current' => 0, 'company_key' => 'withdrawn',
+        'city' => 'London', 'country' => 'GB', 'captured_at' => '2026-07-22 01:00:00'));
+    foreach ($GLOBALS['tit_rest_hooks'] as $hook) $hook();
+    $route = $GLOBALS['tit_rest_routes']['talent/v1/scorecard'] ?? null;
+    if (!$route || $route['methods'] !== 'GET' || !$route['permission_callback']()) {
+        fwrite(STDERR, "the plugin must register a public GET /talent/v1/scorecard route\n");
+        exit(1);
+    }
+    $result = $route['callback']();
+    $reads = $wpdb->reads;
+    if ($route['callback']() !== $result || $wpdb->reads !== $reads) {
+        fwrite(STDERR, "a warm scorecard should reuse its cached results\n");
+        exit(1);
+    }
+    echo json_encode($result, JSON_THROW_ON_ERROR);
+    exit;
+}
 
 $index = tit_role_index();
 $roles = $index['roles'];
