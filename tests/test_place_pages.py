@@ -377,8 +377,11 @@ def test_the_number_of_queries_is_written_down_and_adds_up():
 
 def test_every_recent_query_has_a_limit():
     facts = _body(PLACES, "tit_place_facts")
-    for fragment in ("TIT_PLACE_RECENT", "TIT_PLACE_TOP_EMPLOYERS", "$spec['cross_n']"):
-        assert f"LIMIT \" . (int) {fragment}" in facts, fragment
+    recent = _body(PLACES, "tit_place_recent_sql")
+    assert 'LIMIT " . (int) TIT_PLACE_RECENT' in recent
+    assert "tit_place_recent_sql(" in facts
+    for fragment in ("TIT_PLACE_TOP_EMPLOYERS", "$spec['cross_n']"):
+        assert f'LIMIT " . (int) {fragment}' in facts, fragment
 
 
 def test_the_cache_is_keyed_on_the_slug_and_the_version_and_expires_quickly():
@@ -535,13 +538,12 @@ def test_title_and_description_are_computed_from_live_figures():
     )
 
 
-def test_no_robots_tag_is_printed_and_the_reason_is_recorded():
-    """company.php buffers the head and replaces every robots tag because a
-    below-threshold profile is noindex and the site's SEO plugin printed an
-    "index" beside it. Here there is no such page: below the bar redirects. A
-    second tag agreeing with the default is the only defect available."""
+def test_thin_place_uses_a_robots_header_before_rendering():
+    template = _body(PLACES, "tit_place_template")
+    guard = template.index("!tit_place_content_indexable(")
+    assert guard < template.index("X-Robots-Tag: noindex, follow") < template.index("tit_place_render(")
     assert 'name="robots"' not in PLACES
-    assert "X-Robots-Tag: noindex'" in PLACES, "except on the sitemap, which is not a page"
+    assert "X-Robots-Tag: noindex'" in PLACES
     assert "ob_start()" not in PLACES
 
 

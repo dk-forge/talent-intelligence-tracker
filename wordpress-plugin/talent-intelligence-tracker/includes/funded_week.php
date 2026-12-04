@@ -219,6 +219,12 @@ function tit_funded_week_current() {
     return tit_funded_week_resolve((string) $v, current_time('Y-m-d'));
 }
 
+function tit_funded_week_indexable(array $facts) {
+    return function_exists('tit_generated_page_indexable')
+        && tit_generated_page_indexable($facts['rows'], array('company', 'city', 'country'),
+                                        array($facts['n'], $facts['c'], $facts['m'], $facts['countries']));
+}
+
 function tit_funded_week_template() {
     $monday = tit_funded_week_current();
     if ($monday === null) return;
@@ -228,7 +234,11 @@ function tit_funded_week_template() {
         status_header(404);
         return;
     }
-    tit_funded_week_render(tit_funded_week_facts(tit_table_name(), $monday));
+    $facts = tit_funded_week_facts(tit_table_name(), $monday);
+    if (!tit_funded_week_indexable($facts)) {
+        header('X-Robots-Tag: noindex, follow', true);
+    }
+    tit_funded_week_render($facts);
     exit;
 }
 add_action('template_redirect', 'tit_funded_week_template');

@@ -515,6 +515,34 @@ function tit_place_ttl() {
     return defined('TIT_CACHE_TTL') ? TIT_CACHE_TTL : 300;
 }
 
+/** The exact timeline query, also used to screen sitemap candidates. */
+function tit_place_recent_sql($kind, $key) {
+    global $wpdb;
+    $table = tit_table_name();
+    $spec = tit_place_kinds()[$kind];
+    $where = 'is_current = 1 AND ' . $spec['where'];
+    $args = array_fill(0, (int) $spec['args'], (string) $key);
+    return $wpdb->prepare(
+        "SELECT headline, talent_readthrough, company, company_key, pillar,
+                signal_direction, city, country, hq_city, hq_country, headcount,
+                funding_amount, funding_amount_usd, confidence, source_url,
+                source_name, archive_url,
+                collector, published_date, captured_at, language
+           FROM {$table} WHERE {$where}
+          ORDER BY CASE materiality WHEN 'high' THEN 0 WHEN 'medium' THEN 1
+                                    WHEN 'routine' THEN 3 ELSE 2 END ASC,
+                   COALESCE(published_date, DATE(captured_at)) DESC, row_id DESC
+          LIMIT " . (int) TIT_PLACE_RECENT,
+        $args
+    );
+}
+
+function tit_place_content_indexable($recent, $counts) {
+    return function_exists('tit_generated_page_indexable')
+        && tit_generated_page_indexable($recent, array('headline', 'talent_readthrough'),
+                                        array($counts['records'], $counts['employers'], $counts['sources']));
+}
+
 /** The gated cells of one kind, biggest first, for the directory and the sitemap. */
 function tit_place_published($kind) {
     $cells = tit_place_index($kind)['cells'];
@@ -649,19 +677,7 @@ function tit_place_facts($kind, $key) {
     // The SAME sort /query defaults to, so this list and the dashboard filtered
     // to the same cell put the same update first. A page that reorders the
     // rows it links to is a page that disagrees with the product it is part of.
-    $recent = $wpdb->get_results($wpdb->prepare(
-        "SELECT headline, talent_readthrough, company, company_key, pillar,
-                signal_direction, city, country, hq_city, hq_country, headcount,
-                funding_amount, funding_amount_usd, confidence, source_url,
-                source_name, archive_url,
-                collector, published_date, captured_at, language
-           FROM {$table} WHERE {$where}
-          ORDER BY CASE materiality WHEN 'high' THEN 0 WHEN 'medium' THEN 1
-                                    WHEN 'routine' THEN 3 ELSE 2 END ASC,
-                   COALESCE(published_date, DATE(captured_at)) DESC, row_id DESC
-          LIMIT " . (int) TIT_PLACE_RECENT,
-        $args
-    ), ARRAY_A) ?: array();
+    $recent = $wpdb->get_results(tit_place_recent_sql($kind, $key), ARRAY_A) ?: array();
 
     // --- 5. the cross-links ------------------------------------------------
     // A country lists its cities, a city and an industry list their countries.
@@ -987,8 +1003,11 @@ function tit_place_template() {
         exit;
     }
 
-    tit_place_render($current['kind'], $current['cell'],
-                     tit_place_facts($current['kind'], $current['cell']['key']));
+    $facts = tit_place_facts($current['kind'], $current['cell']['key']);
+    if (!tit_place_content_indexable($facts['recent'], $facts)) {
+        header('X-Robots-Tag: noindex, follow', true);
+    }
+    tit_place_render($current['kind'], $current['cell'], $facts);
     exit;
 }
 add_action('template_redirect', 'tit_place_template');
@@ -1624,13 +1643,8 @@ function tit_places_render() {
  * sources page shipped with no title on 1.30.1), so if this file does not print
  * them nothing does.
  *
- * NO ROBOTS TAG IS PRINTED, and that is a decision rather than an omission.
- * company.php has to buffer the head and replace every robots tag in it because
- * a below-threshold profile is served noindex and the site's SEO plugin printed
- * a contradicting "index" beside it. Here there is no such page: a cell below
- * the bar redirects and never renders, so every place page that exists is
- * indexable and agrees with whatever default the site prints. Adding a second
- * tag that says the same thing would create the only defect available.
+ * Coverage still determines whether the route renders. The template sends a
+ * noindex header when the rendered timeline falls below the content floor.
  */
 function tit_place_title($title) {
     if (get_query_var('tit_places')) {
@@ -1729,14 +1743,27 @@ function tit_place_page_dates($listed) {
 }
 
 function tit_places_sitemap_entries() {
+    $cache_key = 'tit_places_sitemap_' . md5(TIT_VERSION);
+    $cached = get_transient($cache_key);
+    if (is_array($cached)) return $cached;
+
     $entries = array(array('loc' => tit_places_url(), 'lastmod' => ''));
     $newest = '';
+    $candidates = array();
+    $queries = array();
     foreach (tit_place_kinds() as $kind => $spec) {
         foreach (tit_place_published($kind) as $cell) {
             $url = tit_place_url($kind, $cell['key']);
             if ($url === '') continue;
-            $entries[] = array('loc' => $url, 'lastmod' => $cell['lastmod']);
+            $candidates[] = array($url, $cell);
+            $queries[] = tit_place_recent_sql($kind, $cell['key']);
             if ((string) $cell['lastmod'] > $newest) $newest = (string) $cell['lastmod'];
+        }
+    }
+    $recent = function_exists('tit_generated_recent_by_page') ? tit_generated_recent_by_page($queries) : null;
+    foreach ($candidates as $id => list($url, $cell)) {
+        if (tit_place_content_indexable($recent[$id] ?? array(), $cell)) {
+            $entries[] = array('loc' => $url, 'lastmod' => $cell['lastmod']);
         }
     }
     // The directory changes when any place does: its newest child's date,
@@ -1745,6 +1772,9 @@ function tit_places_sitemap_entries() {
     // This editorial route has no stored content timestamp.
     if (function_exists('tit_methodology_url')) {
         $entries[] = array('loc' => tit_methodology_url(), 'lastmod' => '');
+    }
+    if ($recent !== null) {
+        set_transient($cache_key, $entries, tit_place_ttl());
     }
     return $entries;
 }

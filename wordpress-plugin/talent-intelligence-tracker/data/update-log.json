@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.22",
+   "date": "2026-12-03",
+   "tag": "Change",
+   "text": "Keep thin generated profiles and roundups out of search indexes."
+  },
+  {
    "version": "1.122.21",
    "date": "2026-12-03",
    "tag": "Fix",
