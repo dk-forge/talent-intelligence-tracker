@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.24",
+   "date": "2026-12-04",
+   "tag": "Fix",
+   "text": "Fix the newsletter heading contrast on the blog."
+  },
+  {
    "version": "1.122.23",
    "date": "2026-12-04",
    "tag": "Fix",

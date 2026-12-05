@@ -24,6 +24,16 @@ SIGNUP_SITE_OVERRIDE = """
 }
 """
 
+# WordPress loads these heading colours on the blog, including outside posts.
+BLOG_HEADING_OVERRIDE = """
+h1, h2, .wp-block-post-title, .wp-block-query-title {
+    color: #1a1a1a !important;
+}
+html body .entry-content h2, html body .wp-block-post-content h2 {
+    color: #1a1a1a !important;
+}
+"""
+
 
 @pytest.fixture(scope="module")
 def signup_markup():
@@ -33,7 +43,11 @@ def signup_markup():
     return json.loads(response)["html"]
 
 
-def render_signup(page, markup, scheme, choice, scope):
+def render_signup(page, markup, scheme, choice, scope, *, tracker=True):
+    if tracker:
+        markup = f'<main class="{scope}"><div class="tit-wrap">{markup}</div></main>'
+    else:
+        markup = f'<div class="{scope}"><div class="tit-signup-launch">{markup}</div></div>'
     html = f"""<!doctype html>
     <html lang="en"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -42,10 +56,10 @@ def render_signup(page, markup, scheme, choice, scope):
     <style>{THEME_SHIM}</style>
     <style>{(ASSETS / 'signup.css').read_text()}</style>
     <style>{(ASSETS / 'dashboard.css').read_text()}</style>
-    <style>{SITE_OVERRIDE}{SIGNUP_SITE_OVERRIDE}</style>
-    </head><body><main class="{scope}"><div class="tit-wrap">
+    <style>{SITE_OVERRIDE}{SIGNUP_SITE_OVERRIDE}{BLOG_HEADING_OVERRIDE}</style>
+    </head><body>
     {markup}
-    </div></main><script>{(ASSETS / 'signup.js').read_text()}</script></body></html>"""
+    <script>{(ASSETS / 'signup.js').read_text()}</script></body></html>"""
     page.call("Emulation.setEmulatedMedia", {
         "features": [{"name": "prefers-color-scheme", "value": scheme}],
     })
@@ -87,3 +101,14 @@ def test_s1_signup_text_meets_aa(signup_markup, theme, scheme, choice, width, he
         if row["ratio"] < (contrast_audit.AA_LARGE if row["large"] else contrast_audit.AA_NORMAL)
     ]
     assert not violations, (theme, width, violations)
+
+
+@pytest.mark.parametrize("width,height", contrast_audit.VIEWPORTS)
+def test_blog_signup_heading_meets_aa_outside_post_content(signup_markup, width, height):
+    with Browser(width=width, height=height) as page:
+        render_signup(page, signup_markup, "light", None, "wp-site-blocks", tracker=False)
+        rows = page.eval_js(contrast_audit.PROBE_JS)
+
+    heading = next(row for row in rows if row["sel"] == "h2#tit-signup-1-heading")
+    assert heading["ratio"] >= contrast_audit.AA_NORMAL, heading
+    assert heading["color"] == "rgb(255,255,255)", heading
