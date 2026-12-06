@@ -18113,3 +18113,14 @@ $3.02 of $8.00 (committed $2.97/$7.11), projected $6.05, 16 days left. The stand
 drift alarm (uncertain share) is the known ceiling. Two employer slugs are claimed by
 two keys each (peapack-gladstone, vulcan-infrastructure) so neither is published.
 No ranking claimed.
+
+## 2026-12-06 - weekly benchmark (talent)
+Own benchmark = recall gold sets plus landmarks. Recall held: world 93/152 (61.2%),
+EU 30/50 (60.0%), US 32/52 (61.5%). Landmarks 14/20 held, 6 standing gaps, 0
+regressions (check 2026-11-30, same as last week). Last 7 days ingest: $1.2841 over
+26 runs, 1,380 reads -> 731 rows (52%); no collector failing; recall_us is DEGRADED
+because its gold set converged (three measurements all held 32; a new set is due, a
+human step). Month spend $1.08 of $8.00, projected $5.55, 26 days left. `ci_status.py`
+could not read (GraphQL refused from this session, not checked); REST shows no red run
+on main in the last 40. 54 cited URLs resolve to a different domain (review). No
+ranking claimed.
