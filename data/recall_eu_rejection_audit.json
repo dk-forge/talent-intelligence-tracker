@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-30T09:18:52+01:00",
- "measured_on": "2026-11-30",
+ "generated_at": "2026-12-07T09:17:47+01:00",
+ "measured_on": "2026-12-07",
  "goldset_version": "2026-10-eu-v1",
  "gold_events": 50,
  "misses": 20,
@@ -194,7 +194,7 @@
    "domain": "sapo.pt",
    "domain_is_swept_feed": true,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 383,
+   "urls_fetched_from_this_domain": 412,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -213,7 +213,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 247,
+   "urls_fetched_from_this_domain": 256,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -232,7 +232,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 247,
+   "urls_fetched_from_this_domain": 256,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -251,7 +251,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 247,
+   "urls_fetched_from_this_domain": 256,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -270,7 +270,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 247,
+   "urls_fetched_from_this_domain": 256,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -289,7 +289,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 247,
+   "urls_fetched_from_this_domain": 256,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -327,7 +327,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 247,
+   "urls_fetched_from_this_domain": 256,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -365,7 +365,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 247,
+   "urls_fetched_from_this_domain": 256,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -384,7 +384,7 @@
    "domain": "trendingtopics.eu",
    "domain_is_swept_feed": true,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 314,
+   "urls_fetched_from_this_domain": 326,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -403,7 +403,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 247,
+   "urls_fetched_from_this_domain": 256,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -422,7 +422,7 @@
    "domain": "sapo.pt",
    "domain_is_swept_feed": true,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 383,
+   "urls_fetched_from_this_domain": 412,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -441,7 +441,7 @@
    "domain": "therecursive.com",
    "domain_is_swept_feed": true,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 96,
+   "urls_fetched_from_this_domain": 103,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -460,7 +460,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 247,
+   "urls_fetched_from_this_domain": 256,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -479,7 +479,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 247,
+   "urls_fetched_from_this_domain": 256,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -498,7 +498,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 247,
+   "urls_fetched_from_this_domain": 256,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -517,7 +517,7 @@
    "domain": "siliconrepublic.com",
    "domain_is_swept_feed": true,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 189,
+   "urls_fetched_from_this_domain": 204,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -536,7 +536,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 247,
+   "urls_fetched_from_this_domain": 256,
    "live_routes": [
     "gdelt",
     "google_news",
@@ -555,7 +555,7 @@
    "domain": "prnewswire.com",
    "domain_is_swept_feed": false,
    "domain_in_catalogue": true,
-   "urls_fetched_from_this_domain": 247,
+   "urls_fetched_from_this_domain": 256,
    "live_routes": [
     "gdelt",
     "google_news",
