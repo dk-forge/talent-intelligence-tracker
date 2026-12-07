@@ -1,0 +1,76 @@
+{
+ "key": "amount/71c7cce50f2c380b8f28c6afcc495630",
+ "label": "OpenAI $20,000,000,000",
+ "status": "agree-dry-run",
+ "referees": [
+  "anthropic/claude-sonnet-4.5",
+  "openai/gpt-4o"
+ ],
+ "verdicts": {
+  "anthropic/claude-sonnet-4.5": {
+   "amount_stated_for_this_event": true,
+   "money_basis": "pledge",
+   "recommended": "edit",
+   "corrected_amount": 20000000000,
+   "corrected_basis": "pledge",
+   "confidence": 95,
+   "reasoning": "The source states 'OpenAI is struggling to close its $20 billion funding round' - the key phrase is 'struggling to close,' which indicates the funding has not yet been received. The article describes investor concerns and difficulties finalizing the round. Per rule 3, 'A round that is being sought or discussed is a pledge.' This is not completed funding that has arrived at the company, so it should be classified as 'pledge' rather than 'company_raise.'"
+  },
+  "openai/gpt-4o": {
+   "amount_stated_for_this_event": false,
+   "money_basis": "pledge",
+   "recommended": "reject",
+   "corrected_amount": null,
+   "corrected_basis": null,
+   "confidence": 100,
+   "reasoning": "The source states 'OpenAI is struggling to close its $20 billion funding round,' indicating the amount is not yet raised but is being sought, which qualifies as a pledge."
+  },
+  "google/gemini-2.5-flash-lite": {
+   "amount_stated_for_this_event": true,
+   "money_basis": "fund_raise",
+   "recommended": "edit",
+   "corrected_amount": 20000000000,
+   "corrected_basis": "fund_raise",
+   "confidence": 100,
+   "reasoning": "The source text states 'OpenAI is struggling to close its $20 billion funding round'. The money_basis is 'fund_raise' as per rule 2, which states 'fund_raise: an investor closing its own fund or vehicle'. The amount is $20 billion, which is 20000000000 USD."
+  }
+ },
+ "row": {
+  "company": "OpenAI",
+  "headline": "OpenAI struggles to close $20 billion fundraise as investor doubts grow",
+  "summary": "OpenAI is reportedly facing difficulties in finalizing its $20 billion funding round due to growing investor concerns regarding its valuation and capacity to secure funds.",
+  "funding_amount": "$20 billion",
+  "funding_amount_usd": 20000000000,
+  "funding_stage": "other",
+  "deal_type": null,
+  "money_basis": "company_raise",
+  "source_url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/openai-struggles-to-close-20-billion-fundraise-as-investor-doubts-grow-ft-reports/articleshow/136316093.cms",
+  "source_name": "The Economic Times",
+  "published_date": "2026-12-01",
+  "collector": "national_press",
+  "city": null,
+  "region": null,
+  "state": null,
+  "country": null,
+  "hq_city": "San Francisco",
+  "hq_country": "US",
+  "published_at": null
+ },
+ "cost_usd": 0.014044,
+ "cost_by_referee": {
+  "anthropic/claude-sonnet-4.5": 0.008649,
+  "openai/gpt-4o": 0.005139999999999999,
+  "google/gemini-2.5-flash-lite": 0.0002550999999999994
+ },
+ "evidence_url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/openai-struggles-to-close-20-billion-fundraise-as-investor-doubts-grow-ft-reports/articleshow/136316093.cms",
+ "evidence_chars": 2298,
+ "action": "edit",
+ "correction": {
+  "corrected_basis": "pledge",
+  "corrected_amount": 20000000000
+ },
+ "note": "three-model adjudication of amount/71c7cce50f2c380b8f28c6afcc495630, two of three referees say edit. corrected_amount=20000000000 corrected_basis=pledge. anthropic/claude-sonnet-4.5: The source states 'OpenAI is struggling to close its $20 billion funding round' - the key phrase is 'struggling to close,' which indicates the funding has not yet been received. The article describes investor concerns an; openai/gpt-4o: The source states 'OpenAI is struggling to close its $20 billion funding round,' indicating the amount is not yet raised but is being sought, which qualifies as a pledge.; google/gemini-2.5-flash-lite: The source text states 'OpenAI is struggling to close its $20 billion funding round'. The money_basis is 'fund_raise' as per rule 2, which states 'fund_raise: an investor closing its own fund or vehicle'. The amount is $",
+ "who": "three-model adjudication (anthropic/claude-sonnet-4.5 + openai/gpt-4o + google/gemini-2.5-flash-lite), two of three",
+ "ledger_rows_changed": 0,
+ "written_at": "2026-12-07T00:37:38+00:00"
+}

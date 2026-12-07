@@ -1,0 +1,73 @@
+{
+ "key": "amount/c63f191f43dbf9a5fb0c700d2e7aebe7",
+ "label": "AirTrunk $20,000,000,000",
+ "status": "agree-dry-run",
+ "referees": [
+  "anthropic/claude-sonnet-4.5",
+  "openai/gpt-4o"
+ ],
+ "verdicts": {
+  "anthropic/claude-sonnet-4.5": {
+   "amount_stated_for_this_event": true,
+   "money_basis": "outbound_investment",
+   "recommended": "accept",
+   "corrected_amount": null,
+   "corrected_basis": null,
+   "confidence": 95,
+   "reasoning": "The source clearly states: \"AirTrunk announced Friday its plans to invest $20 billion in new data center developments in Japan.\" This is AirTrunk (the employer) investing capital outbound into its own infrastructure projects, not raising capital from investors. The $20B figure is explicitly stated for these new Japan developments. The money_basis \"outbound_investment\" is correct per the rules: \"outbound_investment: THIS employer is the one paying.\""
+  },
+  "openai/gpt-4o": {
+   "amount_stated_for_this_event": true,
+   "money_basis": "outbound_investment",
+   "recommended": "reject",
+   "corrected_amount": null,
+   "corrected_basis": null,
+   "confidence": 100,
+   "reasoning": "The source states: 'AirTrunk announced Friday its plans to invest $20 billion in new data center developments in Japan.' This is an outbound investment, not a company raise. The money is being invested by AirTrunk, not raised from investors, so it does not meet the criteria for 'company_raise'."
+  },
+  "google/gemini-2.5-flash-lite": {
+   "amount_stated_for_this_event": true,
+   "money_basis": "outbound_investment",
+   "recommended": "reject",
+   "corrected_amount": null,
+   "corrected_basis": null,
+   "confidence": 100,
+   "reasoning": "The source text states 'AirTrunk announced plans to invest $20 billion in new data center developments in Japan.' This is an outbound investment, not a company_raise."
+  }
+ },
+ "row": {
+  "company": "AirTrunk",
+  "headline": "AirTrunk plans $20B for new developments in Japan under its $30B roadmap",
+  "summary": "Australia-based hyperscale data center firm AirTrunk announced plans to invest $20 billion in new data center developments in Japan as part of its $30 billion roadmap.",
+  "funding_amount": "$20 billion",
+  "funding_amount_usd": 20000000000,
+  "funding_stage": "other",
+  "deal_type": "outbound_investment",
+  "money_basis": "outbound_investment",
+  "source_url": "https://technode.global/2026/12/04/airtrunk-plans-20b-for-new-developments-in-japan-under-its-30b-roadmap/",
+  "source_name": "TNGlobal (TechNode Global)",
+  "published_date": "2026-12-04",
+  "collector": "national_press",
+  "city": null,
+  "region": "Asia",
+  "state": null,
+  "country": "JP",
+  "hq_city": null,
+  "hq_country": "AU",
+  "published_at": null
+ },
+ "cost_usd": 0.015948,
+ "cost_by_referee": {
+  "anthropic/claude-sonnet-4.5": 0.009507,
+  "openai/gpt-4o": 0.006177499999999999,
+  "google/gemini-2.5-flash-lite": 0.00026359999999999925
+ },
+ "evidence_url": "https://technode.global/2026/12/04/airtrunk-plans-20b-for-new-developments-in-japan-under-its-30b-roadmap/",
+ "evidence_chars": 4142,
+ "action": "reject",
+ "correction": null,
+ "note": "three-model adjudication of amount/c63f191f43dbf9a5fb0c700d2e7aebe7, two of three referees say reject. anthropic/claude-sonnet-4.5: The source clearly states: \"AirTrunk announced Friday its plans to invest $20 billion in new data center developments in Japan.\" This is AirTrunk (the employer) investing capital outbound into its own infrastructure proj; openai/gpt-4o: The source states: 'AirTrunk announced Friday its plans to invest $20 billion in new data center developments in Japan.' This is an outbound investment, not a company raise. The money is being invested by AirTrunk, not r; google/gemini-2.5-flash-lite: The source text states 'AirTrunk announced plans to invest $20 billion in new data center developments in Japan.' This is an outbound investment, not a company_raise.",
+ "who": "three-model adjudication (anthropic/claude-sonnet-4.5 + openai/gpt-4o + google/gemini-2.5-flash-lite), two of three",
+ "ledger_rows_changed": 0,
+ "written_at": "2026-12-07T00:37:43+00:00"
+}
