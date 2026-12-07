@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.25",
+   "date": "2026-12-07",
+   "tag": "Fix",
+   "text": "Close the email signup without losing your draft."
+  },
+  {
    "version": "1.122.24",
    "date": "2026-12-04",
    "tag": "Fix",

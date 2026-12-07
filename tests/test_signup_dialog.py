@@ -1,0 +1,149 @@
+"""Exercise the launcher with a local REST response and a real browser."""
+import base64
+import json
+import os
+from pathlib import Path
+import subprocess
+
+import pytest
+
+import contrast_audit
+from cdp import Browser
+from test_signup_contrast import render_signup, signup_markup  # noqa: F401
+
+
+def click(page, x, y):
+    for event_type in ("mousePressed", "mouseReleased"):
+        page.call("Input.dispatchMouseEvent", {
+            "type": event_type, "x": x, "y": y, "button": "left", "clickCount": 1,
+        })
+
+
+def key(page, name, code, modifiers=0):
+    for event_type in ("rawKeyDown", "keyUp"):
+        page.call("Input.dispatchKeyEvent", {
+            "type": event_type, "key": name, "code": name,
+            "windowsVirtualKeyCode": code, "modifiers": modifiers,
+        })
+
+
+def settle(page):
+    page.eval_js("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))",
+                 await_promise=True)
+
+
+def open_dialog(page, signup_markup, placement):
+    fixture = Path(__file__).with_name("php") / "signup_form.php"
+    placements = json.loads(subprocess.check_output(["php", str(fixture), "placements"], text=True))
+    render_signup(page, placements[placement] + '<div style="height:160vh"></div>',
+                  "light", None, "entry-content", tracker=placement == "tracker")
+    page.eval_js(f"""
+        // This about:blank fixture has no secure origin.
+        crypto.randomUUID ??= () => '00000000-0000-4000-8000-000000000001';
+        window.signupSubmissions = 0;
+        window.fetch = async (url, options) => {{
+            if (options.method === 'POST') {{
+                window.signupSubmissions++;
+                return {{ok: true, json: async () => ({{code: 'requested'}})}};
+            }}
+            if (!url.includes('/signup-form')) throw new Error('Unexpected request');
+            return {{ok: true, json: async () => ({{html: {json.dumps(signup_markup)}}})}};
+        }};
+        document.querySelector('[data-signup-view] > button').click();
+    """)
+    settle(page)
+    assert page.eval_js("document.querySelector('.tit-signup-dialog').matches(':modal')")
+
+
+@pytest.mark.parametrize("method", ["close", "escape", "click-outside", "tap-outside"])
+def test_signup_dialog_closes_and_keeps_draft(signup_markup, method):
+    with Browser(width=375, height=812) as page:
+        open_dialog(page, signup_markup, "header")
+        page.eval_js("""
+            const dialog = document.querySelector('dialog');
+            const email = dialog.querySelector('input[type=email]');
+            email.value = 'draft@';
+            dialog.querySelector('input[type=checkbox]').checked = true;
+        """)
+        if method == "close":
+            x, y = page.eval_js("""
+                const box = dialog.querySelector('[aria-label=Close]').getBoundingClientRect();
+                [box.x + box.width / 2, box.y + box.height / 2];
+            """)
+            click(page, x, y)
+        elif method == "escape":
+            key(page, "Escape", 27)
+        elif method == "click-outside":
+            click(page, 2, 2)
+        else:
+            page.call("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": 2, "y": 2}]})
+            page.call("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+        settle(page)
+        assert page.eval_js("""
+            !dialog.open && document.activeElement === document.querySelector('[data-signup-view] > button')
+                && getComputedStyle(document.documentElement).overflowY !== 'hidden';
+        """)
+        page.eval_js("document.activeElement.click()")
+        assert page.eval_js("""
+            dialog.open && email.value === 'draft@' && dialog.querySelector('input[type=checkbox]').checked;
+        """)
+
+
+@pytest.mark.parametrize("width,height,placement", [(1280, 900, "tracker"), (375, 812, "header")])
+def test_signup_dialog_layout_focus_and_submit(signup_markup, width, height, placement):
+    with Browser(width=width, height=height) as page:
+        open_dialog(page, signup_markup, placement)
+        assert page.eval_js("""
+            const dialog = document.querySelector('dialog');
+            const close = dialog.querySelector('[aria-label=Close]');
+            const content = dialog.querySelector('.tit-signup-dialog-content');
+            const box = close.getBoundingClientRect();
+            const email = dialog.querySelector('input[type=email]');
+            document.activeElement === close && box.width >= 44 && box.height >= 44
+                && document.documentElement.scrollWidth <= innerWidth
+                && content.scrollWidth <= content.clientWidth
+                && getComputedStyle(document.documentElement).overflowY === 'hidden';
+        """)
+        page.call("Input.dispatchMouseEvent", {"type": "mouseWheel", "x": 2, "y": 2, "deltaX": 0, "deltaY": 400})
+        settle(page)
+        assert page.eval_js("scrollY === 0")
+        rows = page.eval_js(contrast_audit.PROBE_JS)
+        assert any(row["sel"] == "button" and row["text"] == "×" for row in rows)
+        assert not [row for row in rows if row["ratio"] < (
+            contrast_audit.AA_LARGE if row["large"] else contrast_audit.AA_NORMAL)]
+        if screenshots := os.environ.get("SIGNUP_SCREENSHOTS"):
+            image = page.call("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
+            (Path(screenshots) / f"tit-{width}.png").write_bytes(base64.b64decode(image["data"]))
+        key(page, "Tab", 9, modifiers=8)
+        assert page.eval_js("document.activeElement === dialog.querySelector('button[type=submit]')")
+        key(page, "Tab", 9)
+        assert page.eval_js("document.activeElement === close")
+        if width == 375:
+            # Simulate the visual viewport resize and pan caused by a soft keyboard.
+            page.eval_js("""
+                Object.defineProperties(visualViewport, {height: {value: 330}, offsetTop: {value: 40}});
+                visualViewport.dispatchEvent(new Event('resize'));
+                email.focus();
+            """)
+            assert page.eval_js("""
+                const resized = dialog.getBoundingClientRect();
+                const field = email.getBoundingClientRect();
+                resized.top >= 40 && resized.bottom <= 370 && content.scrollHeight > content.clientHeight
+                    && field.top >= resized.top && field.bottom <= resized.bottom;
+            """)
+        page.eval_js("""
+            const form = email.form;
+            for (const select of form.querySelectorAll('select[required]')) select.selectedIndex = 1;
+            email.value = 'reader@example.test';
+            form.querySelector('input[type=checkbox]').checked = true;
+            form.requestSubmit();
+        """)
+        settle(page)
+        assert page.eval_js("""
+            window.signupSubmissions === 1 && dialog.open
+                && dialog.querySelector('.tit-signup-result').textContent.includes('Check your inbox');
+        """)
+
+        key(page, "Escape", 27)
+        settle(page)
+        assert page.eval_js("!dialog.open && document.activeElement.matches('[data-signup-view] > button')")

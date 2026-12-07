@@ -143,3 +143,51 @@
     cursor: pointer;
 }
 .tit-signup-launch > [role=status]:empty { display: none; }
+
+:root:has(.tit-signup-dialog[open]),
+:root:has(.tit-signup-dialog[open]) body { overflow: hidden; overscroll-behavior: none; }
+
+.tit-signup-dialog {
+    box-sizing: border-box;
+    position: fixed;
+    inset: calc(var(--signup-viewport-top, 0px) + var(--signup-viewport-height, 100dvh) / 2) auto auto 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    padding: 0;
+    width: min(37.5rem, calc(100% - 1rem));
+    max-width: none;
+    max-height: calc(var(--signup-viewport-height, 100dvh) - 1rem);
+    overflow: hidden;
+    border: 1px solid #607268;
+    border-radius: 0.75rem;
+    background: #fff;
+    color: #173829;
+}
+.tit-signup-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.tit-signup-dialog::backdrop { background: rgb(0 0 0 / 55%); }
+.tit-signup-dialog-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 4px;
+    background: #1f4d3a;
+}
+.tit-signup-dialog .tit-signup-dialog-toolbar button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #607268;
+    border-radius: 0.375rem;
+    background: #fff;
+    color: #173829;
+    font: 600 1.5rem/1 system-ui, sans-serif;
+    cursor: pointer;
+}
+.tit-signup-dialog .tit-signup-dialog-toolbar button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 1px;
+}
+.tit-signup-dialog-content { overflow: auto; overscroll-behavior: contain; min-width: 0; }
+.tit-signup-dialog-content > .tit-signup { margin: 0; border: 0; border-radius: 0; }
+.tit-signup-dialog-content > .tit-signup .tit-signup-heading { border-radius: 0; }
