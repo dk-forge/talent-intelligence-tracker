@@ -1,0 +1,492 @@
+{
+ "ran_at": "2026-12-07T08:19:18+01:00",
+ "ran_on": "2026-12-07",
+ "plan": {
+  "cycle": 682,
+  "planned_on": "2026-12-07",
+  "lookback_days": 45,
+  "basis": "recall measured 2026-11-30 against gold set 2026-10-v1",
+  "countries": [
+   {
+    "iso2": "VN",
+    "name": "Vietnam",
+    "tier": "zero",
+    "measured": {
+     "total": 1,
+     "held": 0,
+     "held_pct": 0.0
+    }
+   },
+   {
+    "iso2": "ZM",
+    "name": "Zambia",
+    "tier": "zero",
+    "measured": {
+     "total": 1,
+     "held": 0,
+     "held_pct": 0.0
+    }
+   },
+   {
+    "iso2": "NO",
+    "name": "Norway",
+    "tier": "zero",
+    "measured": {
+     "total": 4,
+     "held": 0,
+     "held_pct": 0.0
+    }
+   },
+   {
+    "iso2": "FR",
+    "name": "France",
+    "tier": "covered",
+    "measured": {
+     "total": 4,
+     "held": 4,
+     "held_pct": 100.0
+    }
+   }
+  ],
+  "industries": [],
+  "industry_sweep_reason": "the full sweep already ran this month",
+  "query_count": 4,
+  "estimated_usd": 0.08,
+  "leads_per_query": 8
+ },
+ "queries_asked": [
+  {
+   "dimension": "country",
+   "key": "VN",
+   "tier": "zero",
+   "measured": {
+    "total": 1,
+    "held": 0,
+    "held_pct": 0.0
+   }
+  },
+  {
+   "dimension": "country",
+   "key": "ZM",
+   "tier": "zero",
+   "measured": {
+    "total": 1,
+    "held": 0,
+    "held_pct": 0.0
+   }
+  },
+  {
+   "dimension": "country",
+   "key": "NO",
+   "tier": "zero",
+   "measured": {
+    "total": 4,
+    "held": 0,
+    "held_pct": 0.0
+   }
+  },
+  {
+   "dimension": "country",
+   "key": "FR",
+   "tier": "covered",
+   "measured": {
+    "total": 4,
+    "held": 4,
+    "held_pct": 100.0
+   }
+  }
+ ],
+ "counts": {
+  "leads": 14,
+  "held": 8,
+  "missing": 6,
+  "unusable": 0,
+  "usable": 14
+ },
+ "by_country": {
+  "FR": {
+   "leads": 7,
+   "held": 3,
+   "missing": 4,
+   "unusable": 0
+  },
+  "NO": {
+   "leads": 2,
+   "held": 1,
+   "missing": 1,
+   "unusable": 0
+  },
+  "ZM": {
+   "leads": 1,
+   "held": 0,
+   "missing": 1,
+   "unusable": 0
+  },
+  "VN": {
+   "leads": 4,
+   "held": 4,
+   "missing": 0,
+   "unusable": 0
+  }
+ },
+ "by_industry": {},
+ "cost": {
+  "run_usd": 0.0227,
+  "queries": 4,
+  "usd_per_query": 0.0057,
+  "usd_per_lead": 0.0016,
+  "usd_per_candidate_miss": 0.0038,
+  "lifetime_usd": 1.1497,
+  "confirmed_misses_lifetime": 0,
+  "usd_per_confirmed_miss": null,
+  "confirmed_miss_note": "a confirmed miss is a stored record the chase found from a lead \u2014 not a lead, and never the model's own claim"
+ },
+ "diagnostics": [
+  {
+   "query": "country:VN",
+   "leads": 4,
+   "usd": 0.00567,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 333,
+   "completion_tokens": 338,
+   "finish_reason": "stop"
+  },
+  {
+   "query": "country:ZM",
+   "leads": 2,
+   "usd": 0.00551,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 334,
+   "completion_tokens": 176,
+   "finish_reason": "stop"
+  },
+  {
+   "query": "country:NO",
+   "leads": 2,
+   "usd": 0.0055,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 333,
+   "completion_tokens": 164,
+   "finish_reason": "stop"
+  },
+  {
+   "query": "country:FR",
+   "leads": 8,
+   "usd": 0.00599,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 333,
+   "completion_tokens": 652,
+   "finish_reason": "stop"
+  }
+ ],
+ "leads": [
+  {
+   "dimension": "country",
+   "dimension_key": "VN",
+   "dimension_tier": "zero",
+   "claimed_company": "AI Hay",
+   "claimed_country": "VN",
+   "claimed_city": "Ho Chi Minh City",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-07",
+   "claimed_amount": "$26M",
+   "claimed_stage": "",
+   "claimed_outlet": "[dp-c8cff1] News",
+   "claimed_url": "https://[dp-c8cff1].co/news/179229-vietnam-s-ai-hay-raises-26m-led-by-gentree-fund/",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "5396889ce2ce8936c06441d1f46d2265",
+    "company": "AI",
+    "pillar": "company_development",
+    "country": null,
+    "published_date": "2026-11-13",
+    "source_url": "https://www.wsj.com/pro/venture-capital/this-startup-raised-1-billion-to-build-ai-faster-and-with-fewer-humans-f7f07a59"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "VN",
+   "dimension_tier": "zero",
+   "claimed_company": "Vucar",
+   "claimed_country": "VN",
+   "claimed_city": "Ho Chi Minh City",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-12",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "[dp-c8cff1] News",
+   "claimed_url": "https://[dp-c8cff1].co/news/172418-osk-sbi-leads-new-round-in-vietnam-s-used-car-startup-vucar/",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "1a381fbc260e4e957076cd3d4300f868",
+    "company": "Vucar",
+    "pillar": "company_development",
+    "country": "VN",
+    "published_date": "2026-11-16",
+    "source_url": "https://e27.co/vucar-raises-pre-series-a-to-bring-ai-priced-auctions-to-vietnams-used-car-trade-20261116/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "VN",
+   "dimension_tier": "zero",
+   "claimed_company": "Hoa Phat Group",
+   "claimed_country": "VN",
+   "claimed_city": "Hanoi",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-05",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "CEOWORLD magazine",
+   "claimed_url": "https://www.ceoworld.biz/2026/12/05/is-hoa-phat-ready-for-life-after-billionaire-tran-dinh-long/",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "43893f9e446402c80f21363a07637dd4",
+    "company": "Hoa Phat Materials JSC",
+    "pillar": "leadership_change",
+    "country": "VN",
+    "published_date": "2026-12-05",
+    "source_url": "https://e.vnexpress.net/news/business/companies/steel-billionaire-tran-dinh-long-s-son-named-ceo-of-hoa-phat-subsidiary-5152463.html"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "VN",
+   "dimension_tier": "zero",
+   "claimed_company": "Techcombank",
+   "claimed_country": "VN",
+   "claimed_city": "Hanoi",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-02",
+   "claimed_amount": "$1.45 billion",
+   "claimed_stage": "",
+   "claimed_outlet": "The Business Times",
+   "claimed_url": "https://www.businesstimes.com.sg/international/asean/vietnams-techcombank-secures-us1-45-billion-syndicated-loan-global-lenders",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "37d01c8a842327603013ab44937d25dd",
+    "company": "Techcombank",
+    "pillar": "company_development",
+    "country": "VN",
+    "published_date": "2026-11-01",
+    "source_url": "https://www.vietnam.vn/he/techcombank-tcb-bo-nhiem-tan-pho-tong-giam-doc-loi-nhuan-quy-iii-cao-nhat-lich-su-hoat-dong"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "ZM",
+   "dimension_tier": "zero",
+   "claimed_company": "ZCCM Investments Holdings Plc",
+   "claimed_country": "ZM",
+   "claimed_city": "Lusaka",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-10-15",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "ZCCM Investments Holdings Plc",
+   "claimed_url": "https://www.zccm-ih.com.zm/category/all-posts/zccm-ih/",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "NO",
+   "dimension_tier": "zero",
+   "claimed_company": "Nel ASA",
+   "claimed_country": "NO",
+   "claimed_city": "Oslo",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-10-21",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Nel ASA",
+   "claimed_url": "https://live.euronext.com/en/products/equities/company-news/2026-10-21-nel-asa-morten-holum-appointed-new-chief-executive",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "NO",
+   "dimension_tier": "zero",
+   "claimed_company": "Hexagon Purus ASA",
+   "claimed_country": "NO",
+   "claimed_city": "Oslo",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-10-21",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Hexagon Purus ASA",
+   "claimed_url": "https://app.fundz.net/executives/hexagon-purus-asa-hired-1a81",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "ebac973d6d19ad46f86231e108400664",
+    "company": "Hexagon",
+    "pillar": "company_development",
+    "country": "SE",
+    "published_date": "2026-10-09",
+    "source_url": "https://mineriaenlinea.com/2026/10/hexagon-cierra-la-brecha-entre-sensores-de-mina-y-modelos-geotecnicos-con-adquisicion-de-rocscience/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "FR",
+   "dimension_tier": "covered",
+   "claimed_company": "Quandela",
+   "claimed_country": "FR",
+   "claimed_city": "Paris",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-01",
+   "claimed_amount": "\u20ac130 million",
+   "claimed_stage": "",
+   "claimed_outlet": "\u00c9cole polytechnique",
+   "claimed_url": "https://www.polytechnique.edu/en/news/quandela-raises-eur130-million-accelerate-development-its-quantum-computers",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "3240a52db67079f252d7c59aea294687",
+    "company": "Quandela",
+    "pillar": "company_development",
+    "country": null,
+    "published_date": "2026-12-01",
+    "source_url": "https://www.siliconrepublic.com/machines/quandela-raises-e130m-to-expand-european-quantum-manufacturing"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "FR",
+   "dimension_tier": "covered",
+   "claimed_company": "Raison",
+   "claimed_country": "FR",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-02",
+   "claimed_amount": "\u20ac1.5 million",
+   "claimed_stage": "seed",
+   "claimed_outlet": "JDN",
+   "claimed_url": "https://www.journaldunet.com/en/1559609-raison-raises-1-5-million-to-train-companies-in-ai/",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "FR",
+   "dimension_tier": "covered",
+   "claimed_company": "Initiativ",
+   "claimed_country": "FR",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-02",
+   "claimed_amount": "\u20ac4M",
+   "claimed_stage": "seed",
+   "claimed_outlet": "Tech.eu",
+   "claimed_url": "https://tech.eu/2026/12/02/french-eu-carbon-trading-fintech-initiativ-raises-eur4m/",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "FR",
+   "dimension_tier": "covered",
+   "claimed_company": "Stellaria",
+   "claimed_country": "FR",
+   "claimed_city": "Grenoble",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-02",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Stellaria",
+   "claimed_url": "https://www.stellaria.fr/en/renfort-equipe-de-direction-stellaria/",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "FR",
+   "dimension_tier": "covered",
+   "claimed_company": "Cr\u00e9dit Agricole Transitions & \u00c9nergies",
+   "claimed_country": "FR",
+   "claimed_city": "",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-11-18",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Cr\u00e9dit Agricole Transitions & \u00c9nergies",
+   "claimed_url": "https://www.ca-transitions-energies.fr/en/actualite/appointment-2/",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "e53a09e6aaf6eae0269efe1f7071f875",
+    "company": "Cr\u00e9dit Agricole",
+    "pillar": "company_development",
+    "country": "FR",
+    "published_date": "2026-09-25",
+    "source_url": "https://www.lerevenu.com/reussir-bourse/coeur-operations/credit-agricole-rachete-32-millions-d-actions-pour"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "FR",
+   "dimension_tier": "covered",
+   "claimed_company": "Thermador Groupe",
+   "claimed_country": "FR",
+   "claimed_city": "",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-11-27",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "MarketScreener",
+   "claimed_url": "https://www.marketscreener.com/news/thermador-groupe-xavier-isaac-appointed-chief-executive-officer-of-thermador-groupe-ce7851deda81f721",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "FR",
+   "dimension_tier": "covered",
+   "claimed_company": "Louis Vuitton",
+   "claimed_country": "FR",
+   "claimed_city": "Paris",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-11-30",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Vogue",
+   "claimed_url": "https://www.vogue.com/article/damien-bertrand-to-succeed-pietro-beccari-as-louis-vuitton-ceo",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "28611248060a29e3a10b37048434e641",
+    "company": "Louis Vuitton",
+    "pillar": "leadership_change",
+    "country": "FR",
+    "published_date": "2026-11-29",
+    "source_url": "https://www.livemint.com/companies/news/louis-vuitton-plans-china-leadership-change-amid-sales-slump-daniel-dicicco-may-exit-role-11795965920286.html"
+   },
+   "why": "we already hold this employer inside the date window"
+  }
+ ]
+}
