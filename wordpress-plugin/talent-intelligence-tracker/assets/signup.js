@@ -153,7 +153,73 @@
     for (const launcher of document.querySelectorAll('[data-signup-view]')) {
         const button = launcher.querySelector('button');
         const status = launcher.querySelector('[role=status]');
-        async function open() {
+        const dialog = document.createElement('dialog');
+        if (typeof dialog.showModal !== 'function') return;
+        dialog.className = 'tit-signup-dialog';
+        dialog.id = launcher.id + '-dialog';
+        button.setAttribute('aria-haspopup', 'dialog');
+        button.setAttribute('aria-controls', dialog.id);
+
+        const toolbar = document.createElement('div');
+        toolbar.className = 'tit-signup-dialog-toolbar';
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.autofocus = true;
+        close.setAttribute('aria-label', 'Close');
+        close.textContent = '×';
+        toolbar.append(close);
+        const content = document.createElement('div');
+        content.className = 'tit-signup-dialog-content';
+        dialog.append(toolbar, content);
+        launcher.append(dialog);
+
+        let trigger = button;
+        let startedOutside = false;
+        const viewport = window.visualViewport;
+        function fitViewport() {
+            if (!viewport) return;
+            dialog.style.setProperty('--signup-viewport-height', viewport.height + 'px');
+            dialog.style.setProperty('--signup-viewport-top', viewport.offsetTop + 'px');
+        }
+        close.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('pointerdown', event => { startedOutside = event.target === dialog; });
+        dialog.addEventListener('click', event => {
+            if (startedOutside && event.target === dialog) dialog.close();
+            startedOutside = false;
+        });
+        dialog.addEventListener('close', () => {
+            if (dialog.open) return;
+            viewport?.removeEventListener('resize', fitViewport);
+            viewport?.removeEventListener('scroll', fitViewport);
+            trigger.focus({ preventScroll: true });
+        });
+        dialog.addEventListener('keydown', event => {
+            if (event.key !== 'Tab' || event.defaultPrevented) return;
+            const stops = [...dialog.querySelectorAll('button, input, select, textarea, a[href], summary, [tabindex]')]
+                .filter(node => node.tabIndex >= 0 && !node.matches(':disabled')
+                    && node.getClientRects().length && getComputedStyle(node).visibility === 'visible'
+                    && (!node.closest('details:not([open])') || node.closest('summary')));
+            const first = stops[0];
+            const last = stops.at(-1);
+            if (document.activeElement !== (event.shiftKey ? first : last)) return;
+            event.preventDefault();
+            (event.shiftKey ? last : first).focus();
+        });
+        function show(opener) {
+            if (document.querySelector('.tit-signup-dialog[open]')) return;
+            trigger = opener;
+            fitViewport();
+            dialog.showModal();
+            viewport?.addEventListener('resize', fitViewport);
+            viewport?.addEventListener('scroll', fitViewport);
+        }
+        async function open(event) {
+            event?.preventDefault();
+            const opener = event?.currentTarget || button;
+            if (content.firstElementChild) {
+                show(opener);
+                return;
+            }
             if (button.disabled) return;
             button.disabled = true;
             status.textContent = 'Loading…';
@@ -164,7 +230,8 @@
                 const template = document.createElement('template');
                 template.innerHTML = html;
                 const form = template.content.querySelector('.tit-signup form[data-endpoint]');
-                if (!form) throw new Error('Signup form unavailable');
+                const heading = template.content.querySelector('.tit-signup-heading h2[id]');
+                if (!form || !heading) throw new Error('Signup form unavailable');
                 // The REST response has its own PHP counter. Namespace its IDs
                 // before mounting beside the footer or another shortcode.
                 for (const node of template.content.querySelectorAll('[id], [for], [aria-labelledby], [aria-describedby], [aria-controls]')) {
@@ -172,10 +239,14 @@
                         if (node.hasAttribute(attr)) node.setAttribute(attr, launcher.id + '-' + node.getAttribute(attr));
                     }
                 }
-                launcher.replaceChildren(template.content);
+                content.append(template.content);
                 initForm(form);
-                form.querySelector('select').focus();
+                dialog.setAttribute('aria-labelledby', heading.id);
+                button.disabled = false;
+                status.textContent = '';
+                show(opener);
             } catch {
+                content.replaceChildren();
                 status.textContent = 'The signup form could not load. Please try again.';
                 button.disabled = false;
             }
