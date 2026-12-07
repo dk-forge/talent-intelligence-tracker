@@ -48,7 +48,6 @@
     font: inherit;
 }
 .tit-signup .tit-signup-select { display: flex; align-items: center; gap: 0.5rem; }
-.tit-signup .tit-signup-select img, .tit-signup-chips img { flex: 0 0 20px; object-fit: contain; }
 .tit-signup .tit-signup-tell { margin-top: 0.5rem; }
 .tit-signup .tit-signup-link, .tit-signup .tit-signup-chips button {
     border: 0;
@@ -110,6 +109,11 @@
 }
 :root :is(.entry-content, .wp-block-post-content) :is(.tit-wrap .tit-signup, .tit-signup) .tit-signup-heading h2 {
     border: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+:root :is(.entry-content, .wp-block-post-content) :is(.tit-wrap .tit-signup, .tit-signup) .tit-signup-heading p {
+    margin-bottom: 0 !important;
 }
 /* The blog launchers sit in .wp-site-blocks outside the post content, where
    the theme's important h2 colour still applies. */
@@ -191,3 +195,46 @@
 .tit-signup-dialog-content { overflow: auto; overscroll-behavior: contain; min-width: 0; }
 .tit-signup-dialog-content > .tit-signup { margin: 0; border: 0; border-radius: 0; }
 .tit-signup-dialog-content > .tit-signup .tit-signup-heading { border-radius: 0; }
+
+.tit-signup .tit-signup-flag {
+    flex: 0 0 20px;
+    inline-size: 20px;
+    block-size: 15px;
+    background: url('signup-flags/iso-atlas.png') no-repeat;
+    background-size: 2600% 2600%;
+}
+/* The inline flag describes the committed choice; results have their own flags. */
+.tit-signup .tit-signup-select:has([aria-expanded="true"]) .tit-signup-flag { visibility: hidden; }
+.tit-signup .tit-signup-results {
+    list-style: none;
+    padding: 0;
+    margin: 0.25rem 0 0;
+    max-block-size: min(13.875rem, 42vh);
+    overflow: auto;
+    border: 1px solid #718478;
+    border-radius: 8px;
+    background: #fff;
+    color: #1d2a24;
+}
+.tit-signup .tit-signup-results > li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    min-block-size: 44px;
+    list-style: none;
+    cursor: pointer;
+}
+.tit-signup .tit-signup-results > li:is(:hover, [aria-selected="true"]) {
+    color: #fff;
+    background: #1f4d3a;
+}
+:root :is(.entry-content, .wp-block-post-content) :is(.tit-wrap .tit-signup, .tit-signup)
+form .tit-signup-results > li:is(:hover, [aria-selected="true"]) { color: #fff !important; }
+.tit-signup .tit-signup-search-status {
+    display: block;
+    font-size: 0.875rem;
+    margin-block-start: 0.25rem;
+}
+.tit-signup .tit-signup-search-status:empty { margin: 0; }
+.tit-signup input[role="combobox"]::placeholder { color: #526459; opacity: 1; }

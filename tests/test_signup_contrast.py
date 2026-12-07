@@ -1,5 +1,6 @@
 """Check the S1 card in Chrome against the dashboard and site cascade."""
 
+import base64
 import json
 import subprocess
 from pathlib import Path
@@ -48,13 +49,15 @@ def render_signup(page, markup, scheme, choice, scope, *, tracker=True):
         markup = f'<main class="{scope}"><div class="tit-wrap">{markup}</div></main>'
     else:
         markup = f'<div class="{scope}"><div class="tit-signup-launch">{markup}</div></div>'
+    atlas = base64.b64encode((ASSETS / 'signup-flags/iso-atlas.png').read_bytes()).decode()
+    signup_css = (ASSETS / 'signup.css').read_text().replace('signup-flags/iso-atlas.png', f'data:image/png;base64,{atlas}')
     html = f"""<!doctype html>
     <html lang="en"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy"
-          content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+          content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
     <style>{THEME_SHIM}</style>
-    <style>{(ASSETS / 'signup.css').read_text()}</style>
+    <style>{signup_css}</style>
     <style>{(ASSETS / 'dashboard.css').read_text()}</style>
     <style>{SITE_OVERRIDE}{SIGNUP_SITE_OVERRIDE}{BLOG_HEADING_OVERRIDE}</style>
     </head><body>
@@ -82,7 +85,7 @@ def test_s1_signup_text_meets_aa(signup_markup, theme, scheme, choice, width, he
             const other = form.querySelector('[data-other] select');
             other.value = 'other';
             other.dispatchEvent(new Event('change'));
-            form.querySelector('[data-other] input').value = 'Fixture City';
+            form.querySelector('[data-other] .tit-signup-tell input').value = 'Fixture City';
             form.querySelector('[data-save-place]').click();
             form.querySelector('[data-add-place]').click();
             form.querySelector('[data-save-place]').click();

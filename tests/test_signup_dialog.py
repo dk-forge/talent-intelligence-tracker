@@ -133,7 +133,10 @@ def test_signup_dialog_layout_focus_and_submit(signup_markup, width, height, pla
             """)
         page.eval_js("""
             const form = email.form;
-            for (const select of form.querySelectorAll('select[required]')) select.selectedIndex = 1;
+            for (const select of [...form.querySelectorAll('select')].slice(0, 3)) {
+                select.selectedIndex = 1;
+                select.dispatchEvent(new Event('change'));
+            }
             email.value = 'reader@example.test';
             form.querySelector('input[type=checkbox]').checked = true;
             form.requestSubmit();
@@ -147,3 +150,82 @@ def test_signup_dialog_layout_focus_and_submit(signup_markup, width, height, pla
         key(page, "Escape", 27)
         settle(page)
         assert page.eval_js("!dialog.open && document.activeElement.matches('[data-signup-view] > button')")
+
+
+@pytest.mark.parametrize("width,height", [(1280, 900), (375, 812)])
+@pytest.mark.parametrize("placement", ["tracker", "legacy"])
+def test_searchable_signup_picker(signup_markup, width, height, placement):
+    with Browser(width=width, height=height) as page:
+        if placement == "tracker":
+            open_dialog(page, signup_markup, placement)
+        else:
+            fixture = Path(__file__).with_name("php") / "signup_form.php"
+            legacy = json.loads(subprocess.check_output(["php", str(fixture), "placements"], text=True))["legacy"]
+            render_signup(page, legacy, "light", None, "entry-content", tracker=False)
+        page.eval_js("""
+            crypto.randomUUID ??= () => '00000000-0000-4000-8000-000000000001';
+            window.fetch = async (url, options) => {
+                if (!url.endsWith('/signup') || options.method !== 'POST') throw new Error('Unexpected request');
+                window.signupPayload = JSON.parse(options.body);
+                return {ok: true, json: async () => ({code: 'requested'})};
+            };
+            const form = document.querySelector('.tit-signup form');
+            const [place, industry, role, other] = form.querySelectorAll('[role=combobox]');
+            const list = document.getElementById(place.getAttribute('aria-controls'));
+            place.scrollIntoView({block: 'nearest'});
+        """)
+        x, y = page.eval_js("""
+            const field = place.getBoundingClientRect();
+            [field.x + field.width / 2, field.y + field.height / 2];
+        """)
+        click(page, x, y)
+        settle(page)
+        assert page.eval_js("""
+            place.getAttribute('aria-expanded') === 'true' && list.children.length === 304
+                && list.querySelector('.tit-signup-flag').style.backgroundPosition === '0% 20%'
+                && list.scrollWidth <= list.clientWidth && document.documentElement.scrollWidth <= innerWidth
+                && list.getBoundingClientRect().bottom <= innerHeight;
+        """)
+        if screenshots := os.environ.get("SIGNUP_SCREENSHOTS"):
+            image = page.call("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
+            (Path(screenshots) / f"tit-{placement}-picker-{width}.png").write_bytes(base64.b64decode(image["data"]))
+
+        page.eval_js("place.focus()")
+        key(page, "Escape", 27)
+        assert page.eval_js("list.hidden && (!place.closest('dialog') || place.closest('dialog').open)")
+        page.call("Input.insertText", {"text": "ger"})
+        key(page, "ArrowDown", 40)
+        assert page.eval_js("""
+            const active = document.getElementById(place.getAttribute('aria-activedescendant'));
+            active.textContent === 'Germany' && getComputedStyle(active.lastElementChild).color === 'rgb(255, 255, 255)'
+                && getComputedStyle(active).backgroundColor === 'rgb(31, 77, 58)';
+        """)
+        key(page, "Enter", 13)
+        assert page.eval_js("place.value === 'Germany' && list.hidden")
+        page.eval_js("""
+            industry.click();
+            industry.focus();
+        """)
+        page.call("Input.insertText", {"text": "agr"})
+        key(page, "ArrowDown", 40)
+        key(page, "Enter", 13)
+        assert page.eval_js("industry.value === 'Agriculture'")
+        page.eval_js("role.click(); role.focus();")
+        page.call("Input.insertText", {"text": "unmatched"})
+        key(page, "ArrowDown", 40)
+        key(page, "Enter", 13)
+        assert page.eval_js("role.value === 'Not listed' && document.activeElement.matches('.tit-signup-tell input')")
+        page.eval_js("""
+            document.activeElement.value = 'Custom role';
+            form.elements.email.value = 'fixture@example.test';
+            form.querySelector('[name=consent]').checked = true;
+            form.requestSubmit();
+        """)
+        settle(page)
+        assert page.eval_js("""
+            signupPayload.place.value === 'DE' && signupPayload.industry.value === 'agriculture'
+                && signupPayload.role.value === 'other' && signupPayload.role.suggestion === 'Custom role'
+                && signupPayload.placement === (place.closest('dialog') ? 'tracker' : 'legacy-shortcode')
+                && form.querySelector('.tit-signup-result').textContent.includes('Check your inbox')
+                && place.value === '' && role.value === '';
+        """)

@@ -1,5 +1,161 @@
 /* One independent controller per S1 placement. */
 (() => {
+    // Search and flags follow the picker in dk-forge/ai-layoff-tracker PR 780.
+    function signupFlag(country) {
+        const marker = document.createElement('span');
+        marker.className = 'tit-signup-flag';
+        marker.setAttribute('aria-hidden', 'true');
+        marker.hidden = !/^[A-Z]{2}$/.test(country || '');
+        if (!marker.hidden) {
+            const [column, row] = [...country].map(letter => (letter.charCodeAt(0) - 65) * 4);
+            marker.style.backgroundPosition = `${column}% ${row}%`;
+        }
+        return marker;
+    }
+
+    function enhancePicker(picker) {
+        const select = picker.querySelector('select');
+        const label = picker.querySelector('label');
+        const tellLabel = picker.querySelector('.tit-signup-tell');
+        const tell = tellLabel.querySelector('input');
+        const required = select.required;
+        const choices = [...select.options];
+        const search = document.createElement('input');
+        const list = document.createElement('ul');
+        const status = document.createElement('span');
+        search.type = 'text';
+        search.id = `${select.id}-search`;
+        search.placeholder = 'Type to search';
+        search.autocomplete = 'off';
+        search.required = required;
+        search.setAttribute('role', 'combobox');
+        search.setAttribute('aria-autocomplete', 'list');
+        search.setAttribute('aria-expanded', 'false');
+        list.id = `${select.id}-results`;
+        list.className = 'tit-signup-results';
+        list.setAttribute('role', 'listbox');
+        list.setAttribute('aria-label', label.textContent);
+        list.hidden = true;
+        search.setAttribute('aria-controls', list.id);
+        status.className = 'tit-signup-search-status';
+        status.setAttribute('role', 'status');
+        select.after(search);
+        select.parentElement.after(list, status);
+        select.hidden = true;
+        select.required = false;
+        label.htmlFor = search.id;
+        let active = -1;
+        let editing = false;
+        const matchKey = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+        function sync() {
+            const option = select.selectedOptions[0];
+            search.value = option.value ? option.textContent.trim() : '';
+            search.setCustomValidity('');
+            const custom = option.value === 'other';
+            tellLabel.hidden = !custom;
+            tell.disabled = !custom;
+            tell.required = custom && required;
+            if (!custom) tell.value = '';
+            const flag = picker.querySelector('.tit-signup-select .tit-signup-flag');
+            if (flag) flag.replaceWith(signupFlag(option.dataset.country));
+        }
+
+        function close() {
+            list.hidden = true;
+            search.setAttribute('aria-expanded', 'false');
+            search.removeAttribute('aria-activedescendant');
+            status.textContent = '';
+            active = -1;
+            editing = false;
+        }
+
+        function selectOption(option) {
+            select.value = option.value;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+            (option.value === 'other' ? tell : search).focus();
+        }
+
+        function open(query = '') {
+            const key = matchKey(query.trim());
+            const prefix = option => matchKey(option.textContent.trim()).startsWith(key)
+                || matchKey(option.value) === key;
+            const matched = choices.filter(option => option.value && option.value !== 'other'
+                && (prefix(option) || matchKey(option.textContent).includes(key)))
+                .sort((a, b) => Number(prefix(b)) - Number(prefix(a)));
+            const shown = [...matched, ...choices.filter(option => option.value === 'other')];
+            if (!required && !key && select.value) shown.unshift(choices[0]);
+            list.replaceChildren(...shown.map(option => {
+                const item = document.createElement('li');
+                item.id = `${list.id}-${option.index}`;
+                item.setAttribute('role', 'option');
+                item.setAttribute('aria-selected', String(option.value === select.value));
+                if (option.dataset.country) item.append(signupFlag(option.dataset.country));
+                const text = document.createElement('span');
+                text.textContent = option.value ? option.textContent.trim() : 'Clear selection';
+                item.append(text);
+                item.addEventListener('mousedown', event => event.preventDefault());
+                item.addEventListener('click', () => selectOption(option));
+                return item;
+            }));
+            active = -1;
+            search.removeAttribute('aria-activedescendant');
+            search.setAttribute('aria-expanded', 'true');
+            status.textContent = matched.length
+                ? `${matched.length} ${matched.length === 1 ? 'result' : 'results'}`
+                : ('No matches. Choose Not listed to tell us.');
+            list.hidden = false;
+            list.scrollTop = 0;
+        }
+
+        select.addEventListener('change', () => { close(); sync(); });
+        search.addEventListener('focus', () => search.select());
+        search.addEventListener('click', () => {
+            if (list.hidden) {
+                search.select();
+                open();
+            }
+        });
+        search.addEventListener('input', () => {
+            editing = true;
+            search.setCustomValidity('Choose a result or select Not listed.');
+            open(search.value);
+        });
+        search.addEventListener('keydown', event => {
+            if (event.isComposing) return;
+            if (event.key === 'Escape' && !list.hidden) {
+                event.preventDefault();
+                event.stopPropagation();
+                close();
+                sync();
+            } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                event.preventDefault();
+                if (list.hidden) open();
+                const items = [...list.children];
+                if (!items.length) return;
+                const change = event.key === 'ArrowDown' ? 1 : -1;
+                active = (active === -1 && change === -1 ? items.length - 1
+                    : (active + change + items.length) % items.length);
+                items.forEach((item, index) => {
+                    item.setAttribute('aria-selected', String(index === active));
+                });
+                const item = items[active];
+                search.setAttribute('aria-activedescendant', item.id);
+                item.scrollIntoView({ block: 'nearest' });
+            } else if (event.key === 'Enter' && !list.hidden) {
+                event.preventDefault();
+                if (active >= 0) list.children[active].click();
+            }
+        });
+        search.addEventListener('blur', () => {
+            if (editing && !search.value && !required) select.value = '';
+            close();
+            sync();
+        });
+        sync();
+        return { search, sync };
+    }
+
     function initForm(form) {
         const main = [...form.querySelectorAll('[data-picker]')];
         const otherPicker = main.pop();
@@ -12,46 +168,24 @@
         const selected = new Map();
         let pending;
 
-        function flag(image, url) {
-            image.hidden = !url;
-            if (url) image.src = url;
-            else image.removeAttribute('src');
-        }
-
-        function sync(picker) {
-            const select = picker.querySelector('select');
-            const tell = picker.querySelector('.tit-signup-tell');
-            const input = tell.querySelector('input');
-            const option = select.selectedOptions[0];
-            const image = picker.querySelector('img');
-            if (image) flag(image, option.dataset.flag);
-            const custom = option.value === 'other';
-            tell.hidden = !custom;
-            input.disabled = !custom;
-            input.required = custom;
-            if (!custom) input.value = '';
-        }
-
         function read(picker) {
             const select = picker.querySelector('select');
             const option = select.selectedOptions[0];
             const input = picker.querySelector('.tit-signup-tell input');
             const suggestion = option.value === 'other' ? input.value.trim() : '';
-            return { value: option.value, suggestion, label: suggestion || option.textContent.trim(), flag: option.dataset.flag };
+            return { value: option.value, suggestion, label: suggestion || option.textContent.trim(), country: option.dataset.country };
         }
 
-        for (const picker of [...main, otherPicker]) {
-            picker.querySelector('select').addEventListener('change', () => sync(picker));
-            sync(picker);
-        }
+        const mainControls = main.map(enhancePicker);
+        const otherControl = enhancePicker(otherPicker);
 
         function showOther(show) {
             add.setAttribute('aria-expanded', String(show));
             other.hidden = !show;
-            if (show) otherPicker.querySelector('select').focus();
+            if (show) otherControl.search.focus();
             else {
                 otherPicker.querySelector('select').value = '';
-                sync(otherPicker);
+                otherControl.sync();
             }
         }
 
@@ -59,7 +193,7 @@
             const choice = read(otherPicker);
             if (!choice.value || (choice.value === 'other' && !choice.suggestion)) {
                 result.textContent = 'Choose a place or tell us which place to add.';
-                otherPicker.querySelector(choice.value === 'other' ? 'input' : 'select').focus();
+                (choice.value === 'other' ? otherPicker.querySelector('.tit-signup-tell input') : otherControl.search).focus();
                 return false;
             }
             const key = choice.suggestion ? `other:${choice.suggestion.toLowerCase()}` : choice.value;
@@ -69,14 +203,7 @@
                     return false;
                 }
                 const item = document.createElement('li');
-                if (choice.flag) {
-                    const image = document.createElement('img');
-                    image.alt = '';
-                    image.width = 20;
-                    image.height = 14;
-                    flag(image, choice.flag);
-                    item.append(image);
-                }
+                if (choice.country) item.append(signupFlag(choice.country));
                 const label = document.createElement('span');
                 label.textContent = choice.label;
                 const remove = document.createElement('button');
@@ -112,12 +239,13 @@
                 return;
             }
             if (!other.hidden && read(otherPicker).value && !savePlace()) return;
-            const [place, industry, role] = main.map(read);
+            const valuesOnly = ({ value, suggestion }) => ({ value, suggestion });
+            const [place, industry, role] = main.map(picker => valuesOnly(read(picker)));
             const payload = {
                 version: form.dataset.version,
                 placement: form.closest('.tit-signup').dataset.placement,
                 email: form.elements.email.value.trim(), website: form.elements.website.value,
-                place, industry, role, other: [...selected.values()], consent,
+                place, industry, role, other: [...selected.values()].map(valuesOnly), consent,
             };
             const signature = JSON.stringify(payload);
             if (signature !== pending?.signature) pending = { signature, id: crypto.randomUUID() };
@@ -135,7 +263,7 @@
                     ? 'Your request was saved. Confirmation email is temporarily unavailable.'
                     : 'Check your inbox for a confirmation link if these subscriptions need confirmation.';
                 form.reset();
-                for (const picker of main) sync(picker);
+                for (const control of mainControls) control.sync();
                 showOther(false);
                 chips.replaceChildren();
                 selected.clear();
