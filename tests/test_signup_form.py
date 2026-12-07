@@ -1,6 +1,7 @@
 import itertools
 import json
 from pathlib import Path
+import re
 import subprocess
 
 import pytest
@@ -21,11 +22,12 @@ def test_consent_combinations(bits):
         assert result['rows'] == result['calls'] == []
         return
     assert result['status'] == 200
-    assert result['rows'][0]['status'] == 'requested'
+    assert result['rows'][0]['status'] == 'awaiting'
     assert list(json.loads(result['rows'][0]['consent'])) == selected
     assert [call[0] for call in result['calls'][:-1]] == [
         f'/api/lists/{list_id}' for key, list_id in [('talent', 16), ('layoff', 9), ('articles', 4)] if key in selected]
     assert result['calls'][-1][0] == '/api/public/subscription'
+    assert set(result['calls'][-1][1]) == {'email', 'list_uuids'}
     assert result['calls'][-1][1]['list_uuids'] == [
         f'00000000-0000-4000-8000-{list_id:012d}'
         for key, list_id in [('talent', 16), ('layoff', 9), ('articles', 4)] if key in selected]
@@ -63,7 +65,6 @@ def test_rejects_unrecognized_or_incomplete_input(case):
 
 def test_two_forms_render_with_distinct_labels_and_no_default_consent():
     html = subprocess.check_output(['php', str(HARNESS), 'render'], text=True)
-    import re
     ids = re.findall(r' id="([^"]+)"', html)
     assert len(ids) == len(set(ids))
     assert html.count('type="checkbox"') == 6
@@ -83,3 +84,38 @@ def test_known_placements_use_the_s1_form():
     assert 'data-placement="article"' in result['article']
     assert 'data-placement="legacy-shortcode"' in result['legacy']
     assert result['with_shortcode'] == result['legacy']
+
+
+def test_tracker_and_shortcode_render_the_generated_country_options():
+    tracker = run('fragment')['html']
+    legacy = run('placements')['legacy']
+    for form in (tracker, legacy):
+        country = re.findall(r'<option value="([A-Z]{2})" data-country="\1">', form)
+        assert len(set(country)) == 249
+        assert len(country) == 498
+        assert all(code in country for code in ('DE', 'BR', 'JP', 'ZA', 'AQ'))
+        assert form.count('<option value="other">Not listed</option>') == 4
+        assert '<option value="agriculture">Agriculture</option>' in form
+        assert '<option value="administrative">Administrative</option>' in form
+
+
+@pytest.mark.parametrize('case', ['sync', 'sync_retry'])
+def test_sync_waits_for_confirmation_and_patches_only_tit_attributes(case):
+    result = run(case, '["talent"]', 'configured')
+    assert result['before_confirmation'] == 'awaiting'
+    assert result['rows'][0]['status'] == 'synced'
+    segments = {'place': 'DE', 'country': 'DE', 'other_places': ['JP'], 'industry': 'finance', 'role': ''}
+    assert result['attribs'] == {'unrelated': 'keep', 'tit_signup': segments}
+    patches = [call for call in result['sync_calls'] if call[0] == 'PATCH']
+    assert patches == [['PATCH', '/api/subscribers/42', {'attribs': {'tit_signup': segments}}]] * (
+        2 if case == 'sync_retry' else 1)
+    if case == 'sync_retry':
+        assert result['after_error'] == 'awaiting'
+
+
+@pytest.mark.parametrize('case', ['already_confirmed', 'old_membership', 'wrong_list'])
+def test_sync_requires_a_fresh_confirmed_membership_on_the_same_list(case):
+    result = run(case, '["talent"]', 'configured')
+    assert result['rows'][0]['status'] == ('requested' if case == 'already_confirmed' else 'awaiting')
+    assert result['attribs'] == {'unrelated': 'keep'}
+    assert not any(call[0] == 'PATCH' for call in result['sync_calls'])

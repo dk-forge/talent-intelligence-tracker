@@ -1,0 +1,1587 @@
+{
+  "places": {
+    "AF": {
+      "country": "AF",
+      "label": "Afghanistan",
+      "city": ""
+    },
+    "AX": {
+      "country": "AX",
+      "label": "Åland Islands",
+      "city": ""
+    },
+    "AL": {
+      "country": "AL",
+      "label": "Albania",
+      "city": ""
+    },
+    "DZ": {
+      "country": "DZ",
+      "label": "Algeria",
+      "city": ""
+    },
+    "AS": {
+      "country": "AS",
+      "label": "American Samoa",
+      "city": ""
+    },
+    "AD": {
+      "country": "AD",
+      "label": "Andorra",
+      "city": ""
+    },
+    "AO": {
+      "country": "AO",
+      "label": "Angola",
+      "city": ""
+    },
+    "AI": {
+      "country": "AI",
+      "label": "Anguilla",
+      "city": ""
+    },
+    "AQ": {
+      "country": "AQ",
+      "label": "Antarctica",
+      "city": ""
+    },
+    "AG": {
+      "country": "AG",
+      "label": "Antigua & Barbuda",
+      "city": ""
+    },
+    "AR": {
+      "country": "AR",
+      "label": "Argentina",
+      "city": ""
+    },
+    "AM": {
+      "country": "AM",
+      "label": "Armenia",
+      "city": ""
+    },
+    "AW": {
+      "country": "AW",
+      "label": "Aruba",
+      "city": ""
+    },
+    "AU": {
+      "country": "AU",
+      "label": "Australia",
+      "city": ""
+    },
+    "AT": {
+      "country": "AT",
+      "label": "Austria",
+      "city": ""
+    },
+    "AZ": {
+      "country": "AZ",
+      "label": "Azerbaijan",
+      "city": ""
+    },
+    "BS": {
+      "country": "BS",
+      "label": "Bahamas",
+      "city": ""
+    },
+    "BH": {
+      "country": "BH",
+      "label": "Bahrain",
+      "city": ""
+    },
+    "BD": {
+      "country": "BD",
+      "label": "Bangladesh",
+      "city": ""
+    },
+    "BB": {
+      "country": "BB",
+      "label": "Barbados",
+      "city": ""
+    },
+    "BY": {
+      "country": "BY",
+      "label": "Belarus",
+      "city": ""
+    },
+    "BE": {
+      "country": "BE",
+      "label": "Belgium",
+      "city": ""
+    },
+    "BZ": {
+      "country": "BZ",
+      "label": "Belize",
+      "city": ""
+    },
+    "BJ": {
+      "country": "BJ",
+      "label": "Benin",
+      "city": ""
+    },
+    "BM": {
+      "country": "BM",
+      "label": "Bermuda",
+      "city": ""
+    },
+    "BT": {
+      "country": "BT",
+      "label": "Bhutan",
+      "city": ""
+    },
+    "BO": {
+      "country": "BO",
+      "label": "Bolivia",
+      "city": ""
+    },
+    "BA": {
+      "country": "BA",
+      "label": "Bosnia & Herzegovina",
+      "city": ""
+    },
+    "BW": {
+      "country": "BW",
+      "label": "Botswana",
+      "city": ""
+    },
+    "BV": {
+      "country": "BV",
+      "label": "Bouvet Island",
+      "city": ""
+    },
+    "BR": {
+      "country": "BR",
+      "label": "Brazil",
+      "city": ""
+    },
+    "IO": {
+      "country": "IO",
+      "label": "British Indian Ocean Territory",
+      "city": ""
+    },
+    "VG": {
+      "country": "VG",
+      "label": "British Virgin Islands",
+      "city": ""
+    },
+    "BN": {
+      "country": "BN",
+      "label": "Brunei",
+      "city": ""
+    },
+    "BG": {
+      "country": "BG",
+      "label": "Bulgaria",
+      "city": ""
+    },
+    "BF": {
+      "country": "BF",
+      "label": "Burkina Faso",
+      "city": ""
+    },
+    "BI": {
+      "country": "BI",
+      "label": "Burundi",
+      "city": ""
+    },
+    "KH": {
+      "country": "KH",
+      "label": "Cambodia",
+      "city": ""
+    },
+    "CM": {
+      "country": "CM",
+      "label": "Cameroon",
+      "city": ""
+    },
+    "CA": {
+      "country": "CA",
+      "label": "Canada",
+      "city": ""
+    },
+    "CV": {
+      "country": "CV",
+      "label": "Cape Verde",
+      "city": ""
+    },
+    "BQ": {
+      "country": "BQ",
+      "label": "Caribbean Netherlands",
+      "city": ""
+    },
+    "KY": {
+      "country": "KY",
+      "label": "Cayman Islands",
+      "city": ""
+    },
+    "CF": {
+      "country": "CF",
+      "label": "Central African Republic",
+      "city": ""
+    },
+    "TD": {
+      "country": "TD",
+      "label": "Chad",
+      "city": ""
+    },
+    "CL": {
+      "country": "CL",
+      "label": "Chile",
+      "city": ""
+    },
+    "CN": {
+      "country": "CN",
+      "label": "China",
+      "city": ""
+    },
+    "CX": {
+      "country": "CX",
+      "label": "Christmas Island",
+      "city": ""
+    },
+    "CC": {
+      "country": "CC",
+      "label": "Cocos (Keeling) Islands",
+      "city": ""
+    },
+    "CO": {
+      "country": "CO",
+      "label": "Colombia",
+      "city": ""
+    },
+    "KM": {
+      "country": "KM",
+      "label": "Comoros",
+      "city": ""
+    },
+    "CG": {
+      "country": "CG",
+      "label": "Congo - Brazzaville",
+      "city": ""
+    },
+    "CD": {
+      "country": "CD",
+      "label": "Congo - Kinshasa",
+      "city": ""
+    },
+    "CK": {
+      "country": "CK",
+      "label": "Cook Islands",
+      "city": ""
+    },
+    "CR": {
+      "country": "CR",
+      "label": "Costa Rica",
+      "city": ""
+    },
+    "CI": {
+      "country": "CI",
+      "label": "Côte d’Ivoire",
+      "city": ""
+    },
+    "HR": {
+      "country": "HR",
+      "label": "Croatia",
+      "city": ""
+    },
+    "CU": {
+      "country": "CU",
+      "label": "Cuba",
+      "city": ""
+    },
+    "CW": {
+      "country": "CW",
+      "label": "Curaçao",
+      "city": ""
+    },
+    "CY": {
+      "country": "CY",
+      "label": "Cyprus",
+      "city": ""
+    },
+    "CZ": {
+      "country": "CZ",
+      "label": "Czechia",
+      "city": ""
+    },
+    "DK": {
+      "country": "DK",
+      "label": "Denmark",
+      "city": ""
+    },
+    "DJ": {
+      "country": "DJ",
+      "label": "Djibouti",
+      "city": ""
+    },
+    "DM": {
+      "country": "DM",
+      "label": "Dominica",
+      "city": ""
+    },
+    "DO": {
+      "country": "DO",
+      "label": "Dominican Republic",
+      "city": ""
+    },
+    "EC": {
+      "country": "EC",
+      "label": "Ecuador",
+      "city": ""
+    },
+    "EG": {
+      "country": "EG",
+      "label": "Egypt",
+      "city": ""
+    },
+    "SV": {
+      "country": "SV",
+      "label": "El Salvador",
+      "city": ""
+    },
+    "GQ": {
+      "country": "GQ",
+      "label": "Equatorial Guinea",
+      "city": ""
+    },
+    "ER": {
+      "country": "ER",
+      "label": "Eritrea",
+      "city": ""
+    },
+    "EE": {
+      "country": "EE",
+      "label": "Estonia",
+      "city": ""
+    },
+    "SZ": {
+      "country": "SZ",
+      "label": "Eswatini",
+      "city": ""
+    },
+    "ET": {
+      "country": "ET",
+      "label": "Ethiopia",
+      "city": ""
+    },
+    "FK": {
+      "country": "FK",
+      "label": "Falkland Islands",
+      "city": ""
+    },
+    "FO": {
+      "country": "FO",
+      "label": "Faroe Islands",
+      "city": ""
+    },
+    "FJ": {
+      "country": "FJ",
+      "label": "Fiji",
+      "city": ""
+    },
+    "FI": {
+      "country": "FI",
+      "label": "Finland",
+      "city": ""
+    },
+    "FR": {
+      "country": "FR",
+      "label": "France",
+      "city": ""
+    },
+    "GF": {
+      "country": "GF",
+      "label": "French Guiana",
+      "city": ""
+    },
+    "PF": {
+      "country": "PF",
+      "label": "French Polynesia",
+      "city": ""
+    },
+    "TF": {
+      "country": "TF",
+      "label": "French Southern Territories",
+      "city": ""
+    },
+    "GA": {
+      "country": "GA",
+      "label": "Gabon",
+      "city": ""
+    },
+    "GM": {
+      "country": "GM",
+      "label": "Gambia",
+      "city": ""
+    },
+    "GE": {
+      "country": "GE",
+      "label": "Georgia",
+      "city": ""
+    },
+    "DE": {
+      "country": "DE",
+      "label": "Germany",
+      "city": ""
+    },
+    "GH": {
+      "country": "GH",
+      "label": "Ghana",
+      "city": ""
+    },
+    "GI": {
+      "country": "GI",
+      "label": "Gibraltar",
+      "city": ""
+    },
+    "GR": {
+      "country": "GR",
+      "label": "Greece",
+      "city": ""
+    },
+    "GL": {
+      "country": "GL",
+      "label": "Greenland",
+      "city": ""
+    },
+    "GD": {
+      "country": "GD",
+      "label": "Grenada",
+      "city": ""
+    },
+    "GP": {
+      "country": "GP",
+      "label": "Guadeloupe",
+      "city": ""
+    },
+    "GU": {
+      "country": "GU",
+      "label": "Guam",
+      "city": ""
+    },
+    "GT": {
+      "country": "GT",
+      "label": "Guatemala",
+      "city": ""
+    },
+    "GG": {
+      "country": "GG",
+      "label": "Guernsey",
+      "city": ""
+    },
+    "GN": {
+      "country": "GN",
+      "label": "Guinea",
+      "city": ""
+    },
+    "GW": {
+      "country": "GW",
+      "label": "Guinea-Bissau",
+      "city": ""
+    },
+    "GY": {
+      "country": "GY",
+      "label": "Guyana",
+      "city": ""
+    },
+    "HT": {
+      "country": "HT",
+      "label": "Haiti",
+      "city": ""
+    },
+    "HM": {
+      "country": "HM",
+      "label": "Heard & McDonald Islands",
+      "city": ""
+    },
+    "HN": {
+      "country": "HN",
+      "label": "Honduras",
+      "city": ""
+    },
+    "HK": {
+      "country": "HK",
+      "label": "Hong Kong SAR China",
+      "city": ""
+    },
+    "HU": {
+      "country": "HU",
+      "label": "Hungary",
+      "city": ""
+    },
+    "IS": {
+      "country": "IS",
+      "label": "Iceland",
+      "city": ""
+    },
+    "IN": {
+      "country": "IN",
+      "label": "India",
+      "city": ""
+    },
+    "ID": {
+      "country": "ID",
+      "label": "Indonesia",
+      "city": ""
+    },
+    "IR": {
+      "country": "IR",
+      "label": "Iran",
+      "city": ""
+    },
+    "IQ": {
+      "country": "IQ",
+      "label": "Iraq",
+      "city": ""
+    },
+    "IE": {
+      "country": "IE",
+      "label": "Ireland",
+      "city": ""
+    },
+    "IM": {
+      "country": "IM",
+      "label": "Isle of Man",
+      "city": ""
+    },
+    "IL": {
+      "country": "IL",
+      "label": "Israel",
+      "city": ""
+    },
+    "IT": {
+      "country": "IT",
+      "label": "Italy",
+      "city": ""
+    },
+    "JM": {
+      "country": "JM",
+      "label": "Jamaica",
+      "city": ""
+    },
+    "JP": {
+      "country": "JP",
+      "label": "Japan",
+      "city": ""
+    },
+    "JE": {
+      "country": "JE",
+      "label": "Jersey",
+      "city": ""
+    },
+    "JO": {
+      "country": "JO",
+      "label": "Jordan",
+      "city": ""
+    },
+    "KZ": {
+      "country": "KZ",
+      "label": "Kazakhstan",
+      "city": ""
+    },
+    "KE": {
+      "country": "KE",
+      "label": "Kenya",
+      "city": ""
+    },
+    "KI": {
+      "country": "KI",
+      "label": "Kiribati",
+      "city": ""
+    },
+    "KW": {
+      "country": "KW",
+      "label": "Kuwait",
+      "city": ""
+    },
+    "KG": {
+      "country": "KG",
+      "label": "Kyrgyzstan",
+      "city": ""
+    },
+    "LA": {
+      "country": "LA",
+      "label": "Laos",
+      "city": ""
+    },
+    "LV": {
+      "country": "LV",
+      "label": "Latvia",
+      "city": ""
+    },
+    "LB": {
+      "country": "LB",
+      "label": "Lebanon",
+      "city": ""
+    },
+    "LS": {
+      "country": "LS",
+      "label": "Lesotho",
+      "city": ""
+    },
+    "LR": {
+      "country": "LR",
+      "label": "Liberia",
+      "city": ""
+    },
+    "LY": {
+      "country": "LY",
+      "label": "Libya",
+      "city": ""
+    },
+    "LI": {
+      "country": "LI",
+      "label": "Liechtenstein",
+      "city": ""
+    },
+    "LT": {
+      "country": "LT",
+      "label": "Lithuania",
+      "city": ""
+    },
+    "LU": {
+      "country": "LU",
+      "label": "Luxembourg",
+      "city": ""
+    },
+    "MO": {
+      "country": "MO",
+      "label": "Macao SAR China",
+      "city": ""
+    },
+    "MG": {
+      "country": "MG",
+      "label": "Madagascar",
+      "city": ""
+    },
+    "MW": {
+      "country": "MW",
+      "label": "Malawi",
+      "city": ""
+    },
+    "MY": {
+      "country": "MY",
+      "label": "Malaysia",
+      "city": ""
+    },
+    "MV": {
+      "country": "MV",
+      "label": "Maldives",
+      "city": ""
+    },
+    "ML": {
+      "country": "ML",
+      "label": "Mali",
+      "city": ""
+    },
+    "MT": {
+      "country": "MT",
+      "label": "Malta",
+      "city": ""
+    },
+    "MH": {
+      "country": "MH",
+      "label": "Marshall Islands",
+      "city": ""
+    },
+    "MQ": {
+      "country": "MQ",
+      "label": "Martinique",
+      "city": ""
+    },
+    "MR": {
+      "country": "MR",
+      "label": "Mauritania",
+      "city": ""
+    },
+    "MU": {
+      "country": "MU",
+      "label": "Mauritius",
+      "city": ""
+    },
+    "YT": {
+      "country": "YT",
+      "label": "Mayotte",
+      "city": ""
+    },
+    "MX": {
+      "country": "MX",
+      "label": "Mexico",
+      "city": ""
+    },
+    "FM": {
+      "country": "FM",
+      "label": "Micronesia",
+      "city": ""
+    },
+    "MD": {
+      "country": "MD",
+      "label": "Moldova",
+      "city": ""
+    },
+    "MC": {
+      "country": "MC",
+      "label": "Monaco",
+      "city": ""
+    },
+    "MN": {
+      "country": "MN",
+      "label": "Mongolia",
+      "city": ""
+    },
+    "ME": {
+      "country": "ME",
+      "label": "Montenegro",
+      "city": ""
+    },
+    "MS": {
+      "country": "MS",
+      "label": "Montserrat",
+      "city": ""
+    },
+    "MA": {
+      "country": "MA",
+      "label": "Morocco",
+      "city": ""
+    },
+    "MZ": {
+      "country": "MZ",
+      "label": "Mozambique",
+      "city": ""
+    },
+    "MM": {
+      "country": "MM",
+      "label": "Myanmar (Burma)",
+      "city": ""
+    },
+    "NA": {
+      "country": "NA",
+      "label": "Namibia",
+      "city": ""
+    },
+    "NR": {
+      "country": "NR",
+      "label": "Nauru",
+      "city": ""
+    },
+    "NP": {
+      "country": "NP",
+      "label": "Nepal",
+      "city": ""
+    },
+    "NL": {
+      "country": "NL",
+      "label": "Netherlands",
+      "city": ""
+    },
+    "NC": {
+      "country": "NC",
+      "label": "New Caledonia",
+      "city": ""
+    },
+    "NZ": {
+      "country": "NZ",
+      "label": "New Zealand",
+      "city": ""
+    },
+    "NI": {
+      "country": "NI",
+      "label": "Nicaragua",
+      "city": ""
+    },
+    "NE": {
+      "country": "NE",
+      "label": "Niger",
+      "city": ""
+    },
+    "NG": {
+      "country": "NG",
+      "label": "Nigeria",
+      "city": ""
+    },
+    "NU": {
+      "country": "NU",
+      "label": "Niue",
+      "city": ""
+    },
+    "NF": {
+      "country": "NF",
+      "label": "Norfolk Island",
+      "city": ""
+    },
+    "KP": {
+      "country": "KP",
+      "label": "North Korea",
+      "city": ""
+    },
+    "MK": {
+      "country": "MK",
+      "label": "North Macedonia",
+      "city": ""
+    },
+    "MP": {
+      "country": "MP",
+      "label": "Northern Mariana Islands",
+      "city": ""
+    },
+    "NO": {
+      "country": "NO",
+      "label": "Norway",
+      "city": ""
+    },
+    "OM": {
+      "country": "OM",
+      "label": "Oman",
+      "city": ""
+    },
+    "PK": {
+      "country": "PK",
+      "label": "Pakistan",
+      "city": ""
+    },
+    "PW": {
+      "country": "PW",
+      "label": "Palau",
+      "city": ""
+    },
+    "PS": {
+      "country": "PS",
+      "label": "Palestinian Territories",
+      "city": ""
+    },
+    "PA": {
+      "country": "PA",
+      "label": "Panama",
+      "city": ""
+    },
+    "PG": {
+      "country": "PG",
+      "label": "Papua New Guinea",
+      "city": ""
+    },
+    "PY": {
+      "country": "PY",
+      "label": "Paraguay",
+      "city": ""
+    },
+    "PE": {
+      "country": "PE",
+      "label": "Peru",
+      "city": ""
+    },
+    "PH": {
+      "country": "PH",
+      "label": "Philippines",
+      "city": ""
+    },
+    "PN": {
+      "country": "PN",
+      "label": "Pitcairn Islands",
+      "city": ""
+    },
+    "PL": {
+      "country": "PL",
+      "label": "Poland",
+      "city": ""
+    },
+    "PT": {
+      "country": "PT",
+      "label": "Portugal",
+      "city": ""
+    },
+    "PR": {
+      "country": "PR",
+      "label": "Puerto Rico",
+      "city": ""
+    },
+    "QA": {
+      "country": "QA",
+      "label": "Qatar",
+      "city": ""
+    },
+    "RE": {
+      "country": "RE",
+      "label": "Réunion",
+      "city": ""
+    },
+    "RO": {
+      "country": "RO",
+      "label": "Romania",
+      "city": ""
+    },
+    "RU": {
+      "country": "RU",
+      "label": "Russia",
+      "city": ""
+    },
+    "RW": {
+      "country": "RW",
+      "label": "Rwanda",
+      "city": ""
+    },
+    "WS": {
+      "country": "WS",
+      "label": "Samoa",
+      "city": ""
+    },
+    "SM": {
+      "country": "SM",
+      "label": "San Marino",
+      "city": ""
+    },
+    "ST": {
+      "country": "ST",
+      "label": "São Tomé & Príncipe",
+      "city": ""
+    },
+    "SA": {
+      "country": "SA",
+      "label": "Saudi Arabia",
+      "city": ""
+    },
+    "SN": {
+      "country": "SN",
+      "label": "Senegal",
+      "city": ""
+    },
+    "RS": {
+      "country": "RS",
+      "label": "Serbia",
+      "city": ""
+    },
+    "SC": {
+      "country": "SC",
+      "label": "Seychelles",
+      "city": ""
+    },
+    "SL": {
+      "country": "SL",
+      "label": "Sierra Leone",
+      "city": ""
+    },
+    "SG": {
+      "country": "SG",
+      "label": "Singapore",
+      "city": ""
+    },
+    "SX": {
+      "country": "SX",
+      "label": "Sint Maarten",
+      "city": ""
+    },
+    "SK": {
+      "country": "SK",
+      "label": "Slovakia",
+      "city": ""
+    },
+    "SI": {
+      "country": "SI",
+      "label": "Slovenia",
+      "city": ""
+    },
+    "SB": {
+      "country": "SB",
+      "label": "Solomon Islands",
+      "city": ""
+    },
+    "SO": {
+      "country": "SO",
+      "label": "Somalia",
+      "city": ""
+    },
+    "ZA": {
+      "country": "ZA",
+      "label": "South Africa",
+      "city": ""
+    },
+    "GS": {
+      "country": "GS",
+      "label": "South Georgia & South Sandwich Islands",
+      "city": ""
+    },
+    "KR": {
+      "country": "KR",
+      "label": "South Korea",
+      "city": ""
+    },
+    "SS": {
+      "country": "SS",
+      "label": "South Sudan",
+      "city": ""
+    },
+    "ES": {
+      "country": "ES",
+      "label": "Spain",
+      "city": ""
+    },
+    "LK": {
+      "country": "LK",
+      "label": "Sri Lanka",
+      "city": ""
+    },
+    "BL": {
+      "country": "BL",
+      "label": "St. Barthélemy",
+      "city": ""
+    },
+    "SH": {
+      "country": "SH",
+      "label": "St. Helena",
+      "city": ""
+    },
+    "KN": {
+      "country": "KN",
+      "label": "St. Kitts & Nevis",
+      "city": ""
+    },
+    "LC": {
+      "country": "LC",
+      "label": "St. Lucia",
+      "city": ""
+    },
+    "MF": {
+      "country": "MF",
+      "label": "St. Martin",
+      "city": ""
+    },
+    "PM": {
+      "country": "PM",
+      "label": "St. Pierre & Miquelon",
+      "city": ""
+    },
+    "VC": {
+      "country": "VC",
+      "label": "St. Vincent & Grenadines",
+      "city": ""
+    },
+    "SD": {
+      "country": "SD",
+      "label": "Sudan",
+      "city": ""
+    },
+    "SR": {
+      "country": "SR",
+      "label": "Suriname",
+      "city": ""
+    },
+    "SJ": {
+      "country": "SJ",
+      "label": "Svalbard & Jan Mayen",
+      "city": ""
+    },
+    "SE": {
+      "country": "SE",
+      "label": "Sweden",
+      "city": ""
+    },
+    "CH": {
+      "country": "CH",
+      "label": "Switzerland",
+      "city": ""
+    },
+    "SY": {
+      "country": "SY",
+      "label": "Syria",
+      "city": ""
+    },
+    "TW": {
+      "country": "TW",
+      "label": "Taiwan",
+      "city": ""
+    },
+    "TJ": {
+      "country": "TJ",
+      "label": "Tajikistan",
+      "city": ""
+    },
+    "TZ": {
+      "country": "TZ",
+      "label": "Tanzania",
+      "city": ""
+    },
+    "TH": {
+      "country": "TH",
+      "label": "Thailand",
+      "city": ""
+    },
+    "TL": {
+      "country": "TL",
+      "label": "Timor-Leste",
+      "city": ""
+    },
+    "TG": {
+      "country": "TG",
+      "label": "Togo",
+      "city": ""
+    },
+    "TK": {
+      "country": "TK",
+      "label": "Tokelau",
+      "city": ""
+    },
+    "TO": {
+      "country": "TO",
+      "label": "Tonga",
+      "city": ""
+    },
+    "TT": {
+      "country": "TT",
+      "label": "Trinidad & Tobago",
+      "city": ""
+    },
+    "TN": {
+      "country": "TN",
+      "label": "Tunisia",
+      "city": ""
+    },
+    "TR": {
+      "country": "TR",
+      "label": "Türkiye",
+      "city": ""
+    },
+    "TM": {
+      "country": "TM",
+      "label": "Turkmenistan",
+      "city": ""
+    },
+    "TC": {
+      "country": "TC",
+      "label": "Turks & Caicos Islands",
+      "city": ""
+    },
+    "TV": {
+      "country": "TV",
+      "label": "Tuvalu",
+      "city": ""
+    },
+    "UM": {
+      "country": "UM",
+      "label": "U.S. Outlying Islands",
+      "city": ""
+    },
+    "VI": {
+      "country": "VI",
+      "label": "U.S. Virgin Islands",
+      "city": ""
+    },
+    "UG": {
+      "country": "UG",
+      "label": "Uganda",
+      "city": ""
+    },
+    "UA": {
+      "country": "UA",
+      "label": "Ukraine",
+      "city": ""
+    },
+    "AE": {
+      "country": "AE",
+      "label": "United Arab Emirates",
+      "city": ""
+    },
+    "GB": {
+      "country": "GB",
+      "label": "United Kingdom",
+      "city": ""
+    },
+    "US": {
+      "country": "US",
+      "label": "United States",
+      "city": ""
+    },
+    "UY": {
+      "country": "UY",
+      "label": "Uruguay",
+      "city": ""
+    },
+    "UZ": {
+      "country": "UZ",
+      "label": "Uzbekistan",
+      "city": ""
+    },
+    "VU": {
+      "country": "VU",
+      "label": "Vanuatu",
+      "city": ""
+    },
+    "VA": {
+      "country": "VA",
+      "label": "Vatican City",
+      "city": ""
+    },
+    "VE": {
+      "country": "VE",
+      "label": "Venezuela",
+      "city": ""
+    },
+    "VN": {
+      "country": "VN",
+      "label": "Vietnam",
+      "city": ""
+    },
+    "WF": {
+      "country": "WF",
+      "label": "Wallis & Futuna",
+      "city": ""
+    },
+    "EH": {
+      "country": "EH",
+      "label": "Western Sahara",
+      "city": ""
+    },
+    "YE": {
+      "country": "YE",
+      "label": "Yemen",
+      "city": ""
+    },
+    "ZM": {
+      "country": "ZM",
+      "label": "Zambia",
+      "city": ""
+    },
+    "ZW": {
+      "country": "ZW",
+      "label": "Zimbabwe",
+      "city": ""
+    },
+    "US-AL": {
+      "country": "US",
+      "label": "Alabama, United States",
+      "city": ""
+    },
+    "US-AK": {
+      "country": "US",
+      "label": "Alaska, United States",
+      "city": ""
+    },
+    "US-AZ": {
+      "country": "US",
+      "label": "Arizona, United States",
+      "city": ""
+    },
+    "US-AR": {
+      "country": "US",
+      "label": "Arkansas, United States",
+      "city": ""
+    },
+    "US-CA": {
+      "country": "US",
+      "label": "California, United States",
+      "city": ""
+    },
+    "US-CO": {
+      "country": "US",
+      "label": "Colorado, United States",
+      "city": ""
+    },
+    "US-CT": {
+      "country": "US",
+      "label": "Connecticut, United States",
+      "city": ""
+    },
+    "US-DE": {
+      "country": "US",
+      "label": "Delaware, United States",
+      "city": ""
+    },
+    "US-DC": {
+      "country": "US",
+      "label": "District of Columbia, United States",
+      "city": ""
+    },
+    "US-FL": {
+      "country": "US",
+      "label": "Florida, United States",
+      "city": ""
+    },
+    "US-GA": {
+      "country": "US",
+      "label": "Georgia, United States",
+      "city": ""
+    },
+    "US-HI": {
+      "country": "US",
+      "label": "Hawaii, United States",
+      "city": ""
+    },
+    "US-ID": {
+      "country": "US",
+      "label": "Idaho, United States",
+      "city": ""
+    },
+    "US-IL": {
+      "country": "US",
+      "label": "Illinois, United States",
+      "city": ""
+    },
+    "US-IN": {
+      "country": "US",
+      "label": "Indiana, United States",
+      "city": ""
+    },
+    "US-IA": {
+      "country": "US",
+      "label": "Iowa, United States",
+      "city": ""
+    },
+    "US-KS": {
+      "country": "US",
+      "label": "Kansas, United States",
+      "city": ""
+    },
+    "US-KY": {
+      "country": "US",
+      "label": "Kentucky, United States",
+      "city": ""
+    },
+    "US-LA": {
+      "country": "US",
+      "label": "Louisiana, United States",
+      "city": ""
+    },
+    "US-ME": {
+      "country": "US",
+      "label": "Maine, United States",
+      "city": ""
+    },
+    "US-MD": {
+      "country": "US",
+      "label": "Maryland, United States",
+      "city": ""
+    },
+    "US-MA": {
+      "country": "US",
+      "label": "Massachusetts, United States",
+      "city": ""
+    },
+    "US-MI": {
+      "country": "US",
+      "label": "Michigan, United States",
+      "city": ""
+    },
+    "US-MN": {
+      "country": "US",
+      "label": "Minnesota, United States",
+      "city": ""
+    },
+    "US-MS": {
+      "country": "US",
+      "label": "Mississippi, United States",
+      "city": ""
+    },
+    "US-MO": {
+      "country": "US",
+      "label": "Missouri, United States",
+      "city": ""
+    },
+    "US-MT": {
+      "country": "US",
+      "label": "Montana, United States",
+      "city": ""
+    },
+    "US-NE": {
+      "country": "US",
+      "label": "Nebraska, United States",
+      "city": ""
+    },
+    "US-NV": {
+      "country": "US",
+      "label": "Nevada, United States",
+      "city": ""
+    },
+    "US-NH": {
+      "country": "US",
+      "label": "New Hampshire, United States",
+      "city": ""
+    },
+    "US-NJ": {
+      "country": "US",
+      "label": "New Jersey, United States",
+      "city": ""
+    },
+    "US-NM": {
+      "country": "US",
+      "label": "New Mexico, United States",
+      "city": ""
+    },
+    "US-NY": {
+      "country": "US",
+      "label": "New York, United States",
+      "city": ""
+    },
+    "US-NC": {
+      "country": "US",
+      "label": "North Carolina, United States",
+      "city": ""
+    },
+    "US-ND": {
+      "country": "US",
+      "label": "North Dakota, United States",
+      "city": ""
+    },
+    "US-OH": {
+      "country": "US",
+      "label": "Ohio, United States",
+      "city": ""
+    },
+    "US-OK": {
+      "country": "US",
+      "label": "Oklahoma, United States",
+      "city": ""
+    },
+    "US-OR": {
+      "country": "US",
+      "label": "Oregon, United States",
+      "city": ""
+    },
+    "US-PA": {
+      "country": "US",
+      "label": "Pennsylvania, United States",
+      "city": ""
+    },
+    "US-RI": {
+      "country": "US",
+      "label": "Rhode Island, United States",
+      "city": ""
+    },
+    "US-SC": {
+      "country": "US",
+      "label": "South Carolina, United States",
+      "city": ""
+    },
+    "US-SD": {
+      "country": "US",
+      "label": "South Dakota, United States",
+      "city": ""
+    },
+    "US-TN": {
+      "country": "US",
+      "label": "Tennessee, United States",
+      "city": ""
+    },
+    "US-TX": {
+      "country": "US",
+      "label": "Texas, United States",
+      "city": ""
+    },
+    "US-UT": {
+      "country": "US",
+      "label": "Utah, United States",
+      "city": ""
+    },
+    "US-VT": {
+      "country": "US",
+      "label": "Vermont, United States",
+      "city": ""
+    },
+    "US-VA": {
+      "country": "US",
+      "label": "Virginia, United States",
+      "city": ""
+    },
+    "US-WA": {
+      "country": "US",
+      "label": "Washington, United States",
+      "city": ""
+    },
+    "US-WV": {
+      "country": "US",
+      "label": "West Virginia, United States",
+      "city": ""
+    },
+    "US-WI": {
+      "country": "US",
+      "label": "Wisconsin, United States",
+      "city": ""
+    },
+    "US-WY": {
+      "country": "US",
+      "label": "Wyoming, United States",
+      "city": ""
+    },
+    "NL:Amsterdam": {
+      "country": "NL",
+      "label": "Netherlands",
+      "city": "Amsterdam"
+    },
+    "ES:Madrid": {
+      "country": "ES",
+      "label": "Spain",
+      "city": "Madrid"
+    },
+    "US:San Francisco": {
+      "country": "US",
+      "label": "United States",
+      "city": "San Francisco"
+    }
+  },
+  "industry": {
+    "technology": "Technology",
+    "healthcare": "Healthcare",
+    "finance": "Finance",
+    "education": "Education",
+    "manufacturing": "Manufacturing",
+    "retail": "Retail",
+    "energy": "Energy",
+    "media": "Media",
+    "government": "Government",
+    "nonprofit": "Nonprofit",
+    "construction": "Construction",
+    "transport_logistics": "Transportation and logistics",
+    "hospitality": "Hospitality",
+    "professional_services": "Professional services",
+    "real_estate": "Real estate",
+    "telecommunications": "Telecommunications",
+    "agriculture": "Agriculture",
+    "legal": "Legal",
+    "consumer_goods": "Consumer goods",
+    "other": "Other"
+  },
+  "role": {
+    "engineering": "Engineering",
+    "product": "Product",
+    "design": "Design",
+    "data": "Data",
+    "marketing": "Marketing",
+    "sales": "Sales",
+    "customer_success": "Customer success",
+    "operations": "Operations",
+    "finance": "Finance",
+    "hr_recruiting": "HR and recruiting",
+    "legal": "Legal",
+    "it": "IT",
+    "healthcare": "Healthcare",
+    "education": "Education",
+    "administrative": "Administrative",
+    "executive": "Executive",
+    "other": "Other"
+  },
+  "aliases": {
+    "industry": {
+      "financial_services": "finance",
+      "pharma_biotech": "healthcare",
+      "retail_ecommerce": "retail",
+      "energy_utilities": "energy",
+      "telecom": "telecommunications",
+      "media_entertainment": "media",
+      "public_sector": "government",
+      "hospitality_travel": "hospitality",
+      "food_beverage": "consumer_goods",
+      "automotive": "manufacturing",
+      "aerospace_defence": "manufacturing",
+      "real_estate_construction": "real_estate"
+    },
+    "role": {
+      "data_ai": "data",
+      "it_infrastructure": "it",
+      "hr_people": "hr_recruiting",
+      "customer_support": "customer_success",
+      "supply_chain": "operations",
+      "manufacturing": "operations",
+      "legal_compliance": "legal",
+      "research": "data",
+      "clinical_healthcare": "healthcare"
+    }
+  }
+}

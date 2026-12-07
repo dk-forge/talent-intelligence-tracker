@@ -12,7 +12,8 @@ const TIT_SIGNUP_LISTS = array(
 function tit_signup_options() {
     static $options;
     if ($options === null) {
-        $file = TIT_PATH . 'data/signup-options.json';
+        // Generated in dk-forge/ai-layoff-tracker PR 780 (7bf2e71ae0e20a62a7309a0248d1ab509a0103ed).
+        $file = TIT_PATH . 'data/signup-taxonomy.json';
         $options = is_readable($file) ? json_decode(file_get_contents($file), true) : array();
         if (!is_array($options)) $options = array();
     }
@@ -23,6 +24,7 @@ function tit_signup_ready() {
     $options = tit_signup_options();
     return !empty($options['places']) && !empty($options['industry']) && !empty($options['role'])
         && is_readable(TIT_PATH . 'assets/signup.js') && is_readable(TIT_PATH . 'assets/signup.css')
+        && is_readable(TIT_PATH . 'assets/signup-flags/iso-atlas.png')
         && function_exists('tit_public_limit_spend');
 }
 
@@ -33,22 +35,18 @@ function tit_signup_assets() {
 }
 add_action('wp_enqueue_scripts', 'tit_signup_assets');
 
-function tit_signup_flag_url($country) {
-    $path = 'assets/signup-flags/' . strtolower($country) . '.png';
-    return is_readable(TIT_PATH . $path) ? TIT_URL . $path : '';
-}
-
 function tit_signup_picker($id, $label, $kind, $options, $hint = '') {
     ?>
     <div class="tit-signup-picker" data-picker="<?php echo esc_attr($kind); ?>">
         <label for="<?php echo esc_attr($id); ?>"><?php echo esc_html($label); ?></label>
         <div class="tit-signup-select">
-            <?php if ($kind === 'places') : ?><img width="20" height="14" alt="" hidden><?php endif; ?>
+            <?php if ($kind === 'places') : ?><span class="tit-signup-flag" aria-hidden="true" hidden></span><?php endif; ?>
             <select id="<?php echo esc_attr($id); ?>" <?php if ($hint === '') echo 'required'; ?>>
                 <option value=""><?php echo esc_html($hint ?: 'Choose an option'); ?></option>
                 <?php foreach ($options as $key => $option) : ?>
+                    <?php if ($key === 'other') continue; ?>
                     <?php if ($kind === 'places') : ?>
-                        <option value="<?php echo esc_attr($key); ?>" data-flag="<?php echo esc_url(tit_signup_flag_url($option['country'])); ?>"><?php
+                        <option value="<?php echo esc_attr($key); ?>" data-country="<?php echo esc_attr($option['country']); ?>"><?php
                             echo esc_html($option['label'] . ($option['city'] ? ' · 📍 ' . $option['city'] : ''));
                         ?></option>
                     <?php else : ?>
@@ -178,10 +176,12 @@ function tit_signup_suggestion($value) {
     return wp_html_excerpt($value, 120, '');
 }
 
-function tit_signup_pick($input, $options, $kind, &$feedback) {
+function tit_signup_pick($input, $taxonomy, $kind, &$feedback) {
     if (!is_array($input) || !is_string($input['value'] ?? null)) return null;
     $value = $input['value'];
-    if (isset($options[$value])) return $value;
+    $set = $kind === 'place' ? 'places' : $kind;
+    $value = $taxonomy['aliases'][$set][$value] ?? $value;
+    if ($value !== 'other' && isset($taxonomy[$set][$value])) return $value;
     if ($value !== 'other') return null;
     $text = tit_signup_suggestion($input['suggestion'] ?? null);
     if ($text === '') return null;
@@ -227,16 +227,25 @@ function tit_signup_install() {
     update_option('tit_signup_schema', '1', false);
 }
 
-/** Verify double opt-in before sending any address. Use the existing WP mirror settings. */
-function tit_signup_request_confirmation($email, $consent) {
+function tit_signup_listmonk_config() {
     if ((defined('TIT_SIGNUP_LISTMONK_DISABLED') && TIT_SIGNUP_LISTMONK_DISABLED)
-        || !function_exists('alt_listmonk_config') || !function_exists('alt_listmonk_list_ids')) return false;
+        || !function_exists('alt_listmonk_config')) return null;
     $config = alt_listmonk_config();
-    if (!$config || wp_parse_url($config['url'], PHP_URL_SCHEME) !== 'https') return false;
-    $ids = alt_listmonk_list_ids();
-    $args = array('timeout' => 3, 'redirection' => 0, 'limit_response_size' => 16384,
+    return $config && wp_parse_url($config['url'], PHP_URL_SCHEME) === 'https' ? $config : null;
+}
+
+function tit_signup_listmonk_args() {
+    return array('timeout' => 3, 'redirection' => 0, 'limit_response_size' => 32768,
         'user-agent' => 'Mozilla/5.0 (compatible; ATR-Signup/1.0; +https://asktherecruiter.com/blog)',
         'headers' => array('Accept' => 'application/json'));
+}
+
+/** Verify double opt-in before sending any address. Use the existing WP mirror settings. */
+function tit_signup_request_confirmation($email, $consent, &$confirmation_lists) {
+    $config = tit_signup_listmonk_config();
+    if (!$config || !function_exists('alt_listmonk_list_ids')) return false;
+    $ids = alt_listmonk_list_ids();
+    $args = tit_signup_listmonk_args();
     $lookup = $args;
     $lookup['headers']['Authorization'] = 'token ' . $config['user'] . ':' . $config['token'];
     $uuids = array();
@@ -249,11 +258,19 @@ function tit_signup_request_confirmation($email, $consent) {
         if (($list['id'] ?? null) !== $expected || ($list['status'] ?? '') !== 'active'
             || ($list['optin'] ?? '') !== 'double' || ($list['type'] ?? '') !== 'public'
             || !wp_is_uuid($list['uuid'] ?? '')) return false;
-        $uuids[] = $list['uuid'];
+        $uuids[$expected] = $list['uuid'];
+    }
+    if (count(array_unique($uuids)) !== count($consent)) return false;
+    if (function_exists('tit_signup_listmonk_subscriber')) {
+        $before = tit_signup_listmonk_subscriber($config, $email);
+        if ($before !== null) {
+            $existing_lists = array_column($before['lists'] ?? array(), 'id');
+            // Only a new membership can authorize this request's preferences.
+            $confirmation_lists = array_diff_key($uuids, array_fill_keys($existing_lists, true));
+        }
     }
     $args['headers']['Content-Type'] = 'application/json';
-    $args['body'] = wp_json_encode(array('email' => $email, 'list_uuids' => $uuids));
-    if (count(array_unique($uuids)) !== count($consent)) return false;
+    $args['body'] = wp_json_encode(array('email' => $email, 'list_uuids' => array_values($uuids)));
     $response = wp_safe_remote_post($config['url'] . '/api/public/subscription', $args);
     return !is_wp_error($response) && wp_remote_retrieve_response_code($response) === 200
         && (json_decode(wp_remote_retrieve_body($response), true)['data'] ?? false) === true;
@@ -292,19 +309,19 @@ function tit_signup_submit($request) {
     $options = tit_signup_options();
     $feedback = array();
     $preferences = array('frequency' => 'weekly', 'other' => array());
-    foreach (array('place' => 'places', 'industry' => 'industry', 'role' => 'role') as $field => $set) {
-        $value = tit_signup_pick($body[$field] ?? null, $options[$set], $field, $feedback);
+    foreach (array('place', 'industry', 'role') as $field) {
+        $value = tit_signup_pick($body[$field] ?? null, $options, $field, $feedback);
         if ($value === null) return tit_signup_response('invalid', 400);
         $preferences[$field] = $value;
     }
     foreach ($other as $choice) {
-        $value = tit_signup_pick($choice, $options['places'], 'place', $feedback);
+        $value = tit_signup_pick($choice, $options, 'place', $feedback);
         if ($value === null) return tit_signup_response('invalid', 400);
         $preferences['other'][] = $value;
     }
     $preferences['other'] = array_values(array_unique($preferences['other']));
-    // Keep suggestions separate from the subscriber record. Double opt-in never
-    // receives free text, geography or other reader preferences from this form.
+    // Keep suggestions separate from the pending preferences. The public
+    // opt-in request carries only the email address and consented lists.
     $ip = tit_public_client_ip();
     $limits = array('s1:site' => 30, 's1:email:' . $email => 1);
     if ($ip !== null) $limits['s1:ip:' . $ip] = 5;
@@ -312,7 +329,7 @@ function tit_signup_submit($request) {
     if (get_option('tit_signup_schema') !== '1') return tit_signup_response('unavailable', 503);
     [$pending, $suggestions] = tit_signup_tables();
     $existing = $wpdb->get_var($wpdb->prepare("SELECT status FROM $pending WHERE request_id = %s AND email = %s", $id, $email));
-    if ($existing) return $existing === 'requested' ? tit_signup_response('requested', 200) : tit_signup_response('pending', 202);
+    if ($existing) return $existing === 'pending' ? tit_signup_response('pending', 202) : tit_signup_response('requested', 200);
     foreach ($limits as $identity => $limit) {
         $retry = tit_public_limit_spend($identity, $limit);
         if ($retry !== 0) return tit_signup_response('unavailable', $retry < 0 ? 503 : 429);
@@ -330,8 +347,14 @@ function tit_signup_submit($request) {
         $wpdb->query('ROLLBACK');
         return tit_signup_response('unavailable', 503);
     }
-    if (!tit_signup_request_confirmation($email, $consent)) return tit_signup_response('pending', 202);
-    $wpdb->update($pending, array('status' => 'requested'), array('request_id' => $id));
+    $confirmation_lists = array();
+    if (!tit_signup_request_confirmation($email, $consent, $confirmation_lists)) return tit_signup_response('pending', 202);
+    $status = 'requested';
+    if ($confirmation_lists) {
+        $preferences['confirmation_lists'] = $confirmation_lists;
+        $status = 'awaiting';
+    }
+    $wpdb->update($pending, array('status' => $status, 'preferences' => wp_json_encode($preferences)), array('request_id' => $id));
     return tit_signup_response('requested', 200);
 }
 

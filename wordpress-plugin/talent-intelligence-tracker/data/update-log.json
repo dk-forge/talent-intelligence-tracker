@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.26",
+   "date": "2026-12-07",
+   "tag": "Change",
+   "text": "Add searchable country, industry and role choices to newsletter signup."
+  },
+  {
    "version": "1.122.25",
    "date": "2026-12-07",
    "tag": "Fix",

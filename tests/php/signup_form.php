@@ -4,9 +4,14 @@ define('ABSPATH', __DIR__);
 define('TIT_PATH', __DIR__ . '/../../wordpress-plugin/talent-intelligence-tracker/');
 define('TIT_URL', '/wordpress-plugin/talent-intelligence-tracker/');
 define('TIT_VERSION', 'fixture');
+define('ARRAY_A', 'ARRAY_A');
+define('DAY_IN_SECONDS', 86400);
 function add_action(...$args) {}
 function add_filter(...$args) {}
-function get_option($key) { return $key === 'tit_signup_schema' ? '1' : false; }
+function get_option($key, $default = false) {
+    return $key === 'tit_signup_schema' ? '1' : ($GLOBALS['options'][$key] ?? $default);
+}
+function update_option($key, $value, $autoload = null) { $GLOBALS['options'][$key] = $value; }
 function wp_parse_url($url, $component) { return parse_url($url, $component); }
 function wp_json_encode($value) { return json_encode($value); }
 function is_email($value) { return filter_var($value, FILTER_VALIDATE_EMAIL); }
@@ -51,6 +56,23 @@ function wp_safe_remote_post($url, $args) {
     $GLOBALS['calls'][] = array(parse_url($url, PHP_URL_PATH), json_decode($args['body'], true));
     return $GLOBALS['mode'] === 'provider_error' ? array(500, false) : array(200, true);
 }
+function wp_safe_remote_request($url, $args) {
+    if ($args['redirection'] !== 0 || !isset($args['headers']['Authorization'])) exit(4);
+    $path = parse_url($url, PHP_URL_PATH);
+    $body = isset($args['body']) ? json_decode($args['body'], true) : null;
+    $GLOBALS['sync_calls'][] = array($args['method'], $path, $body);
+    $subscriber = $GLOBALS['subscriber'];
+    if ($args['method'] === 'GET') {
+        parse_str(parse_url($url, PHP_URL_QUERY), $query);
+        if ($query['search'] !== 'fixture@example.test') exit(5);
+        return array(200, array('total' => (int) (bool) $subscriber, 'results' => $subscriber ? array($subscriber) : array()));
+    }
+    if ($subscriber['id'] !== (int) basename($path)) exit(6);
+    if ($GLOBALS['patch_error']) return array(502, null);
+    $subscriber['attribs'] = array_replace($subscriber['attribs'], $body['attribs']);
+    $GLOBALS['subscriber'] = $subscriber;
+    return array(200, $subscriber);
+}
 class WP_REST_Response {
     public function __construct(public $data, public $status, public $headers) {}
 }
@@ -75,6 +97,12 @@ class SignupDB {
         return $sql;
     }
     public function get_var($sql) { return $this->db->querySingle($sql); }
+    public function get_results($sql, $format) {
+        $result = $this->db->query($sql);
+        $rows = array();
+        while ($row = $result->fetchArray(SQLITE3_ASSOC)) $rows[] = $row;
+        return $rows;
+    }
     public function insert($table, $row) {
         if ($GLOBALS['case'] === 'feedback_failure' && $table === 'wp_tit_signup_feedback') return false;
         $keys = implode(',', array_keys($row));
@@ -84,7 +112,9 @@ class SignupDB {
         return (bool) $query->execute();
     }
     public function update($table, $data, $where) {
-        return $this->query($this->prepare("UPDATE $table SET status = %s WHERE request_id = %s", $data['status'], $where['request_id']));
+        $sets = implode(', ', array_map(fn($field) => "$field = %s", array_keys($data)));
+        return $this->query($this->prepare("UPDATE $table SET $sets WHERE request_id = %s",
+            ...array_merge(array_values($data), array($where['request_id']))));
     }
     public function rows($table) {
         $result = $this->db->query("SELECT * FROM $table");
@@ -94,6 +124,7 @@ class SignupDB {
     }
 }
 require TIT_PATH . 'includes/signup.php';
+require TIT_PATH . 'includes/signup-sync.php';
 $case = $argv[1];
 if ($case === 'render') {
     echo tit_signup_form('tracker'), tit_signup_form('footer');
@@ -121,6 +152,9 @@ if ($case === 'browser') {
 }
 $mode = $argv[3];
 $calls = array();
+$sync_calls = array();
+$subscriber = array();
+$patch_error = false;
 $wpdb = new SignupDB();
 $payload = array('id' => '00000000-0000-4000-8000-000000000001', 'email' => 'fixture@example.test',
     'version' => TIT_SIGNUP_FORM_VERSION, 'placement' => 'tracker', 'place' => array('value' => 'US'),
@@ -136,8 +170,38 @@ if ($case === 'invalid_place') $payload['place'] = array('value' => 'city:Unlist
 if ($case === 'missing_suggestion') $payload['place'] = array('value' => 'other');
 if ($case === 'unknown') $payload['consent'][] = 'unlisted';
 if ($case === 'form_version') $payload['version'] = 'stale';
+if (in_array($case, array('sync', 'already_confirmed', 'old_membership', 'wrong_list', 'sync_retry'), true)) {
+    $payload['place'] = array('value' => 'DE');
+    $payload['industry'] = array('value' => 'financial_services');
+    $payload['role'] = array('value' => 'other', 'suggestion' => 'Private role');
+    $payload['other'] = array(array('value' => 'JP'), array('value' => 'other', 'suggestion' => 'Private place'));
+}
+$fixture_subscriber = array('id' => 42, 'email' => $payload['email'], 'status' => 'enabled',
+    'attribs' => array('unrelated' => 'keep'), 'lists' => array(
+        array('id' => 16, 'uuid' => '00000000-0000-4000-8000-000000000016', 'optin' => 'double',
+            'subscription_status' => 'confirmed', 'subscription_created_at' => gmdate(DATE_ATOM))));
+if ($case === 'already_confirmed') $subscriber = $fixture_subscriber;
 $request = new SignupRequest($payload);
 $response = tit_signup_submit($request);
 $retry = $case === 'feedback' ? tit_signup_submit($request)->status : null;
+if (in_array($case, array('sync', 'already_confirmed', 'old_membership', 'wrong_list', 'sync_retry'), true)) {
+    $subscriber = $fixture_subscriber;
+    $subscriber['lists'][0]['subscription_status'] = 'unconfirmed';
+    tit_signup_sync_batch();
+    $before_confirmation = $wpdb->rows('wp_tit_signup_pending')[0]['status'];
+    $subscriber['lists'][0]['subscription_status'] = 'confirmed';
+    if ($case === 'old_membership') $subscriber['lists'][0]['subscription_created_at'] = gmdate(DATE_ATOM, time() - 300);
+    if ($case === 'wrong_list') $subscriber['lists'][0]['uuid'] = '00000000-0000-4000-8000-000000000009';
+    if ($case === 'sync_retry') {
+        $patch_error = true;
+        tit_signup_sync_batch();
+        $after_error = $wpdb->rows('wp_tit_signup_pending')[0]['status'];
+        $patch_error = false;
+    }
+    tit_signup_sync_batch();
+    tit_signup_sync_batch();
+}
 echo json_encode(array('status' => $response->status, 'retry_status' => $retry, 'calls' => $calls,
+    'sync_calls' => $sync_calls, 'attribs' => $subscriber['attribs'] ?? array(),
+    'before_confirmation' => $before_confirmation ?? null, 'after_error' => $after_error ?? null,
     'rows' => $wpdb->rows('wp_tit_signup_pending'), 'feedback' => $wpdb->rows('wp_tit_signup_feedback')));
