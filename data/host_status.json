@@ -1,5 +1,5 @@
 {
-  "_committed_at": "2026-12-08T19:19:42+00:00",
+  "_committed_at": "2026-12-08T19:35:18+00:00",
   "announced": false,
   "consecutive_failures": 0,
   "history": [
@@ -89,13 +89,13 @@
       "state": "up"
     }
   ],
-  "last_detail": "HTTP 200 in 1375ms",
-  "last_ok_at": "2026-12-08T19:19:42+00:00",
-  "last_probe_at": "2026-12-08T19:19:42+00:00",
+  "last_detail": "HTTP 200 in 311ms",
+  "last_ok_at": "2026-12-08T19:35:18+00:00",
+  "last_probe_at": "2026-12-08T19:35:18+00:00",
   "origins": {
     "sandbox-backend": {
       "announced": false,
-      "consecutive_failures": 1,
+      "consecutive_failures": 0,
       "history": [
         {
           "at": "2026-09-05T22:10:44+00:00",
@@ -126,13 +126,18 @@
           "at": "2026-12-08T19:19:42+00:00",
           "detail": "HTTP 502 from /healthz",
           "state": "down"
+        },
+        {
+          "at": "2026-12-08T19:35:18+00:00",
+          "detail": "HTTP 200 status=ok version=v1.0.2759 in 140ms",
+          "state": "up"
         }
       ],
-      "last_detail": "HTTP 502 from /healthz",
-      "last_ok_at": "2026-12-08T18:49:11+00:00",
-      "last_probe_at": "2026-12-08T19:19:42+00:00",
-      "since": "2026-12-08T19:19:42+00:00",
-      "state": "down"
+      "last_detail": "HTTP 200 status=ok version=v1.0.2759 in 140ms",
+      "last_ok_at": "2026-12-08T19:35:18+00:00",
+      "last_probe_at": "2026-12-08T19:35:18+00:00",
+      "since": "2026-12-08T19:35:18+00:00",
+      "state": "up"
     },
     "sandbox-frontend": {
       "announced": false,
@@ -154,9 +159,9 @@
           "state": "up"
         }
       ],
-      "last_detail": "HTTP 200 status=ok version=v1.0.2759 in 130ms",
-      "last_ok_at": "2026-12-08T19:19:42+00:00",
-      "last_probe_at": "2026-12-08T19:19:42+00:00",
+      "last_detail": "HTTP 200 status=ok version=v1.0.2759 in 117ms",
+      "last_ok_at": "2026-12-08T19:35:18+00:00",
+      "last_probe_at": "2026-12-08T19:35:18+00:00",
       "since": "2026-11-16T09:16:45+00:00",
       "state": "up"
     }
