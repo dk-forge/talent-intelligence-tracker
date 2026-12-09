@@ -122,6 +122,8 @@ jobs:
           MERGE_TRAIN_DRY_RUN: ${{ steps.mode.outputs.dry }}
           MERGE_TRAIN_NOTIFIER: ops_notify
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          SES_SMTP_USER: ${{ secrets.SES_SMTP_USER }}
+          SES_SMTP_PASSWORD: ${{ secrets.SES_SMTP_PASSWORD }}
           OPS_MAIL_TO: ${{ vars.OPS_MAIL_TO }}
           # OPS_MAIL_FROM GOES WHEREVER RESEND_API_KEY GOES. It is unset
           # today, so opsmail's default applies and nothing looks wrong; the

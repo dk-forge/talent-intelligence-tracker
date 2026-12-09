@@ -458,8 +458,6 @@ class EveryJobThatMailsCarriesTheKeyThatLetsItMail(unittest.TestCase):
             self.assertIn("ALERT_STATE_COMMIT", text, workflow)
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class TestEveryOperationalWorkflowNamesItsRecipient:
@@ -561,3 +559,34 @@ class TestTheFallbackRecipientIsNotTheCustomerInbox:
 
         monkeypatch.setenv("OPS_MAIL_TO", "   ")
         assert opsmail.recipient() == opsmail.DEFAULT_TO
+
+
+class SesPathTest(unittest.TestCase):
+    def test_ses_is_used_when_its_secrets_are_set_and_resend_is_not_called(self):
+        import smtplib
+        sent = {}
+
+        class FakeSMTP:
+            def __init__(self, host, port, timeout=0):
+                sent["host"], sent["port"] = host, port
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def starttls(self, context=None): sent["tls"] = True
+            def login(self, user, password): sent["login"] = (user, password)
+            def send_message(self, msg): sent["msg"] = msg
+
+        env = {"SES_SMTP_USER": "u", "SES_SMTP_PASSWORD": "p", "RESEND_API_KEY": ""}
+        with mock.patch.dict(os.environ, env), \
+                mock.patch.object(smtplib, "SMTP", FakeSMTP), \
+                mock.patch.object(opsmail, "_request", side_effect=AssertionError("Resend called")):
+            ok, note, transient = opsmail.send_once("subject", "body")
+        self.assertTrue(ok)
+        self.assertFalse(transient)
+        self.assertTrue(sent["host"].startswith("email-smtp.") and sent["port"] == 587 and sent["tls"])
+        self.assertEqual(sent["msg"]["X-ATR-Purpose"], "ops-alert")
+        self.assertEqual(sent["msg"]["X-ATR-Audience"], "owner")
+        self.assertTrue(sent["msg"]["Subject"].startswith("[Talent Intelligence Tracker] "))
+
+
+if __name__ == "__main__":
+    unittest.main()
