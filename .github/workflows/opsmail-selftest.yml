@@ -32,7 +32,7 @@ permissions:
 
 jobs:
   selftest:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, org-light]
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
@@ -48,7 +48,9 @@ jobs:
           SES_SMTP_PASSWORD: ${{ secrets.SES_SMTP_PASSWORD }}
           OPS_MAIL_FROM: ${{ vars.OPS_MAIL_FROM }}
           OPS_MAIL_TO: ${{ vars.OPS_MAIL_TO }}
+          SELFTEST_SEND: ${{ inputs.send && '--send' || '' }}
+          SELFTEST_SUBJECT: ${{ inputs.subject }}
         run: |
           python3 opsmail.py --domains \
-            ${{ inputs.send && '--send' || '' }} \
-            --subject "${{ inputs.subject }}"
+            $SELFTEST_SEND \
+            --subject "$SELFTEST_SUBJECT"
