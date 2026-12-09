@@ -27,7 +27,7 @@ The numbers are derived from each collector's actual schedule, not picked:
 
 from __future__ import annotations
 
-# Once-daily cadence (24h) plus queue slack. Shared by everything collect.yml
+# Twice-daily cadence (12h gap, 00:00 and 12:00 UTC, DK 2026-12-09) plus queue slack. Shared by everything collect.yml
 # sweeps on its 22:00 UTC cron and by national_press on collect-press.yml's
 # 23:00 one (the same once-daily owner decision, e60ce7f then df0efdf; the
 # pair moved from 16:00/17:00 to after the US close in 01e1737). The
@@ -36,7 +36,7 @@ from __future__ import annotations
 # ten hours before its next scheduled run, which is the 2-day-ceiling-on-a-
 # weekly-job mistake the sibling wrote down. tests/test_ingest_schedule.py now
 # binds this number to collect.yml's real cadence.
-SCHEDULED_SWEEP_HOURS = 26
+SCHEDULED_SWEEP_HOURS = 14
 
 MAX_AGE_HOURS = {
     # collect.yml, 22:00 UTC daily. Since the schedule became a sweep, all

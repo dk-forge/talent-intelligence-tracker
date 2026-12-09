@@ -105,12 +105,12 @@ write.
 
 | Source | Workflow | Runs |
 |---|---|---|
-| `national_press` | `collect-press.yml` | daily at 23:00 UTC |
+| `national_press` | `collect-press.yml` | twice daily at 01:00 and 13:00 UTC |
 | `ats_boards` | `collect-structured.yml` | daily at 09:00 UTC |
-| `gdelt` | `collect.yml` | daily at 22:00 UTC |
-| `google_news` | `collect.yml` | daily at 22:00 UTC |
-| `sec_edgar` | `collect.yml` | daily at 22:00 UTC |
-| `sec_form_d` | `collect.yml` | daily at 22:00 UTC |
+| `gdelt` | `collect.yml` | twice daily at 00:00 and 12:00 UTC |
+| `google_news` | `collect.yml` | twice daily at 00:00 and 12:00 UTC |
+| `sec_edgar` | `collect.yml` | twice daily at 00:00 and 12:00 UTC |
+| `sec_form_d` | `collect.yml` | twice daily at 00:00 and 12:00 UTC |
 | `companies_house` | `collect-structured.yml` | weekly, Thursdays at 04:00 UTC |
 | `czechia_ares` | `collect-structured.yml` | weekly, Fridays at 04:00 UTC |
 | `edinet_japan` | `collect-structured.yml` | weekly, Tuesdays at 04:00 UTC |

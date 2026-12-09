@@ -22,12 +22,12 @@ name: collect
 # doing that.) DEFAULT_CANDIDATE_CAP bounds each run at 40 candidates.
 on:
   schedule:
-    # Once daily since 2026-08-14, the owner's call: the product updates daily,
-    # a 24h freshness window is acceptable, and the second run cost ~$0.43/day
-    # (~$13/month) at today's caps. Revisit after the model migration lands -
-    # at migrated prices the second run costs ~$0.10/day and buys same-day
-    # capture of morning announcements. This comment is the measured reason.
-    - cron: '0 22 * * *'   # 22:00 UTC = 6 PM US Eastern (summer), once daily, AFTER the 4 PM close
+    # Twice daily since 2026-12-09, the owner's call ("since it is free, can they
+    # refresh 2x a day"). It overrides the 2026-08-14 once-daily ruling, which was
+    # made when a second run cost ~$0.43/day; at migrated prices the measured cost
+    # is ~$0.08/day (budget.py, 2026-12). 00:00 UTC is the run AFTER the 4 PM
+    # US close; 12:00 UTC (7 AM Eastern) is fresh for the US morning.
+    - cron: '0 0,12 * * *'   # every 12 hours; 00:00 UTC (8 PM US Eastern in summer) is after the 4 PM close
   workflow_dispatch:
     inputs:
       dry_run:

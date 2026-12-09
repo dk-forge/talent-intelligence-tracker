@@ -52,11 +52,14 @@ def monthly_allowance() -> float:
 
 def describe(cron: str) -> str:
     minute, hour, dom, _mon, dow = cron.split()
-    at = f"{int(hour):02d}:{int(minute):02d} UTC"
+    at = f"{int(hour.split(',')[0]):02d}:{int(minute):02d} UTC"
     if dom != "*":
         return f"monthly on day {dom} at {at}"
     if dow != "*":
         return f"weekly, {_DOW[int(dow) % 7]} at {at}"
+    if "," in hour:
+        times = " and ".join(f"{int(h):02d}:{int(minute):02d}" for h in hour.split(","))
+        return f"twice daily at {times} UTC"
     return f"daily at {at}"
 
 
