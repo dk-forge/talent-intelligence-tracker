@@ -50,10 +50,11 @@ jobs:
           SES_SMTP_USER: ${{ secrets.SES_SMTP_USER }}
           SES_SMTP_PASSWORD: ${{ secrets.SES_SMTP_PASSWORD }}
           OPS_MAIL_FROM: ${{ vars.OPS_MAIL_FROM }}
-          OPS_MAIL_TO: ${{ inputs.to || vars.OPS_MAIL_TO }}
+          OPS_MAIL_TO: ${{ vars.OPS_MAIL_TO }}
+          SELFTEST_TO: ${{ inputs.to }}
           SELFTEST_SEND: ${{ inputs.send && '--send' || '' }}
           SELFTEST_SUBJECT: ${{ inputs.subject }}
         run: |
-          python3 opsmail.py --domains \
+          OPS_MAIL_TO="${SELFTEST_TO:-$OPS_MAIL_TO}" python3 opsmail.py --domains \
             $SELFTEST_SEND \
             --subject "$SELFTEST_SUBJECT"
