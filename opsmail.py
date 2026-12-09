@@ -309,7 +309,7 @@ def main(argv=None) -> int:
 
     body = args.body or (
         "This is the operational mail selftest.\n\n"
-        "It proves that CI alerts now leave through Resend rather than through "
+        "It proves that CI alerts now leave through Amazon SES rather than through "
         "the WordPress host they report about. If you are reading it, the alarm "
         "no longer depends on the thing it monitors.\n\n"
         "Nothing is wrong. Nothing needs doing.\n")
