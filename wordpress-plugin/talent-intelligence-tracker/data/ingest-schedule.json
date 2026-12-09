@@ -1,9 +1,10 @@
 {
   "cadence": "daily",
-  "cron": "0 22 * * *",
+  "cron": "0 0,12 * * *",
   "source": ".github/workflows/collect.yml on.schedule cron",
   "utc_hours": [
-    22
+    0,
+    12
   ],
   "utc_minute": 0
 }

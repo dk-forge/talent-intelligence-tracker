@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.27",
+   "date": "2026-12-09",
+   "tag": "Change",
+   "text": "Collection now runs every 12 hours (00:00 and 12:00 UTC) instead of once a day."
+  },
+  {
    "version": "1.122.26",
    "date": "2026-12-07",
    "tag": "Change",

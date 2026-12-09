@@ -5240,7 +5240,7 @@ function tit_ingest_cadence_phrase() {
     if (!$s) return '';
     $n = count($s['utc_hours']);
     if ($n === 1) return 'once a day';
-    if ($n === 2) return 'twice a day';
+    if ($n === 2) return (abs((int) $s['utc_hours'][1] - (int) $s['utc_hours'][0]) === 12) ? 'every 12 hours' : 'twice a day';
     return sprintf('%d times a day', $n);
 }
 

@@ -29,7 +29,7 @@ def test_the_committed_readme_matches_the_config():
 
 def test_the_block_states_real_cadence_cost_and_keys():
     block = readme_facts.render()
-    assert "daily at 22:00 UTC" in block
+    assert "twice daily at 00:00 and 12:00 UTC" in block
     assert "edinet_japan" in block and "weekly" in block
     assert f"${readme_facts.monthly_allowance():.2f}" in block
     for key in ("OPENROUTER_API_KEY", "EDINET_API_KEY_JP", "OPENDART_API_KEY_KR",
