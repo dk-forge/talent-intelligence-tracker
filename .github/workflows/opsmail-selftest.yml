@@ -26,6 +26,9 @@ on:
       subject:
         description: 'Subject of the test email'
         default: 'OPS MAIL SELFTEST'
+      to:
+        description: 'Recipient override for this run only (empty = the OPS_MAIL_TO ops address)'
+        default: ''
 
 permissions:
   contents: read
@@ -47,7 +50,7 @@ jobs:
           SES_SMTP_USER: ${{ secrets.SES_SMTP_USER }}
           SES_SMTP_PASSWORD: ${{ secrets.SES_SMTP_PASSWORD }}
           OPS_MAIL_FROM: ${{ vars.OPS_MAIL_FROM }}
-          OPS_MAIL_TO: ${{ vars.OPS_MAIL_TO }}
+          OPS_MAIL_TO: ${{ inputs.to || vars.OPS_MAIL_TO }}
           SELFTEST_SEND: ${{ inputs.send && '--send' || '' }}
           SELFTEST_SUBJECT: ${{ inputs.subject }}
         run: |
