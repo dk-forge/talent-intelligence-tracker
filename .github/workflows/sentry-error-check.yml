@@ -88,6 +88,8 @@ jobs:
           # The relay that carries operational mail, deliberately not the
           # host these alerts would be about. See opsmail.py.
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          SES_SMTP_USER: ${{ secrets.SES_SMTP_USER }}
+          SES_SMTP_PASSWORD: ${{ secrets.SES_SMTP_PASSWORD }}
           OPS_MAIL_TO: ${{ vars.OPS_MAIL_TO }}
           # Travels WITH the key, always - see tests/test_ops_sender.py.
           OPS_MAIL_FROM: ${{ vars.OPS_MAIL_FROM }}

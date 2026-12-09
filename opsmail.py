@@ -60,7 +60,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import smtplib
+import ssl
 import sys
+from email.message import EmailMessage
 import time
 import urllib.error
 import urllib.request
@@ -120,6 +123,23 @@ def recipient() -> str:
     return os.environ.get("OPS_MAIL_TO", "").strip() or DEFAULT_TO
 
 
+SES_HOST = "email-smtp.eu-west-1.amazonaws.com"
+
+
+def _ses() -> tuple:
+    """(user, password) for Amazon SES SMTP, or ("", "") when not configured.
+
+    SES is the provider (todo#3960, 2026-12-09). Resend stays as a BACKUP: it
+    is used only when the two SES secrets are absent.
+    """
+    return (os.environ.get("SES_SMTP_USER", "").strip(),
+            os.environ.get("SES_SMTP_PASSWORD", "").strip())
+
+
+def _use_ses() -> bool:
+    return all(_ses())
+
+
 def _key() -> str:
     return os.environ.get("RESEND_API_KEY", "").strip()
 
@@ -134,7 +154,7 @@ def _redact(text: str) -> str:
 
 
 def configured() -> bool:
-    return bool(_key())
+    return _use_ses() or bool(_key())
 
 
 def _request(method: str, path: str, body=None, extra_headers=None):
@@ -163,6 +183,30 @@ def _request(method: str, path: str, body=None, extra_headers=None):
         return 0, f"could not reach Resend: {exc}"
 
 
+def _send_ses(subject: str, body: str):
+    """One SES SMTP send. Returns (ok, note, transient). Never logs the password."""
+    user, password = _ses()
+    msg = EmailMessage()
+    msg["From"], msg["To"] = sender(), recipient()
+    msg["Subject"] = (SUBJECT_PREFIX + (subject or "")).strip()[:200]
+    msg["X-ATR-Purpose"], msg["X-ATR-Audience"] = "ops-alert", "owner"
+    msg["X-SES-MESSAGE-TAGS"] = "purpose=ops-alert, audience=owner"
+    msg.set_content(body or "")
+    try:
+        with smtplib.SMTP(os.environ.get("SES_SMTP_HOST", "").strip() or SES_HOST, 587,
+                          timeout=30) as client:
+            client.starttls(context=ssl.create_default_context())
+            client.login(user, password)
+            client.send_message(msg)
+    except smtplib.SMTPAuthenticationError:
+        return False, "SES refused the SMTP credentials", False
+    except smtplib.SMTPResponseException as exc:
+        return False, f"SES answered {exc.smtp_code}", exc.smtp_code < 500
+    except (OSError, smtplib.SMTPException) as exc:
+        return False, f"could not reach SES: {type(exc).__name__}", True
+    return True, "emailed the owner", False
+
+
 def send_once(subject: str, body: str, idempotency_key: str = ""):
     """One send. Returns (ok, note, transient).
 
@@ -173,8 +217,10 @@ def send_once(subject: str, body: str, idempotency_key: str = ""):
     this only closes the seconds-wide gap between reading the ledger and
     writing it.
     """
+    if _use_ses():
+        return _send_ses(subject, body)
     if not _key():
-        return False, "RESEND_API_KEY is not set", False
+        return False, "SES_SMTP_USER/SES_SMTP_PASSWORD and RESEND_API_KEY are not set", False
     payload = {"from": sender(), "to": [recipient()],
                "subject": (SUBJECT_PREFIX + (subject or "")).strip()[:200],
                "text": body or ""}
