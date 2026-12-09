@@ -27,7 +27,7 @@ END = "<!-- generated:readme_facts END -->"
 #: Secrets that are infrastructure (publishing, error reporting, mail), not a
 #: data source's key. Everything else a collector workflow maps is a key a
 #: source needs, and is listed.
-_INFRA = {"WP_API_KEY", "WP_SITE_URL", "SENTRY_DSN", "RESEND_API_KEY"}
+_INFRA = {"WP_API_KEY", "WP_SITE_URL", "SENTRY_DSN", "RESEND_API_KEY", "SES_SMTP_USER", "SES_SMTP_PASSWORD"}
 
 #: What each key unlocks, for the reader. A key with no entry here still
 #: appears (the list is derived), just without a description.
