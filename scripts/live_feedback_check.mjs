@@ -31,7 +31,8 @@ for (const [label, width, height] of [['1280', 1280, 900], ['375', 375, 800]]) {
     }
     // A first-time visitor sees the cookie banner over the button: decline non-essential, as a visitor would.
     const deny = page.locator('.cmplz-btn.cmplz-deny:visible').first();
-    if (await deny.count()) { await deny.click(); row.cookie_banner = 'declined'; await page.waitForTimeout(500); }
+    if (process.env.KEEP_BANNER !== '1' && await deny.count()) { await deny.click(); row.cookie_banner = 'declined'; await page.waitForTimeout(500); }
+    row.keep_banner = process.env.KEEP_BANNER === '1';
     const btn = page.locator('.alt-roo-btn').first();
     row.checks.button_present = (await btn.count()) > 0;
     if (!row.checks.button_present) throw new Error('Feedback button not found');
