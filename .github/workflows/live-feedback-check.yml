@@ -1,0 +1,48 @@
+name: Live ALT feedback pop-up check
+
+# Read-only live check of the ALT Feedback pop-up at 1280 and 375: closes on X,
+# Escape and an outside click, keeps a typed draft, X is 44x44. Never submits.
+# Self-hosted runner only (public repo, GitHub-hosted minutes are emergency-only).
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'page to open'
+        required: false
+        default: 'https://asktherecruiter.com/blog/ai-layoff-tracker/'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: [self-hosted, linux, contabo]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - name: Validate input
+        shell: bash
+        env:
+          URL: ${{ inputs.url }}
+        run: |
+          [[ $URL =~ ^https://asktherecruiter\.com/[A-Za-z0-9/_.-]*$ ]] || { echo "url must be on https://asktherecruiter.com/"; exit 3; }
+      - name: Install Playwright in a scratch dir
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null && npm i playwright@1.49.1 >/dev/null
+          npx playwright install chromium
+          cp "$GITHUB_WORKSPACE/scripts/live_feedback_check.mjs" .
+      - name: Run the live check
+        env:
+          URL: ${{ inputs.url }}
+        run: |
+          cd "$RUNNER_TEMP/pw"
+          node live_feedback_check.mjs "$GITHUB_WORKSPACE/live-shots" "$URL"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-feedback-shots
+          path: live-shots/
