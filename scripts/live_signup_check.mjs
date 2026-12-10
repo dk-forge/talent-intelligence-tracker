@@ -65,6 +65,29 @@ for (const target of targets) {
       if (!row.privacy_copy_new || row.privacy_copy_old) failed++;
       await page.locator('.tit-signup-consent, .alt-digest-lists').first().scrollIntoViewIfNeeded();
       await page.screenshot({ path: path.join(out, `${label}-consent-${width}.png`) });
+      if (label === 'alt') {
+        // Validation only: the form is never submitted, so no real sign-up is made.
+        await page.reload({ waitUntil: 'networkidle', timeout: 60000 });
+        row.validation = await page.evaluate(() => {
+          const form = document.querySelector('form.alt-digest-form');
+          if (!form) return { error: 'no form' };
+          const box = n => form.querySelector(`input[name=alt_list_${n}]`);
+          const searches = [...form.querySelectorAll('details.alt-digest-places [role=combobox]')].slice(0, 3);
+          const set = (n, v) => { const b = box(n); b.checked = v; b.dispatchEvent(new Event('change', { bubbles: true })); };
+          form.querySelector('input[name=alt_email]').value = 'validation-only@example.invalid';
+          for (const n of ['layoff', 'talent', 'articles']) set(n, false);
+          set('layoff', true);
+          const layoff = { required: searches.map(x => x.required), valid: form.checkValidity() };
+          set('layoff', false); set('articles', true);
+          const blog = { required: searches.map(x => x.required), valid: form.checkValidity() };
+          return { searches: searches.length, layoff, blog };
+        });
+        const v = row.validation;
+        const ok = v && v.searches >= 3 && v.layoff.required.every(Boolean) && !v.layoff.valid
+          && v.blog.required.every(r => !r) && v.blog.valid;
+        row.validation_ok = !!ok;
+        if (!ok) failed++;
+      }
     } catch (e) {
       row.error = String(e).slice(0, 300);
       row.debug = await page.evaluate(() => ({
@@ -85,5 +108,5 @@ await browser.close();
 fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 1));
 console.log(JSON.stringify(report.map(r => ({ label: r.label, width: r.width, error: r.error,
   places: r.checks.map(c => `${c.q}:${c.ok ? 'ok' : 'FAIL ' + JSON.stringify(c.rows.slice(0, 2))}`),
-  bold: r.consent_bold_labels, privacy_new: r.privacy_copy_new })), null, 1));
+  bold: r.consent_bold_labels, privacy_new: r.privacy_copy_new, validation: r.validation_ok })), null, 1));
 process.exit(unknown ? 3 : failed ? 1 : 0);
