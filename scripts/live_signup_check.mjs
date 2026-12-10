@@ -27,8 +27,10 @@ for (const target of targets) {
       await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
       let combo = page.locator('.tit-signup [role=combobox]:visible').first();
       if (!(await combo.count())) {
-        const opener = page.getByRole('button', { name: /email|subscribe|updates|alerts|sign up/i }).first();
-        if (await opener.count()) await opener.click();
+        let opener = page.locator('[data-signup-view] > button').first();
+        if (!(await opener.count())) opener = page.getByRole('button', { name: /email|subscribe|updates|alerts|sign up/i }).first();
+        if (await opener.count()) { await opener.scrollIntoViewIfNeeded(); await opener.click(); }
+        else row.buttons = await page.locator('button').allInnerTexts();
         combo = page.locator('.tit-signup [role=combobox]:visible').first();
       }
       await combo.waitFor({ state: 'visible', timeout: 15000 });
