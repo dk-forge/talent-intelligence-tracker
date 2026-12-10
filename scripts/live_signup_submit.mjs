@@ -12,6 +12,11 @@ import path from 'node:path';
 const [out, mode, ...args] = process.argv.slice(2);
 if (!out || !['submit', 'confirm'].includes(mode)) { console.error('usage: see header'); process.exit(3); }
 fs.mkdirSync(out, { recursive: true });
+// Whole-string checks (no multiline flag): the workflow validates first, this repeats it.
+const EMAIL_RE = /^dak\+[A-Za-z0-9._-]+@dakotta\.com$/;
+const URL_RE = /^https:\/\/asktherecruiter\.com\/[A-Za-z0-9\/_.?=&%-]*$/;
+if (mode === 'submit' && !EMAIL_RE.test(args[1] || '')) { console.error('refusing non-test address'); process.exit(3); }
+if (mode === 'confirm' && (!args.length || !args.every(u => URL_RE.test(u)))) { console.error('confirm links must start with https://asktherecruiter.com/'); process.exit(3); }
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
 const browser = await chromium.launch();
 const report = [];
