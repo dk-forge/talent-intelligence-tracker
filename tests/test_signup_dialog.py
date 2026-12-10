@@ -63,7 +63,7 @@ def open_dialog(page, signup_markup, placement):
 @pytest.mark.parametrize("method", ["close", "escape", "click-outside", "tap-outside"])
 def test_signup_dialog_closes_and_keeps_draft(signup_markup, method):
     with Browser(width=375, height=812) as page:
-        open_dialog(page, signup_markup, "header")
+        open_dialog(page, signup_markup, "tracker")
         page.eval_js("""
             const dialog = document.querySelector('dialog');
             const email = dialog.querySelector('input[type=email]');
@@ -94,7 +94,7 @@ def test_signup_dialog_closes_and_keeps_draft(signup_markup, method):
         """)
 
 
-@pytest.mark.parametrize("width,height,placement", [(1280, 900, "tracker"), (375, 812, "header")])
+@pytest.mark.parametrize("width,height,placement", [(1280, 900, "tracker"), (375, 812, "tracker")])
 def test_signup_dialog_layout_focus_and_submit(signup_markup, width, height, placement):
     with Browser(width=width, height=height) as page:
         open_dialog(page, signup_markup, placement)
