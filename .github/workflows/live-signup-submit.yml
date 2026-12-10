@@ -51,17 +51,22 @@ jobs:
           CONSENTS: ${{ inputs.consents }}
           CONFIRM_URLS: ${{ inputs.confirm_urls }}
           TARGET: ${{ inputs.target }}
+        shell: bash
         run: |
           set -eu
+          EMAIL_RE='^dak\+[A-Za-z0-9._-]+@dakotta\.com$'
+          CONSENTS_RE='^(talent|layoff|articles)(,(talent|layoff|articles))*$'
+          TARGET_RE='^[a-z0-9-]+=https://asktherecruiter\.com/[A-Za-z0-9/_.-]*$'
+          URL_RE='^https://asktherecruiter\.com/[A-Za-z0-9/_.?=&%-]*$'
           case "$MODE" in submit|confirm) ;; *) echo "mode must be submit or confirm"; exit 3;; esac
           if [ "$MODE" = submit ]; then
-            printf '%s' "$EMAIL" | grep -Eq '^dak\+[A-Za-z0-9._-]+@dakotta\.com$' || { echo "refusing non-test address"; exit 3; }
-            printf '%s' "$CONSENTS" | grep -Eq '^(talent|layoff|articles)(,(talent|layoff|articles))*$' || { echo "bad consents"; exit 3; }
-            printf '%s' "$TARGET" | grep -Eq '^[a-z0-9-]+=https://asktherecruiter\.com/[A-Za-z0-9/_.-]*$' || { echo "target must be a label=https://asktherecruiter.com/ URL"; exit 3; }
+            [[ $EMAIL =~ $EMAIL_RE ]] || { echo "refusing non-test address"; exit 3; }
+            [[ $CONSENTS =~ $CONSENTS_RE ]] || { echo "bad consents"; exit 3; }
+            [[ $TARGET =~ $TARGET_RE ]] || { echo "target must be a label=https://asktherecruiter.com/ URL"; exit 3; }
           else
             [ -n "$CONFIRM_URLS" ] || { echo "no confirm_urls"; exit 3; }
             for u in $CONFIRM_URLS; do
-              printf '%s' "$u" | grep -Eq '^https://asktherecruiter\.com/[A-Za-z0-9/_.?=&%-]*$' || { echo "confirm links must start with https://asktherecruiter.com/"; exit 3; }
+              [[ $u =~ $URL_RE ]] || { echo "confirm links must start with https://asktherecruiter.com/"; exit 3; }
             done
           fi
       - name: Install Playwright in a scratch dir
@@ -93,8 +98,10 @@ jobs:
           LM_USER: ${{ secrets.LISTMONK_API_USER }}
           LM_TOKEN: ${{ secrets.LISTMONK_API_TOKEN }}
           EMAIL: ${{ inputs.email }}
+        shell: bash
         run: |
-          printf '%s' "$EMAIL" | grep -Eq '^dak\+[A-Za-z0-9._-]+@dakotta\.com$' || { echo "refusing non-test address"; exit 3; }
+          EMAIL_RE='^dak\+[A-Za-z0-9._-]+@dakotta\.com$'
+          [[ $EMAIL =~ $EMAIL_RE ]] || { echo "refusing non-test address"; exit 3; }
           if [ -z "$LM_URL" ] || [ -z "$LM_TOKEN" ]; then echo "UNKNOWN: Listmonk secrets not set in this repo"; exit 0; fi
           curl -sS --fail-with-body -G -H "Authorization: token $LM_USER:$LM_TOKEN" \
             --data-urlencode "query=subscribers.email = '$EMAIL'" "$LM_URL/api/subscribers" \
