@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const [out, ...targets] = process.argv.slice(2);
+if (!out || !targets.length) { console.error('need an outdir and at least one label=url'); process.exit(3); }
 fs.mkdirSync(out, { recursive: true });
 const QUERIES = [['Seattle', /Seattle, Washington, United States/], ['Paris', /Paris, .*France/],
   ['Texas', /Texas, United States/], ['Amsterdam', /Amsterdam, .*Netherlands/],
@@ -36,8 +37,12 @@ for (const target of targets) {
       for (const [q, want] of QUERIES) {
         await combo.fill('');
         await combo.pressSequentially(q, { delay: 40 });
-        await page.waitForTimeout(700);
-        const rows = await page.locator(`#${listId} > *`).allTextContents();
+        let rows = [];
+        for (let i = 0; i < 25; i++) {   // up to ~10s: the locations file loads lazily on first input
+          await page.waitForTimeout(400);
+          rows = await page.locator(`#${listId} > *`).allTextContents();
+          if (want.test(rows[0] || '')) break;
+        }
         const ok = want.test(rows[0] || '') && rows.length <= 6 && /^Not listed/.test(rows[rows.length - 1] || '');
         row.checks.push({ q, ok, rows });
         if (!ok) failed++;
