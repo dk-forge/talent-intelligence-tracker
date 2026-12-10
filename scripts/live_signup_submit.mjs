@@ -43,8 +43,9 @@ if (mode === 'submit') {
     await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
     let form = page.locator('.tit-signup form:visible').first();
     if (!(await form.count())) {
-      const opener = page.getByRole('button', { name: /email|subscribe|updates|alerts|sign up/i }).first();
-      if (await opener.count()) await opener.click();
+      let opener = page.locator('[data-signup-view] > button').first();
+      if (!(await opener.count())) opener = page.getByRole('button', { name: /email|subscribe|updates|alerts|sign up/i }).first();
+      if (await opener.count()) { await opener.scrollIntoViewIfNeeded(); await opener.click(); }
       form = page.locator('.tit-signup form:visible').first();
     }
     await form.waitFor({ state: 'visible', timeout: 20000 });
