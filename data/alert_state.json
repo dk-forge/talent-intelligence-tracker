@@ -15,11 +15,6 @@
       "last": 1788728374,
       "subject": "CI RED: backfill-gnews-2026: above, then: python backfill_slices.py status"
     },
-    "drain-writers:main:9c267f7e253357bf": {
-      "first": 1796914167,
-      "last": 1796914167,
-      "subject": "CI RED: drain-writers: RuntimeError: gh run list -L 200 --json databaseId,workflowName,status,conclusion,createdAt,updatedAt,event failed: failed to get runs: HTTP 403: API rate li"
-    },
     "extraction-benchmark:main:8b663f6538c039df": {
       "first": 1789556570,
       "last": 1789556570,
@@ -39,13 +34,8 @@
       "first": 1787880119,
       "last": 1787880119,
       "subject": "Spend is at the monthly allowance"
-    },
-    "tests:main:1fe57cc70e3822f8": {
-      "first": 1796910886,
-      "last": 1796910886,
-      "subject": "CI RED: tests: assert not [('6-figure dollar', 6.0)]"
     }
   },
-  "updated_at": "2026-12-10T14:49:28+00:00",
+  "updated_at": "2026-12-10T15:24:45+00:00",
   "version": 1
 }
