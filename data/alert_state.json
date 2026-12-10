@@ -35,17 +35,12 @@
       "last": 1796923616,
       "subject": "CI RED: Live sign-up form check: ]"
     },
-    "live-sign-up-form-check:main:72ca71f3fada9e5d": {
-      "first": 1796923475,
-      "last": 1796923475,
-      "subject": "CI RED: Live sign-up form check: ]"
-    },
     "spend-ceiling:2026-08": {
       "first": 1787880119,
       "last": 1787880119,
       "subject": "Spend is at the monthly allowance"
     }
   },
-  "updated_at": "2026-12-10T17:26:56+00:00",
+  "updated_at": "2026-12-10T17:47:23+00:00",
   "version": 1
 }
