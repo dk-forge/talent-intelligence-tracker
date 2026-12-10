@@ -1,11 +1,11 @@
 <?php
-/** S1 newsletter signup. WordPress records consent and Listmonk confirms it. */
+/** S1 newsletter signup. We record consent and Listmonk confirms it. */
 if (!defined('ABSPATH')) exit;
 
 const TIT_SIGNUP_FORM_VERSION = 's1-v1';
 const TIT_SIGNUP_LISTS = array(
-    'talent'   => array(16, 'Weekly hiring emails: funding, new offices and roles for my place and role'),
-    'layoff'   => array(9, 'Layoff tracker, weekly: verified layoffs for my place'),
+    'talent'   => array(16, 'Weekly hiring signals: funding, new offices and roles near you'),
+    'layoff'   => array(9, 'Layoff tracker, weekly: verified layoffs near you'),
     'articles' => array(4, 'Blog, weekly: news and hiring articles'),
 );
 
@@ -96,12 +96,14 @@ function tit_signup_form($placement = 'shortcode') {
                 <?php foreach (TIT_SIGNUP_LISTS as $key => $list) : ?>
                     <label class="tit-signup-consent">
                         <input type="checkbox" name="consent" value="<?php echo esc_attr($key); ?>" autocomplete="off">
-                        <span><?php echo esc_html($list[1]); ?></span>
+                        <?php [$short, $detail] = array_pad(explode(': ', $list[1], 2), 2, ''); ?>
+                        <span><strong><?php echo esc_html($short); ?></strong><?php
+                            if ($detail !== '') echo ' <span class="tit-signup-detail">' . esc_html($detail) . '</span>'; ?></span>
                     </label>
                 <?php endforeach; ?>
                 <p id="<?php echo esc_attr($id); ?>-consent-error" class="tit-signup-error" role="alert" hidden>Choose at least one email to continue.</p>
             </fieldset>
-            <p class="tit-signup-note">Confirm your subscription by email. You can unsubscribe from any edition. WordPress records your choices and signup date. <a href="https://asktherecruiter.com/privacy">Privacy</a></p>
+            <p class="tit-signup-note">We email you a link to confirm. We save your choices and sign-up date. Unsubscribe anytime. <a href="https://asktherecruiter.com/privacy">Privacy</a></p>
             <div class="tit-signup-honey" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
             <button type="submit" class="tit-signup-submit">Send me the confirmation</button>
             <p class="tit-signup-result" role="status" aria-live="polite"></p>
@@ -311,8 +313,11 @@ function tit_signup_submit($request) {
     $options = tit_signup_options();
     $feedback = array();
     $preferences = array('frequency' => 'weekly', 'other' => array());
+    // Place, industry and role only matter for the hiring and layoff emails; blog-only sign-ups may skip them.
+    $needs_profile = isset($consent['talent']) || isset($consent['layoff']);
     foreach (array('place', 'industry', 'role') as $field) {
         $value = tit_signup_pick($body[$field] ?? null, $options, $field, $feedback);
+        if ($value === null && !$needs_profile && ($body[$field]['value'] ?? null) === '') $value = '';
         if ($value === null) return tit_signup_response('invalid', 400);
         $preferences[$field] = $value;
     }

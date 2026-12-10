@@ -86,7 +86,7 @@
         const label = picker.querySelector('label');
         const tellLabel = picker.querySelector('.tit-signup-tell');
         const tell = tellLabel.querySelector('input');
-        const required = select.required;
+        let required = select.required;
         const choices = [...select.options];
         const isPlaces = picker.dataset.picker === 'places';
         const placesUrl = picker.closest('form')?.dataset.locations;
@@ -265,7 +265,14 @@
             sync();
         });
         sync();
-        return { search, sync };
+        return {
+            search, sync,
+            setRequired(value) {
+                required = value;
+                search.required = value;
+                if (!value) search.setCustomValidity('');
+            },
+        };
     }
 
     function initForm(form) {
@@ -289,6 +296,13 @@
         }
 
         const mainControls = main.map(enhancePicker);
+        // Place, industry and role are required only for the hiring and layoff emails.
+        const profileBoxes = [...form.querySelectorAll('[name=consent][value=talent], [name=consent][value=layoff]')];
+        const syncRequired = () => {
+            const needed = profileBoxes.some(box => box.checked);
+            for (const control of mainControls) control.setRequired(needed);
+        };
+        syncRequired();
         const otherControl = enhancePicker(otherPicker);
 
         function showOther(show) {
@@ -339,7 +353,10 @@
         add.addEventListener('click', () => showOther(other.hidden));
         form.querySelector('[data-save-place]').addEventListener('click', savePlace);
         form.addEventListener('change', event => {
-            if (event.target.name === 'consent') consentError.hidden = true;
+            if (event.target.name === 'consent') {
+                consentError.hidden = true;
+                syncRequired();
+            }
         });
         form.addEventListener('submit', async event => {
             event.preventDefault();
@@ -376,6 +393,7 @@
                     : 'Check your inbox for a confirmation link if these subscriptions need confirmation.';
                 form.reset();
                 for (const control of mainControls) control.sync();
+                syncRequired();
                 showOther(false);
                 chips.replaceChildren();
                 selected.clear();

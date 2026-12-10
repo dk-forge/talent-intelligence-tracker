@@ -29,6 +29,29 @@ function tit_signup_listmonk_subscriber($config, $email) {
     return $data['total'] === count($results) ? array() : null;
 }
 
+/** The tit_signup attributes mirrored to Listmonk for a set of saved preferences. */
+function tit_signup_segments($preferences) {
+    $taxonomy = tit_signup_options();
+    $place = tit_locations_resolve($preferences['place'] ?? '');
+    $segments = array(
+        'place' => $place['place'] ?? '',
+        'city' => $place['city'] ?? '',
+        'metro' => $place['metro'] ?? '',
+        'state' => $place['state'] ?? '',
+        'country' => $place['country'] ?? '',
+        'region' => $place['region'] ?? '',
+        'other_places' => array_values(array_filter(array_map(static function ($other) {
+            $resolved = tit_locations_resolve($other);
+            return $resolved['place'] ?? '';
+        }, (array) ($preferences['other'] ?? array())))),
+    );
+    foreach (array('industry', 'role') as $field) {
+        $value = $preferences[$field] ?? '';
+        $segments[$field] = $value !== 'other' && isset($taxonomy[$field][$value]) ? $value : '';
+    }
+    return $segments;
+}
+
 function tit_signup_sync_preferences($config, $row, $table) {
     global $wpdb;
     $consent = json_decode($row['consent'], true);
@@ -59,23 +82,7 @@ function tit_signup_sync_preferences($config, $row, $table) {
         $wpdb->update($table, array('status' => 'requested'), array('request_id' => $row['request_id']));
         return;
     }
-    $place = tit_locations_resolve($preferences['place'] ?? '');
-    $segments = array(
-        'place' => $place['place'] ?? '',
-        'city' => $place['city'] ?? '',
-        'metro' => $place['metro'] ?? '',
-        'state' => $place['state'] ?? '',
-        'country' => $place['country'] ?? '',
-        'region' => $place['region'] ?? '',
-        'other_places' => array_values(array_filter(array_map(static function ($other) {
-            $resolved = tit_locations_resolve($other);
-            return $resolved['place'] ?? '';
-        }, (array) ($preferences['other'] ?? array())))),
-    );
-    foreach (array('industry', 'role') as $field) {
-        $value = $preferences[$field] ?? '';
-        $segments[$field] = $value !== 'other' && isset($taxonomy[$field][$value]) ? $value : '';
-    }
+    $segments = tit_signup_segments($preferences);
     // PATCH merges attributes and leaves list memberships alone. TIT owns one key.
     $updated = tit_signup_listmonk_admin($config, 'PATCH', '/api/subscribers/' . $subscriber['id'],
         array('attribs' => array('tit_signup' => $segments)));

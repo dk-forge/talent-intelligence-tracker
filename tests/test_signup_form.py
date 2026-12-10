@@ -118,3 +118,20 @@ def test_sync_requires_a_fresh_confirmed_membership_on_the_same_list(case):
     assert result['rows'][0]['status'] == ('requested' if case == 'already_confirmed' else 'awaiting')
     assert result['attribs'] == {'unrelated': 'keep'}
     assert not any(call[0] == 'PATCH' for call in result['sync_calls'])
+
+
+def test_blog_only_signup_may_skip_place_industry_and_role():
+    blog_only = run('blank_profile', '["articles"]', 'configured')
+    assert blog_only['status'] == 200
+    assert json.loads(blog_only['rows'][0]['preferences'])['place'] == ''
+    for lists in ('["talent"]', '["layoff"]', '["articles","talent"]'):
+        needs = run('blank_profile', lists, 'configured')
+        assert needs['status'] == 400 and needs['rows'] == []
+
+
+def test_consent_rows_show_a_bold_label_then_a_muted_description_and_plain_privacy_copy():
+    html = run('fragment')['html']
+    assert '<strong>Weekly hiring signals</strong> <span class="tit-signup-detail">funding, new offices and roles near you</span>' in html
+    assert '<strong>Layoff tracker, weekly</strong>' in html and 'verified layoffs near you' in html
+    assert 'We save your choices and sign-up date. Unsubscribe anytime.' in html
+    assert 'WordPress' not in html

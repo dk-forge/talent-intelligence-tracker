@@ -167,6 +167,7 @@ if ($case === 'feedback' || $case === 'feedback_failure') {
     $payload['role'] = array('value' => 'other', 'suggestion' => 'Supervisor');
     $payload['other'] = array(array('value' => 'other', 'suggestion' => 'Madrid'), array('value' => 'GB'));
 }
+if ($case === 'blank_profile') { $payload['place'] = array('value' => ''); $payload['industry'] = array('value' => ''); $payload['role'] = array('value' => ''); }
 if ($case === 'invalid_place') $payload['place'] = array('value' => 'city:Unlisted');
 if ($case === 'missing_suggestion') $payload['place'] = array('value' => 'other');
 if ($case === 'unknown') $payload['consent'][] = 'unlisted';

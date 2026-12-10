@@ -238,3 +238,6 @@ form .tit-signup-results > li:is(:hover, [aria-selected="true"]) { color: #fff !
 }
 .tit-signup .tit-signup-search-status:empty { margin: 0; }
 .tit-signup input[role="combobox"]::placeholder { color: #526459; opacity: 1; }
+
+.tit-signup .tit-signup-consent strong { display: block; font-weight: 700; color: #1d2a24; }
+.tit-signup .tit-signup-consent .tit-signup-detail { display: block; font-weight: 400; color: #4a5a52; font-size: 0.9375rem; }
