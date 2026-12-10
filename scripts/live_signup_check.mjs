@@ -27,9 +27,16 @@ for (const target of targets) {
       await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
       let combo = page.locator('.tit-signup [role=combobox]:visible').first();
       if (!(await combo.count())) {
-        const opener = page.getByRole('button', { name: /email|subscribe|updates|alerts|sign up/i }).first();
-        if (await opener.count()) await opener.click();
+        let opener = page.locator('[data-signup-view] > button').first();
+        if (!(await opener.count())) opener = page.getByRole('button', { name: /email|subscribe|updates|alerts|sign up/i }).first();
+        if (await opener.count()) { await opener.scrollIntoViewIfNeeded(); await opener.click(); }
+        else row.buttons = await page.locator('button').allInnerTexts();
         combo = page.locator('.tit-signup [role=combobox]:visible').first();
+      }
+      if (!(await combo.isVisible())) {
+        // ALT folds its places picker inside a <details>; open it like a reader would.
+        const fold = page.locator('details.alt-digest-places > summary').first();
+        if (await fold.count()) { await fold.scrollIntoViewIfNeeded(); await fold.click(); }
       }
       await combo.waitFor({ state: 'visible', timeout: 15000 });
       await combo.scrollIntoViewIfNeeded();
@@ -49,17 +56,25 @@ for (const target of targets) {
         if (q === 'Seattle')
           await page.screenshot({ path: path.join(out, `${label}-place-search-${width}.png`) });
       }
-      const strong = await page.locator('.tit-signup-consent strong').count();
+      const strong = await page.locator('.tit-signup-consent strong, .alt-digest-lists label strong').count();
       row.consent_bold_labels = strong;
       if (strong < 2) failed++;
-      const privacy = await page.locator('.tit-signup').first().innerText();
+      const privacy = await page.locator('.tit-signup, .alt-digest').evaluateAll(els => els.map(e => e.innerText).join('\n'));
       row.privacy_copy_new = /We save your choices and sign-up date/.test(privacy);
       row.privacy_copy_old = /WordPress records your choices/.test(privacy);
       if (!row.privacy_copy_new || row.privacy_copy_old) failed++;
-      await page.locator('.tit-signup-consent').first().scrollIntoViewIfNeeded();
+      await page.locator('.tit-signup-consent, .alt-digest-lists').first().scrollIntoViewIfNeeded();
       await page.screenshot({ path: path.join(out, `${label}-consent-${width}.png`) });
     } catch (e) {
       row.error = String(e).slice(0, 300);
+      row.debug = await page.evaluate(() => ({
+        signup: document.querySelectorAll('.tit-signup').length,
+        combos: document.querySelectorAll('[role=combobox]').length,
+        launchers: document.querySelectorAll('[data-signup-view]').length,
+        forms: document.querySelectorAll('form').length,
+        digest: !!document.querySelector('#alt-digest'),
+        buttons: [...document.querySelectorAll('button')].map(b => b.innerText.trim()).filter(Boolean).slice(0, 12),
+      })).catch(() => null);
       unknown++;
     }
     report.push(row);
