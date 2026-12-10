@@ -249,73 +249,6 @@
   "tickets": [
     {
       "attempts": 0,
-      "dispatched_at": "2026-12-10T05:37:55Z",
-      "history": [
-        {
-          "at": "2026-12-10T05:36:28Z",
-          "detail": "scheduled link hygiene (30 5 * * *)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-10T05:37:55Z",
-          "detail": "",
-          "event": "dispatched"
-        }
-      ],
-      "id": "20261210T053628Z-link-check",
-      "inputs": {
-        "dry_run": "false"
-      },
-      "priority": 0,
-      "reason": "scheduled link hygiene (30 5 * * *)",
-      "requested_at": "2026-12-10T05:36:28Z",
-      "requested_by": "dakotta-labs",
-      "run_id": null,
-      "state": "dispatched",
-      "workflow": "link-check.yml"
-    },
-    {
-      "attempts": 0,
-      "dispatched_at": "2026-11-29T22:29:45Z",
-      "history": [
-        {
-          "at": "2026-11-29T22:12:04Z",
-          "detail": "Sanofi $41bn two-referee rejection (#180)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-11-29T22:29:45Z",
-          "detail": "",
-          "event": "dispatched"
-        },
-        {
-          "at": "2026-11-29T22:31:17Z",
-          "detail": "run 46318084641",
-          "event": "bound"
-        },
-        {
-          "at": "2026-11-29T22:31:17Z",
-          "detail": "run 46318084641",
-          "event": "landed"
-        }
-      ],
-      "id": "20261129T221204Z-adjudicate-rows",
-      "inputs": {
-        "dry_run": "false",
-        "note": "Sanofi $41bn is a CEO-announced investment (outbound spend), not a raise. Two independent referees (Sonnet, Haiku, separate contexts) both rejected from the stored row text; neither could fetch the article. Standing rule: two-referee auto-ruling, owner only on a split.",
-        "reject_keys": "amount/36bb444b6c194f8277b2b71bd17a76ed"
-      },
-      "landed_at": "2026-11-29T22:31:17Z",
-      "priority": 0,
-      "reason": "Sanofi $41bn two-referee rejection (#180)",
-      "requested_at": "2026-11-29T22:12:04Z",
-      "requested_by": "dakotta-labs",
-      "run_id": "46318084641",
-      "state": "landed",
-      "workflow": "adjudicate-rows.yml"
-    },
-    {
-      "attempts": 0,
       "dispatched_at": "2026-11-29T22:31:17Z",
       "history": [
         {
@@ -2559,6 +2492,44 @@
       "run_id": "48443952539",
       "state": "landed",
       "workflow": "archive-sources.yml"
+    },
+    {
+      "attempts": 0,
+      "dispatched_at": "2026-12-10T05:37:55Z",
+      "history": [
+        {
+          "at": "2026-12-10T05:36:28Z",
+          "detail": "scheduled link hygiene (30 5 * * *)",
+          "event": "queued"
+        },
+        {
+          "at": "2026-12-10T05:37:55Z",
+          "detail": "",
+          "event": "dispatched"
+        },
+        {
+          "at": "2026-12-10T05:44:43Z",
+          "detail": "run 48481012878",
+          "event": "bound"
+        },
+        {
+          "at": "2026-12-10T05:44:43Z",
+          "detail": "run 48481012878",
+          "event": "landed"
+        }
+      ],
+      "id": "20261210T053628Z-link-check",
+      "inputs": {
+        "dry_run": "false"
+      },
+      "landed_at": "2026-12-10T05:44:43Z",
+      "priority": 0,
+      "reason": "scheduled link hygiene (30 5 * * *)",
+      "requested_at": "2026-12-10T05:36:28Z",
+      "requested_by": "dakotta-labs",
+      "run_id": "48481012878",
+      "state": "landed",
+      "workflow": "link-check.yml"
     }
   ],
   "version": 1
