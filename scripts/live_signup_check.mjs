@@ -33,6 +33,11 @@ for (const target of targets) {
         else row.buttons = await page.locator('button').allInnerTexts();
         combo = page.locator('.tit-signup [role=combobox]:visible').first();
       }
+      if (!(await combo.isVisible())) {
+        // ALT folds its places picker inside a <details>; open it like a reader would.
+        const fold = page.locator('details.alt-digest-places > summary').first();
+        if (await fold.count()) { await fold.scrollIntoViewIfNeeded(); await fold.click(); }
+      }
       await combo.waitFor({ state: 'visible', timeout: 15000 });
       await combo.scrollIntoViewIfNeeded();
       const listId = await combo.getAttribute('aria-controls');
