@@ -62,6 +62,14 @@ for (const target of targets) {
       await page.screenshot({ path: path.join(out, `${label}-consent-${width}.png`) });
     } catch (e) {
       row.error = String(e).slice(0, 300);
+      row.debug = await page.evaluate(() => ({
+        signup: document.querySelectorAll('.tit-signup').length,
+        combos: document.querySelectorAll('[role=combobox]').length,
+        launchers: document.querySelectorAll('[data-signup-view]').length,
+        forms: document.querySelectorAll('form').length,
+        digest: !!document.querySelector('#alt-digest'),
+        buttons: [...document.querySelectorAll('button')].map(b => b.innerText.trim()).filter(Boolean).slice(0, 12),
+      })).catch(() => null);
       unknown++;
     }
     report.push(row);
