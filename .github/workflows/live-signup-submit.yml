@@ -1,0 +1,91 @@
+name: Live sign-up submit check
+
+# Submits the real public sign-up form ONCE with an owner test address, or opens
+# confirmation links the owner's mailbox received, then (optionally) looks the
+# address up in Listmonk. Test addresses only (dak+...@). Never a reader address.
+# Self-hosted runner only (public repo, GitHub-hosted minutes are emergency-only).
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'submit or confirm'
+        required: true
+        default: 'submit'
+      target:
+        description: 'submit: label=url'
+        required: false
+        default: 'blog=https://asktherecruiter.com/blog/'
+      email:
+        description: 'submit: test address (must start with dak+ and end @dakotta.com)'
+        required: false
+        default: 'dak+blog@dakotta.com'
+      consents:
+        description: 'submit: comma list of talent,layoff,articles'
+        required: false
+        default: 'articles'
+      place:
+        description: 'submit: place search text'
+        required: false
+        default: 'Amsterdam'
+      confirm_urls:
+        description: 'confirm: space separated confirmation links'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: [self-hosted, linux, contabo]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - name: Guard the address
+        if: inputs.mode == 'submit'
+        env:
+          EMAIL: ${{ inputs.email }}
+        run: |
+          case "$EMAIL" in dak+*@dakotta.com) ;; *) echo "refusing non-test address"; exit 3;; esac
+      - name: Install Playwright in a scratch dir
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null && npm i playwright@1.49.1 >/dev/null
+          npx playwright install chromium
+          cp "$GITHUB_WORKSPACE/scripts/live_signup_submit.mjs" .
+      - name: Run
+        env:
+          MODE: ${{ inputs.mode }}
+          TARGET: ${{ inputs.target }}
+          EMAIL: ${{ inputs.email }}
+          CONSENTS: ${{ inputs.consents }}
+          PLACE: ${{ inputs.place }}
+          CONFIRM_URLS: ${{ inputs.confirm_urls }}
+        run: |
+          cd "$RUNNER_TEMP/pw"
+          if [ "$MODE" = submit ]; then
+            node live_signup_submit.mjs "$GITHUB_WORKSPACE/live-shots" submit "$TARGET" "$EMAIL" "$CONSENTS" "$PLACE"
+          else
+            # shellcheck disable=SC2086
+            node live_signup_submit.mjs "$GITHUB_WORKSPACE/live-shots" confirm $CONFIRM_URLS
+          fi
+      - name: Look the address up in Listmonk (skipped when the secrets are absent)
+        if: always() && inputs.mode == 'submit'
+        env:
+          LM_URL: ${{ secrets.LISTMONK_URL }}
+          LM_USER: ${{ secrets.LISTMONK_API_USER }}
+          LM_TOKEN: ${{ secrets.LISTMONK_API_TOKEN }}
+          EMAIL: ${{ inputs.email }}
+        run: |
+          if [ -z "$LM_URL" ] || [ -z "$LM_TOKEN" ]; then echo "UNKNOWN: Listmonk secrets not set in this repo"; exit 0; fi
+          curl -sS --fail-with-body -G -H "Authorization: token $LM_USER:$LM_TOKEN" \
+            --data-urlencode "query=subscribers.email = '$EMAIL'" "$LM_URL/api/subscribers" \
+            | python3 -c "import json,sys; d=json.load(sys.stdin)['data']; print('total', d['total']); [print(r['email'], r['status'], [(l['id'], l['subscription_status']) for l in r['lists']], r['attribs'].get('tit_signup')) for r in d['results']]"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-signup-submit
+          path: live-shots/
