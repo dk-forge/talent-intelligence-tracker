@@ -56,14 +56,14 @@ for (const target of targets) {
         if (q === 'Seattle')
           await page.screenshot({ path: path.join(out, `${label}-place-search-${width}.png`) });
       }
-      const strong = await page.locator('.tit-signup-consent strong').count();
+      const strong = await page.locator('.tit-signup-consent strong, .alt-digest-lists label strong').count();
       row.consent_bold_labels = strong;
       if (strong < 2) failed++;
-      const privacy = await page.locator('.tit-signup').first().innerText();
+      const privacy = await page.locator('.tit-signup, .alt-digest').evaluateAll(els => els.map(e => e.innerText).join('\n'));
       row.privacy_copy_new = /We save your choices and sign-up date/.test(privacy);
       row.privacy_copy_old = /WordPress records your choices/.test(privacy);
       if (!row.privacy_copy_new || row.privacy_copy_old) failed++;
-      await page.locator('.tit-signup-consent').first().scrollIntoViewIfNeeded();
+      await page.locator('.tit-signup-consent, .alt-digest-lists').first().scrollIntoViewIfNeeded();
       await page.screenshot({ path: path.join(out, `${label}-consent-${width}.png`) });
     } catch (e) {
       row.error = String(e).slice(0, 300);
