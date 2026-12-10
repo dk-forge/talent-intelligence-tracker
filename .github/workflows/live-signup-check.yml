@@ -30,13 +30,16 @@ jobs:
       - name: Install Playwright in a scratch dir
         run: |
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
-          npm init -y >/dev/null && npm i playwright >/dev/null
+          npm init -y >/dev/null && npm i playwright@1.49.1 >/dev/null
           npx playwright install chromium
           cp "$GITHUB_WORKSPACE/scripts/live_signup_check.mjs" .
       - name: Run the live check
+        env:
+          TARGETS: ${{ inputs.targets }}
         run: |
           cd "$RUNNER_TEMP/pw"
-          node live_signup_check.mjs "$GITHUB_WORKSPACE/live-shots" ${{ inputs.targets }}
+          # shellcheck disable=SC2086
+          node live_signup_check.mjs "$GITHUB_WORKSPACE/live-shots" $TARGETS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
