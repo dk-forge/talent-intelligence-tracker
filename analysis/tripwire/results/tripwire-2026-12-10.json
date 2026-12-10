@@ -1,0 +1,564 @@
+{
+ "ran_at": "2026-12-10T08:18:20+01:00",
+ "ran_on": "2026-12-10",
+ "plan": {
+  "cycle": 688,
+  "planned_on": "2026-12-10",
+  "lookback_days": 45,
+  "basis": "recall measured 2026-12-07 against gold set 2026-10-v1",
+  "countries": [
+   {
+    "iso2": "NO",
+    "name": "Norway",
+    "tier": "zero",
+    "measured": {
+     "total": 4,
+     "held": 0,
+     "held_pct": 0.0
+    }
+   },
+   {
+    "iso2": "CN",
+    "name": "China",
+    "tier": "zero",
+    "measured": {
+     "total": 3,
+     "held": 0,
+     "held_pct": 0.0
+    }
+   },
+   {
+    "iso2": "PK",
+    "name": "Pakistan",
+    "tier": "zero",
+    "measured": {
+     "total": 2,
+     "held": 0,
+     "held_pct": 0.0
+    }
+   },
+   {
+    "iso2": "EG",
+    "name": "Egypt",
+    "tier": "covered",
+    "measured": {
+     "total": 3,
+     "held": 2,
+     "held_pct": 66.7
+    }
+   }
+  ],
+  "industries": [],
+  "industry_sweep_reason": "the full sweep already ran this month",
+  "query_count": 4,
+  "estimated_usd": 0.08,
+  "leads_per_query": 8
+ },
+ "queries_asked": [
+  {
+   "dimension": "country",
+   "key": "NO",
+   "tier": "zero",
+   "measured": {
+    "total": 4,
+    "held": 0,
+    "held_pct": 0.0
+   }
+  },
+  {
+   "dimension": "country",
+   "key": "CN",
+   "tier": "zero",
+   "measured": {
+    "total": 3,
+    "held": 0,
+    "held_pct": 0.0
+   }
+  },
+  {
+   "dimension": "country",
+   "key": "PK",
+   "tier": "zero",
+   "measured": {
+    "total": 2,
+    "held": 0,
+    "held_pct": 0.0
+   }
+  },
+  {
+   "dimension": "country",
+   "key": "EG",
+   "tier": "covered",
+   "measured": {
+    "total": 3,
+    "held": 2,
+    "held_pct": 66.7
+   }
+  }
+ ],
+ "counts": {
+  "leads": 18,
+  "held": 8,
+  "missing": 10,
+  "unusable": 0,
+  "usable": 18
+ },
+ "by_country": {
+  "NO": {
+   "leads": 3,
+   "held": 0,
+   "missing": 3,
+   "unusable": 0
+  },
+  "PK": {
+   "leads": 5,
+   "held": 2,
+   "missing": 3,
+   "unusable": 0
+  },
+  "CN": {
+   "leads": 6,
+   "held": 4,
+   "missing": 2,
+   "unusable": 0
+  },
+  "EG": {
+   "leads": 4,
+   "held": 2,
+   "missing": 2,
+   "unusable": 0
+  }
+ },
+ "by_industry": {},
+ "cost": {
+  "run_usd": 0.0228,
+  "queries": 4,
+  "usd_per_query": 0.0057,
+  "usd_per_lead": 0.0013,
+  "usd_per_candidate_miss": 0.0023,
+  "lifetime_usd": 1.1725,
+  "confirmed_misses_lifetime": 0,
+  "usd_per_confirmed_miss": null,
+  "confirmed_miss_note": "a confirmed miss is a stored record the chase found from a lead \u2014 not a lead, and never the model's own claim"
+ },
+ "diagnostics": [
+  {
+   "query": "country:NO",
+   "leads": 3,
+   "usd": 0.00554,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 333,
+   "completion_tokens": 202,
+   "finish_reason": "stop"
+  },
+  {
+   "query": "country:CN",
+   "leads": 6,
+   "usd": 0.00575,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 333,
+   "completion_tokens": 415,
+   "finish_reason": "stop"
+  },
+  {
+   "query": "country:PK",
+   "leads": 7,
+   "usd": 0.00582,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 333,
+   "completion_tokens": 491,
+   "finish_reason": "stop"
+  },
+  {
+   "query": "country:EG",
+   "leads": 4,
+   "usd": 0.00566,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 333,
+   "completion_tokens": 327,
+   "finish_reason": "stop"
+  }
+ ],
+ "leads": [
+  {
+   "dimension": "country",
+   "dimension_key": "NO",
+   "dimension_tier": "zero",
+   "claimed_company": "Appear ASA",
+   "claimed_country": "NO",
+   "claimed_city": "Oslo",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-11-02",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "NewsWeb",
+   "claimed_url": "https://newsweb.oslobors.no/message/685279",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "NO",
+   "dimension_tier": "zero",
+   "claimed_company": "Audun",
+   "claimed_country": "NO",
+   "claimed_city": "Oslo",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-26",
+   "claimed_amount": "$3 million",
+   "claimed_stage": "pre-seed",
+   "claimed_outlet": "Vestbee",
+   "claimed_url": "https://www.vestbee.com/insights/articles/audun-raises-2-6m",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "NO",
+   "dimension_tier": "zero",
+   "claimed_company": "Norsk e-Fuel AS",
+   "claimed_country": "NO",
+   "claimed_city": "Oslo",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-11-02",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Norsk e-Fuel",
+   "claimed_url": "https://www.norsk-e-fuel.com/ceo_transition",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "CN",
+   "dimension_tier": "zero",
+   "claimed_company": "Sand.ai",
+   "claimed_country": "CN",
+   "claimed_city": "Hangzhou",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-05",
+   "claimed_amount": "$200M",
+   "claimed_stage": "Series A",
+   "claimed_outlet": "Million Rounds",
+   "claimed_url": "https://millionrounds.com/funding-reports/china-startup-funding-q4-2026",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "1f03db54583a765261c334519457be9e",
+    "company": "Sand.ai",
+    "pillar": "company_development",
+    "country": null,
+    "published_date": "2026-11-05",
+    "source_url": "https://ventureburn.com/sand-ai-raises-200-million-rival-kling-seedance-ai-video/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "CN",
+   "dimension_tier": "zero",
+   "claimed_company": "Simplexity Robotics",
+   "claimed_country": "CN",
+   "claimed_city": "Suzhou",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-30",
+   "claimed_amount": "$100M",
+   "claimed_stage": "pre-Series A",
+   "claimed_outlet": "FinSMEs",
+   "claimed_url": "https://www.finsmes.com/category/china",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "e46255f287900ac4319792d32a0f30e1",
+    "company": "Simplexity Robotics",
+    "pillar": "company_development",
+    "country": "CN",
+    "published_date": "2026-11-23",
+    "source_url": "https://technode.com/2026/11/23/ant-group-leads-100-million-round-in-humanoid-startup-simplexity-robotics/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "CN",
+   "dimension_tier": "zero",
+   "claimed_company": "AllinkBio",
+   "claimed_country": "CN",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-30",
+   "claimed_amount": "$70M",
+   "claimed_stage": "Series B",
+   "claimed_outlet": "FinSMEs",
+   "claimed_url": "https://www.finsmes.com/category/china",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "7c840f8b96483315bc6aa5c280dd7a14",
+    "company": "AllinkBio",
+    "pillar": "company_development",
+    "country": null,
+    "published_date": "2026-11-30",
+    "source_url": "https://www.contractpharma.com/breaking-news/allinkbio-raises-70m-series-b-financing-to-advance-lead-adc-programs/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "CN",
+   "dimension_tier": "zero",
+   "claimed_company": "Pragmatik Labs",
+   "claimed_country": "CN",
+   "claimed_city": "Shanghai",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-30",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "FinSMEs",
+   "claimed_url": "https://www.finsmes.com/category/china",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "039f75250d25fcd2ad0009077a824b30",
+    "company": "Pragmatik Labs",
+    "pillar": "company_development",
+    "country": null,
+    "published_date": "2026-11-20",
+    "source_url": "https://technode.com/2026/11/20/ex-qwen-chiefs-pragmatik-labs-raises-funding-at-5-billion-valuation/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "CN",
+   "dimension_tier": "zero",
+   "claimed_company": "Moffett AI",
+   "claimed_country": "CN",
+   "claimed_city": "Shenzhen",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-03",
+   "claimed_amount": "RMB 1bn",
+   "claimed_stage": "Series C+",
+   "claimed_outlet": "Startups Raised",
+   "claimed_url": "https://www.startupsraised.com/news/moffett-ai-raises-series-c",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "CN",
+   "dimension_tier": "zero",
+   "claimed_company": "Atomqubic",
+   "claimed_country": "CN",
+   "claimed_city": "Shanghai",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-29",
+   "claimed_amount": "$14.98M",
+   "claimed_stage": "Seed",
+   "claimed_outlet": "nstartup",
+   "claimed_url": "https://nstartup.me/news/e88212f5-9aab-4cf4-aff9-57879c8fdf3d",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "PK",
+   "dimension_tier": "zero",
+   "claimed_company": "Fauji Foods Limited",
+   "claimed_country": "PK",
+   "claimed_city": "",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-11-22",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Profit by Pakistan Today",
+   "claimed_url": "https://profit.pakistantoday.com.pk/2026/11/22/fauji-foods-appoints-haseebullah-zahur-as-ceo-effective-january-2027",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "cf1ba6c6417f9df0e1c72caf94fdc9de",
+    "company": "Fauji Foods Limited",
+    "pillar": "leadership_change",
+    "country": "PK",
+    "published_date": "2026-11-21",
+    "source_url": "https://propakistani.pk/2026/11/21/fauji-foods-appoints-new-ceo/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "PK",
+   "dimension_tier": "zero",
+   "claimed_company": "Pakistan International Airlines",
+   "claimed_country": "PK",
+   "claimed_city": "Karachi",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-11-02",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Dawn",
+   "claimed_url": "https://www.dawn.com/news/2041641",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "0e5982fd9cdfd79fc475b5aa4ee70f38",
+    "company": "Pakistan International Airlines",
+    "pillar": "leadership_change",
+    "country": "PK",
+    "published_date": "2026-11-02",
+    "source_url": "https://www.brecorder.com/news/40447061/adrian-hamilton-manns-takes-charge-as-pia-ceo"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "PK",
+   "dimension_tier": "zero",
+   "claimed_company": "Aisha Steel Mills Limited",
+   "claimed_country": "PK",
+   "claimed_city": "",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-11-03",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "ProPakistani",
+   "claimed_url": "https://propakistani.pk/?p=1111389",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "PK",
+   "dimension_tier": "zero",
+   "claimed_company": "Neem",
+   "claimed_country": "PK",
+   "claimed_city": "Karachi",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-24",
+   "claimed_amount": "",
+   "claimed_stage": "pre-series A",
+   "claimed_outlet": "Frontier Economics/FrontierEdit",
+   "claimed_url": "https://www.frontieredit.com/stories/neem-adb-ventures-round",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "PK",
+   "dimension_tier": "zero",
+   "claimed_company": "Dastgyr",
+   "claimed_country": "PK",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-08",
+   "claimed_amount": "$37 million",
+   "claimed_stage": "Series A",
+   "claimed_outlet": "The Startup Scene",
+   "claimed_url": "https://thestartupscene.me/INVESTMENTS/Pakistani-B2B-Marketplace-Dastgyr-Raises-37-Million-Series-A",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "EG",
+   "dimension_tier": "covered",
+   "claimed_company": "Eldera",
+   "claimed_country": "EG",
+   "claimed_city": "Cairo",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-07",
+   "claimed_amount": "",
+   "claimed_stage": "pre-seed",
+   "claimed_outlet": "Wamda",
+   "claimed_url": "https://www.wamda.com/2026/12/egyptian-gaming-studio-eldera-raises-funding-led-kenko-ventures",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "EG",
+   "dimension_tier": "covered",
+   "claimed_company": "Trella",
+   "claimed_country": "EG",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-29",
+   "claimed_amount": "$22 million",
+   "claimed_stage": "pre-Series C",
+   "claimed_outlet": "Wamda",
+   "claimed_url": "https://www.wamda.com/media/news",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "e35c60657cdf0d145487799620fbf38b",
+    "company": "Trella",
+    "pillar": "company_development",
+    "country": null,
+    "published_date": "2026-11-29",
+    "source_url": "https://www.unite.ai/tr/trella-secures-22m-pre-series-c-after-reporting-profitability/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "EG",
+   "dimension_tier": "covered",
+   "claimed_company": "Cropsa",
+   "claimed_country": "EG",
+   "claimed_city": "Cairo",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-09",
+   "claimed_amount": "$1 mn",
+   "claimed_stage": "",
+   "claimed_outlet": "EnterpriseAM Egypt",
+   "claimed_url": "https://enterpriseam.com/egypt/2026/12/09/agritech-platform-cropsa-is-raising-usd-1-mn-to-take-its-model-to-jordan-and-syria/",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "8762597b7756c11f4b8c18f6322ac486",
+    "company": "Cropsa",
+    "pillar": "company_development",
+    "country": "EG",
+    "published_date": "2026-12-08",
+    "source_url": "https://enterpriseam.com/egypt/2026/12/09/short-selling-returns-to-the-egx-on-17-december-with-three-brokers-cleared/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "EG",
+   "dimension_tier": "covered",
+   "claimed_company": "Egyptian State Investments Fund",
+   "claimed_country": "EG",
+   "claimed_city": "",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-03",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "news-egypt.com",
+   "claimed_url": "https://news-egypt.com/en/post/596607/egyptian-state-investments-fund-appoints-amr-abu-el-ainain",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  }
+ ]
+}
