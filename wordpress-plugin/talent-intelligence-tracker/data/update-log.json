@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.30",
+   "date": "2026-12-10",
+   "tag": "Change",
+   "text": "One Email digest block at the bottom of the tracker, and no stray header or footer sign-up buttons."
+  },
+  {
    "version": "1.122.29",
    "date": "2026-12-10",
    "tag": "Fix",
