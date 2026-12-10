@@ -75,8 +75,10 @@ def test_two_forms_render_with_distinct_labels_and_no_default_consent():
 
 def test_known_placements_use_the_s1_form():
     result = run('placements')
-    assert 'id="tit-signup-header"' in result['header']
-    assert '?placement=header' in result['header']
+    assert result['header'] == '<header>Navigation</header>'  # no stray launcher button
+    assert 'Email updates' not in result['header'] + result['tracker']
+    assert 'Choose your emails' not in result['tracker']
+    assert '>Email digest<' in result['tracker']
     assert 'id="alt-digest"' in result['tracker']
     assert '<select' not in result['tracker']
     assert 'data-placement="footer"' in result['footer']

@@ -117,7 +117,8 @@ function tit_signup_form($placement = 'shortcode') {
 function tit_signup_launcher($placement) {
     if (!tit_signup_ready() || !in_array($placement, array('tracker', 'header', 'footer'), true)) return '';
     $id = $placement === 'tracker' ? 'alt-digest' : 'tit-signup-' . $placement;
-    $label = $placement === 'tracker' ? 'Choose your emails' : 'Email updates';
+    $label = 'Email digest';
+    if ($placement === 'tracker') $GLOBALS['tit_signup_tracker_placed'] = true;
     $url = rest_url('talent/v1/signup-form');
     $endpoint = esc_url($placement === 'tracker' ? $url : add_query_arg('placement', $placement, $url));
     return '<div class="tit-signup-launch" id="' . $id . '" data-signup-view="' . $endpoint . '">'
@@ -155,18 +156,19 @@ function tit_signup_footer($html, $block) {
         || strpos($html, 'id="tit-signup-footer"') !== false) return $html;
     $replaced = preg_replace_callback(
         '~<p><a class="atr-ft-cta" href="[^"<>]*utm_campaign=newsletter">Subscribe</a></p>~',
-        function ($match) { return tit_signup_form('footer') ?: $match[0]; },
+        function ($match) { return empty($GLOBALS['tit_signup_tracker_placed']) ? (tit_signup_form('footer') ?: $match[0]) : ''; },
         $html,
         1
     );
-    return $replaced !== $html ? $replaced : $html . tit_signup_launcher('footer');
+    return $replaced;
 }
 add_filter('render_block_core/template-part', 'tit_signup_footer', 20, 2);
 
 function tit_signup_header($html, $block) {
     if (($block['attrs']['slug'] ?? '') !== 'header' || strpos($html, 'class="tit-signup"') !== false
         || strpos($html, 'id="tit-signup-header"') !== false) return $html;
-    return $html . tit_signup_launcher('header');
+    // One hero entry (the Email digest jump) and one bottom block: no launcher button in the header.
+    return $html;
 }
 add_filter('render_block_core/template-part', 'tit_signup_header', 20, 2);
 
