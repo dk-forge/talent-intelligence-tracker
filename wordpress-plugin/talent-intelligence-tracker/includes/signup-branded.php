@@ -38,7 +38,7 @@ function tit_signup_branded_sync_row($config, array $row, $table) {
 }
 
 /** Runs when the reader clicks the branded confirmation link. */
-add_action('alt_digest_confirmed', function ($alt_row_id) {
+function tit_signup_branded_on_confirmed($alt_row_id) {
     global $wpdb;
     if (!function_exists('alt_subscribers_table') || get_option('tit_signup_schema') !== '1') return;
     $email = $wpdb->get_var($wpdb->prepare('SELECT email FROM ' . alt_subscribers_table() . ' WHERE id = %d', (int) $alt_row_id));
@@ -52,7 +52,8 @@ add_action('alt_digest_confirmed', function ($alt_row_id) {
         if ($i > 0) $wpdb->update($table, array('status' => 'requested'), array('request_id' => $row['request_id']));
         else tit_signup_branded_sync_row($config, $row, $table);
     }
-});
+}
+add_action('alt_digest_confirmed', 'tit_signup_branded_on_confirmed');
 
 /**
  * Alert when a sign-up is saved but never reaches Listmonk:

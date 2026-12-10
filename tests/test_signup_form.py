@@ -135,3 +135,22 @@ def test_consent_rows_show_a_bold_label_then_a_muted_description_and_plain_priva
     assert '<strong>Layoff tracker, weekly</strong>' in html and 'verified layoffs near you' in html
     assert 'We save your choices and sign-up date. Unsubscribe anytime.' in html
     assert 'WordPress' not in html
+
+
+def test_branded_confirmation_sends_no_listmonk_opt_in_and_syncs_after_confirm():
+    result = run('branded', '["talent","articles"]', 'configured')
+    assert result['status'] == 200
+    assert result['calls'] == []
+    assert result['alt_prefs']['consent_talent'] == 1 and result['alt_prefs']['consent_layoff'] == 0
+    assert result['alt_prefs']['consent_articles'] == 1
+    assert result['rows'][0]['status'] == 'synced'
+    assert result['attribs']['tit_signup']['country'] == 'DE'
+    assert result['attribs']['unrelated'] == 'keep'
+
+
+def test_saved_signup_without_confirmation_mail_stays_pending_and_alerts_once():
+    result = run('branded_stuck', '["talent"]', 'configured')
+    assert result['status'] == 202
+    assert result['rows'][0]['status'] == 'pending'
+    assert len(result['mails']) == 1
+    assert 'no confirmation sent' in result['mails'][0][1]
