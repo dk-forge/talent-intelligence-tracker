@@ -15,11 +15,6 @@
       "last": 1788728374,
       "subject": "CI RED: backfill-gnews-2026: above, then: python backfill_slices.py status"
     },
-    "drain-writers:main:e9562a6444838dad": {
-      "first": 1796917868,
-      "last": 1796917868,
-      "subject": "CI RED: drain-writers: RuntimeError: gh run list -L 200 --json databaseId,workflowName,status,conclusion,createdAt,updatedAt,event failed: failed to get runs: HTTP 503: 503 Service"
-    },
     "extraction-benchmark:main:8b663f6538c039df": {
       "first": 1789556570,
       "last": 1789556570,
@@ -46,6 +41,6 @@
       "subject": "Spend is at the monthly allowance"
     }
   },
-  "updated_at": "2026-12-10T15:57:01+00:00",
+  "updated_at": "2026-12-10T16:08:17+00:00",
   "version": 1
 }
