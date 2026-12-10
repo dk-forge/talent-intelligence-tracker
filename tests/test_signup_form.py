@@ -86,14 +86,12 @@ def test_known_placements_use_the_s1_form():
     assert result['with_shortcode'] == result['legacy']
 
 
-def test_tracker_and_shortcode_render_the_generated_country_options():
+def test_place_picker_loads_the_shared_location_file_instead_of_printing_options():
     tracker = run('fragment')['html']
     legacy = run('placements')['legacy']
     for form in (tracker, legacy):
-        country = re.findall(r'<option value="([A-Z]{2})" data-country="\1">', form)
-        assert len(set(country)) == 249
-        assert len(country) == 498
-        assert all(code in country for code in ('DE', 'BR', 'JP', 'ZA', 'AQ'))
+        assert 'data-locations="/wordpress-plugin/talent-intelligence-tracker/assets/locations.v1.json?v=fixture"' in form
+        assert not re.search(r'<option value="[A-Z]{2}"', form)
         assert form.count('<option value="other">Not listed</option>') == 4
         assert '<option value="agriculture">Agriculture</option>' in form
         assert '<option value="administrative">Administrative</option>' in form
@@ -104,7 +102,8 @@ def test_sync_waits_for_confirmation_and_patches_only_tit_attributes(case):
     result = run(case, '["talent"]', 'configured')
     assert result['before_confirmation'] == 'awaiting'
     assert result['rows'][0]['status'] == 'synced'
-    segments = {'place': 'DE', 'country': 'DE', 'other_places': ['JP'], 'industry': 'finance', 'role': ''}
+    segments = {'place': 'DE', 'city': '', 'metro': '', 'state': '', 'country': 'DE', 'region': 'europe',
+                'other_places': ['JP'], 'industry': 'finance', 'role': ''}
     assert result['attribs'] == {'unrelated': 'keep', 'tit_signup': segments}
     patches = [call for call in result['sync_calls'] if call[0] == 'PATCH']
     assert patches == [['PATCH', '/api/subscribers/42', {'attribs': {'tit_signup': segments}}]] * (
@@ -119,3 +118,20 @@ def test_sync_requires_a_fresh_confirmed_membership_on_the_same_list(case):
     assert result['rows'][0]['status'] == ('requested' if case == 'already_confirmed' else 'awaiting')
     assert result['attribs'] == {'unrelated': 'keep'}
     assert not any(call[0] == 'PATCH' for call in result['sync_calls'])
+
+
+def test_blog_only_signup_may_skip_place_industry_and_role():
+    blog_only = run('blank_profile', '["articles"]', 'configured')
+    assert blog_only['status'] == 200
+    assert json.loads(blog_only['rows'][0]['preferences'])['place'] == ''
+    for lists in ('["talent"]', '["layoff"]', '["articles","talent"]'):
+        needs = run('blank_profile', lists, 'configured')
+        assert needs['status'] == 400 and needs['rows'] == []
+
+
+def test_consent_rows_show_a_bold_label_then_a_muted_description_and_plain_privacy_copy():
+    html = run('fragment')['html']
+    assert '<strong>Weekly hiring signals</strong> <span class="tit-signup-detail">funding, new offices and roles near you</span>' in html
+    assert '<strong>Layoff tracker, weekly</strong>' in html and 'verified layoffs near you' in html
+    assert 'We save your choices and sign-up date. Unsubscribe anytime.' in html
+    assert 'WordPress' not in html

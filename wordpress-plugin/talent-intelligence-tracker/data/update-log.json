@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.28",
+   "date": "2026-12-10",
+   "tag": "Fix",
+   "text": "Sign-up place search finds any city over 15,000 people, every US state, Canadian province and UK nation; consent choices are clearer and blog-only sign-ups skip place, industry and role."
+  },
+  {
    "version": "1.122.27",
    "date": "2026-12-09",
    "tag": "Change",

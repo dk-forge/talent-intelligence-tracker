@@ -12,6 +12,10 @@ from cdp import Browser
 from test_signup_contrast import render_signup, signup_markup  # noqa: F401
 
 
+LOCATIONS = (Path(__file__).parent.parent / "wordpress-plugin" / "talent-intelligence-tracker"
+             / "assets" / "locations.v1.json").read_text(encoding="utf-8")
+
+
 def click(page, x, y):
     for event_type in ("mousePressed", "mouseReleased"):
         page.call("Input.dispatchMouseEvent", {
@@ -42,6 +46,7 @@ def open_dialog(page, signup_markup, placement):
         crypto.randomUUID ??= () => '00000000-0000-4000-8000-000000000001';
         window.signupSubmissions = 0;
         window.fetch = async (url, options) => {{
+            if (String(url).includes('locations.v1.json')) return {{ok: true, json: async () => ({LOCATIONS})}};
             if (options.method === 'POST') {{
                 window.signupSubmissions++;
                 return {{ok: true, json: async () => ({{code: 'requested'}})}};
@@ -133,7 +138,11 @@ def test_signup_dialog_layout_focus_and_submit(signup_markup, width, height, pla
             """)
         page.eval_js("""
             const form = email.form;
-            for (const select of [...form.querySelectorAll('select')].slice(0, 3)) {
+            const [placeSelect, ...others] = [...form.querySelectorAll('select')].slice(0, 3);
+            placeSelect.add(new Option('Seattle, Washington, United States', 'gn:5809844'));
+            placeSelect.value = 'gn:5809844';
+            placeSelect.dispatchEvent(new Event('change'));
+            for (const select of others) {
                 select.selectedIndex = 1;
                 select.dispatchEvent(new Event('change'));
             }
@@ -162,9 +171,11 @@ def test_searchable_signup_picker(signup_markup, width, height, placement):
             fixture = Path(__file__).with_name("php") / "signup_form.php"
             legacy = json.loads(subprocess.check_output(["php", str(fixture), "placements"], text=True))["legacy"]
             render_signup(page, legacy, "light", None, "entry-content", tracker=False)
+        page.eval_js("window.LOCATIONS = " + LOCATIONS)
         page.eval_js("""
             crypto.randomUUID ??= () => '00000000-0000-4000-8000-000000000001';
             window.fetch = async (url, options) => {
+                if (String(url).includes('locations.v1.json')) return {ok: true, json: async () => LOCATIONS};
                 if (!url.endsWith('/signup') || options.method !== 'POST') throw new Error('Unexpected request');
                 window.signupPayload = JSON.parse(options.body);
                 return {ok: true, json: async () => ({code: 'requested'})};
@@ -181,16 +192,18 @@ def test_searchable_signup_picker(signup_markup, width, height, placement):
         click(page, x, y)
         settle(page)
         assert page.eval_js("""
-            place.getAttribute('aria-expanded') === 'true' && list.children.length === 304
-                && list.querySelector('.tit-signup-flag').style.backgroundPosition === '0% 20%'
-                && list.scrollWidth <= list.clientWidth && document.documentElement.scrollWidth <= innerWidth
-                && list.getBoundingClientRect().bottom <= innerHeight;
+            list.hidden && place.getAttribute('aria-expanded') === 'false'
+                && place.closest('.tit-signup-picker').querySelector('[role=status]').textContent
+                    === 'Type a city, state or country';
         """)
         if screenshots := os.environ.get("SIGNUP_SCREENSHOTS"):
             image = page.call("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
             (Path(screenshots) / f"tit-{placement}-picker-{width}.png").write_bytes(base64.b64decode(image["data"]))
 
         page.eval_js("place.focus()")
+        page.call("Input.insertText", {"text": "ger"})
+        page.eval_js("new Promise(resolve => setTimeout(resolve, 300))", await_promise=True)
+        assert page.eval_js("!list.hidden")
         key(page, "Escape", 27)
         assert page.eval_js("list.hidden && (!place.closest('dialog') || place.closest('dialog').open)")
         page.call("Input.insertText", {"text": "ger"})
@@ -229,3 +242,82 @@ def test_searchable_signup_picker(signup_markup, width, height, placement):
                 && form.querySelector('.tit-signup-result').textContent.includes('Check your inbox')
                 && place.value === '' && role.value === '';
         """)
+
+
+NAMED_PLACES = [
+    ("seattle", "Seattle, Washington, United States"),
+    ("paris", "Paris, France"),
+    ("texas", "Texas, United States"),
+    ("amsterdam", "Amsterdam, Netherlands"),
+    ("rotterdam", "Rotterdam, Netherlands"),
+    ("lyon", "Lyon, France"),
+    ("nyc", "New York City, New York, United States"),
+    ("sf", "San Francisco, California, United States"),
+]
+
+
+@pytest.mark.parametrize("width,height", [(1280, 900), (375, 812)])
+def test_place_search_finds_cities_states_and_keeps_not_listed_last(signup_markup, width, height):
+    with Browser(width=width, height=height) as page:
+        fixture = Path(__file__).with_name("php") / "signup_form.php"
+        legacy = json.loads(subprocess.check_output(["php", str(fixture), "placements"], text=True))["legacy"]
+        render_signup(page, legacy, "light", None, "entry-content", tracker=False)
+        page.eval_js("window.LOCATIONS = " + LOCATIONS)
+        page.eval_js("""
+            window.fetch = async (url) => {
+                if (String(url).includes('locations.v1.json')) return {ok: true, json: async () => LOCATIONS};
+                throw new Error('Unexpected request');
+            };
+            const form = document.querySelector('.tit-signup form');
+            const place = form.querySelectorAll('[role=combobox]')[0];
+            const list = document.getElementById(place.getAttribute('aria-controls'));
+            place.scrollIntoView({block: 'nearest'});
+            place.focus();
+        """)
+        for query, label in NAMED_PLACES:
+            page.eval_js("place.value = ''")
+            page.call("Input.insertText", {"text": query})
+            page.eval_js("new Promise(resolve => setTimeout(resolve, 400))", await_promise=True)
+            rows = page.eval_js("[...list.children].map(item => item.textContent)")
+            assert rows[0] == label, (query, rows)
+            assert len(rows) <= 6 and rows[-1] == "Not listed", (query, rows)
+            page.eval_js("place.select()")
+        # Unlisted town: offer its country instead of dropping the place.
+        page.eval_js("place.value = ''")
+        page.call("Input.insertText", {"text": "Zandvoortx, Netherlands"})
+        page.eval_js("new Promise(resolve => setTimeout(resolve, 300))", await_promise=True)
+        rows = page.eval_js("[...list.children].map(item => item.textContent)")
+        assert rows[0] == "Not listed? Use Netherlands" and rows[-1] == "Not listed", rows
+        page.eval_js("place.value = ''")
+        page.call("Input.insertText", {"text": "seat"})
+        page.eval_js("new Promise(resolve => setTimeout(resolve, 300))", await_promise=True)
+        if screenshots := os.environ.get("SIGNUP_SCREENSHOTS"):
+            image = page.call("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
+            (Path(screenshots) / f"tit-place-search-{width}.png").write_bytes(base64.b64decode(image["data"]))
+
+
+@pytest.mark.parametrize("width,height", [(1280, 900), (375, 812)])
+def test_profile_fields_are_required_only_for_hiring_or_layoff_emails(width, height):
+    with Browser(width=width, height=height) as page:
+        fixture = Path(__file__).with_name("php") / "signup_form.php"
+        legacy = json.loads(subprocess.check_output(["php", str(fixture), "placements"], text=True))["legacy"]
+        render_signup(page, legacy, "light", None, "entry-content", tracker=False)
+        page.eval_js("""
+            const form = document.querySelector('.tit-signup form');
+            const boxes = Object.fromEntries([...form.querySelectorAll('[name=consent]')].map(box => [box.value, box]));
+            const required = () => [...form.querySelectorAll('[role=combobox]')].slice(0, 3).map(field => field.required);
+            const flip = (box, on) => { box.checked = on; box.dispatchEvent(new Event('change', {bubbles: true})); };
+        """)
+        assert page.eval_js("required().every(value => value === false)")
+        page.eval_js("flip(boxes.articles, true)")
+        assert page.eval_js("required().every(value => value === false)")
+        page.eval_js("flip(boxes.layoff, true)")
+        assert page.eval_js("required().every(value => value === true)")
+        page.eval_js("flip(boxes.layoff, false); flip(boxes.talent, true)")
+        assert page.eval_js("required().every(value => value === true)")
+        page.eval_js("flip(boxes.talent, false)")
+        assert page.eval_js("required().every(value => value === false)")
+        page.eval_js("form.scrollIntoView(); window.scrollBy(0, 560)")
+        if screenshots := os.environ.get("SIGNUP_SCREENSHOTS"):
+            image = page.call("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
+            (Path(screenshots) / f"tit-consent-rows-{width}.png").write_bytes(base64.b64decode(image["data"]))

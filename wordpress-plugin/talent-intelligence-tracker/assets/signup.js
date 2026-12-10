@@ -13,13 +13,83 @@
         return marker;
     }
 
+    // One shared place hierarchy (city, metro, state, country, world region): assets/locations.v1.json.
+    const fold = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const places = { promise: null, data: null, index: null };
+
+    function loadPlaces(url) {
+        if (!places.promise) {
+            places.promise = fetch(url, { credentials: 'same-origin' })
+                .then(response => {
+                    if (!response.ok) throw new Error('Places unavailable');
+                    return response.json();
+                })
+                .then(data => {
+                    const cities = new Map(data.cities.map(row => [row[0], row]));
+                    const name = id => (cities.get(id)?.[1] || data.metros[id]?.n || data.admin[id]?.n
+                        || data.countries[id]?.n || data.regions[id]);
+                    const index = [...Object.keys(data.metros), ...Object.keys(data.admin),
+                        ...Object.keys(data.countries), ...cities.keys()].map(id => ({
+                        id, key: fold(name(id)), pop: cities.has(id) ? cities.get(id)[4] : 5e6,
+                    }));
+                    Object.assign(places, { data, cities, name, index });
+                    return data;
+                })
+                .catch(error => { places.promise = null; throw error; });
+        }
+        return places.promise;
+    }
+
+    function placeParts(id) {
+        const { data, cities } = places;
+        id = data.legacy[id] || id;
+        const city = cities.get(id);
+        if (city) return { city: id, metro: city[5], state: city[3], country: city[2] };
+        if (data.metros[id]) return { city: '', metro: id, state: data.metros[id].a, country: data.metros[id].c };
+        if (data.admin[id]) return { city: '', metro: '', state: id, country: data.admin[id].c };
+        return { city: '', metro: '', state: '', country: id };
+    }
+
+    // "City, State, Country" in the US, Canada and the UK; "City, Country" elsewhere.
+    function placeLabel(id) {
+        const part = placeParts(id);
+        const label = [];
+        const first = part.city || part.metro;
+        if (first) label.push(places.name(first));
+        if (part.state && (['US', 'CA', 'GB'].includes(part.country) || !first)) label.push(places.name(part.state));
+        label.push(places.name(part.country));
+        return label.join(', ');
+    }
+
+    function placeMatches(query, limit = 5, broadOnly = false) {
+        const key = fold(query);
+        if (!key || !places.data) return [];
+        const found = [];
+        for (const entry of places.index) {
+            if (broadOnly && (entry.id.startsWith('gn:') || entry.id.startsWith('metro:'))) continue;
+            let rank;
+            if (entry.key === key) rank = 0;
+            else if (entry.key.startsWith(key)) rank = 1;
+            else if (entry.key.split(' ').some(word => word.startsWith(key))) rank = 2;
+            else continue;
+            found.push([rank, -entry.pop, entry.id]);
+        }
+        found.sort((a, b) => a[0] - b[0] || a[1] - b[1] || (a[2] < b[2] ? -1 : 1));
+        let ids = found.slice(0, limit).map(item => item[2]);
+        const alias = places.data.aliases[key];
+        if (alias && !broadOnly) ids = [alias, ...ids.filter(id => id !== alias)].slice(0, limit);
+        return ids.map(id => ({ value: id, label: placeLabel(id), country: placeParts(id).country }));
+    }
+
     function enhancePicker(picker) {
         const select = picker.querySelector('select');
         const label = picker.querySelector('label');
         const tellLabel = picker.querySelector('.tit-signup-tell');
         const tell = tellLabel.querySelector('input');
-        const required = select.required;
+        let required = select.required;
         const choices = [...select.options];
+        const isPlaces = picker.dataset.picker === 'places';
+        const placesUrl = picker.closest('form')?.dataset.locations;
         const search = document.createElement('input');
         const list = document.createElement('ul');
         const status = document.createElement('span');
@@ -71,33 +141,56 @@
         }
 
         function selectOption(option) {
+            if (isPlaces && option.value && option.value !== 'other' && !option.tagName) {
+                select.querySelectorAll('option[data-dynamic]').forEach(node => node.remove());
+                const dynamic = new Option(option.label, option.value);
+                dynamic.dataset.dynamic = '';
+                dynamic.dataset.country = option.country || '';
+                select.add(dynamic);
+                option = dynamic;
+            }
             select.value = option.value;
             select.dispatchEvent(new Event('change', { bubbles: true }));
             (option.value === 'other' ? tell : search).focus();
         }
 
-        function open(query = '') {
+        function candidates(query) {
+            if (isPlaces) {
+                const found = placeMatches(query);
+                if (found.length || !query.includes(',')) return found;
+                // Typed an unlisted town: offer its state or country so nothing is lost.
+                const broad = placeMatches(query.split(',').pop(), 2, true);
+                return broad.map(place => ({ ...place, label: `Not listed? Use ${place.label}` }));
+            }
             const key = matchKey(query.trim());
             const prefix = option => matchKey(option.textContent.trim()).startsWith(key)
                 || matchKey(option.value) === key;
-            const matched = choices.filter(option => option.value && option.value !== 'other'
+            return choices.filter(option => option.value && option.value !== 'other'
                 && (prefix(option) || matchKey(option.textContent).includes(key)))
-                .sort((a, b) => Number(prefix(b)) - Number(prefix(a)));
-            const shown = [...matched, ...choices.filter(option => option.value === 'other')];
-            if (!required && !key && select.value) shown.unshift(choices[0]);
-            list.replaceChildren(...shown.map(option => {
-                const item = document.createElement('li');
-                item.id = `${list.id}-${option.index}`;
-                item.setAttribute('role', 'option');
-                item.setAttribute('aria-selected', String(option.value === select.value));
-                if (option.dataset.country) item.append(signupFlag(option.dataset.country));
-                const text = document.createElement('span');
-                text.textContent = option.value ? option.textContent.trim() : 'Clear selection';
-                item.append(text);
-                item.addEventListener('mousedown', event => event.preventDefault());
-                item.addEventListener('click', () => selectOption(option));
-                return item;
-            }));
+                .sort((a, b) => Number(prefix(b)) - Number(prefix(a)))
+                .map(option => ({ option, value: option.value, label: option.textContent.trim(), country: option.dataset.country }));
+        }
+
+        function open(query = '') {
+            if (isPlaces && !places.data) {
+                status.textContent = 'Loading places…';
+                list.hidden = true;
+                loadPlaces(placesUrl).then(() => { if (editing || document.activeElement === search) open(search.value); })
+                    .catch(() => { status.textContent = 'Places could not load. Choose Not listed and tell us.'; list.replaceChildren(otherItem()); list.hidden = false; });
+                return;
+            }
+            const key = matchKey(query.trim());
+            if (isPlaces && !key) {
+                list.hidden = true;
+                status.textContent = 'Type a city, state or country';
+                search.setAttribute('aria-expanded', 'false');
+                return;
+            }
+            const matched = candidates(query);
+            const shown = matched.map(match => makeItem(match, match.value === select.value));
+            shown.push(otherItem());
+            if (!required && !key && select.value) shown.unshift(makeItem({ value: '', label: 'Clear selection', option: choices[0] }, false));
+            list.replaceChildren(...shown);
             active = -1;
             search.removeAttribute('aria-activedescendant');
             search.setAttribute('aria-expanded', 'true');
@@ -106,6 +199,25 @@
                 : ('No matches. Choose Not listed to tell us.');
             list.hidden = false;
             list.scrollTop = 0;
+        }
+
+        function makeItem(match, selected) {
+            const item = document.createElement('li');
+            item.id = `${list.id}-${list.children.length + Math.random().toString(36).slice(2, 7)}`;
+            item.setAttribute('role', 'option');
+            item.setAttribute('aria-selected', String(selected));
+            if (match.country) item.append(signupFlag(match.country));
+            const text = document.createElement('span');
+            text.textContent = match.label;
+            item.append(text);
+            item.addEventListener('mousedown', event => event.preventDefault());
+            item.addEventListener('click', () => selectOption(match.option || match));
+            return item;
+        }
+
+        function otherItem() {
+            const other = choices.find(option => option.value === 'other');
+            return makeItem({ option: other, value: 'other', label: other.textContent.trim() }, other.value === select.value);
         }
 
         select.addEventListener('change', () => { close(); sync(); });
@@ -153,7 +265,14 @@
             sync();
         });
         sync();
-        return { search, sync };
+        return {
+            search, sync,
+            setRequired(value) {
+                required = value;
+                search.required = value;
+                if (!value) search.setCustomValidity('');
+            },
+        };
     }
 
     function initForm(form) {
@@ -177,6 +296,13 @@
         }
 
         const mainControls = main.map(enhancePicker);
+        // Place, industry and role are required only for the hiring and layoff emails.
+        const profileBoxes = [...form.querySelectorAll('[name=consent][value=talent], [name=consent][value=layoff]')];
+        const syncRequired = () => {
+            const needed = profileBoxes.some(box => box.checked);
+            for (const control of mainControls) control.setRequired(needed);
+        };
+        syncRequired();
         const otherControl = enhancePicker(otherPicker);
 
         function showOther(show) {
@@ -227,7 +353,10 @@
         add.addEventListener('click', () => showOther(other.hidden));
         form.querySelector('[data-save-place]').addEventListener('click', savePlace);
         form.addEventListener('change', event => {
-            if (event.target.name === 'consent') consentError.hidden = true;
+            if (event.target.name === 'consent') {
+                consentError.hidden = true;
+                syncRequired();
+            }
         });
         form.addEventListener('submit', async event => {
             event.preventDefault();
@@ -264,6 +393,7 @@
                     : 'Check your inbox for a confirmation link if these subscriptions need confirmation.';
                 form.reset();
                 for (const control of mainControls) control.sync();
+                syncRequired();
                 showOther(false);
                 chips.replaceChildren();
                 selected.clear();

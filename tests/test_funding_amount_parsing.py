@@ -367,6 +367,10 @@ FLOOR_REFUSALS = {
              "is correct. The cut itself is fixed at its root "
              "(tests/test_teaser_cut_on_a_word.py); this entry covers the one "
              "row collected before it.",
+    "6-figure dollar": "A descriptor, not an amount (arrived 2026-12-10, a "
+                       "'six-figure dollar round' style phrase). It states "
+                       "only the digit count, no figure, so reading '6' as "
+                       "dollars would be a guess. Refusing is correct.",
 }
 
 # QpiAI's '$20–25 million' (YourStory, 2026-08-17) was here for one day and is
