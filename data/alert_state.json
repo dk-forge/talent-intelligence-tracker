@@ -34,8 +34,13 @@
       "first": 1787880119,
       "last": 1787880119,
       "subject": "Spend is at the monthly allowance"
+    },
+    "tests:main:1fe57cc70e3822f8": {
+      "first": 1796910886,
+      "last": 1796910886,
+      "subject": "CI RED: tests: assert not [('6-figure dollar', 6.0)]"
     }
   },
-  "updated_at": "2026-12-08T12:49:00+00:00",
+  "updated_at": "2026-12-10T13:54:47+00:00",
   "version": 1
 }
