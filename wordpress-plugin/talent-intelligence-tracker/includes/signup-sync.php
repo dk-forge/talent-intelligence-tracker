@@ -59,11 +59,18 @@ function tit_signup_sync_preferences($config, $row, $table) {
         $wpdb->update($table, array('status' => 'requested'), array('request_id' => $row['request_id']));
         return;
     }
-    $place = $preferences['place'] ?? '';
+    $place = tit_locations_resolve($preferences['place'] ?? '');
     $segments = array(
-        'place' => isset($taxonomy['places'][$place]) ? $place : '',
-        'country' => $taxonomy['places'][$place]['country'] ?? '',
-        'other_places' => array_values(array_intersect($preferences['other'] ?? array(), array_keys($taxonomy['places']))),
+        'place' => $place['place'] ?? '',
+        'city' => $place['city'] ?? '',
+        'metro' => $place['metro'] ?? '',
+        'state' => $place['state'] ?? '',
+        'country' => $place['country'] ?? '',
+        'region' => $place['region'] ?? '',
+        'other_places' => array_values(array_filter(array_map(static function ($other) {
+            $resolved = tit_locations_resolve($other);
+            return $resolved['place'] ?? '';
+        }, (array) ($preferences['other'] ?? array())))),
     );
     foreach (array('industry', 'role') as $field) {
         $value = $preferences[$field] ?? '';

@@ -123,6 +123,7 @@ class SignupDB {
         return $rows;
     }
 }
+require TIT_PATH . 'includes/locations.php';
 require TIT_PATH . 'includes/signup.php';
 require TIT_PATH . 'includes/signup-sync.php';
 $case = $argv[1];

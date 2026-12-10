@@ -23,7 +23,7 @@ function tit_signup_options() {
 function tit_signup_ready() {
     $options = tit_signup_options();
     return !empty($options['places']) && !empty($options['industry']) && !empty($options['role'])
-        && is_readable(TIT_PATH . 'assets/signup.js') && is_readable(TIT_PATH . 'assets/signup.css')
+        && is_readable(TIT_PATH . 'assets/locations.v1.json') && is_readable(TIT_PATH . 'assets/signup.js') && is_readable(TIT_PATH . 'assets/signup.css')
         && is_readable(TIT_PATH . 'assets/signup-flags/iso-atlas.png')
         && function_exists('tit_public_limit_spend');
 }
@@ -44,11 +44,8 @@ function tit_signup_picker($id, $label, $kind, $options, $hint = '') {
             <select id="<?php echo esc_attr($id); ?>" <?php if ($hint === '') echo 'required'; ?>>
                 <option value=""><?php echo esc_html($hint ?: 'Choose an option'); ?></option>
                 <?php foreach ($options as $key => $option) : ?>
-                    <?php if ($key === 'other') continue; ?>
-                    <?php if ($kind === 'places') : ?>
-                        <option value="<?php echo esc_attr($key); ?>" data-country="<?php echo esc_attr($option['country']); ?>"><?php
-                            echo esc_html($option['label'] . ($option['city'] ? ' · 📍 ' . $option['city'] : ''));
-                        ?></option>
+                    <?php if ($key === 'other' || $kind === 'places') continue; ?>
+                    <?php if (false) : ?>
                     <?php else : ?>
                         <option value="<?php echo esc_attr($key); ?>"><?php echo esc_html($option); ?></option>
                     <?php endif; ?>
@@ -78,7 +75,8 @@ function tit_signup_form($placement = 'shortcode') {
         </div>
         <noscript><p>Enable JavaScript to choose your preferences and sign up.</p></noscript>
         <form data-endpoint="<?php echo esc_url(rest_url('talent/v1/signup')); ?>"
-            data-version="<?php echo esc_attr(TIT_SIGNUP_FORM_VERSION); ?>" hidden>
+            data-version="<?php echo esc_attr(TIT_SIGNUP_FORM_VERSION); ?>"
+            data-locations="<?php echo esc_url(TIT_URL . 'assets/locations.v1.json?v=' . TIT_VERSION); ?>" hidden>
             <?php tit_signup_picker($id . '-place', 'Where are you based?', 'places', $options['places']); ?>
             <?php tit_signup_picker($id . '-industry', 'Industry', 'industry', $options['industry']); ?>
             <?php tit_signup_picker($id . '-role', 'Role', 'role', $options['role']); ?>
@@ -181,6 +179,10 @@ function tit_signup_pick($input, $taxonomy, $kind, &$feedback) {
     $value = $input['value'];
     $set = $kind === 'place' ? 'places' : $kind;
     $value = $taxonomy['aliases'][$set][$value] ?? $value;
+    if ($kind === 'place' && $value !== 'other') {
+        $place = tit_locations_resolve($value);
+        return $place ? $place['place'] : null;
+    }
     if ($value !== 'other' && isset($taxonomy[$set][$value])) return $value;
     if ($value !== 'other') return null;
     $text = tit_signup_suggestion($input['suggestion'] ?? null);
