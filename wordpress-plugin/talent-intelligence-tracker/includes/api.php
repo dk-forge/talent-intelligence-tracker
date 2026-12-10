@@ -1583,6 +1583,12 @@ function tit_alert_recipient() {
     return 'info@asktherecruiter.com';
 }
 
+/** Owner-only operational mail from plugin code (not the /alert route). */
+function tit_owner_notify($subject, $message) {
+    $to = tit_alert_recipient();
+    return wp_mail($to, '[Talent Intelligence Tracker] ' . $subject, wp_strip_all_tags($message));
+}
+
 /**
  * Open CI alerts, keyed on CAUSE.
  *

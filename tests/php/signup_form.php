@@ -89,11 +89,13 @@ class SignupDB {
         $this->db = new SQLite3(':memory:');
         $this->db->exec('CREATE TABLE wp_tit_signup_pending (request_id TEXT PRIMARY KEY, email TEXT, form_version TEXT,
             placement TEXT, consent TEXT, preferences TEXT, created_gmt TEXT, status TEXT)');
+        $this->db->exec("CREATE TABLE alt_subs (id INTEGER, email TEXT)");
+        $this->db->exec("INSERT INTO alt_subs VALUES (1, 'fixture@example.test')");
         $this->db->exec('CREATE TABLE wp_tit_signup_feedback (kind TEXT, suggestion TEXT, created_gmt TEXT)');
     }
     public function query($sql) { return $this->db->exec($sql === 'START TRANSACTION' ? 'BEGIN' : $sql); }
     public function prepare($sql, ...$args) {
-        foreach ($args as $arg) $sql = preg_replace('/%s/', "'" . SQLite3::escapeString($arg) . "'", $sql, 1);
+        foreach ($args as $arg) $sql = preg_replace('/%[sd]/', "'" . SQLite3::escapeString($arg) . "'", $sql, 1);
         return $sql;
     }
     public function get_var($sql) { return $this->db->querySingle($sql); }
@@ -126,6 +128,15 @@ class SignupDB {
 require TIT_PATH . 'includes/locations.php';
 require TIT_PATH . 'includes/signup.php';
 require TIT_PATH . 'includes/signup-sync.php';
+require TIT_PATH . 'includes/signup-branded.php';
+$mails = array();
+$alt_prefs = array();
+function alt_subscribers_table() { return 'alt_subs'; }
+function tit_owner_notify($subject, $body) { $GLOBALS['mails'][] = array('owner', '[Talent Intelligence Tracker] ' . $subject); return true; }
+function set_transient($k, $v, $t) { $GLOBALS['options']['t_' . $k] = $v; }
+function get_transient($k) { return $GLOBALS['options']['t_' . $k] ?? false; }
+const MINUTE_IN_SECONDS = 60;
+const HOUR_IN_SECONDS = 3600;
 $case = $argv[1];
 if ($case === 'render') {
     echo tit_signup_form('tracker'), tit_signup_form('footer');
@@ -183,6 +194,14 @@ $fixture_subscriber = array('id' => 42, 'email' => $payload['email'], 'status' =
         array('id' => 16, 'uuid' => '00000000-0000-4000-8000-000000000016', 'optin' => 'double',
             'subscription_status' => 'confirmed', 'subscription_created_at' => gmdate(DATE_ATOM))));
 if ($case === 'already_confirmed') $subscriber = $fixture_subscriber;
+if (in_array($case, array('branded', 'branded_stuck'), true)) {
+    $payload['place'] = array('value' => 'DE');
+    if ($case === 'branded') {
+        function alt_digest_signup($email, array $prefs) { $GLOBALS['alt_prefs'] = $prefs; return true; }
+    } else {
+        function alt_digest_signup($email, array $prefs) { return false; }
+    }
+}
 $request = new SignupRequest($payload);
 $response = tit_signup_submit($request);
 $retry = $case === 'feedback' ? tit_signup_submit($request)->status : null;
@@ -203,7 +222,16 @@ if (in_array($case, array('sync', 'already_confirmed', 'old_membership', 'wrong_
     tit_signup_sync_batch();
     tit_signup_sync_batch();
 }
-echo json_encode(array('status' => $response->status, 'retry_status' => $retry, 'calls' => $calls,
+if ($case === 'branded') {
+    $subscriber = $fixture_subscriber;
+    tit_signup_branded_on_confirmed(1);
+}
+if ($case === 'branded_stuck') {
+    $wpdb->query("UPDATE wp_tit_signup_pending SET created_gmt = '" . gmdate('Y-m-d H:i:s', time() - 3600) . "'");
+    tit_signup_branded_watch();
+    tit_signup_branded_watch();
+}
+echo json_encode(array('mails' => $mails, 'alt_prefs' => $alt_prefs, 'status' => $response->status, 'retry_status' => $retry, 'calls' => $calls,
     'sync_calls' => $sync_calls, 'attribs' => $subscriber['attribs'] ?? array(),
     'before_confirmation' => $before_confirmation ?? null, 'after_error' => $after_error ?? null,
     'rows' => $wpdb->rows('wp_tit_signup_pending'), 'feedback' => $wpdb->rows('wp_tit_signup_feedback')));

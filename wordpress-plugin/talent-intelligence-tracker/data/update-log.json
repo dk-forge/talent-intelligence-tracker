@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.29",
+   "date": "2026-12-10",
+   "tag": "Fix",
+   "text": "Sign-up confirmation now uses the branded double opt-in sent through Amazon SES instead of Listmonk's public opt-in; sign-ups that are saved without a confirmation email now raise an alert."
+  },
+  {
    "version": "1.122.28",
    "date": "2026-12-10",
    "tag": "Fix",
