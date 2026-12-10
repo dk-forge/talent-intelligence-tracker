@@ -40,7 +40,9 @@ jobs:
           URL: ${{ inputs.url }}
         run: |
           cd "$RUNNER_TEMP/pw"
-          node live_feedback_check.mjs "$GITHUB_WORKSPACE/live-shots" "$URL"
+          # First-visit case: the cookie banner is NOT dismissed; the button must still be clickable.
+          KEEP_BANNER=1 node live_feedback_check.mjs "$GITHUB_WORKSPACE/live-shots/banner-up" "$URL"
+          node live_feedback_check.mjs "$GITHUB_WORKSPACE/live-shots/banner-declined" "$URL"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

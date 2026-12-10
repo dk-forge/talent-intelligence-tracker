@@ -35,7 +35,7 @@ concurrency:
 
 jobs:
   eval:
-    runs-on: [self-hosted, linux, contabo]
+    runs-on: ubuntu-latest
     # Discretionary pot (budget.py), like ab-models: dispatched by hand, so it
     # cannot spend the committed pot the scheduled collectors run on.
     env:
