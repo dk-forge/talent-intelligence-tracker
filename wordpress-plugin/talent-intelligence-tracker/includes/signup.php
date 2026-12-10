@@ -354,6 +354,11 @@ function tit_signup_submit($request) {
         $wpdb->query('ROLLBACK');
         return tit_signup_response('unavailable', 503);
     }
+    if (function_exists('tit_signup_branded_confirm') && function_exists('alt_digest_signup')) {
+        if (!tit_signup_branded_confirm($email, $consent)) return tit_signup_response('pending', 202);
+        $wpdb->update($pending, array('status' => 'branded'), array('request_id' => $id));
+        return tit_signup_response('requested', 200);
+    }
     $confirmation_lists = array();
     if (!tit_signup_request_confirmation($email, $consent, $confirmation_lists)) return tit_signup_response('pending', 202);
     $status = 'requested';
