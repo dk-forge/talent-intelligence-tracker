@@ -1,0 +1,74 @@
+// Live sign-up form check: real Chromium against the PUBLIC page (bare URL,
+// browser UA). Read-only: it types into the place search but never submits.
+// Usage: node live_signup_check.mjs <outdir> <label=url> [<label=url> ...]
+// Exit 0 = every named place resolved at 1280 and 375; 1 = a check failed;
+// 3 = a page could not be measured (UNKNOWN is never a pass).
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const [out, ...targets] = process.argv.slice(2);
+if (!out || !targets.length) { console.error('need an outdir and at least one label=url'); process.exit(3); }
+fs.mkdirSync(out, { recursive: true });
+const QUERIES = [['Seattle', /Seattle, Washington, United States/], ['Paris', /Paris, .*France/],
+  ['Texas', /Texas, United States/], ['Amsterdam', /Amsterdam, .*Netherlands/],
+  ['Rotterdam', /Rotterdam, .*Netherlands/], ['Lyon', /Lyon, .*France/]];
+const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
+const report = [];
+let failed = 0, unknown = 0;
+const browser = await chromium.launch();
+for (const target of targets) {
+  const [label, url] = [target.split('=')[0], target.slice(target.indexOf('=') + 1)];
+  for (const [width, height] of [[1280, 900], [375, 812]]) {
+    const row = { label, width, url, checks: [] };
+    const ctx = await browser.newContext({ viewport: { width, height }, userAgent: UA });
+    const page = await ctx.newPage();
+    try {
+      await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
+      let combo = page.locator('.tit-signup [role=combobox]:visible').first();
+      if (!(await combo.count())) {
+        const opener = page.getByRole('button', { name: /email|subscribe|updates|alerts|sign up/i }).first();
+        if (await opener.count()) await opener.click();
+        combo = page.locator('.tit-signup [role=combobox]:visible').first();
+      }
+      await combo.waitFor({ state: 'visible', timeout: 15000 });
+      await combo.scrollIntoViewIfNeeded();
+      const listId = await combo.getAttribute('aria-controls');
+      for (const [q, want] of QUERIES) {
+        await combo.fill('');
+        await combo.pressSequentially(q, { delay: 40 });
+        let rows = [];
+        for (let i = 0; i < 25; i++) {   // up to ~10s: the locations file loads lazily on first input
+          await page.waitForTimeout(400);
+          rows = await page.locator(`#${listId} > *`).allTextContents();
+          if (want.test(rows[0] || '')) break;
+        }
+        const ok = want.test(rows[0] || '') && rows.length <= 6 && /^Not listed/.test(rows[rows.length - 1] || '');
+        row.checks.push({ q, ok, rows });
+        if (!ok) failed++;
+        if (q === 'Seattle')
+          await page.screenshot({ path: path.join(out, `${label}-place-search-${width}.png`) });
+      }
+      const strong = await page.locator('.tit-signup-consent strong').count();
+      row.consent_bold_labels = strong;
+      if (strong < 2) failed++;
+      const privacy = await page.locator('.tit-signup').first().innerText();
+      row.privacy_copy_new = /We save your choices and sign-up date/.test(privacy);
+      row.privacy_copy_old = /WordPress records your choices/.test(privacy);
+      if (!row.privacy_copy_new || row.privacy_copy_old) failed++;
+      await page.locator('.tit-signup-consent').first().scrollIntoViewIfNeeded();
+      await page.screenshot({ path: path.join(out, `${label}-consent-${width}.png`) });
+    } catch (e) {
+      row.error = String(e).slice(0, 300);
+      unknown++;
+    }
+    report.push(row);
+    await ctx.close();
+  }
+}
+await browser.close();
+fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 1));
+console.log(JSON.stringify(report.map(r => ({ label: r.label, width: r.width, error: r.error,
+  places: r.checks.map(c => `${c.q}:${c.ok ? 'ok' : 'FAIL ' + JSON.stringify(c.rows.slice(0, 2))}`),
+  bold: r.consent_bold_labels, privacy_new: r.privacy_copy_new })), null, 1));
+process.exit(unknown ? 3 : failed ? 1 : 0);

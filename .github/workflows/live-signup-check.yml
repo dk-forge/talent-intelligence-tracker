@@ -1,0 +1,47 @@
+name: Live sign-up form check
+
+# Reusable live check for any sign-up form change: real Chromium on the public
+# pages, searches Seattle/Paris/Texas/Amsterdam/Rotterdam/Lyon in the place
+# picker, checks the consent rows and privacy line, screenshots at 1280 and
+# 375. Read-only: never submits a form. Run it after every deploy that touches
+# a sign-up form. Exit 1 = a check failed, 3 = could not measure (not a pass).
+# Self-hosted runner only (this repo is public, GitHub-hosted minutes are
+# emergency-only).
+
+on:
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: 'label=url pairs, space separated'
+        required: false
+        default: 'tit=https://asktherecruiter.com/blog/talent-intelligence-tracker/ alt=https://asktherecruiter.com/blog/ai-layoff-tracker/'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: [self-hosted, linux, contabo]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - name: Install Playwright in a scratch dir
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null && npm i playwright@1.49.1 >/dev/null
+          npx playwright install chromium
+          cp "$GITHUB_WORKSPACE/scripts/live_signup_check.mjs" .
+      - name: Run the live check
+        env:
+          TARGETS: ${{ inputs.targets }}
+        run: |
+          cd "$RUNNER_TEMP/pw"
+          # shellcheck disable=SC2086
+          node live_signup_check.mjs "$GITHUB_WORKSPACE/live-shots" $TARGETS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-signup-shots
+          path: live-shots/
