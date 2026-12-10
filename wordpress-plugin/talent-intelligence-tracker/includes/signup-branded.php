@@ -77,7 +77,7 @@ function tit_signup_branded_watch() {
         gmdate('Y-m-d H:i:s', time() - 15 * MINUTE_IN_SECONDS), gmdate('Y-m-d H:i:s', time() - 7 * DAY_IN_SECONDS)));
     if ($stuck > 0 && !get_transient('tit_signup_stuck_alerted')) {
         set_transient('tit_signup_stuck_alerted', 1, 6 * HOUR_IN_SECONDS);
-        wp_mail(get_option('admin_email'), '[Talent Intelligence Tracker] ' . $stuck . ' sign-up(s) saved but no confirmation sent',
+        tit_owner_notify($stuck . ' sign-up(s) saved but no confirmation sent',
             "$stuck sign-up request(s) are older than 15 minutes with no confirmation mail handed off.\n"
             . "Check Amazon SES and the ALT digest sender, then the tit_signup table (status = pending).\n");
     }

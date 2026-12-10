@@ -132,7 +132,7 @@ require TIT_PATH . 'includes/signup-branded.php';
 $mails = array();
 $alt_prefs = array();
 function alt_subscribers_table() { return 'alt_subs'; }
-function wp_mail($to, $subject, $body) { $GLOBALS['mails'][] = array($to, $subject); return true; }
+function tit_owner_notify($subject, $body) { $GLOBALS['mails'][] = array('owner', '[Talent Intelligence Tracker] ' . $subject); return true; }
 function set_transient($k, $v, $t) { $GLOBALS['options']['t_' . $k] = $v; }
 function get_transient($k) { return $GLOBALS['options']['t_' . $k] ?? false; }
 const MINUTE_IN_SECONDS = 60;
