@@ -30,11 +30,6 @@
       "last": 1796626867,
       "subject": "STILL FAILING: CI RED: Finish line (weekly): Finish line not met; see the summary above."
     },
-    "live-alt-feedback-pop-up-check:main:2df422b30b131260": {
-      "first": 1796936811,
-      "last": 1796936811,
-      "subject": "CI RED: Live ALT feedback pop-up check: ]"
-    },
     "live-sign-up-submit-check:main:6b77cbd958364890": {
       "first": 1796932596,
       "last": 1796932596,
@@ -46,6 +41,6 @@
       "subject": "Spend is at the monthly allowance"
     }
   },
-  "updated_at": "2026-12-10T21:11:36+00:00",
+  "updated_at": "2026-12-10T21:23:07+00:00",
   "version": 1
 }
