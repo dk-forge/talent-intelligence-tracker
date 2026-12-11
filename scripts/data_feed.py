@@ -12,14 +12,14 @@ out = sys.argv[1]
 days = int(sys.argv[2]) if len(sys.argv) > 2 else 7
 c = sqlite3.connect('file:data/talent_intel.db?mode=ro', uri=True)
 c.row_factory = sqlite3.Row
-since = (dt.date.today() - dt.timedelta(days=days)).isoformat()
+since = (dt.date.today() - dt.timedelta(days=days - 1)).isoformat()
 W = "is_current=1 AND substr(coalesce(published_date,captured_at),1,10) >= ?"
 
 def q(sql, *a): return [dict(r) for r in c.execute(sql, a)]
 
 feed = {
     'generated': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
-    'window_days': days, 'since': since,
+    'window_days': days, 'since': since, 'window_label': f'{days} days: {since} to today inclusive',
     'total_current_signals': c.execute('SELECT count(*) FROM signals WHERE is_current=1').fetchone()[0],
     'in_window': c.execute(f'SELECT count(*) FROM signals WHERE {W}', (since,)).fetchone()[0],
     'by_pillar': q(f'SELECT pillar, count(*) n FROM signals WHERE {W} GROUP BY 1 ORDER BY n DESC', since),
