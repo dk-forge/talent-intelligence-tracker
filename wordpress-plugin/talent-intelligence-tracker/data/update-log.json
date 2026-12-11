@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.31",
+   "date": "2026-12-11",
+   "tag": "Fix",
+   "text": "Sign-ups stuck without a confirmation mail are now retried by the hourly watch, and the alert says how many were retried and handed off."
+  },
+  {
    "version": "1.122.30",
    "date": "2026-12-10",
    "tag": "Change",
