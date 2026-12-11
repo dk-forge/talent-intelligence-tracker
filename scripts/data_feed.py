@@ -26,13 +26,13 @@ feed = {
     'by_country': q(f"SELECT country, count(*) n FROM signals WHERE {W} AND coalesce(country,'')<>'' GROUP BY 1 ORDER BY n DESC LIMIT 10", since),
     'by_industry': q(f"SELECT industry, count(*) n FROM signals WHERE {W} AND coalesce(industry,'')<>'' GROUP BY 1 ORDER BY n DESC LIMIT 10", since),
     'top_companies': q(f"SELECT company, count(*) n FROM signals WHERE {W} AND coalesce(company,'')<>'' GROUP BY company_key ORDER BY n DESC LIMIT 10", since),
-    # One deal reported by several outlets is one raise: dedupe on company_key + amount.
-    'company_raise_deals': c.execute(f"SELECT count(*) FROM (SELECT 1 FROM signals WHERE {W} AND money_basis='company_raise' AND funding_amount_usd IS NOT NULL GROUP BY company_key, funding_amount_usd)", (since,)).fetchone()[0],
-    'company_raise_usd_sum_deduped': c.execute(f"SELECT sum(a) FROM (SELECT max(funding_amount_usd) a FROM signals WHERE {W} AND money_basis='company_raise' AND funding_amount_usd IS NOT NULL GROUP BY company_key, funding_amount_usd)", (since,)).fetchone()[0],
-    'largest_raises': q(f"SELECT company, funding_amount_usd, count(*) outlets_reporting, funding_stage, headline, source_name, source_url, published_date FROM signals WHERE {W} AND money_basis='company_raise' AND funding_amount_usd IS NOT NULL GROUP BY company_key, funding_amount_usd ORDER BY funding_amount_usd DESC LIMIT 8", since),
-    'caveat': 'Raises are deduped by company+amount but may still include fund closes (check headline). by_country covers only rows with a country; compare with in_window.',
+    # Outlets name the same buyer differently (company_key 'blue origin' vs 'jeff bezos blue origin'),
+    # so no company-keyed sum is trustworthy. Largest raises are grouped by amount alone: a group with
+    # outlets_reporting > 1 is probably ONE deal; a human checks it. No total is published from this feed.
+    'largest_raises': q(f"SELECT group_concat(DISTINCT company) names, funding_amount_usd, count(*) outlets_reporting, min(headline) headline, min(source_name) source_name, min(source_url) source_url, min(published_date) published_date FROM signals WHERE {W} AND money_basis='company_raise' AND funding_amount_usd IS NOT NULL GROUP BY funding_amount_usd ORDER BY funding_amount_usd DESC LIMIT 8", since),
+    'caveat': 'No raise total is given (names vary by outlet). largest_raises groups by amount; outlets_reporting>1 is probably one deal. May include fund closes (check headline). by_country covers only rows with a country; compare with in_window.',
     'with_country': c.execute(f'SELECT count(*) FROM signals WHERE {W} AND coalesce(country,\'\')<>\'\'', (since,)).fetchone()[0],
     'sample_headlines_with_sources': q(f"SELECT headline, company, pillar, country, published_date, source_name, source_url, confidence FROM signals WHERE {W} AND coalesce(source_url,'')<>'' ORDER BY published_date DESC LIMIT 15", since),
 }
 json.dump(feed, open(out, 'w'), indent=1, default=str)
-print(json.dumps({k: feed[k] for k in ('in_window', 'with_country', 'company_raise_deals', 'company_raise_usd_sum_deduped')}))
+print(json.dumps({k: feed[k] for k in ('in_window', 'with_country', 'with_country')}))
