@@ -90,6 +90,12 @@ function tit_signup_branded_watch() {
             }
         }
     }
+    // Proof of a self-heal: say so once per run that handed anything off (owner mail, not subscriber mail).
+    if ($retry['sent'] > 0) {
+        tit_owner_notify($retry['sent'] . ' stuck sign-up(s) now have their confirmation mail',
+            'The sign-up watch retried ' . $retry['tried'] . ' pending sign-up(s) and handed off ' . $retry['sent']
+            . " confirmation mail(s) through the ALT digest sender; they are now status 'branded'.\n");
+    }
     $stuck = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM $table WHERE status = 'pending' AND created_gmt < %s AND created_gmt > %s",
         gmdate('Y-m-d H:i:s', time() - 15 * MINUTE_IN_SECONDS), gmdate('Y-m-d H:i:s', time() - 7 * DAY_IN_SECONDS)));
     if ($stuck > 0 && !get_transient('tit_signup_stuck_alerted')) {

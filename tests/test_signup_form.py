@@ -167,3 +167,10 @@ def test_stuck_pending_signups_are_retried_by_the_watch_and_reported():
     assert "tit_signup_branded_confirm($r['email'], $consent)" in src
     assert "array('status' => 'branded')" in src[retry:alert]
     assert "retried" in src[alert:]
+
+
+def test_a_successful_retry_mails_the_owner_as_proof():
+    src = (Path(__file__).resolve().parents[1] / "wordpress-plugin" / "talent-intelligence-tracker" / "includes" / "signup-branded.php").read_text(encoding="utf-8")
+    assert "now have their confirmation mail" in src
+    assert src.index("now have their confirmation mail") < src.index("saved but no confirmation sent")
+    assert "$retry['sent'] > 0" in src
