@@ -73,13 +73,33 @@ function tit_signup_branded_watch() {
             if ($alt && ($alt['status'] ?? '') === 'confirmed') tit_signup_branded_sync_row($config, $row, $table);
         }
     }
+    // A pending row is never retried by the form (the same request id answers 202 again), so retry it
+    // here: up to 5 per run, rebuilt from the stored consent, marked 'branded' once the mail is handed off.
+    $retry = array('tried' => 0, 'sent' => 0);
+    if (function_exists('alt_digest_signup')) {
+        $old_rows = $wpdb->get_results($wpdb->prepare("SELECT request_id, email, consent FROM $table WHERE status = 'pending'
+            AND created_gmt < %s AND created_gmt > %s ORDER BY created_gmt LIMIT 5",
+            gmdate('Y-m-d H:i:s', time() - 15 * MINUTE_IN_SECONDS), gmdate('Y-m-d H:i:s', time() - 7 * DAY_IN_SECONDS)), ARRAY_A);
+        foreach ((array) $old_rows as $r) {
+            $consent = json_decode($r['consent'], true);
+            if (!is_array($consent) || !$consent) continue;
+            $retry['tried']++;
+            if (tit_signup_branded_confirm($r['email'], $consent)) {
+                $wpdb->update($table, array('status' => 'branded'), array('request_id' => $r['request_id']));
+                $retry['sent']++;
+            }
+        }
+    }
     $stuck = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM $table WHERE status = 'pending' AND created_gmt < %s AND created_gmt > %s",
         gmdate('Y-m-d H:i:s', time() - 15 * MINUTE_IN_SECONDS), gmdate('Y-m-d H:i:s', time() - 7 * DAY_IN_SECONDS)));
     if ($stuck > 0 && !get_transient('tit_signup_stuck_alerted')) {
         set_transient('tit_signup_stuck_alerted', 1, 6 * HOUR_IN_SECONDS);
         tit_owner_notify($stuck . ' sign-up(s) saved but no confirmation sent',
             "$stuck sign-up request(s) are older than 15 minutes with no confirmation mail handed off.\n"
-            . "Check Amazon SES and the ALT digest sender, then the tit_signup table (status = pending).\n");
+            . "This run retried " . $retry['tried'] . " of them and handed off " . $retry['sent'] . " (those are now 'branded').\n"
+            . "ALT digest sender present: " . (function_exists('alt_digest_signup') ? 'yes' : 'NO') . '; ALT subscribers table ready: '
+            . (function_exists('alt_subscribers_table_ready') ? (alt_subscribers_table_ready() ? 'yes' : 'NO') : 'unknown') . ".\n"
+            . "If a retry keeps failing, check Amazon SES and the ALT digest sender, then the tit_signup table (status = pending).\n");
     }
 }
 add_action('tit_public_limit_cleanup', 'tit_signup_branded_watch');

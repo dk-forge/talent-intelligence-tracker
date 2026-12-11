@@ -156,3 +156,14 @@ def test_saved_signup_without_confirmation_mail_stays_pending_and_alerts_once():
     assert result['rows'][0]['status'] == 'pending'
     assert len(result['mails']) == 1
     assert 'no confirmation sent' in result['mails'][0][1]
+
+
+def test_stuck_pending_signups_are_retried_by_the_watch_and_reported():
+    """A pending row is never retried by the form (same request id answers 202), so the watch retries it."""
+    src = (Path(__file__).resolve().parents[1] / "wordpress-plugin" / "talent-intelligence-tracker" / "includes" / "signup-branded.php").read_text(encoding="utf-8")
+    retry = src.index("never retried by the form")
+    alert = src.index("saved but no confirmation sent")
+    assert retry < src.index("SELECT COUNT(*) FROM $table WHERE status = 'pending'") < alert
+    assert "tit_signup_branded_confirm($r['email'], $consent)" in src
+    assert "array('status' => 'branded')" in src[retry:alert]
+    assert "retried" in src[alert:]
