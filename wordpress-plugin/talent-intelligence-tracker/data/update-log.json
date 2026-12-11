@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.32",
+   "date": "2026-12-11",
+   "tag": "Fix",
+   "text": "When the sign-up watch retries stuck sign-ups and hands their confirmation mail off, it now emails the site admin to say so."
+  },
+  {
    "version": "1.122.31",
    "date": "2026-12-11",
    "tag": "Fix",
