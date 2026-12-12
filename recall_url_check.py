@@ -45,7 +45,7 @@ def _norm(text):
     text = re.sub(r"(?is)<(script|style).*?</\1>", " ", text)
     text = re.sub(r"(?s)<[^>]+>", " ", text)
     text = (text.replace("&amp;", "&").replace("&nbsp;", " ").replace("&#8211;", "-")
-            .replace(" ", " ").replace("’", "'").replace("‘", "'"))
+            .replace("\u00a0", " ").replace("\u2019", "'").replace("\u2018", "'"))
     return re.sub(r"\s+", " ", text).casefold()
 
 
