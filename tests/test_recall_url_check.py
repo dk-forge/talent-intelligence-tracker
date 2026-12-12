@@ -44,6 +44,17 @@ class PageCheck(unittest.TestCase):
         self.assertTrue(r.check_page(row1, "Acme raised cash on November 1, 2026.")[1])
 
 
+class Localised(unittest.TestCase):
+    def test_portuguese_and_polish_month_names_match_with_the_right_year(self):
+        row = {"company": "Granter", "date": "2026-11-03"}
+        self.assertTrue(r.check_page(row, "Granter levanta. 3 de novembro de 2026")[1])
+        self.assertTrue(r.check_page({"company": "W", "date": "2026-11-26"}, "W, 26 listopada 2026")[1])
+        self.assertFalse(r.check_page(row, "Granter, 3 de novembro de 2025")[1])
+
+    def test_date_hints_show_what_the_page_does_say(self):
+        self.assertIn("2026-11-12", r.date_hints("posted 2026-11-12 by staff"))
+
+
 class Refusals(unittest.TestCase):
     def test_non_https_and_private_hosts_are_refused(self):
         for u in ("http://example.com/x", "https://127.0.0.1/x", "https://user:p@example.com/x"):
