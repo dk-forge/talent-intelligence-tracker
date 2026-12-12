@@ -54,7 +54,9 @@ def date_forms(iso):
     d = dt.date.fromisoformat(iso)
     mon, mon3 = d.strftime("%B").casefold(), d.strftime("%b").casefold()
     y = d.year
-    return {iso, f"{mon} {d.day}, {y}", f"{mon} {d.day} {y}", f"{mon3} {d.day}, {y}",
+    ords = {1: "st", 2: "nd", 3: "rd", 21: "st", 22: "nd", 23: "rd", 31: "st"}.get(d.day, "th")
+    return {f"{mon} {d.day}{ords}, {y}", f"{mon3}. {d.day}, {y}", f"{mon3}. {d.day} {y}",
+            f"{d.day}{ords} {mon} {y}", f"{d.day}{ords} of {mon} {y}", f"{d.day} {mon3}. {y}", iso, f"{mon} {d.day}, {y}", f"{mon} {d.day} {y}", f"{mon3} {d.day}, {y}",
             f"{mon3} {d.day} {y}", f"{d.day} {mon} {y}", f"{d.day} {mon3} {y}",
             f"{d.day}. {mon} {y}", f"{d.day}.{d.month:02d}.{y}", f"{d.day:02d}.{d.month:02d}.{y}",
             f"{d.day}.{d.month}.{y}", f"{d.month}/{d.day}/{y}", f"{d.day}/{d.month}/{y}",
@@ -63,7 +65,8 @@ def date_forms(iso):
 
 def _has(text, form):
     """Boundary-aware containment: `november 1, 2026` must not match `november 11, 2026`."""
-    return re.search(r"(?<![\w])" + re.escape(form) + r"(?![\w])", text) is not None
+    # An ISO date may be followed by a time (`2026-11-12t10:30:00z` once casefolded); nothing else word-like.
+    return re.search(r"(?<![\w])" + re.escape(form) + r"(?:(?=t\d)|(?![\w]))", text) is not None
 
 
 def company_forms(name):
