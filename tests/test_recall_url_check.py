@@ -51,6 +51,9 @@ class Localised(unittest.TestCase):
         self.assertTrue(r.check_page({"company": "W", "date": "2026-11-26"}, "W, 26 listopada 2026")[1])
         self.assertFalse(r.check_page(row, "Granter, 3 de novembro de 2025")[1])
 
+    def test_zero_padded_day_matches(self):
+        self.assertTrue(r.check_page({"company": "A", "date": "2026-11-04"}, "A, 04 November 2026")[1])
+
     def test_date_hints_show_what_the_page_does_say(self):
         self.assertIn("2026-11-12", r.date_hints("posted 2026-11-12 by staff"))
 

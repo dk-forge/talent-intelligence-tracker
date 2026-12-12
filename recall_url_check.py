@@ -59,7 +59,7 @@ def date_forms(iso):
     return {f"{mon} {d.day}{ords}, {y}", f"{mon3}. {d.day}, {y}", f"{mon3}. {d.day} {y}",
             f"{d.day}{ords} {mon} {y}", f"{d.day}{ords} of {mon} {y}", f"{d.day} {mon3}. {y}", iso, f"{mon} {d.day}, {y}", f"{mon} {d.day} {y}", f"{mon3} {d.day}, {y}",
             f"{mon3} {d.day} {y}", f"{d.day} {mon} {y}", f"{d.day} {mon3} {y}",
-            f"{d.day}. {mon} {y}", f"{d.day}.{d.month:02d}.{y}", f"{d.day:02d}.{d.month:02d}.{y}",
+            f"{d.day}. {mon} {y}", f"{d.day:02d} {mon} {y}", f"{d.day:02d} {mon3} {y}", f"{d.day}.{d.month:02d}.{y}", f"{d.day:02d}.{d.month:02d}.{y}",
             f"{d.day}.{d.month}.{y}", f"{d.month}/{d.day}/{y}", f"{d.day}/{d.month}/{y}",
             f"{d.day:02d}/{d.month:02d}/{y}", f"{d.month:02d}/{d.day:02d}/{y}"}
 
