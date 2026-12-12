@@ -47,6 +47,15 @@ class Refusals(unittest.TestCase):
         self.assertEqual(r.main(["x", json.dumps([{"url": "u"}])]), 2)
 
 
+class Redirects(unittest.TestCase):
+    def test_a_redirect_into_a_private_or_http_host_is_refused(self):
+        h = r._PublicHttpsOnly()
+        req = r.urllib.request.Request("https://example.com/a")
+        for target in ("https://127.0.0.1/x", "http://example.com/x", "https://10.0.0.5/x"):
+            with self.assertRaises(OSError):
+                h.redirect_request(req, None, 302, "Found", {}, target)
+
+
 class WorkflowIsReadOnly(unittest.TestCase):
     def test_dispatch_only_read_permissions_no_secrets(self):
         wf = (ROOT / ".github/workflows/recall-url-check.yml").read_text()
@@ -55,6 +64,7 @@ class WorkflowIsReadOnly(unittest.TestCase):
         self.assertIn("contents: read", wf)
         self.assertNotIn("secrets.", wf)
         self.assertNotIn("contents: write", wf)
+        self.assertIn("persist-credentials: false", wf)
 
 
 if __name__ == "__main__":

@@ -75,11 +75,21 @@ def check_page(row, text):
     return company, date, amount
 
 
+class _PublicHttpsOnly(urllib.request.HTTPRedirectHandler):
+    """Every redirect hop must itself be a public https URL (no hop into a private host)."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not public_https(newurl):
+            raise OSError(f"redirect refused: {newurl[:80]}")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_OPENER = urllib.request.build_opener(_PublicHttpsOnly)
+
+
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en,*;q=0.5"})
-    with urllib.request.urlopen(req, timeout=25) as r:  # redirects to http are refused below
-        if not r.geturl().startswith("https://"):
-            raise OSError("redirected off https")
+    with _OPENER.open(req, timeout=25) as r:
         return r.status, r.read(MAX_BYTES).decode("utf-8", "replace")
 
 
