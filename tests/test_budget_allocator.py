@@ -46,9 +46,10 @@ def test_the_allowance_is_the_owners_stated_half_of_a_stated_combined_total():
     and the next session reads the total instead of re-deriving a share from
     a stale assumption about the other side.
     """
-    assert budget.MONTHLY_TARGET_COMBINED_USD == 22.00
+    # 2026-12-12: the owner said "go" on $8-15/month extra; 22.00 -> 30.00, all of it here.
+    assert budget.MONTHLY_TARGET_COMBINED_USD == 30.00
     assert budget.SIBLING_ALLOWANCE_USD == 14.00
-    assert budget.DERIVED_ALLOWANCE_USD == 8.00
+    assert budget.DERIVED_ALLOWANCE_USD == 16.00
     assert (budget.DERIVED_ALLOWANCE_USD + budget.SIBLING_ALLOWANCE_USD
             == budget.MONTHLY_TARGET_COMBINED_USD), (
         "the two halves must sum to the stated total, or this repo is once "

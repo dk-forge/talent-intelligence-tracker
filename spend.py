@@ -158,7 +158,12 @@ USER_AGENT = "TalentIntel/1.0 (+https://asktherecruiter.com)"
 # route to needing fewer dollars for the same coverage is
 # docs/PLAN-gate-to-five-dollars.md. Run `python3 budget.py` and
 # `python3 cost_projection.py` before changing either.
-MONTHLY_ALLOWANCE_USD = 8.00
+# 2026-12-12: 8.00 -> 16.00, with BINDING_READ_BUDGET 217 -> 800. The owner said
+# "go" on $8-15/month extra for wider news coverage (message of 12 Dec,
+# cmsg_0196oEmN1Tu8EjoMpPo2q4Vs2ZHrDiCVJzzdiA7WkcoJLt). The combined target in
+# budget.py moves 22.00 -> 30.00; the sibling's $14.00 is unchanged. The measured
+# bill at today's caps was $6.24; full coverage is about $13.56 (cost_projection.py).
+MONTHLY_ALLOWANCE_USD = 16.00
 
 # Stop collecting with headroom left, so a long run cannot overshoot mid-batch.
 STOP_AT_FRACTION = 0.9

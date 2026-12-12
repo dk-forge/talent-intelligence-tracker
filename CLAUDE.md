@@ -52,7 +52,7 @@ python3 ci_status.py      # the runs behind the data
 - Do not claim "100% automated"; it is ~99%.
 
 ## Cost discipline (detail: CLAUDE-DETAIL "Cost discipline"; run `python3 budget.py`, `python3 cost_projection.py`)
-- Budget is **$8.00/month** (`spend.MONTHLY_ALLOWANCE_USD`), one half of a stated $22.00 combined (the sibling holds $14.00). A share is not a budget: change a literal and check the sum; never re-derive a share. Do not raise the allowance to stop degradation; degraded is the designed state.
+- Budget is **$16.00/month** (`spend.MONTHLY_ALLOWANCE_USD`, raised from $8.00 on 2026-12-12 by the owner), one half of a stated $30.00 combined (the sibling holds $14.00). A share is not a budget: change a literal and check the sum; never re-derive a share. Do not raise the allowance to stop degradation; degraded is the designed state.
 - Two pots: COMMITTED (scheduled jobs, own pot) and DISCRETIONARY (`backfill_*`, `ab_models`; per-run ceiling = remaining / days left; zero headroom is a SKIP that exits zero). Classification is structural (a timer = committed). Dispatch-only paid workflows export `TIT_RUN_KIND: discretionary`.
 - Today's configuration (~$11.5/month measured) does not fit the committed pot ($7.11); read caps (`classify.BINDING_READ_BUDGET`) are the owner's decision. Quote cost figures only from the tools, as approximate. Do not restore `CONDITIONAL_SHARE` to make a row fit.
 - Hitting the ceiling degrades (`spend.py --degrade` sets `TIT_PAID_READS=off`); `--enforce` is only for `tripwire.yml`.

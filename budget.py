@@ -193,7 +193,9 @@ def published_month_total(env: dict | None = None) -> float | None:
 # (cost_projection.py [4]), so $8.00 still does not buy today's depth and the
 # route under it is docs/PLAN-gate-to-five-dollars.md rather than a bigger
 # number here.
-MONTHLY_TARGET_COMBINED_USD = 22.00
+# 2026-12-12: raised 22.00 -> 30.00 by the owner ("go" on $8-15/month extra for
+# wider news coverage); the whole increase is this repo's half (8.00 -> 16.00).
+MONTHLY_TARGET_COMBINED_USD = 30.00
 
 #: The AI Layoff Tracker's half, STATED and not derived. This repo can neither
 #: read nor set `railway/spend.py` over there, so this constant is a written
