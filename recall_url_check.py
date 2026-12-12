@@ -20,6 +20,7 @@ import json
 import re
 import socket
 import sys
+import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
 
@@ -58,9 +59,44 @@ def date_forms(iso):
     return {f"{mon} {d.day}{ords}, {y}", f"{mon3}. {d.day}, {y}", f"{mon3}. {d.day} {y}",
             f"{d.day}{ords} {mon} {y}", f"{d.day}{ords} of {mon} {y}", f"{d.day} {mon3}. {y}", iso, f"{mon} {d.day}, {y}", f"{mon} {d.day} {y}", f"{mon3} {d.day}, {y}",
             f"{mon3} {d.day} {y}", f"{d.day} {mon} {y}", f"{d.day} {mon3} {y}",
-            f"{d.day}. {mon} {y}", f"{d.day}.{d.month:02d}.{y}", f"{d.day:02d}.{d.month:02d}.{y}",
+            f"{d.day}. {mon} {y}", f"{d.day:02d} {mon} {y}", f"{d.day:02d} {mon3} {y}", f"{d.day}.{d.month:02d}.{y}", f"{d.day:02d}.{d.month:02d}.{y}",
             f"{d.day}.{d.month}.{y}", f"{d.month}/{d.day}/{y}", f"{d.day}/{d.month}/{y}",
             f"{d.day:02d}/{d.month:02d}/{y}", f"{d.month:02d}/{d.day:02d}/{y}"}
+
+
+# Month names in the languages the gold sets are researched in. A page in
+# Portuguese or Polish never says "november 3, 2026", so an English-only match
+# marks a verified page PARTIAL. Every form still carries the requested YEAR.
+_MONTHS = {
+    11: ("novembro", "noviembre", "novembre", "listopada", "listopad", "marraskuuta",
+         "marraskuu", "lapkričio", "novembris", "novembra", "νοεμβρίου", "ноември",
+         "noiembrie", "listopadu"),
+}
+
+
+def local_date_forms(iso):
+    d = dt.date.fromisoformat(iso)
+    y = d.year
+    out = set()
+    for m in _MONTHS.get(d.month, ()):
+        out |= {f"{d.day} {m} {y}", f"{d.day} de {m} de {y}", f"{d.day} de {m} {y}",
+                f"{d.day}. {m} {y}", f"{d.day}. {m}, {y}", f"{m} {d.day}, {y}", f"{d.day}. {m} {y}.",
+                f"{d.day:02d} {m} {y}"}
+    return out
+
+
+_HINT = re.compile(r"(?:20\d\d-\d\d-\d\d|\d{1,2}[./]\d{1,2}[./]20\d\d|\d{1,2}\.? [a-zçãéíóúñłäöåü]{3,12}\.? 20\d\d|[a-z]{3,9}\.? \d{1,2},? 20\d\d)")
+
+
+def date_hints(text, n=3):
+    """The first few date-looking strings on a page, so a human can judge a PARTIAL by eye."""
+    seen = []
+    for m in _HINT.finditer(_norm(text)):
+        if m.group(0) not in seen:
+            seen.append(m.group(0))
+        if len(seen) >= n:
+            break
+    return seen
 
 
 def _has(text, form):
@@ -79,7 +115,7 @@ def check_page(row, text):
     """Pure check of one row against already-fetched page text."""
     t = _norm(text)
     company = any(f and f in t for f in company_forms(row["company"]))
-    date = any(_has(t, f) for f in date_forms(row["date"]))
+    date = any(_has(t, f) for f in date_forms(row["date"]) | local_date_forms(row["date"]))
     amount = None
     if row.get("amount"):
         amount = row["amount"].casefold() in t
@@ -98,10 +134,26 @@ class _PublicHttpsOnly(urllib.request.HTTPRedirectHandler):
 _OPENER = urllib.request.build_opener(_PublicHttpsOnly)
 
 
+_HEADERS = (
+    {"User-Agent": UA, "Accept-Language": "en,*;q=0.5"},
+    # A second, browser-complete header set: some publishers 403 a bare request.
+    {"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9", "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+     "Referer": "https://www.google.com/", "Upgrade-Insecure-Requests": "1"},
+)
+
+
 def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en,*;q=0.5"})
-    with _OPENER.open(req, timeout=25) as r:
-        return r.status, r.read(MAX_BYTES).decode("utf-8", "replace")
+    last = None
+    for headers in _HEADERS:
+        req = urllib.request.Request(url, headers=headers)
+        try:
+            with _OPENER.open(req, timeout=25) as r:
+                return r.status, r.read(MAX_BYTES).decode("utf-8", "replace")
+        except urllib.error.HTTPError as exc:
+            last = exc
+            if exc.code not in (401, 403, 429):
+                raise
+    raise last
 
 
 def run_row(row):
@@ -115,7 +167,10 @@ def run_row(row):
     c, d, a = check_page(row, text)
     flag = lambda v: "-" if v is None else ("Y" if v else "N")
     ok = c and d and a is not False
-    return f"{'OK' if ok else 'PARTIAL'} {rid} {status} company={flag(c)} date={flag(d)} amount={flag(a)} {url}"
+    line = f"{'OK' if ok else 'PARTIAL'} {rid} {status} company={flag(c)} date={flag(d)} amount={flag(a)} {url}"
+    if not d:
+        line += f" | date-hints: {date_hints(text)}"
+    return line
 
 
 def main(argv):
