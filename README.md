@@ -121,7 +121,7 @@ write.
 | `singapore_acra` | `collect-structured.yml` | monthly on day 7 at 10:30 UTC |
 | `uk_paygap` | `collect-structured.yml` | monthly on day 6 at 10:30 UTC |
 
-**Cost.** LLM spend is capped at **$8.00/month** (`spend.MONTHLY_ALLOWANCE_USD`); past 90% of it paid reads switch off and the free stages keep running. Run `python3 spend.py` for this month's actual figure and `python3 cost_projection.py` for demand.
+**Cost.** LLM spend is capped at **$16.00/month** (`spend.MONTHLY_ALLOWANCE_USD`); past 90% of it paid reads switch off and the free stages keep running. Run `python3 spend.py` for this month's actual figure and `python3 cost_projection.py` for demand.
 
 **Keys.** Most sources are keyless open data. These need a key (repository secrets, never committed):
 

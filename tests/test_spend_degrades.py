@@ -60,7 +60,7 @@ def test_the_allowance_is_the_number_the_owner_set():
     """
     import budget
 
-    assert spend.MONTHLY_ALLOWANCE_USD == budget.DERIVED_ALLOWANCE_USD == 8.00
+    assert spend.MONTHLY_ALLOWANCE_USD == budget.DERIVED_ALLOWANCE_USD == 16.00  # 8.00 until 2026-12-12 (owner "go", $8-15/mo extra)
     assert spend.STOP_AT_FRACTION == 0.9
     assert spend.MONTHLY_ALLOWANCE_USD < 20.0, (
         "the policy allowance must stay strictly under the $20 provider cap on "

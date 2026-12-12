@@ -371,7 +371,7 @@ READ_CONVERSION = {
 #: The per-run total those two already bought, held constant by the split.
 #: 129 (google_news, set in collect.yml) + 88 (national_press, the module
 #: default). Changing this IS a spend decision and belongs to the owner.
-BINDING_READ_BUDGET = 217
+BINDING_READ_BUDGET = 800  # 217 until 2026-12-12; owner "go" on $8-15/mo extra
 
 
 def _derive_read_caps() -> dict[str, int]:

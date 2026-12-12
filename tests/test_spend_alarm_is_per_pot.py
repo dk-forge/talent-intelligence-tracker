@@ -319,8 +319,8 @@ class TestTheTripwireReadsTheSameCeilingAsEverythingElse(unittest.TestCase):
     def test_a_genuinely_spent_committed_pot_still_closes_it(self):
         """The other half: this must not become a way to always spend."""
         allowed, why = self._guard(
-            month_total=9.00, month="2026-08",
-            charged={budget.COMMITTED: 6.90, budget.DISCRETIONARY: 2.10})
+            month_total=18.00, month="2026-08",
+            charged={budget.COMMITTED: 13.80, budget.DISCRETIONARY: 4.20})
         self.assertFalse(allowed, why)
         self.assertIn("committed", why.lower())
 

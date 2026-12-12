@@ -28,12 +28,13 @@ import pytest
 from pipeline import classify
 
 
-def test_the_split_spends_exactly_what_the_two_caps_already_bought():
-    """THE constraint. The obvious way to fix a starved collector is to give it
-    more, and the obvious way to do that is to raise the total. This is a
-    REALLOCATION: 129 + 88 in, 217 out, and MONTHLY_ALLOWANCE_USD untouched."""
+def test_the_split_spends_exactly_the_owner_approved_total():
+    """THE constraint. The split adds up to the total and the total is the
+    owner's decision. 129 + 88 = 217 until 2026-12-12, when the owner said "go"
+    on $8-15/month extra for wider news coverage: 800 reads/run (google_news 364 + national_press 436; a cap is a ceiling, and the measured demand is 478 and 253 a day), with
+    MONTHLY_ALLOWANCE_USD raised 8 -> 16 in the same change."""
     assert sum(classify.COLLECTOR_READ_CAPS.values()) == classify.BINDING_READ_BUDGET
-    assert classify.BINDING_READ_BUDGET == 129 + 88
+    assert classify.BINDING_READ_BUDGET == 800
 
 
 def test_the_ration_is_ordered_by_measured_conversion():
@@ -61,7 +62,9 @@ def test_the_starved_collector_is_the_one_that_gains():
     88; google_news deferred 12 against 129. The direction is the whole point,
     so it is asserted rather than left to the arithmetic."""
     assert classify.COLLECTOR_READ_CAPS["national_press"] > 88
-    assert classify.COLLECTOR_READ_CAPS["google_news"] < 129
+    # Since 2026-12-12 both collectors gain on the old 129 / 88 caps; the
+    # better-converting one still takes the larger share (test above).
+    assert classify.COLLECTOR_READ_CAPS["google_news"] > 129
 
 
 def test_a_collector_with_no_ration_keeps_the_module_default():
