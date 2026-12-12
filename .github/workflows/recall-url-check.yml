@@ -1,0 +1,31 @@
+# Read-only URL check for building a recall gold set (todo TIT#388).
+# Dispatch with a JSON list of {id,url,company,date,amount?}; the log prints one
+# OK/PARTIAL/DEAD line per row. GitHub-hosted runner (public repo, free); the cloud
+# sessions cannot reach most publishers. No secrets, no writes, no artifacts.
+name: recall-url-check
+
+on:
+  workflow_dispatch:
+    inputs:
+      rows_json:
+        description: 'JSON list of {"id","url","company","date","amount"?} (max 400)'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check every URL
+        env:
+          ROWS_JSON: ${{ inputs.rows_json }}
+        run: python3 recall_url_check.py "$ROWS_JSON"
