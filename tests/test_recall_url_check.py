@@ -27,8 +27,21 @@ class PageCheck(unittest.TestCase):
         self.assertIsNone(r.check_page(row, PAGE)[2])
 
     def test_other_date_styles(self):
-        self.assertIn("12 nov", r.date_forms("2026-11-12"))
+        self.assertIn("12 nov 2026", r.date_forms("2026-11-12"))
         self.assertIn("12.11.2026", r.date_forms("2026-11-12"))
+
+    def test_iso_timestamps_ordinals_and_abbreviations_match(self):
+        row = {"company": "Acme", "date": "2026-11-12"}
+        for text in ("Acme published 2026-11-12T10:30:00Z", "Acme, Nov. 12, 2026", "Acme on 12th November 2026"):
+            self.assertTrue(r.check_page(row, text)[1], text)
+        self.assertFalse(r.check_page(row, "Acme 2026-11-123")[1])
+
+    def test_a_different_year_or_a_day_prefix_is_not_a_date_match(self):
+        row = {"company": "Acme", "date": "2026-11-12"}
+        self.assertFalse(r.check_page(row, "Acme raised cash on November 12, 2025.")[1])
+        row1 = {"company": "Acme", "date": "2026-11-01"}
+        self.assertFalse(r.check_page(row1, "Acme raised cash on November 11, 2026.")[1])
+        self.assertTrue(r.check_page(row1, "Acme raised cash on November 1, 2026.")[1])
 
 
 class Refusals(unittest.TestCase):

@@ -50,12 +50,23 @@ def _norm(text):
 
 
 def date_forms(iso):
+    """Complete date spellings, every one carrying the requested YEAR."""
     d = dt.date.fromisoformat(iso)
     mon, mon3 = d.strftime("%B").casefold(), d.strftime("%b").casefold()
-    return {iso, f"{mon} {d.day}", f"{mon3} {d.day}", f"{d.day} {mon}", f"{d.day} {mon3}",
-            f"{d.day}.{d.month:02d}.{d.year}", f"{d.day:02d}.{d.month:02d}.{d.year}",
-            f"{d.month}/{d.day}/{d.year}", f"{d.day}/{d.month}/{d.year}",
-            f"{d.day:02d}/{d.month:02d}/{d.year}", f"{d.month:02d}/{d.day:02d}/{d.year}"}
+    y = d.year
+    ords = {1: "st", 2: "nd", 3: "rd", 21: "st", 22: "nd", 23: "rd", 31: "st"}.get(d.day, "th")
+    return {f"{mon} {d.day}{ords}, {y}", f"{mon3}. {d.day}, {y}", f"{mon3}. {d.day} {y}",
+            f"{d.day}{ords} {mon} {y}", f"{d.day}{ords} of {mon} {y}", f"{d.day} {mon3}. {y}", iso, f"{mon} {d.day}, {y}", f"{mon} {d.day} {y}", f"{mon3} {d.day}, {y}",
+            f"{mon3} {d.day} {y}", f"{d.day} {mon} {y}", f"{d.day} {mon3} {y}",
+            f"{d.day}. {mon} {y}", f"{d.day}.{d.month:02d}.{y}", f"{d.day:02d}.{d.month:02d}.{y}",
+            f"{d.day}.{d.month}.{y}", f"{d.month}/{d.day}/{y}", f"{d.day}/{d.month}/{y}",
+            f"{d.day:02d}/{d.month:02d}/{y}", f"{d.month:02d}/{d.day:02d}/{y}"}
+
+
+def _has(text, form):
+    """Boundary-aware containment: `november 1, 2026` must not match `november 11, 2026`."""
+    # An ISO date may be followed by a time (`2026-11-12t10:30:00z` once casefolded); nothing else word-like.
+    return re.search(r"(?<![\w])" + re.escape(form) + r"(?:(?=t\d)|(?![\w]))", text) is not None
 
 
 def company_forms(name):
@@ -68,7 +79,7 @@ def check_page(row, text):
     """Pure check of one row against already-fetched page text."""
     t = _norm(text)
     company = any(f and f in t for f in company_forms(row["company"]))
-    date = any(f in t for f in date_forms(row["date"]))
+    date = any(_has(t, f) for f in date_forms(row["date"]))
     amount = None
     if row.get("amount"):
         amount = row["amount"].casefold() in t
