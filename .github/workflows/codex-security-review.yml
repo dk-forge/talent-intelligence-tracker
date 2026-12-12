@@ -8,13 +8,15 @@ name: Codex security review
 # A Codex security finding blocks the merge until it is fixed. No review within
 # ~30 min (no Codex environment for the repo) = unavailable, never blocking;
 # this job only comments and never fails on a missing review.
-# pull_request_target: runs the BASE branch's workflow and script (never PR
-# code), so a PR cannot switch off its own review, and fork PRs still get a
-# write token. Nothing from the PR is checked out or executed.
+# pull_request, NOT pull_request_target: since Dec 2026 GitHub restricts
+# pull_request_target on public repos by default, and every run ended in
+# startup_failure (no job ever started). All our PRs are same-repo branches, so
+# the pull_request token can comment. Trade-off: a PR can edit this workflow;
+# the merge rules still require a review before merge.
 # Logic: codex_security_review.py; tests: tests/test_codex_security_review.py.
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
