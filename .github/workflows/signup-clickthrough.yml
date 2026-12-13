@@ -1,6 +1,7 @@
 name: Sign-up click-through
 
-# Daily: open the live Email digest pop-up like a reader, close it with the X, Escape and a
+# Manual only (workflow_dispatch): GitHub-hosted runners are challenged by Cloudflare on the form
+# request; the daily run is the box job in dk-forge/todo (tit-signup-clickthrough.yml). Open the live Email digest pop-up like a reader, close it with the X, Escape and a
 # click outside, find a country by typing it, pick an industry and a role, tick a list and
 # press Submit with the submit intercepted in the page (nothing is sent). Exit 2 = a control
 # is broken live; exit 3 = could not run. BOTH are red here (absence of a signal is not a
@@ -13,10 +14,6 @@ on:
         description: 'Page to click through (blank = the tracker page)'
         required: false
         default: ''
-  pull_request:
-    paths:
-      - 'signup_clickthrough.py'
-      - '.github/workflows/signup-clickthrough.yml'
 
 concurrency:
   group: signup-clickthrough

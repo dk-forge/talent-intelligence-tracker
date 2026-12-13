@@ -33,6 +33,12 @@ FORM = DIALOG + ' form[data-endpoint]'
 CAPTURE = r"""
 (function () {
   window.__submitted = null;
+  window.__sent = [];
+  var of = window.fetch;
+  window.fetch = function (u, o) { var m = ((o && o.method) || (u && u.method) || 'GET').toUpperCase(); if (m !== 'GET' && m !== 'HEAD') window.__sent.push('fetch ' + m); return of.apply(this, arguments); };
+  var ox = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (m) { if (String(m).toUpperCase() !== 'GET') window.__sent.push('xhr ' + m); return ox.apply(this, arguments); };
+  if (navigator.sendBeacon) { navigator.sendBeacon = function () { window.__sent.push('beacon'); return true; }; }
   var f = document.querySelector('%s');
   if (!f) return 0;
   f.addEventListener('submit', function (e) {
@@ -200,6 +206,8 @@ def run(b, width, results):
     sub = js(b, "JSON.stringify(window.__submitted)")
     subj = json.loads(sub) if sub and sub != 'null' else None
     check('Submit reaches the form handler', subj is not None, 'blocked by validation' if subj is None else '')
+    sent = js(b, "JSON.stringify(window.__sent||['guard missing'])")
+    check('nothing was sent (no POST fetch, XHR or beacon)', sent == '[]', sent)
     if subj:
         check('submitted place, industry, role and list are present',
               bool(subj.get('__places')) and bool(subj['__places'][0]) and bool(subj.get('__industry')) and bool(subj.get('__role')) and bool(subj.get('consent')),
