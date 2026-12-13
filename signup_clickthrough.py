@@ -94,9 +94,18 @@ def pick(b, list_selector, want=None, wait=10):
 
 
 def open_dialog(b):
-    js(b, "document.querySelector('%s').scrollIntoView({block:'center'})" % LAUNCH)
-    js(b, "document.querySelector('%s').click()" % LAUNCH)
-    return wait_for(b, "!!document.querySelector('%s[open] form[data-endpoint]')" % DIALOG, 12)
+    # Click the first launcher button that is actually visible (the page can hold more than one).
+    js(b, """(function(){var bs=[].slice.call(document.querySelectorAll('%s'));
+      var v=bs.filter(function(x){return x.getClientRects().length;})[0]||bs[0];
+      if(v){v.scrollIntoView({block:'center'});v.click();}})()""" % LAUNCH)
+    ok = wait_for(b, "!!document.querySelector('%s[open] form[data-endpoint]')" % DIALOG, 12)
+    if not ok:
+        print('DIAG', js(b, """JSON.stringify({buttons:document.querySelectorAll('%s').length,
+          dialogs:document.querySelectorAll('dialog').length,
+          status:[].slice.call(document.querySelectorAll('[data-signup-view] [role=status]')).map(function(e){return e.textContent;}),
+          ids:[].slice.call(document.querySelectorAll('[data-signup-view]')).map(function(e){return e.id;}),
+          title:document.title,ready:document.readyState})""" % LAUNCH))
+    return ok
 
 
 def is_open(b):
@@ -115,6 +124,7 @@ def run(b, width, results):
 
     b.resize(width, 900)
     b.navigate(URL)
+    wait_for(b, "document.readyState==='complete'&&document.querySelectorAll('%s').length>0" % LAUNCH, 15)
     launcher = js(b, "document.querySelectorAll('%s').length" % LAUNCH)
     check('Email digest launcher is on the page', launcher, 'launchers=%s' % launcher)
     if not launcher:
