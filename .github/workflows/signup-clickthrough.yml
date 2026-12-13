@@ -1,0 +1,36 @@
+name: Sign-up click-through
+
+# Manual only (workflow_dispatch): GitHub-hosted runners are challenged by Cloudflare on the form
+# request; the daily run is the box job in dk-forge/todo (tit-signup-clickthrough.yml). Open the live Email digest pop-up like a reader, close it with the X, Escape and a
+# click outside, find a country by typing it, pick an industry and a role, tick a list and
+# press Submit with the submit intercepted in the page (nothing is sent). Exit 2 = a control
+# is broken live; exit 3 = could not run. BOTH are red here (absence of a signal is not a
+# pass); ci-alert.yml emails the owner on a red run. todo#3906.
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'Page to click through (blank = the tracker page)'
+        required: false
+        default: ''
+
+concurrency:
+  group: signup-clickthrough
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  clickthrough:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Click through the form (nothing is sent)
+        env:
+          PROBE_URL: ${{ inputs.url }}
+        run: python3 signup_clickthrough.py
