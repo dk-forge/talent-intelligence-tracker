@@ -7,8 +7,6 @@ name: Sign-up click-through
 # pass); ci-alert.yml emails the owner on a red run. todo#3906.
 
 on:
-  schedule:
-    - cron: '35 13 * * *'
   workflow_dispatch:
     inputs:
       url:
