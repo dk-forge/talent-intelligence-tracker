@@ -105,6 +105,11 @@ def open_dialog(b):
           status:[].slice.call(document.querySelectorAll('[data-signup-view] [role=status]')).map(function(e){return e.textContent;}),
           ids:[].slice.call(document.querySelectorAll('[data-signup-view]')).map(function(e){return e.id;}),
           title:document.title,ready:document.readyState})""" % LAUNCH))
+    if not ok:
+        js(b, """(function(){var u=document.querySelector('[data-signup-view]').dataset.signupView;window.__diag='pending';
+          fetch(u,{credentials:'same-origin'}).then(function(r){return r.text().then(function(t){window.__diag=JSON.stringify({url:u,status:r.status,ct:r.headers.get('content-type'),head:t.slice(0,160)});});}).catch(function(e){window.__diag=JSON.stringify({url:u,err:String(e)});});})()""")
+        wait_for(b, "window.__diag&&window.__diag!=='pending'", 10)
+        print('DIAG-FETCH', js(b, 'window.__diag'))
     return ok
 
 
