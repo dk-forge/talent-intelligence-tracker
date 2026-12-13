@@ -194,12 +194,20 @@ def run(b, width, results):
     check('a list can be ticked', js(b, "!!document.querySelector('%s [name=consent]:checked')" % FORM))
     js(b, "(function(){var e=document.querySelector('%s [name=email]');e.scrollIntoView({block:'center'});e.focus();})()" % FORM)
     b.call('Input.insertText', {'text': 'clickthrough-test@example.invalid'})
+    # Visible to a reader = the field or its label has a real rendered box that is on screen, not
+    # clipped away and not transparent. aria-hidden does not hide anything from a sighted reader.
     hp = js(b, """(function(){var h=document.querySelector('%s [name=website]');if(!h)return 'absent';
-      var lab=h.labels&&h.labels[0];var r=lab?lab.getBoundingClientRect():{width:0};
-      var vis=lab?(r.width>2&&getComputedStyle(lab).visibility!=='hidden'&&getComputedStyle(lab).display!=='none'&&!h.closest('[aria-hidden=true]')):false;
+      function shown(n){if(!n)return false;var r=n.getBoundingClientRect(),c=getComputedStyle(n);
+        return r.width>2&&r.height>2&&r.right>0&&r.bottom>0&&r.left<innerWidth&&c.visibility!=='hidden'&&c.display!=='none'&&parseFloat(c.opacity)>0.05&&!(c.clip&&c.clip!=='auto'&&/rect\\(0/.test(c.clip));}
+      var lab=h.labels&&h.labels[0];
+      function clipped(n){for(var a=n.parentElement;a&&a.tagName!=='FORM';a=a.parentElement){var c=getComputedStyle(a),r=a.getBoundingClientRect();
+        if(c.clipPath&&c.clipPath!=='none'&&/inset\\(\\s*(50|100)%%/.test(c.clipPath))return true;
+        if((r.width<=2||r.height<=2)&&c.overflow!=='visible')return true;}return false;}
+      var vis=(shown(h)||shown(lab))&&!clipped(h);
       return JSON.stringify({visibleToReaders:vis,value:h.value});})()""" % FORM)
     hpj = json.loads(hp) if hp not in ('absent', None) else None
     check('honeypot is empty', hpj is not None and hpj['value'] == '', hp)
+    check('honeypot is not visible to readers', hpj is not None and hpj['visibleToReaders'] is False, hp)
 
     js(b, "document.querySelector('%s [type=submit]').click()" % FORM)
     time.sleep(0.8)
