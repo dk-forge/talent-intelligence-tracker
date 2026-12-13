@@ -200,7 +200,11 @@ def run(b, width, results):
       function shown(n){if(!n)return false;var r=n.getBoundingClientRect(),c=getComputedStyle(n);
         return r.width>2&&r.height>2&&r.right>0&&r.bottom>0&&r.left<innerWidth&&c.visibility!=='hidden'&&c.display!=='none'&&parseFloat(c.opacity)>0.05&&!(c.clip&&c.clip!=='auto'&&/rect\\(0/.test(c.clip));}
       var lab=h.labels&&h.labels[0];
-      return JSON.stringify({visibleToReaders:shown(h)||shown(lab),value:h.value});})()""" % FORM)
+      function clipped(n){for(var a=n.parentElement;a&&a.tagName!=='FORM';a=a.parentElement){var c=getComputedStyle(a),r=a.getBoundingClientRect();
+        if(c.clipPath&&c.clipPath!=='none'&&/inset\\(\\s*(50|100)%/.test(c.clipPath))return true;
+        if((r.width<=2||r.height<=2)&&c.overflow!=='visible')return true;}return false;}
+      var vis=(shown(h)||shown(lab))&&!clipped(h);
+      return JSON.stringify({visibleToReaders:vis,value:h.value});})()""" % FORM)
     hpj = json.loads(hp) if hp not in ('absent', None) else None
     check('honeypot is empty', hpj is not None and hpj['value'] == '', hp)
     check('honeypot is not visible to readers', hpj is not None and hpj['visibleToReaders'] is False, hp)
