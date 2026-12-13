@@ -109,7 +109,10 @@ def open_dialog(b):
         js(b, """(function(){var u=document.querySelector('[data-signup-view]').dataset.signupView;window.__diag='pending';
           fetch(u,{credentials:'same-origin'}).then(function(r){return r.text().then(function(t){window.__diag=JSON.stringify({url:u,status:r.status,ct:r.headers.get('content-type'),head:t.slice(0,160)});});}).catch(function(e){window.__diag=JSON.stringify({url:u,err:String(e)});});})()""")
         wait_for(b, "window.__diag&&window.__diag!=='pending'", 10)
-        print('DIAG-FETCH', js(b, 'window.__diag'))
+        diag = js(b, 'window.__diag') or ''
+        print('DIAG-FETCH', diag)
+        if '"status":403' in diag and 'Just a moment' in diag:
+            raise Challenged('Cloudflare challenged the form request (403)')
     return ok
 
 
@@ -123,6 +126,14 @@ def press_escape(b):
     time.sleep(0.5)
 
 
+class Challenged(Exception):
+    pass
+
+
+def challenged(b):
+    return bool(js(b, "/just a moment|attention required/i.test(document.title)"))
+
+
 def run(b, width, results):
     def check(name, ok, detail=''):
         results.append((bool(ok), '%s @%d: %s %s' % ('PASS' if ok else 'FAIL', width, name, detail)))
@@ -130,6 +141,8 @@ def run(b, width, results):
     b.resize(width, 900)
     b.navigate(URL)
     wait_for(b, "document.readyState==='complete'&&document.querySelectorAll('%s').length>0" % LAUNCH, 15)
+    if challenged(b):
+        raise Challenged('Cloudflare interstitial on the page at %d' % width)
     launcher = js(b, "document.querySelectorAll('%s').length" % LAUNCH)
     check('Email digest launcher is on the page', launcher, 'launchers=%s' % launcher)
     if not launcher:
@@ -205,6 +218,9 @@ def main():
         with Browser(width=1280, height=900) as b:
             for w in (1280, 375):
                 run(b, w, results)
+    except Challenged as exc:
+        print('UNKNOWN: the runner was challenged by Cloudflare, nothing proven: %s' % exc)
+        return 3
     except (CDPUnavailable, CDPError) as exc:
         print('UNKNOWN: could not run: %s' % exc)
         return 3
