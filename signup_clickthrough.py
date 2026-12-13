@@ -201,7 +201,7 @@ def run(b, width, results):
         return r.width>2&&r.height>2&&r.right>0&&r.bottom>0&&r.left<innerWidth&&c.visibility!=='hidden'&&c.display!=='none'&&parseFloat(c.opacity)>0.05&&!(c.clip&&c.clip!=='auto'&&/rect\\(0/.test(c.clip));}
       var lab=h.labels&&h.labels[0];
       function clipped(n){for(var a=n.parentElement;a&&a.tagName!=='FORM';a=a.parentElement){var c=getComputedStyle(a),r=a.getBoundingClientRect();
-        if(c.clipPath&&c.clipPath!=='none'&&/inset\\(\\s*(50|100)%/.test(c.clipPath))return true;
+        if(c.clipPath&&c.clipPath!=='none'&&/inset\\(\\s*(50|100)%%/.test(c.clipPath))return true;
         if((r.width<=2||r.height<=2)&&c.overflow!=='visible')return true;}return false;}
       var vis=(shown(h)||shown(lab))&&!clipped(h);
       return JSON.stringify({visibleToReaders:vis,value:h.value});})()""" % FORM)
