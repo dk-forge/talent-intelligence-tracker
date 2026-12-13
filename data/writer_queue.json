@@ -1,6 +1,6 @@
 {
   "last_dispatch": "2026-12-13T00:59:02Z",
-  "last_tick": "2026-12-13T00:59:02Z",
+  "last_tick": "2026-12-13T01:19:32Z",
   "orphans": [
     {
       "created_at": "2026-07-29T06:56:09Z",
@@ -260,6 +260,11 @@
           "at": "2026-12-13T00:59:02Z",
           "detail": "",
           "event": "dispatched"
+        },
+        {
+          "at": "2026-12-13T01:19:32Z",
+          "detail": "run 49048587234",
+          "event": "bound"
         }
       ],
       "id": "20261213T005403Z-archive-sources",
@@ -270,7 +275,7 @@
       "reason": "scheduled link hygiene (20 */8 * * *)",
       "requested_at": "2026-12-13T00:54:03Z",
       "requested_by": "dakotta-labs",
-      "run_id": null,
+      "run_id": "49048587234",
       "state": "dispatched",
       "workflow": "archive-sources.yml"
     },
