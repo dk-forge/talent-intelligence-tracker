@@ -44,8 +44,13 @@
       "first": 1787880119,
       "last": 1787880119,
       "subject": "Spend is at the monthly allowance"
+    },
+    "tripwire:main:7f0c0df16cf740db": {
+      "first": 1797234421,
+      "last": 1797234421,
+      "subject": "CI RED: tripwire: 4 query/queries failed:"
     }
   },
-  "updated_at": "2026-12-12T06:53:45+00:00",
+  "updated_at": "2026-12-14T07:47:01+00:00",
   "version": 1
 }
