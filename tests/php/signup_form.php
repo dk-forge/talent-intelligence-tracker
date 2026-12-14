@@ -144,12 +144,16 @@ if ($case === 'render') {
 }
 if ($case === 'placements') {
     $header = tit_signup_header('<header>Navigation</header>', array('attrs' => array('slug' => 'header')));
-    $footer = tit_signup_footer('<footer><p><a class="atr-ft-cta" href="https://example.test/blog/webinars?utm_campaign=newsletter">Subscribe</a></p></footer>',
-        array('attrs' => array('slug' => 'footer')));
+    $footer_html = '<footer><p><a class="atr-ft-cta" href="https://example.test/blog/ai-layoff-tracker/'
+        . '?utm_source=blog&#038;utm_medium=footer&#038;utm_campaign=newsletter#alt-digest">Subscribe</a></p></footer>';
+    $footer_block = array('attrs' => array('slug' => 'footer'));
+    $footer = tit_signup_footer($footer_html, $footer_block);
     $legacy = tit_signup_replace_shortcode(false, 'alt_digest_subscribe');
     $article = tit_signup_article('<p>Article</p>');
+    $tracker = tit_signup_launcher('tracker');
     echo json_encode(array('header' => $header, 'footer' => $footer, 'legacy' => $legacy, 'article' => $article,
-        'with_shortcode' => tit_signup_article($legacy), 'tracker' => tit_signup_launcher('tracker')));
+        'with_shortcode' => tit_signup_article($legacy), 'tracker' => $tracker,
+        'tracker_footer' => tit_signup_footer($footer_html, $footer_block)));
     exit;
 }
 if ($case === 'fragment') {
@@ -178,7 +182,15 @@ if ($case === 'feedback' || $case === 'feedback_failure') {
     $payload['role'] = array('value' => 'other', 'suggestion' => 'Supervisor');
     $payload['other'] = array(array('value' => 'other', 'suggestion' => 'Madrid'), array('value' => 'GB'));
 }
-if ($case === 'blank_profile') { $payload['place'] = array('value' => ''); $payload['industry'] = array('value' => ''); $payload['role'] = array('value' => ''); }
+if (in_array($case, array('place', 'industry', 'role'), true)) $payload[$case] = array('value' => '');
+if ($case === 'many_places' || $case === 'oversized') {
+    foreach (array_slice(tit_locations()['cities'], 0, 101) as $city) {
+        $payload['other'][] = array('value' => $city[0]);
+    }
+    if ($case === 'oversized') {
+        $payload['other'][] = array('value' => 'other', 'suggestion' => str_repeat('x', 32768));
+    }
+}
 if ($case === 'invalid_place') $payload['place'] = array('value' => 'city:Unlisted');
 if ($case === 'missing_suggestion') $payload['place'] = array('value' => 'other');
 if ($case === 'unknown') $payload['consent'][] = 'unlisted';

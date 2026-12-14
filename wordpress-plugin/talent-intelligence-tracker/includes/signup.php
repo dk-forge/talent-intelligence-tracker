@@ -40,7 +40,10 @@ function tit_signup_picker($id, $label, $kind, $options, $hint = '') {
     <div class="tit-signup-picker" data-picker="<?php echo esc_attr($kind); ?>">
         <label for="<?php echo esc_attr($id); ?>"><?php echo esc_html($label); ?></label>
         <div class="tit-signup-select">
-            <?php if ($kind === 'places') : ?><span class="tit-signup-flag" aria-hidden="true" hidden></span><?php endif; ?>
+            <?php if ($kind === 'places') : ?>
+                <span class="tit-signup-flag" aria-hidden="true" hidden></span>
+                <span class="tit-signup-pin" aria-hidden="true" hidden></span>
+            <?php endif; ?>
             <select id="<?php echo esc_attr($id); ?>" <?php if ($hint === '') echo 'required'; ?>>
                 <option value=""><?php echo esc_html($hint ?: 'Choose an option'); ?></option>
                 <?php foreach ($options as $key => $option) : ?>
@@ -155,7 +158,7 @@ function tit_signup_footer($html, $block) {
     if (($block['attrs']['slug'] ?? '') !== 'footer' || strpos($html, 'class="tit-signup"') !== false
         || strpos($html, 'id="tit-signup-footer"') !== false) return $html;
     $replaced = preg_replace_callback(
-        '~<p><a class="atr-ft-cta" href="[^"<>]*utm_campaign=newsletter">Subscribe</a></p>~',
+        '~<p><a class="atr-ft-cta" href="[^"<>]*utm_campaign=newsletter(?:#alt-digest)?">Subscribe</a></p>~',
         function ($match) { return empty($GLOBALS['tit_signup_tracker_placed']) ? (tit_signup_form('footer') ?: $match[0]) : ''; },
         $html,
         1
@@ -298,7 +301,7 @@ function tit_signup_submit($request) {
     $placement = $body['placement'] ?? '';
     $other = $body['other'] ?? array();
     if (!is_string($id) || !wp_is_uuid($id, 4) || !is_string($email) || strlen($email) > 190
-        || !is_email($email) || !is_array($other) || count($other) > 100 || !empty($body['website'])
+        || !is_email($email) || !is_array($other) || !empty($body['website'])
         || !in_array($placement, array('tracker', 'shortcode', 'legacy-shortcode', 'article', 'footer', 'header'), true)
         || ($body['version'] ?? '') !== TIT_SIGNUP_FORM_VERSION) return tit_signup_response('invalid', 400);
     $email = strtolower($email);
@@ -315,11 +318,8 @@ function tit_signup_submit($request) {
     $options = tit_signup_options();
     $feedback = array();
     $preferences = array('frequency' => 'weekly', 'other' => array());
-    // Place, industry and role only matter for the hiring and layoff emails; blog-only sign-ups may skip them.
-    $needs_profile = isset($consent['talent']) || isset($consent['layoff']);
     foreach (array('place', 'industry', 'role') as $field) {
         $value = tit_signup_pick($body[$field] ?? null, $options, $field, $feedback);
-        if ($value === null && !$needs_profile && ($body[$field]['value'] ?? null) === '') $value = '';
         if ($value === null) return tit_signup_response('invalid', 400);
         $preferences[$field] = $value;
     }

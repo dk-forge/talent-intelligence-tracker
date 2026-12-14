@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.33",
+   "date": "2026-12-14",
+   "tag": "Change",
+   "text": "Require newsletter preferences, mark cities with pins and open signup from the blog footer."
+  },
+  {
    "version": "1.122.32",
    "date": "2026-12-11",
    "tag": "Fix",
