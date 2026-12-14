@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Talent Intelligence Tracker
  * Description: Hiring, leadership, compensation and location signals, sourced to primary documents.
- * Version: 1.122.32
+ * Version: 1.122.33
  * Author: dk-forge
  * License: MIT
  *
@@ -18,7 +18,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('TIT_VERSION', '1.122.32');
+define('TIT_VERSION', '1.122.33');
 define('TIT_PATH', plugin_dir_path(__FILE__));
 define('TIT_URL', plugin_dir_url(__FILE__));
 define('TIT_TABLE_SUFFIX', 'tit_signals');
@@ -165,8 +165,14 @@ function tit_block_shell() {
 }
 
 function tit_render_header() {
+    $page_type = function_exists('tit_revenue_page_type') ? tit_revenue_page_type($_SERVER['REQUEST_URI'] ?? '') : '';
+    if ($page_type !== '' && function_exists('tit_signup_launcher')) {
+        // The block footer is rendered here, before the routed page prints its launcher.
+        $GLOBALS['tit_signup_routed_launcher'] = tit_signup_launcher($page_type);
+    }
     if (!tit_block_shell()) {
         get_header();
+        tit_render_top_revenue_cta($page_type);
         return;
     }
     // RENDER THE TEMPLATE PARTS BEFORE wp_head(), as core's template-canvas
@@ -222,6 +228,15 @@ function tit_render_header() {
     echo $tit_header_html;
     // Named so the skip link has somewhere to land, matching the theme.
     echo '<main id="wp--skip-link--target" class="tit-main">';
+    tit_render_top_revenue_cta($page_type);
+}
+
+/** Close to the top on pages without an existing inline CTA near the heading. */
+function tit_render_top_revenue_cta($page_type) {
+    if ($page_type === '' || in_array($page_type, array(
+        'company', 'city', 'country', 'region', 'industry', 'signal-type', 'places'
+    ), true) || !function_exists('tit_atr_cta_line_html')) return;
+    echo '<div class="tit-wrap">' . tit_atr_cta_line_html($page_type, 'Resume check') . '</div>';
 }
 
 /**
@@ -272,6 +287,9 @@ function tit_render_footer($related = '') {
     // function, so this is the one place that reaches every one of them.
     if ($related !== '' && $related !== 'company' && function_exists('tit_atr_cta_line_html')) {
         echo tit_atr_cta_line_html($related);
+    }
+    if (!empty($GLOBALS['tit_signup_routed_launcher'])) {
+        echo '<div class="tit-wrap">' . $GLOBALS['tit_signup_routed_launcher'] . '</div>';
     }
     // Related link row (#446 item 4), keyed by the page that is closing.
     if ($related !== '' && function_exists('tit_related_links_html')) {

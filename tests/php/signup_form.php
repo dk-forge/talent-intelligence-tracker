@@ -6,7 +6,10 @@ define('TIT_URL', '/wordpress-plugin/talent-intelligence-tracker/');
 define('TIT_VERSION', 'fixture');
 define('ARRAY_A', 'ARRAY_A');
 define('DAY_IN_SECONDS', 86400);
-function add_action(...$args) {}
+function add_action($name, $callback, ...$args) {
+    if ($name === 'rest_api_init' && $callback instanceof Closure) $GLOBALS['rest_hooks'][] = $callback;
+}
+function register_rest_route($namespace, $path, $spec) { $GLOBALS['routes'][$path] = $spec['callback']; }
 function add_filter(...$args) {}
 function get_option($key, $default = false) {
     return $key === 'tit_signup_schema' ? '1' : ($GLOBALS['options'][$key] ?? $default);
@@ -26,7 +29,7 @@ function esc_html($value) { return esc_attr($value); }
 function esc_url($value) { return esc_attr($value); }
 function wp_unique_id($prefix) { static $counter = 0; return $prefix . ++$counter; }
 function rest_url($path) { return '/wp-json/' . $path; }
-function add_query_arg($key, $value, $url) { return $url . '?' . $key . '=' . $value; }
+function add_query_arg($query, $url) { return $url . '?' . http_build_query($query); }
 function is_admin() { return false; }
 function is_feed() { return false; }
 function is_embed() { return false; }
@@ -74,7 +77,7 @@ function wp_safe_remote_request($url, $args) {
     return array(200, $subscriber);
 }
 class WP_REST_Response {
-    public function __construct(public $data, public $status, public $headers) {}
+    public function __construct(public $data, public $status, public $headers = array()) {}
 }
 class SignupRequest {
     public function __construct(private $payload) {}
@@ -156,6 +159,21 @@ if ($case === 'fragment') {
     echo json_encode(array('html' => tit_signup_form('tracker')));
     exit;
 }
+if ($case === 'revenue') {
+    require TIT_PATH . 'includes/atr_signup_cta.php';
+    $_SERVER['REQUEST_URI'] = $argv[2];
+    echo json_encode(array('cta' => tit_atr_cta_line_html($argv[3]), 'signup' => tit_signup_launcher($argv[4])));
+    exit;
+}
+if ($case === 'revenue_fragment') {
+    foreach ($GLOBALS['rest_hooks'] as $hook) $hook();
+    $request = new class($argv[2]) {
+        public function __construct(private $placement) {}
+        public function get_param($key) { return $key === 'placement' ? $this->placement : null; }
+    };
+    echo json_encode($GLOBALS['routes']['/signup-form']($request)->data);
+    exit;
+}
 if ($case === 'browser') {
     echo '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">';
     echo '<link rel="stylesheet" href="', TIT_URL, 'assets/signup.css"><title>S1 signup fixture</title><body style="margin:0;padding:16px;background:#eef0ec">';
@@ -183,6 +201,7 @@ if ($case === 'invalid_place') $payload['place'] = array('value' => 'city:Unlist
 if ($case === 'missing_suggestion') $payload['place'] = array('value' => 'other');
 if ($case === 'unknown') $payload['consent'][] = 'unlisted';
 if ($case === 'form_version') $payload['version'] = 'stale';
+if ($case === 'revenue_submit') $payload['placement'] = $argv[4];
 if (in_array($case, array('sync', 'already_confirmed', 'old_membership', 'wrong_list', 'sync_retry'), true)) {
     $payload['place'] = array('value' => 'DE');
     $payload['industry'] = array('value' => 'financial_services');

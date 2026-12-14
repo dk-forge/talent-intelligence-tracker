@@ -96,7 +96,8 @@ function get_query_var($v) { return $GLOBALS['tit_query_vars'][$v] ?? ''; }
 function is_page($slug) { return $slug === ($GLOBALS['tit_current_page'] ?? ''); }
 function get_queried_object_id() { return 100; }
 
-function add_query_arg($key, $value, $url) {
+function add_query_arg($key, $value, $url = null) {
+    if (is_array($key)) return $value . (strpos($value, '?') === false ? '?' : '&') . http_build_query($key);
     return $url . (strpos($url, '?') === false ? '?' : '&')
          . rawurlencode((string) $key) . '=' . rawurlencode((string) $value);
 }
@@ -457,6 +458,13 @@ function render($kind, $slug) {
     return ob_get_clean();
 }
 
+if (($argv[1] ?? '') === 'revenue') {
+    $_SERVER['REQUEST_URI'] = '/blog/talent-intelligence-tracker/country/united-kingdom/';
+    echo render('country', 'united-kingdom');
+    tit_atr_bar_footer();
+    exit;
+}
+
 check(route('country', 'united-kingdom')['action'] === 'render', 'a gated cell renders');
 $uk_page = render('country', 'united-kingdom');
 // Follow: a filtered RSS feed of exactly this page's cell (TECHLOG 2026-10-12,
@@ -739,6 +747,12 @@ $company_key = $company_entries[0]['company_key'];
 $company_slug = tit_company_canonical_slug($company_key);
 $GLOBALS['tit_query_vars'] = array('tit_company' => $company_slug);
 $company = tit_company_current();
+if (($argv[1] ?? '') === 'revenue_company') {
+    $_SERVER['REQUEST_URI'] = '/blog/talent-intelligence-tracker/company/' . $company_slug . '/';
+    tit_company_render($company['rows'], $company_slug, $company['profile']);
+    tit_atr_bar_footer();
+    exit;
+}
 ob_start(); tit_company_render($company['rows'], $company_slug, $company['profile']); $company_page = ob_get_clean();
 $company_url = tit_company_url($company_key);
 $peer_url = tit_company_url($company_entries[1]['company_key']);
