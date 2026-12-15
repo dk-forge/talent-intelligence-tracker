@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-13",
+ "as_of": "2026-12-04",
  "attribution": "Job postings by occupation and country: Indeed Hiring Lab, Job Postings Tracker (github.com/hiring-lab/job_postings_tracker), licensed CC BY 4.0. Index values as published (100 = Feb 1, 2020); 4- and 52-week changes and the weekly thinning are computed by us.",
  "categories_unpublished": [
   "EA",
@@ -8,12 +8,12 @@
   "IT",
   "NL"
  ],
- "checked_at": "2026-12-08T11:28:06+00:00",
- "fetched_at": "2026-12-08T11:28:06+00:00",
+ "checked_at": "2026-12-15T11:31:16+00:00",
+ "fetched_at": "2026-12-15T11:31:16+00:00",
  "files": {
   "latest.json": {
-   "bytes": 416229,
-   "sha256": "d4df80866edf16a13e489013ea19b5edaa49dc2ab83bad6274d8333e1a222b23"
+   "bytes": 416608,
+   "sha256": "0abcd4f195c8a35e209765a20526c6aa37f8dca65b33e2a6184d79202a5cabaa"
   }
  },
  "licence": "CC BY 4.0",
