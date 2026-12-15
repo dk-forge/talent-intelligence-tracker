@@ -68,6 +68,17 @@ REAL_ROWS = [
      "Accel has raised $3.5 billion.",
      money_raised.FUND_RAISE),
 
+    # TODO#4113 (Dec 2026 audit): two fund closes that the "for ... fund" rule
+    # missed because of their wording. Neither is money TJC or Ares raised.
+    (None, "TJC",
+     "Latham-Led TJC Raises $10.9B In Oversubscribed Fund",
+     "",
+     money_raised.FUND_RAISE),
+    (None, "Ares",
+     "Ares Raises $13.4B to Expand Global Infrastructure Debt Strategy",
+     "",
+     money_raised.FUND_RAISE),
+
     # The same kind again, written the way the asset-management press writes
     # it: a "strategy" rather than a "fund".
     (None, "Pantheon",
@@ -121,6 +132,16 @@ REAL_RAISES = [
     (None, "Anthropic",
      "Anthropic raises $65B in Series H funding at $965B post-money valuation",
      "Anthropic has raised $65B in Series H funding."),
+
+    # todo#4113 retraction guards: "in" and "to expand" must not read as a fund.
+    (None, "Acme", "Acme raises $20M in a Series B led by Growth Fund",
+     "Acme has raised $20M."),
+    (None, "Acme", "Acme raises $12M in new funds from existing investors",
+     "Acme has raised $12M."),
+    (None, "Acme", "Acme raises $30M in new fund-raising round",
+     "Acme has raised $30M."),
+    (None, "Orbit", "Orbit raises $40M to expand its growth strategy",
+     "Orbit has raised $40M."),
 
     # THE FUND IS THE INVESTOR, not the raiser. capital_event.py names this
     # trap and this module inherits it: a rule reading `\\bfund\\b` would refuse
