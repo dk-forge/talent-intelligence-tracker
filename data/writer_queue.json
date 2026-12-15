@@ -252,71 +252,6 @@
   "tickets": [
     {
       "attempts": 0,
-      "dispatched_at": "2026-12-15T11:38:59Z",
-      "history": [
-        {
-          "at": "2026-12-15T11:38:56Z",
-          "detail": "todo#4113: re-judge money basis after PR 459 (Ares and TJC fund closes)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-15T11:38:59Z",
-          "detail": "",
-          "event": "dispatched"
-        }
-      ],
-      "id": "20261215T113856Z-correct-money-basis",
-      "inputs": {
-        "dry_run": "false"
-      },
-      "priority": 0,
-      "reason": "todo#4113: re-judge money basis after PR 459 (Ares and TJC fund closes)",
-      "requested_at": "2026-12-15T11:38:56Z",
-      "requested_by": "dakotta-labs",
-      "run_id": null,
-      "state": "dispatched",
-      "workflow": "correct-money-basis.yml"
-    },
-    {
-      "attempts": 0,
-      "dispatched_at": "2026-12-05T00:54:33Z",
-      "history": [
-        {
-          "at": "2026-12-05T00:43:05Z",
-          "detail": "scheduled link hygiene (20 */8 * * *)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-05T00:54:33Z",
-          "detail": "",
-          "event": "dispatched"
-        },
-        {
-          "at": "2026-12-05T01:05:50Z",
-          "detail": "run 47457747277",
-          "event": "bound"
-        },
-        {
-          "at": "2026-12-05T01:22:07Z",
-          "detail": "run 47457747277",
-          "event": "landed"
-        }
-      ],
-      "id": "20261205T004305Z-archive-sources",
-      "inputs": {
-        "dry_run": "false"
-      },
-      "landed_at": "2026-12-05T01:22:07Z",
-      "priority": 0,
-      "reason": "scheduled link hygiene (20 */8 * * *)",
-      "requested_at": "2026-12-05T00:43:05Z",
-      "requested_by": "dakotta-labs",
-      "run_id": "47457747277",
-      "state": "landed",
-      "workflow": "archive-sources.yml"
-    },
-    {
-      "attempts": 0,
       "dispatched_at": "2026-12-05T05:33:31Z",
       "history": [
         {
@@ -2557,6 +2492,44 @@
       "run_id": "49511719065",
       "state": "landed",
       "workflow": "enrich.yml"
+    },
+    {
+      "attempts": 0,
+      "dispatched_at": "2026-12-15T11:38:59Z",
+      "history": [
+        {
+          "at": "2026-12-15T11:38:56Z",
+          "detail": "todo#4113: re-judge money basis after PR 459 (Ares and TJC fund closes)",
+          "event": "queued"
+        },
+        {
+          "at": "2026-12-15T11:38:59Z",
+          "detail": "",
+          "event": "dispatched"
+        },
+        {
+          "at": "2026-12-15T11:43:28Z",
+          "detail": "run 49531414132",
+          "event": "bound"
+        },
+        {
+          "at": "2026-12-15T11:43:28Z",
+          "detail": "run 49531414132",
+          "event": "landed"
+        }
+      ],
+      "id": "20261215T113856Z-correct-money-basis",
+      "inputs": {
+        "dry_run": "false"
+      },
+      "landed_at": "2026-12-15T11:43:28Z",
+      "priority": 0,
+      "reason": "todo#4113: re-judge money basis after PR 459 (Ares and TJC fund closes)",
+      "requested_at": "2026-12-15T11:38:56Z",
+      "requested_by": "dakotta-labs",
+      "run_id": "49531414132",
+      "state": "landed",
+      "workflow": "correct-money-basis.yml"
     }
   ],
   "version": 1
