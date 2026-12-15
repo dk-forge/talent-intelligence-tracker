@@ -218,7 +218,7 @@ _FUND_VEHICLE_IN = re.compile(
     r"\b(?:raise[sd]?|raising|clos(?:e|es|ed|ing)|secure[sd]?)\b"
     + _GAP + r"\bin\s+(?:an?\s+|its\s+|the\s+)?"
     r"(?:(?:over|oversubscribed|record|new|final|first|latest|flagship|maiden|debut|"
-    r"hard[\s-]?cap)[\s-]+){1,3}funds?\b",
+    r"hard[\s-]?cap)[\s-]+){1,3}fund\b(?![\s-]*rais)",
     re.I,
 )
 _FUND_STRATEGY_EXPAND = re.compile(

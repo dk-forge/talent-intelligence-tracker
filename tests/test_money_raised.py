@@ -136,6 +136,10 @@ REAL_RAISES = [
     # todo#4113 retraction guards: "in" and "to expand" must not read as a fund.
     (None, "Acme", "Acme raises $20M in a Series B led by Growth Fund",
      "Acme has raised $20M."),
+    (None, "Acme", "Acme raises $12M in new funds from existing investors",
+     "Acme has raised $12M."),
+    (None, "Acme", "Acme raises $30M in new fund-raising round",
+     "Acme has raised $30M."),
     (None, "Orbit", "Orbit raises $40M to expand its growth strategy",
      "Orbit has raised $40M."),
 
