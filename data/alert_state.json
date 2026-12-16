@@ -50,12 +50,17 @@
       "last": 1787880119,
       "subject": "Spend is at the monthly allowance"
     },
+    "tests:main:e1b2f568527d4120": {
+      "first": 1797429234,
+      "last": 1797429234,
+      "subject": "CI RED: tests: AssertionError: assert 'FAIL' in ('PASS', 'UNKNOWN')"
+    },
     "tripwire:main:7f0c0df16cf740db": {
       "first": 1797234421,
       "last": 1797234421,
       "subject": "CI RED: tripwire: 4 query/queries failed:"
     }
   },
-  "updated_at": "2026-12-14T07:48:02+00:00",
+  "updated_at": "2026-12-16T13:53:55+00:00",
   "version": 1
 }
