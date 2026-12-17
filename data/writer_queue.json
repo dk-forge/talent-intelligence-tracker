@@ -1,6 +1,6 @@
 {
-  "last_dispatch": "2026-12-17T16:33:26Z",
-  "last_tick": "2026-12-17T16:48:10Z",
+  "last_dispatch": "2026-12-17T18:15:40Z",
+  "last_tick": "2026-12-17T18:15:40Z",
   "orphans": [
     {
       "created_at": "2026-07-29T06:56:09Z",
@@ -247,6 +247,35 @@
     }
   ],
   "tickets": [
+    {
+      "attempts": 0,
+      "dispatched_at": "2026-12-17T18:15:40Z",
+      "history": [
+        {
+          "at": "2026-12-17T18:15:37Z",
+          "detail": "auto-adjudicate: two referees agreed on 1 guardrail finding(s)",
+          "event": "queued"
+        },
+        {
+          "at": "2026-12-17T18:15:40Z",
+          "detail": "",
+          "event": "dispatched"
+        }
+      ],
+      "id": "20261217T181537Z-adjudicate-rows",
+      "inputs": {
+        "dry_run": "false",
+        "from_spec": "analysis/adjudications/2026-12-17-amount-4ad7ca72d6505aba553606fa099510f6.json",
+        "reason": "auto-adjudicate: two referees agreed on 1 guardrail finding(s)"
+      },
+      "priority": 0,
+      "reason": "auto-adjudicate: two referees agreed on 1 guardrail finding(s)",
+      "requested_at": "2026-12-17T18:15:37Z",
+      "requested_by": "github-actions[bot]",
+      "run_id": null,
+      "state": "dispatched",
+      "workflow": "adjudicate-rows.yml"
+    },
     {
       "attempts": 0,
       "dispatched_at": "2026-12-07T07:18:43Z",
