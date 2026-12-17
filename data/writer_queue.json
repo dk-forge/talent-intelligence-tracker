@@ -249,78 +249,6 @@
   "tickets": [
     {
       "attempts": 0,
-      "dispatched_at": "2026-12-17T08:32:52Z",
-      "history": [
-        {
-          "at": "2026-12-17T08:26:07Z",
-          "detail": "scheduled link hygiene (20 */8 * * *)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-17T08:32:52Z",
-          "detail": "",
-          "event": "dispatched"
-        },
-        {
-          "at": "2026-12-17T08:47:46Z",
-          "detail": "run 50011166044",
-          "event": "bound"
-        }
-      ],
-      "id": "20261217T082607Z-archive-sources",
-      "inputs": {
-        "dry_run": "false"
-      },
-      "priority": 0,
-      "reason": "scheduled link hygiene (20 */8 * * *)",
-      "requested_at": "2026-12-17T08:26:07Z",
-      "requested_by": "dakotta-labs",
-      "run_id": "50011166044",
-      "state": "dispatched",
-      "workflow": "archive-sources.yml"
-    },
-    {
-      "attempts": 0,
-      "dispatched_at": "2026-12-07T00:38:33Z",
-      "history": [
-        {
-          "at": "2026-12-07T00:38:28Z",
-          "detail": "auto-adjudicate: two referees agreed on 2 guardrail finding(s)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-07T00:38:33Z",
-          "detail": "",
-          "event": "dispatched"
-        },
-        {
-          "at": "2026-12-07T00:39:58Z",
-          "detail": "run 47723754186",
-          "event": "bound"
-        },
-        {
-          "at": "2026-12-07T00:39:58Z",
-          "detail": "run 47723754186",
-          "event": "landed"
-        }
-      ],
-      "id": "20261207T003828Z-adjudicate-rows",
-      "inputs": {
-        "dry_run": "false",
-        "from_spec": "analysis/adjudications/2026-12-07-amount-71c7cce50f2c380b8f28c6afcc495630.json,analysis/adjudications/2026-12-07-amount-c63f191f43dbf9a5fb0c700d2e7aebe7.json",
-        "reason": "auto-adjudicate: two referees agreed on 2 guardrail finding(s)"
-      },
-      "landed_at": "2026-12-07T00:39:58Z",
-      "priority": 0,
-      "reason": "auto-adjudicate: two referees agreed on 2 guardrail finding(s)",
-      "requested_at": "2026-12-07T00:38:28Z",
-      "requested_by": "github-actions[bot]",
-      "run_id": "47723754186",
-      "state": "landed",
-      "workflow": "adjudicate-rows.yml"
-    },
-    {
-      "attempts": 0,
       "dispatched_at": "2026-12-07T00:57:50Z",
       "history": [
         {
@@ -2559,6 +2487,44 @@
       "run_id": "49999499130",
       "state": "landed",
       "workflow": "tripwire.yml"
+    },
+    {
+      "attempts": 0,
+      "dispatched_at": "2026-12-17T08:32:52Z",
+      "history": [
+        {
+          "at": "2026-12-17T08:26:07Z",
+          "detail": "scheduled link hygiene (20 */8 * * *)",
+          "event": "queued"
+        },
+        {
+          "at": "2026-12-17T08:32:52Z",
+          "detail": "",
+          "event": "dispatched"
+        },
+        {
+          "at": "2026-12-17T08:47:46Z",
+          "detail": "run 50011166044",
+          "event": "bound"
+        },
+        {
+          "at": "2026-12-17T09:00:40Z",
+          "detail": "run 50011166044",
+          "event": "landed"
+        }
+      ],
+      "id": "20261217T082607Z-archive-sources",
+      "inputs": {
+        "dry_run": "false"
+      },
+      "landed_at": "2026-12-17T09:00:40Z",
+      "priority": 0,
+      "reason": "scheduled link hygiene (20 */8 * * *)",
+      "requested_at": "2026-12-17T08:26:07Z",
+      "requested_by": "dakotta-labs",
+      "run_id": "50011166044",
+      "state": "landed",
+      "workflow": "archive-sources.yml"
     }
   ],
   "version": 1
