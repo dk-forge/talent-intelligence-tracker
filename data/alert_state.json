@@ -54,13 +54,8 @@
       "first": 1797429234,
       "last": 1797429234,
       "subject": "CI RED: tests: AssertionError: assert 'FAIL' in ('PASS', 'UNKNOWN')"
-    },
-    "tripwire:main:7f0c0df16cf740db": {
-      "first": 1797234421,
-      "last": 1797234421,
-      "subject": "CI RED: tripwire: 4 query/queries failed:"
     }
   },
-  "updated_at": "2026-12-16T13:53:55+00:00",
+  "updated_at": "2026-12-17T07:20:41+00:00",
   "version": 1
 }
