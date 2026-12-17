@@ -43,6 +43,11 @@
    "asks": 3,
    "last": "anthropic/claude-sonnet-4.5: verdict, openai/gpt-4o: low_confidence"
   },
+  "amount/4ad7ca72d6505aba553606fa099510f6": {
+   "asks": 1,
+   "enqueued_at": "2026-12-17T18:14:38+00:00",
+   "last": "AGREE"
+  },
   "amount/68ef0b7a3ecd0d81666b1151a91b6a18": {
    "asks": 1,
    "enqueued_at": "2026-10-11T01:07:04+00:00",
@@ -150,21 +155,21 @@
   }
  },
  "last_run": {
-  "at": "2026-12-17T12:17:39+00:00",
+  "at": "2026-12-17T18:14:38+00:00",
   "referee_answers": {
    "budget_stop": 0,
    "low_confidence": 0,
    "no_answer": 0,
    "parse_failure": 0,
-   "verdict": 0
+   "verdict": 2
   },
-  "spent_usd": 0.0
+  "spent_usd": 0.012074
  },
  "months": {
   "2026-09": 0.0,
   "2026-10": 0.35092,
   "2026-11": 0.249458,
-  "2026-12": 0.029992
+  "2026-12": 0.042066
  },
  "version": 1
 }
