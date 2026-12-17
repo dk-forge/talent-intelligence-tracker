@@ -35,6 +35,11 @@
       "last": 1796932596,
       "subject": "CI RED: Live sign-up submit check: ]"
     },
+    "main-green-check:main:b20d48d5c896e994": {
+      "first": 1797497541,
+      "last": 1797497541,
+      "subject": "CI RED: main-green-check: error: main is NOT verifiably green: tests.yml FAIL (newest completed run is failure on 53c98b10)"
+    },
     "money-basis-check:main:dedcf2329403bf13": {
       "first": 1797058423,
       "last": 1797058423,
@@ -51,6 +56,6 @@
       "subject": "CI RED: tests: AssertionError: assert 'FAIL' in ('PASS', 'UNKNOWN')"
     }
   },
-  "updated_at": "2026-12-17T07:21:38+00:00",
+  "updated_at": "2026-12-17T08:52:22+00:00",
   "version": 1
 }
