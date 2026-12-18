@@ -123,6 +123,11 @@
    "enqueued_at": "2026-10-26T00:55:56+00:00",
    "last": "AGREE"
   },
+  "amount/cfef2b6a68a4aa4c18fd60b6f7946d71": {
+   "asks": 1,
+   "enqueued_at": "2026-12-18T06:21:31+00:00",
+   "last": "AGREE"
+  },
   "amount/d22df7863dc2b9a52f82b48d45c2f49d": {
    "asks": 1,
    "enqueued_at": "2026-10-29T00:41:08+00:00",
@@ -155,21 +160,21 @@
   }
  },
  "last_run": {
-  "at": "2026-12-18T00:31:12+00:00",
+  "at": "2026-12-18T06:21:31+00:00",
   "referee_answers": {
    "budget_stop": 0,
    "low_confidence": 0,
    "no_answer": 0,
    "parse_failure": 0,
-   "verdict": 0
+   "verdict": 2
   },
-  "spent_usd": 0.0
+  "spent_usd": 0.014431
  },
  "months": {
   "2026-09": 0.0,
   "2026-10": 0.35092,
   "2026-11": 0.249458,
-  "2026-12": 0.042066
+  "2026-12": 0.056497
  },
  "version": 1
 }
