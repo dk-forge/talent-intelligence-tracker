@@ -239,3 +239,44 @@ def test_backup_check_overlap_reader(db):
     conn.commit()
     conn.close()
     assert backup_check.shard_overlap(str(path), shard) == 2
+
+
+# --- the second ruling, 2026-12-18 -------------------------------------------
+
+def test_the_2026_12_18_ruling_moves_only_its_collectors_and_ages(tmp_path):
+    path = tmp_path / "talent_intel.db"
+    conn = schema.connect(path)
+    keep_recent = _row(conn, "Alpha", "Alpha filing recent", collector="sec_edgar",
+                       published="2026-11-20", pillar="funding")
+    keep_other = _row(conn, "Beta", "Beta news old", collector="google_news",
+                      published="2026-01-01", pillar="funding")
+    keep_unpub = _row(conn, "Gamma", "Gamma filing", collector="bse_india",
+                      published="2026-01-01", pillar="funding", published_at=None)
+    move = [
+        _row(conn, "Delta", f"Delta filing {c}", collector=c, published="2026-03-01",
+             pillar="funding")
+        for c in ("bse_india", "companies_house", "sec_edgar", "sec_form_d_bulk")
+    ]
+    conn.commit()
+    conn.close()
+    kw = {"collectors": archive.RULING_2026_12_18_COLLECTORS,
+          "age_days": archive.RULING_2026_12_18_AGE_DAYS}
+
+    dry = archive.build(path, "2026-12-18", **kw)
+    assert dry["rows"] == 4 and dry["dry_run"] is True
+    assert archive.shards(path) == []
+
+    result = archive.build(path, "2026-12-18", dry_run=False, **kw)
+    assert result["rows"] == 4
+    conn = schema.connect(path)
+    live = {r[0] for r in conn.execute("SELECT content_hash FROM main.signals")}
+    assert live == {keep_recent, keep_other, keep_unpub}
+    held = {r[0] for r in conn.execute("SELECT content_hash FROM signals_all")}
+    assert held == live | set(move)  # nothing deleted
+    assert archive.overlap(conn) == 0
+
+
+def test_the_default_ruling_is_still_the_2026_11_16_one(db):
+    path, _ = db
+    assert archive.build(path, AS_OF)["by_collector"] == {
+        "sec_execcomp": 1, "uk_paygap": 1}

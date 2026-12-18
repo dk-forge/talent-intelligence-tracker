@@ -41,6 +41,7 @@ on:
     types: [completed]
     workflows:
       - adjudicate-rows
+      - archive-signals
       - archive-sources
       - backfill-2026
       - backfill-funding-2026
