@@ -1,6 +1,6 @@
 <?php
 /**
- * Phone sign-up bar on every hiring-tracker page (dk-forge/todo#1853, CTA).
+ * Fallback phone sign-up bar for tracker routes without the inline CTA (dk-forge/todo#1853).
  *
  * The layoff tracker has had this bar since 2026-11-17; the hiring tracker had
  * none, and its header button is hidden under 600px, so a phone reader had no
@@ -45,7 +45,7 @@ function tit_atr_bar_html() {
 }
 
 function tit_atr_bar_footer() {
-    if (!tit_atr_bar_is_route($_SERVER['REQUEST_URI'] ?? '')) return;
+    if (!empty($GLOBALS['tit_revenue_inline_cta']) || !tit_atr_bar_is_route($_SERVER['REQUEST_URI'] ?? '')) return;
     echo tit_atr_bar_html();
 }
 // Priority 5: before footer scripts print at 20, so the bar exists when atr-bar.js runs.

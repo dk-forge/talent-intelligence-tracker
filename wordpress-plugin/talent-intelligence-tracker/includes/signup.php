@@ -8,6 +8,11 @@ const TIT_SIGNUP_LISTS = array(
     'layoff'   => array(9, 'Layoff tracker, weekly: verified layoffs near you'),
     'articles' => array(4, 'Blog, weekly: news and hiring articles'),
 );
+const TIT_SIGNUP_ROUTED_PLACEMENTS = array(
+    'company', 'city', 'country', 'region', 'industry', 'signal-type', 'places',
+    'role', 'role-city', 'roles', 'funded-week', 'sources', 'press', 'recall',
+    'corrections', 'methodology', 'update-log',
+);
 
 function tit_signup_options() {
     static $options;
@@ -118,12 +123,20 @@ function tit_signup_form($placement = 'shortcode') {
 
 /** Keep the full form off the dashboard's initial render and out of its data budget. */
 function tit_signup_launcher($placement) {
-    if (!tit_signup_ready() || !in_array($placement, array('tracker', 'header', 'footer'), true)) return '';
+    $routed = in_array($placement, TIT_SIGNUP_ROUTED_PLACEMENTS, true);
+    if (!tit_signup_ready() || (!$routed && !in_array($placement, array('tracker', 'header', 'footer'), true))) return '';
     $id = $placement === 'tracker' ? 'alt-digest' : 'tit-signup-' . $placement;
-    $label = 'Email digest';
+    $label = $routed ? 'Sign up for the newsletter' : 'Email digest';
     if ($placement === 'tracker') $GLOBALS['tit_signup_tracker_placed'] = true;
     $url = rest_url('talent/v1/signup-form');
-    $endpoint = esc_url($placement === 'tracker' ? $url : add_query_arg('placement', $placement, $url));
+    $page_type = $placement === 'tracker' ? 'tracker_home' : $placement;
+    $args = array(
+        'utm_source' => 'talent_tracker',
+        'utm_medium' => 'newsletter',
+        'utm_campaign' => $page_type,
+    );
+    if ($placement !== 'tracker') $args['placement'] = $placement;
+    $endpoint = esc_url(add_query_arg($args, $url));
     return '<div class="tit-signup-launch" id="' . $id . '" data-signup-view="' . $endpoint . '">'
         . '<button type="button" class="tit-signup-submit tit-cta">' . $label . '</button>'
         . '<noscript>Enable JavaScript to sign up.</noscript><p role="status" aria-live="polite"></p></div>';
@@ -159,7 +172,10 @@ function tit_signup_footer($html, $block) {
         || strpos($html, 'id="tit-signup-footer"') !== false) return $html;
     $replaced = preg_replace_callback(
         '~<p><a class="atr-ft-cta" href="[^"<>]*utm_campaign=newsletter(?:#alt-digest)?">Subscribe</a></p>~',
-        function ($match) { return empty($GLOBALS['tit_signup_tracker_placed']) ? (tit_signup_form('footer') ?: $match[0]) : ''; },
+        function ($match) {
+            if (!empty($GLOBALS['tit_signup_tracker_placed']) || !empty($GLOBALS['tit_signup_routed_launcher'])) return '';
+            return tit_signup_form('footer') ?: $match[0];
+        },
         $html,
         1
     );
@@ -302,7 +318,8 @@ function tit_signup_submit($request) {
     $other = $body['other'] ?? array();
     if (!is_string($id) || !wp_is_uuid($id, 4) || !is_string($email) || strlen($email) > 190
         || !is_email($email) || !is_array($other) || !empty($body['website'])
-        || !in_array($placement, array('tracker', 'shortcode', 'legacy-shortcode', 'article', 'footer', 'header'), true)
+        || (!in_array($placement, array('tracker', 'shortcode', 'legacy-shortcode', 'article', 'footer', 'header'), true)
+            && !in_array($placement, TIT_SIGNUP_ROUTED_PLACEMENTS, true))
         || ($body['version'] ?? '') !== TIT_SIGNUP_FORM_VERSION) return tit_signup_response('invalid', 400);
     $email = strtolower($email);
     $choices = $body['consent'] ?? null;
@@ -375,7 +392,8 @@ function tit_signup_submit($request) {
 add_action('rest_api_init', function () {
     register_rest_route('talent/v1', '/signup-form', array('methods' => 'GET', 'callback' => function ($request) {
         $placement = $request->get_param('placement');
-        if (!in_array($placement, array('header', 'footer'), true)) $placement = 'tracker';
+        if (!in_array($placement, array('header', 'footer'), true)
+            && !in_array($placement, TIT_SIGNUP_ROUTED_PLACEMENTS, true)) $placement = 'tracker';
         $html = tit_signup_form($placement);
         return new WP_REST_Response(array('html' => $html), $html === '' ? 503 : 200);
     }, 'permission_callback' => '__return_true'));
