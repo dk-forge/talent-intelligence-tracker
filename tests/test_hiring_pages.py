@@ -129,13 +129,13 @@ def test_place_only_clones_and_sixty_percent_overlap_fail(feed):
     feed["markets"].append(other)
     feed["launch"]["cohort"].append(other_path)
     assert pages(feed)[other_path]["reasons"] == ["shared_sentences"]
-    for row in other["roles"][6:10]:
+    for row in other["roles"][300:]:
         row["title"] = f"Specialist managing field logistics and coordinating supplier visits {row['title'].split()[-1]}"
     feed["markets"][0]["signals"] = []
     other["signals"] = []
-    # Exactly six matching role sentences out of ten.
+    # Exactly 300 matching role sentences out of 500 (every rendered row counts).
     assert "shared_sentences" in pages(feed)[other_path]["reasons"]
-    other["roles"][5]["title"] = "Designer leading field studies for interactive educational exhibits"
+    other["roles"][299]["title"] = "Designer leading field studies for interactive educational exhibits"
     assert pages(feed)[other_path]["reasons"] == []
 
 
@@ -291,3 +291,35 @@ def test_wordpress_sitemap_llms_and_robots_share_the_bundle(feed, tmp_path):
     assert stale["status"] == 200 and stale["noindex"] and 'content="noindex, follow"' in stale["body"]
     assert markdown["status"] == 200 and markdown["noindex"] and markdown["body"].startswith("# ")
     assert missing["status"] == 404 and missing["noindex"]
+
+
+def test_overlap_gate_counts_every_source_row_not_only_the_visible_ten(feed):
+    other = deepcopy(feed["markets"][0])
+    other.update(place="ridge", place_name="Ridge")
+    for row in other["roles"]:
+        row["url"] = row["url"].replace("/harbor/", "/ridge/")
+        row["title"] = row["title"].replace("Harbor", "Ridge")
+    # Only the first ten titles differ; every other rendered row is shared.
+    for i, row in enumerate(other["roles"][:10]):
+        row["title"] = f"Unrelated bespoke opening number {i} for artisans of glassblowing and ceramics"
+    other_path = "places/ridge/technology/"
+    feed["markets"].append(other)
+    feed["launch"]["cohort"].append(other_path)
+    assert "shared_sentences" in pages(feed)[other_path]["reasons"]
+
+
+def test_replacing_the_bundle_keeps_the_live_file_mode(feed, tmp_path):
+    source = tmp_path / "feed.json"
+    source.write_text(json.dumps(feed))
+    target = tmp_path / "hiring.json"
+    target.write_text("{}")
+    target.chmod(0o640)
+    root = Path(__file__).resolve().parents[1]
+    run = lambda: subprocess.run(
+        ["python3", str(root / "build_hiring_pages.py"), str(source), "--base-url", BASE, "--output", str(target)],
+        capture_output=True, text=True, check=True, cwd=root)
+    run()
+    assert target.stat().st_mode & 0o777 == 0o640
+    target.unlink()
+    run()
+    assert target.stat().st_mode & 0o777 == 0o644

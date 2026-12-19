@@ -450,7 +450,7 @@ def build(feed, *, base_url, now):
     accepted = []
     output = {}
     for path, page in selected.items():
-        roles, signals = page["rows"]
+        roles, signals = page["source_rows"]  # every row render() prints, not the visible ten
         page["sentences"] = content_sentences(
             [row["title"] for row in roles] + [row["text"] for row in signals], places
         )
@@ -480,6 +480,10 @@ def main():
             try:
                 json.dump(bundle, handle, ensure_ascii=False)
                 handle.close()
+                # NamedTemporaryFile is 0600; keep the live file's mode (or a
+                # world-readable default) so the PHP worker can still read it.
+                mode = args.output.stat().st_mode & 0o777 if args.output.exists() else 0o644
+                pending.chmod(mode)
                 pending.replace(args.output)
             finally:
                 pending.unlink(missing_ok=True)

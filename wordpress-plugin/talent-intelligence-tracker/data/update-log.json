@@ -2,10 +2,16 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.35",
+   "date": "2026-12-19",
+   "tag": "Change",
+   "text": "Add sourced hiring edition pages, Markdown twins and an indexing gate."
+  },
+  {
    "version": "1.122.33",
    "date": "2026-12-14",
    "tag": "Change",
-   "text": "Add sourced hiring edition pages, Markdown twins and an indexing gate."
+   "text": "Add newsletter and resume check attribution by tracker page type."
   },
   {
    "version": "1.122.32",
