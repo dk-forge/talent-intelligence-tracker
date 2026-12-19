@@ -1,0 +1,66 @@
+{
+ "key": "amount/4ad7ca72d6505aba553606fa099510f6",
+ "label": "Samsung $133,000,000,000",
+ "status": "agree-dry-run",
+ "referees": [
+  "anthropic/claude-sonnet-4.5",
+  "openai/gpt-4o"
+ ],
+ "verdicts": {
+  "anthropic/claude-sonnet-4.5": {
+   "amount_stated_for_this_event": true,
+   "money_basis": "outbound_investment",
+   "recommended": "edit",
+   "corrected_amount": 133000000000,
+   "corrected_basis": "outbound_investment",
+   "confidence": 90,
+   "reasoning": "The source states Samsung 'increased its planned investment in U.S. semiconductor operations to $133 billion.' This is Samsung's own capital expenditure/investment in building facilities, not venture capital or private investment arriving AT Samsung from external investors. Per the rules, 'outbound_investment: THIS employer is the one paying.' Samsung is the one deploying capital here, making this outbound_investment, not company_raise. The amount is correct but the basis must change."
+  },
+  "openai/gpt-4o": {
+   "amount_stated_for_this_event": true,
+   "money_basis": "outbound_investment",
+   "recommended": "edit",
+   "corrected_amount": 133000000000,
+   "corrected_basis": "outbound_investment",
+   "confidence": 90,
+   "reasoning": "The source states 'Samsung has increased its planned investment in U.S. semiconductor operations to $133 billion.' This indicates an outbound investment by Samsung, not a company raise. The basis should be 'outbound_investment' as it involves Samsung investing in its operations, not receiving new capital."
+  }
+ },
+ "row": {
+  "company": "Samsung",
+  "headline": "Samsung Raises U.S. Semiconductor Investment Plans to $133 Billion",
+  "summary": "Samsung has increased its planned investment in U.S. semiconductor operations to $133 billion. This expansion is part of a broader strategy to bolster its presence in the American market.",
+  "funding_amount": "$133 Billion",
+  "funding_amount_usd": 133000000000,
+  "funding_stage": "other",
+  "deal_type": null,
+  "money_basis": "company_raise",
+  "source_url": "https://www.wsj.com/tech/samsung-raises-u-s-semiconductor-investment-plans-to-133-billion-30703090",
+  "source_name": "WSJ",
+  "published_date": "2026-12-16",
+  "collector": "google_news",
+  "city": null,
+  "region": "North America",
+  "state": null,
+  "country": "US",
+  "hq_city": null,
+  "hq_country": "KR",
+  "published_at": null
+ },
+ "cost_usd": 0.012074,
+ "cost_by_referee": {
+  "anthropic/claude-sonnet-4.5": 0.007467,
+  "openai/gpt-4o": 0.004607499999999999
+ },
+ "evidence_url": "stored-row-text",
+ "evidence_chars": 853,
+ "action": "edit",
+ "correction": {
+  "corrected_amount": 133000000000,
+  "corrected_basis": "outbound_investment"
+ },
+ "note": "two-model adjudication of amount/4ad7ca72d6505aba553606fa099510f6, both referees say edit. corrected_amount=133000000000 corrected_basis=outbound_investment. anthropic/claude-sonnet-4.5: The source states Samsung 'increased its planned investment in U.S. semiconductor operations to $133 billion.' This is Samsung's own capital expenditure/investment in building facilities, not venture capital or private i; openai/gpt-4o: The source states 'Samsung has increased its planned investment in U.S. semiconductor operations to $133 billion.' This indicates an outbound investment by Samsung, not a company raise. The basis should be 'outbound_inve",
+ "who": "two-model adjudication (anthropic/claude-sonnet-4.5 + openai/gpt-4o)",
+ "ledger_rows_changed": 0,
+ "written_at": "2026-12-17T18:14:50+00:00"
+}

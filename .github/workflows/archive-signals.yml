@@ -1,0 +1,72 @@
+name: archive-signals
+
+# Move current `signals` rows older than 180 days, from four bulk collectors
+# (bse_india, companies_house, sec_edgar, sec_form_d_bulk), into a NEW frozen
+# shard `data/archive/signals-<date>.db`. Owner ruling 2026-12-18 (docs/DECISIONS.md).
+#
+# WHY: data/talent_intel.db reached 91.6 MiB of GitHub's 100 MiB per-file push
+# limit and backup_check's 90 MiB alarm is red. NOTHING IS DELETED: pipeline/archive.py
+# copies the rows into the shard, verifies the counts, and only then removes them
+# from the live table. backup_check counts the shard as held.
+#
+# Dry run is the default and reports the plan only. This is NOT a merge-in
+# workflow: the move is rebuilt from the latest origin/main on every push attempt,
+# so a collect that landed meanwhile is never overwritten.
+#
+# No `schedule:` here and there must not be: it holds `talent-collect`. Queue it:
+#   gh workflow run drain-writers.yml -f enqueue=archive-signals.yml \
+#     -f inputs_json='{"dry_run":"false"}' -f reason='archive ruling 2026-12-18'
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Report the plan and write nothing'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: talent-collect
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: [self-hosted, linux, contabo]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --require-hashes -r $GITHUB_WORKSPACE/requirements.lock
+
+      - name: Plan (dry run)
+        if: ${{ inputs.dry_run == true }}
+        run: python -m pipeline.archive --as-of "$(date -u +%F)" --ruling 2026-12-18
+
+      - name: Move, verify and commit
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          set -o pipefail
+          git config user.name  'talent-intel-bot'
+          git config user.email 'bot@users.noreply.github.com'
+          # Runs on the freshly checked-out main and holds `talent-collect`, so
+          # no other database writer can land meanwhile. build() copies the rows
+          # into the new shard, verifies the counts, then removes them from the
+          # live table; it refuses (non-zero) on any mismatch.
+          python -m pipeline.archive --as-of "$(date -u +%F)" --ruling 2026-12-18 --apply
+          git add data/talent_intel.db data/talent_intel_cache.db data/archive
+          if git diff --staged --quiet; then
+            echo "No data change."
+            exit 0
+          fi
+          git commit -m "data: archive old bulk-collector signals (ruling 2026-12-18) $(date -u +%Y-%m-%dT%H:%MZ)"
+          # Rebase, never reset-and-copy and never merge_db.py: the move DELETES
+          # rows from the live table, which a row-merge would put straight back.
+          # A binary conflict stops here and the run goes red; re-queue it, it
+          # re-derives the move from the current main.
+          git pull --rebase --autostash origin main
+          git push
