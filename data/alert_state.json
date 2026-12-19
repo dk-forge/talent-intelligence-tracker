@@ -35,6 +35,11 @@
       "last": 1796932596,
       "subject": "CI RED: Live sign-up submit check: ]"
     },
+    "merge-train:main:ca4ee80622998a27": {
+      "first": 1797705106,
+      "last": 1797705106,
+      "subject": "CI SELF-TIMEOUT: Merge train: the job cancelled ITSELF on timeout-minutes: it exceeded the maximum execution time of 15m0s"
+    },
     "money-basis-check:main:dedcf2329403bf13": {
       "first": 1797058423,
       "last": 1797058423,
@@ -46,6 +51,6 @@
       "subject": "Spend is at the monthly allowance"
     }
   },
-  "updated_at": "2026-12-19T08:51:53+00:00",
+  "updated_at": "2026-12-19T18:31:48+00:00",
   "version": 1
 }
