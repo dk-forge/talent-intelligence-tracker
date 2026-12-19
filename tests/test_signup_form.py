@@ -83,6 +83,7 @@ def test_known_placements_use_the_s1_form():
     assert '<select' not in result['tracker']
     assert 'data-placement="footer"' in result['footer']
     assert 'utm_campaign=newsletter' not in result['footer']
+    assert result['tracker_footer'] == '<footer></footer>'
     assert 'data-placement="article"' in result['article']
     assert 'data-placement="legacy-shortcode"' in result['legacy']
     assert result['with_shortcode'] == result['legacy']
@@ -122,13 +123,21 @@ def test_sync_requires_a_fresh_confirmed_membership_on_the_same_list(case):
     assert not any(call[0] == 'PATCH' for call in result['sync_calls'])
 
 
-def test_blog_only_signup_may_skip_place_industry_and_role():
-    blog_only = run('blank_profile', '["articles"]', 'configured')
-    assert blog_only['status'] == 200
-    assert json.loads(blog_only['rows'][0]['preferences'])['place'] == ''
-    for lists in ('["talent"]', '["layoff"]', '["articles","talent"]'):
-        needs = run('blank_profile', lists, 'configured')
-        assert needs['status'] == 400 and needs['rows'] == []
+@pytest.mark.parametrize('field', ['place', 'industry', 'role'])
+@pytest.mark.parametrize('lists', ['["articles"]', '["talent"]', '["layoff"]', '["articles","talent"]'])
+def test_signup_requires_each_profile_field(field, lists):
+    result = run(field, lists, 'configured')
+    assert result['status'] == 400
+    assert result['rows'] == result['calls'] == []
+
+
+def test_other_places_are_limited_by_request_size_instead_of_chip_count():
+    result = run('many_places', '["talent"]', 'configured')
+    assert result['status'] == 200
+    assert len(json.loads(result['rows'][0]['preferences'])['other']) == 101
+    oversized = run('oversized', '["talent"]', 'configured')
+    assert oversized['status'] == 400
+    assert oversized['rows'] == oversized['calls'] == []
 
 
 def test_consent_rows_show_a_bold_label_then_a_muted_description_and_plain_privacy_copy():

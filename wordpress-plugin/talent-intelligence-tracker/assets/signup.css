@@ -71,6 +71,7 @@
     font-size: 0.875rem;
 }
 .tit-signup .tit-signup-chips button { min-width: 44px; padding: 0; font-size: 1.125rem; }
+.tit-signup .tit-signup-chips li > span:not([aria-hidden]) { overflow-wrap: anywhere; min-width: 0; }
 .tit-signup .tit-signup-consent {
     display: flex;
     gap: 0.625rem;
@@ -203,8 +204,17 @@
     background: url('signup-flags/iso-atlas.png') no-repeat;
     background-size: 2600% 2600%;
 }
-/* The inline flag describes the committed choice; results have their own flags. */
-.tit-signup .tit-signup-select:has([aria-expanded="true"]) .tit-signup-flag { visibility: hidden; }
+.tit-signup .tit-signup-pin {
+    flex: 0 0 0.65rem;
+    inline-size: 0.65rem;
+    block-size: 0.65rem;
+    box-sizing: border-box;
+    border: 2px solid currentColor;
+    border-radius: 50% 50% 50% 0;
+    transform: translateY(-0.1em) rotate(-45deg);
+}
+/* Results carry their own markers while the picker is open. */
+.tit-signup .tit-signup-select:has([aria-expanded="true"]) :is(.tit-signup-flag, .tit-signup-pin) { visibility: hidden; }
 .tit-signup .tit-signup-results {
     list-style: none;
     padding: 0;
