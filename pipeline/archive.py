@@ -52,6 +52,14 @@ VIEW = "signals_all"
 RULED_COLLECTORS = ("uk_paygap", "sec_execcomp")
 RULED_AGE_DAYS = 400
 
+#: The second ruling (owner, 2026-12-18, decision card "Move old tracker rows
+#: into a new frozen archive file"): `data/talent_intel.db` reached 91.6 MiB of
+#: GitHub's 100 MiB push limit. Current rows of these four bulk collectors whose
+#: event date is older than 180 days may move to a new shard. Nothing is deleted.
+RULING_2026_12_18_COLLECTORS = ("bse_india", "companies_house", "sec_edgar",
+                                "sec_form_d_bulk")
+RULING_2026_12_18_AGE_DAYS = 180
+
 _SHARD_NAME = re.compile(r"^signals-\d{4}-\d{2}-\d{2}\.db$")
 
 
@@ -165,18 +173,22 @@ def overlap(conn: sqlite3.Connection) -> int:
 
 # --- the move ---------------------------------------------------------------
 
-def ruled_where(as_of: str) -> tuple[str, tuple]:
-    """The 2026-11-16 ruling as one WHERE clause. `as_of` is an ISO date."""
-    marks = ", ".join("?" for _ in RULED_COLLECTORS)
+def ruled_where(as_of: str, collectors: tuple = RULED_COLLECTORS,
+                age_days: int = RULED_AGE_DAYS) -> tuple[str, tuple]:
+    """A ruling as one WHERE clause. `as_of` is an ISO date. The default is the
+    2026-11-16 ruling; the 2026-12-18 one is passed in by name."""
+    age_days = int(age_days)
+    marks = ", ".join("?" for _ in collectors)
     return (f"collector IN ({marks}) AND is_current = 1 "
             f"AND published_at IS NOT NULL "
             f"AND published_date IS NOT NULL "
-            f"AND published_date < date(?, '-{RULED_AGE_DAYS} days')",
-            (*RULED_COLLECTORS, as_of))
+            f"AND published_date < date(?, '-{age_days} days')",
+            (*collectors, as_of))
 
 
-def plan(conn: sqlite3.Connection, as_of: str) -> dict:
-    where, params = ruled_where(as_of)
+def plan(conn: sqlite3.Connection, as_of: str, collectors: tuple = RULED_COLLECTORS,
+         age_days: int = RULED_AGE_DAYS) -> dict:
+    where, params = ruled_where(as_of, collectors, age_days)
     rows = conn.execute(
         f"SELECT collector, COUNT(*) FROM main.signals WHERE {where} "
         f"GROUP BY collector ORDER BY collector", params).fetchall()
@@ -184,7 +196,9 @@ def plan(conn: sqlite3.Connection, as_of: str) -> dict:
     return {"as_of": as_of, "rows": sum(by.values()), "by_collector": by}
 
 
-def build(db_path: Path | str, as_of: str, *, dry_run: bool = True) -> dict:
+def build(db_path: Path | str, as_of: str, *, dry_run: bool = True,
+          collectors: tuple = RULED_COLLECTORS,
+          age_days: int = RULED_AGE_DAYS) -> dict:
     """Move the ruled rows into a new shard. Dry run by default.
 
     Order, and every step is checked before the next:
@@ -200,7 +214,7 @@ def build(db_path: Path | str, as_of: str, *, dry_run: bool = True) -> dict:
     # Autocommit, so the explicit BEGIN/COMMIT below is the only transaction.
     conn = sqlite3.connect(db_path, isolation_level=None)
     try:
-        p = plan(conn, as_of)
+        p = plan(conn, as_of, collectors, age_days)
         p["bytes_before"] = db_path.stat().st_size
         shard = archive_dir(db_path) / f"signals-{as_of}.db"
         p["shard"] = str(shard)
@@ -213,7 +227,7 @@ def build(db_path: Path | str, as_of: str, *, dry_run: bool = True) -> dict:
             "SELECT sql FROM sqlite_master WHERE type='table' AND name='signals'"
         ).fetchone()[0]
         shard.parent.mkdir(parents=True, exist_ok=True)
-        where, params = ruled_where(as_of)
+        where, params = ruled_where(as_of, collectors, age_days)
         before = conn.execute("SELECT COUNT(*) FROM main.signals").fetchone()[0]
         conn.execute("ATTACH DATABASE ? AS _shard", (str(shard),))
         try:
@@ -265,10 +279,18 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--as-of", required=True, help="ISO date of the ruling")
     ap.add_argument("--db", default=str(schema.DB_PATH))
+    ap.add_argument("--ruling", choices=("2026-11-16", "2026-12-18"),
+                    default="2026-11-16",
+                    help="which owner ruling's collectors and age to apply")
     ap.add_argument("--apply", action="store_true",
                     help="move the rows; without it this is a dry run")
     args = ap.parse_args(argv)
-    result = build(args.db, args.as_of, dry_run=not args.apply)
+    if args.ruling == "2026-12-18":
+        kw = {"collectors": RULING_2026_12_18_COLLECTORS,
+              "age_days": RULING_2026_12_18_AGE_DAYS}
+    else:
+        kw = {}
+    result = build(args.db, args.as_of, dry_run=not args.apply, **kw)
     if not result.get("dry_run"):
         conn = schema.connect(args.db)
         try:
