@@ -15,11 +15,6 @@
       "last": 1788728374,
       "subject": "CI RED: backfill-gnews-2026: above, then: python backfill_slices.py status"
     },
-    "drain-writers:main:2e81661ce7c364f0": {
-      "first": 1797234481,
-      "last": 1797234481,
-      "subject": "CI RED: drain-writers: reconcile step above, or run: python writer_queue.py status"
-    },
     "extraction-benchmark:main:8b663f6538c039df": {
       "first": 1789556570,
       "last": 1789556570,
@@ -40,6 +35,11 @@
       "last": 1796932596,
       "subject": "CI RED: Live sign-up submit check: ]"
     },
+    "main-green-check:main:b20d48d5c896e994": {
+      "first": 1797497541,
+      "last": 1797497541,
+      "subject": "CI RED: main-green-check: error: main is NOT verifiably green: tests.yml FAIL (newest completed run is failure on 53c98b10)"
+    },
     "money-basis-check:main:dedcf2329403bf13": {
       "first": 1797058423,
       "last": 1797058423,
@@ -49,13 +49,8 @@
       "first": 1787880119,
       "last": 1787880119,
       "subject": "Spend is at the monthly allowance"
-    },
-    "tripwire:main:7f0c0df16cf740db": {
-      "first": 1797234421,
-      "last": 1797234421,
-      "subject": "CI RED: tripwire: 4 query/queries failed:"
     }
   },
-  "updated_at": "2026-12-14T07:48:02+00:00",
+  "updated_at": "2026-12-18T11:14:23+00:00",
   "version": 1
 }
