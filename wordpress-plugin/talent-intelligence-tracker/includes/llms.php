@@ -79,6 +79,7 @@ function tit_llms_txt_content() {
     $out .= "## How to cite\n";
     $out .= "Attribute to the Talent Intelligence Tracker by AskTheRecruiter.com. "
           . "Link to the relevant tracker page and give the date you accessed it.\n";
+    if (function_exists('tit_hiring_llms_entries')) $out .= tit_hiring_llms_entries();
     return $out;
 }
 
