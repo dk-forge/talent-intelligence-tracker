@@ -1,0 +1,65 @@
+{
+ "key": "amount/cfef2b6a68a4aa4c18fd60b6f7946d71",
+ "label": "Samsung Electronics $133,000,000,000",
+ "status": "agree-dry-run",
+ "referees": [
+  "anthropic/claude-sonnet-4.5",
+  "openai/gpt-4o"
+ ],
+ "verdicts": {
+  "anthropic/claude-sonnet-4.5": {
+   "amount_stated_for_this_event": true,
+   "money_basis": "outbound_investment",
+   "recommended": "edit",
+   "corrected_amount": 133000000000,
+   "corrected_basis": "outbound_investment",
+   "confidence": 95,
+   "reasoning": "The source states Samsung 'will more than triple its planned investment in chipmaking in the US state of Texas to more than $130 billion' and 'ramp up its previously disclosed investment of $37 billion to $133 billion.' This is Samsung's own capital expenditure for building factories, not venture capital raised from external investors. Per the rules, this is 'outbound_investment: THIS employer is the one paying.' Samsung is spending/investing its own money, not raising it from investors."
+  },
+  "openai/gpt-4o": {
+   "amount_stated_for_this_event": false,
+   "money_basis": "outbound_investment",
+   "recommended": "edit",
+   "corrected_amount": null,
+   "corrected_basis": "outbound_investment",
+   "confidence": 100,
+   "reasoning": "The source states, 'Samsung Electronics said on Thursday it will more than triple its planned investment in chipmaking in the US state of Texas to more than $130 billion.' This indicates an outbound investment by Samsung, not a company raise."
+  }
+ },
+ "row": {
+  "company": "Samsung Electronics",
+  "headline": "Samsung raises US investment to $133B",
+  "summary": "Samsung Electronics announced it will more than triple its planned investment in chipmaking in Texas to over $130 billion. This move is driven by AI-fueled demand for its advanced semiconductors.",
+  "funding_amount": "$133B",
+  "funding_amount_usd": 133000000000,
+  "funding_stage": "other",
+  "deal_type": null,
+  "money_basis": "company_raise",
+  "source_url": "https://www.manilatimes.net/2026/12/18/business/foreign-business/samsung-raises-us-investment-to-133b/2493720",
+  "source_name": "Manila Times (Business)",
+  "published_date": "2026-12-17",
+  "collector": "national_press",
+  "city": null,
+  "region": "North America",
+  "state": "TX",
+  "country": "US",
+  "hq_city": null,
+  "hq_country": "KR",
+  "published_at": null
+ },
+ "cost_usd": 0.014431,
+ "cost_by_referee": {
+  "anthropic/claude-sonnet-4.5": 0.008919,
+  "openai/gpt-4o": 0.0055125
+ },
+ "evidence_url": "https://www.manilatimes.net/2026/12/18/business/foreign-business/samsung-raises-us-investment-to-133b/2493720",
+ "evidence_chars": 2924,
+ "action": "edit",
+ "correction": {
+  "corrected_basis": "outbound_investment"
+ },
+ "note": "two-model adjudication of amount/cfef2b6a68a4aa4c18fd60b6f7946d71, both referees say edit. corrected_amount=None corrected_basis=outbound_investment. anthropic/claude-sonnet-4.5: The source states Samsung 'will more than triple its planned investment in chipmaking in the US state of Texas to more than $130 billion' and 'ramp up its previously disclosed investment of $37 billion to $133 billion.' ; openai/gpt-4o: The source states, 'Samsung Electronics said on Thursday it will more than triple its planned investment in chipmaking in the US state of Texas to more than $130 billion.' This indicates an outbound investment by Samsung",
+ "who": "two-model adjudication (anthropic/claude-sonnet-4.5 + openai/gpt-4o)",
+ "ledger_rows_changed": 0,
+ "written_at": "2026-12-18T06:21:40+00:00"
+}

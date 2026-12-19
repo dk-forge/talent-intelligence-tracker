@@ -207,6 +207,28 @@ _FUND_VEHICLE = re.compile(
 #
 # NOT `\bto\s+invest\b` bare: "raises $40M to invest in its own factory" is a
 # use-of-proceeds sentence about capex, so the object has to be an investee.
+# THE TWO SHAPES THAT SLIPPED THROUGH (Dec 2026 audit, todo#4113): "Latham-Led
+# TJC Raises $10.9B In Oversubscribed Fund" (a fund, written with "in" and an
+# adjective rather than "for") and "Ares Raises $13.4B to Expand Global
+# Infrastructure Debt Strategy" (a strategy, written with "to expand"). Both are
+# deliberately narrow: "in" needs a fund-only adjective before "fund", and the
+# strategy needs an allocator's own adjective in front of it, so "raises $20M in
+# a Series B led by Growth Fund" and "to expand its growth strategy" stay in.
+_FUND_VEHICLE_IN = re.compile(
+    r"\b(?:raise[sd]?|raising|clos(?:e|es|ed|ing)|secure[sd]?)\b"
+    + _GAP + r"\bin\s+(?:an?\s+|its\s+|the\s+)?"
+    r"(?:(?:over|oversubscribed|record|new|final|first|latest|flagship|maiden|debut|"
+    r"hard[\s-]?cap)[\s-]+){1,3}fund\b(?![\s-]*rais)",
+    re.I,
+)
+_FUND_STRATEGY_EXPAND = re.compile(
+    r"\b(?:raise[sd]?|raising|clos(?:e|es|ed|ing)|secure[sd]?)\b"
+    + _GAP + r"\bto\s+(?:expand|grow|build|scale|launch)\s+(?:its\s+|their\s+|the\s+)?"
+    r"(?:\w+[\s-]+){0,3}(?:debt|credit|buyout|secondar\w+|infrastructure|"
+    r"co[-\s]?investment|private\s+equity|real\s+estate)\s+strateg(?:y|ies)\b",
+    re.I,
+)
+
 _FUND_PURPOSE = re.compile(
     r"\b(?:raise[sd]?|raising|clos(?:e|es|ed|ing)|secure[sd]?)\b"
     + _GAP + r"\bto\s+(?:invest\s+in|back|deploy\s+(?:into|in))\s+"
@@ -454,7 +476,8 @@ def classify(company: str | None, *texts: str | None) -> str | None:
         return None
     joined = " \n ".join(parts)
     if _FUND_VEHICLE.search(joined) or _FUND_PURPOSE.search(joined) \
-            or _FUND_CLOSE.search(joined):
+            or _FUND_CLOSE.search(joined) or _FUND_VEHICLE_IN.search(joined) \
+            or _FUND_STRATEGY_EXPAND.search(joined):
         return FUND_RAISE
     # PER TEXT, never the join: see _is_outbound. The other three rules read a
     # phrase, which a seam cannot manufacture; this one reads a subject and a

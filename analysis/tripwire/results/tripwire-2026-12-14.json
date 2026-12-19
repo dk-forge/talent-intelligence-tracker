@@ -1,0 +1,121 @@
+{
+ "ran_at": "2026-12-14T08:45:20+01:00",
+ "ran_on": "2026-12-14",
+ "plan": {
+  "cycle": 696,
+  "planned_on": "2026-12-14",
+  "lookback_days": 45,
+  "basis": "recall measured 2026-12-07 against gold set 2026-10-v1",
+  "countries": [
+   {
+    "iso2": "GH",
+    "name": "Ghana",
+    "tier": "zero",
+    "measured": {
+     "total": 1,
+     "held": 0,
+     "held_pct": 0.0
+    }
+   },
+   {
+    "iso2": "ID",
+    "name": "Indonesia",
+    "tier": "zero",
+    "measured": {
+     "total": 1,
+     "held": 0,
+     "held_pct": 0.0
+    }
+   },
+   {
+    "iso2": "MT",
+    "name": "Malta",
+    "tier": "zero",
+    "measured": {
+     "total": 1,
+     "held": 0,
+     "held_pct": 0.0
+    }
+   },
+   {
+    "iso2": "BR",
+    "name": "Brazil",
+    "tier": "covered",
+    "measured": {
+     "total": 1,
+     "held": 1,
+     "held_pct": 100.0
+    }
+   }
+  ],
+  "industries": [],
+  "industry_sweep_reason": "the full sweep already ran this month",
+  "query_count": 4,
+  "estimated_usd": 0.08,
+  "leads_per_query": 8
+ },
+ "queries_asked": [
+  {
+   "dimension": "country",
+   "key": "GH",
+   "tier": "zero",
+   "measured": {
+    "total": 1,
+    "held": 0,
+    "held_pct": 0.0
+   }
+  },
+  {
+   "dimension": "country",
+   "key": "ID",
+   "tier": "zero",
+   "measured": {
+    "total": 1,
+    "held": 0,
+    "held_pct": 0.0
+   }
+  },
+  {
+   "dimension": "country",
+   "key": "MT",
+   "tier": "zero",
+   "measured": {
+    "total": 1,
+    "held": 0,
+    "held_pct": 0.0
+   }
+  },
+  {
+   "dimension": "country",
+   "key": "BR",
+   "tier": "covered",
+   "measured": {
+    "total": 1,
+    "held": 1,
+    "held_pct": 100.0
+   }
+  }
+ ],
+ "counts": {
+  "leads": 0,
+  "held": 0,
+  "missing": 0,
+  "unusable": 0,
+  "usable": 0
+ },
+ "by_country": {},
+ "by_industry": {},
+ "cost": {
+  "run_usd": 0.0,
+  "queries": 0,
+  "usd_per_query": null,
+  "usd_per_lead": null,
+  "usd_per_candidate_miss": null,
+  "lifetime_usd": 1.1725,
+  "confirmed_misses_lifetime": 0,
+  "usd_per_confirmed_miss": null,
+  "confirmed_miss_note": "a confirmed miss is a stored record the chase found from a lead \u2014 not a lead, and never the model's own claim"
+ },
+ "diagnostics": [],
+ "leads": []
+}
