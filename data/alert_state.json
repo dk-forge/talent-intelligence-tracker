@@ -35,11 +35,6 @@
       "last": 1796932596,
       "subject": "CI RED: Live sign-up submit check: ]"
     },
-    "main-green-check:main:b20d48d5c896e994": {
-      "first": 1797497541,
-      "last": 1797497541,
-      "subject": "CI RED: main-green-check: error: main is NOT verifiably green: tests.yml FAIL (newest completed run is failure on 53c98b10)"
-    },
     "money-basis-check:main:dedcf2329403bf13": {
       "first": 1797058423,
       "last": 1797058423,
@@ -51,6 +46,6 @@
       "subject": "Spend is at the monthly allowance"
     }
   },
-  "updated_at": "2026-12-18T11:14:23+00:00",
+  "updated_at": "2026-12-19T08:51:53+00:00",
   "version": 1
 }
