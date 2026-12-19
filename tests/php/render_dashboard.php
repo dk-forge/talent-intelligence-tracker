@@ -184,7 +184,8 @@ function get_transient($k) { return $GLOBALS['tit_transients'][$k] ?? false; }
 function set_transient($k, $v, $t = 0) { $GLOBALS['tit_transients'][$k] = $v; return true; }
 function get_query_var($v) { return $GLOBALS['tit_query_vars'][$v] ?? ''; }
 
-function add_query_arg($key, $value, $url) {
+function add_query_arg($key, $value, $url = null) {
+    if (is_array($key)) return $value . (strpos($value, '?') === false ? '?' : '&') . http_build_query($key);
     return $url . (strpos($url, '?') === false ? '?' : '&')
          . rawurlencode((string) $key) . '=' . rawurlencode((string) $value);
 }
@@ -1053,6 +1054,12 @@ for ($i = 0; $i < 3; $i++) {
 if (($argv[1] ?? '') === 'budget') {
     budget_phase();
     finish('budget');
+}
+if (($argv[1] ?? '') === 'revenue') {
+    $_SERVER['REQUEST_URI'] = '/blog/talent-intelligence-tracker/';
+    echo tit_dashboard_shortcode();
+    tit_atr_bar_footer();
+    exit;
 }
 
 /* ------------------------------------------------------------------------
