@@ -13,6 +13,16 @@
         return marker;
     }
 
+    function appendPlaceMarkers(element, { country, city }) {
+        if (country) element.append(signupFlag(country));
+        if (city) {
+            const pin = document.createElement('span');
+            pin.className = 'tit-signup-pin';
+            pin.setAttribute('aria-hidden', 'true');
+            element.append(pin);
+        }
+    }
+
     // One shared place hierarchy (city, metro, state, country, world region): assets/locations.v1.json.
     const fold = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     const places = { promise: null, data: null, index: null };
@@ -78,7 +88,10 @@
         let ids = found.slice(0, limit).map(item => item[2]);
         const alias = places.data.aliases[key];
         if (alias && !broadOnly) ids = [alias, ...ids.filter(id => id !== alias)].slice(0, limit);
-        return ids.map(id => ({ value: id, label: placeLabel(id), country: placeParts(id).country }));
+        return ids.map(id => {
+            const { country, city, metro } = placeParts(id);
+            return { value: id, label: placeLabel(id), country, city: city || metro };
+        });
     }
 
     function enhancePicker(picker) {
@@ -86,7 +99,7 @@
         const label = picker.querySelector('label');
         const tellLabel = picker.querySelector('.tit-signup-tell');
         const tell = tellLabel.querySelector('input');
-        let required = select.required;
+        const required = select.required;
         const choices = [...select.options];
         const isPlaces = picker.dataset.picker === 'places';
         const placesUrl = picker.closest('form')?.dataset.locations;
@@ -129,6 +142,8 @@
             if (!custom) tell.value = '';
             const flag = picker.querySelector('.tit-signup-select .tit-signup-flag');
             if (flag) flag.replaceWith(signupFlag(option.dataset.country));
+            const pin = picker.querySelector('.tit-signup-select .tit-signup-pin');
+            if (pin) pin.hidden = !option.dataset.city;
         }
 
         function close() {
@@ -146,6 +161,7 @@
                 const dynamic = new Option(option.label, option.value);
                 dynamic.dataset.dynamic = '';
                 dynamic.dataset.country = option.country || '';
+                dynamic.dataset.city = option.city || '';
                 select.add(dynamic);
                 option = dynamic;
             }
@@ -206,7 +222,7 @@
             item.id = `${list.id}-${list.children.length + Math.random().toString(36).slice(2, 7)}`;
             item.setAttribute('role', 'option');
             item.setAttribute('aria-selected', String(selected));
-            if (match.country) item.append(signupFlag(match.country));
+            appendPlaceMarkers(item, match);
             const text = document.createElement('span');
             text.textContent = match.label;
             item.append(text);
@@ -265,14 +281,7 @@
             sync();
         });
         sync();
-        return {
-            search, sync,
-            setRequired(value) {
-                required = value;
-                search.required = value;
-                if (!value) search.setCustomValidity('');
-            },
-        };
+        return { search, sync };
     }
 
     function initForm(form) {
@@ -292,17 +301,11 @@
             const option = select.selectedOptions[0];
             const input = picker.querySelector('.tit-signup-tell input');
             const suggestion = option.value === 'other' ? input.value.trim() : '';
-            return { value: option.value, suggestion, label: suggestion || option.textContent.trim(), country: option.dataset.country };
+            return { value: option.value, suggestion, label: suggestion || option.textContent.trim(),
+                country: option.dataset.country, city: option.dataset.city };
         }
 
         const mainControls = main.map(enhancePicker);
-        // Place, industry and role are required only for the hiring and layoff emails.
-        const profileBoxes = [...form.querySelectorAll('[name=consent][value=talent], [name=consent][value=layoff]')];
-        const syncRequired = () => {
-            const needed = profileBoxes.some(box => box.checked);
-            for (const control of mainControls) control.setRequired(needed);
-        };
-        syncRequired();
         const otherControl = enhancePicker(otherPicker);
 
         function showOther(show) {
@@ -324,12 +327,8 @@
             }
             const key = choice.suggestion ? `other:${choice.suggestion.toLowerCase()}` : choice.value;
             if (!selected.has(key)) {
-                if (selected.size >= 100) {
-                    result.textContent = 'Remove a place before adding another.';
-                    return false;
-                }
                 const item = document.createElement('li');
-                if (choice.country) item.append(signupFlag(choice.country));
+                appendPlaceMarkers(item, choice);
                 const label = document.createElement('span');
                 label.textContent = choice.label;
                 const remove = document.createElement('button');
@@ -353,11 +352,11 @@
         add.addEventListener('click', () => showOther(other.hidden));
         form.querySelector('[data-save-place]').addEventListener('click', savePlace);
         form.addEventListener('change', event => {
-            if (event.target.name === 'consent') {
-                consentError.hidden = true;
-                syncRequired();
-            }
+            if (event.target.name === 'consent') consentError.hidden = true;
         });
+        form.addEventListener('invalid', () => {
+            consentError.hidden = Boolean(form.querySelector('[name=consent]:checked'));
+        }, true);
         form.addEventListener('submit', async event => {
             event.preventDefault();
             if (submit.disabled) return;
@@ -393,7 +392,6 @@
                     : 'Check your inbox for a confirmation link if these subscriptions need confirmation.';
                 form.reset();
                 for (const control of mainControls) control.sync();
-                syncRequired();
                 showOther(false);
                 chips.replaceChildren();
                 selected.clear();

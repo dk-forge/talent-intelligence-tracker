@@ -8,6 +8,12 @@
    "text": "Add sourced hiring edition pages, Markdown twins and an indexing gate."
   },
   {
+   "version": "1.122.34",
+   "date": "2026-12-19",
+   "tag": "Change",
+   "text": "Require newsletter preferences, mark cities with pins and open signup from the blog footer."
+  },
+  {
    "version": "1.122.33",
    "date": "2026-12-14",
    "tag": "Change",

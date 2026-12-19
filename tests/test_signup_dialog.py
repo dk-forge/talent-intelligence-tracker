@@ -162,15 +162,17 @@ def test_signup_dialog_layout_focus_and_submit(signup_markup, width, height, pla
 
 
 @pytest.mark.parametrize("width,height", [(1280, 900), (375, 812)])
-@pytest.mark.parametrize("placement", ["tracker", "legacy"])
+@pytest.mark.parametrize("placement", ["tracker", "legacy", "footer"])
 def test_searchable_signup_picker(signup_markup, width, height, placement):
     with Browser(width=width, height=height) as page:
         if placement == "tracker":
             open_dialog(page, signup_markup, placement)
         else:
             fixture = Path(__file__).with_name("php") / "signup_form.php"
-            legacy = json.loads(subprocess.check_output(["php", str(fixture), "placements"], text=True))["legacy"]
-            render_signup(page, legacy, "light", None, "entry-content", tracker=False)
+            placements = json.loads(subprocess.check_output(["php", str(fixture), "placements"], text=True))
+            render_signup(page, placements[placement], "light", None, "entry-content", tracker=False)
+            if placement == "footer":
+                page.eval_js("document.querySelector('footer').style.maxWidth = '300px'")
         page.eval_js("window.LOCATIONS = " + LOCATIONS)
         page.eval_js("""
             crypto.randomUUID ??= () => '00000000-0000-4000-8000-000000000001';
@@ -193,6 +195,8 @@ def test_searchable_signup_picker(signup_markup, width, height, placement):
         settle(page)
         assert page.eval_js("""
             list.hidden && place.getAttribute('aria-expanded') === 'false'
+                && document.documentElement.scrollWidth <= innerWidth
+                && (!place.closest('footer') || place.closest('footer').scrollWidth <= place.closest('footer').clientWidth)
                 && place.closest('.tit-signup-picker').querySelector('[role=status]').textContent
                     === 'Type a city, state or country';
         """)
@@ -238,7 +242,8 @@ def test_searchable_signup_picker(signup_markup, width, height, placement):
         assert page.eval_js("""
             signupPayload.place.value === 'DE' && signupPayload.industry.value === 'agriculture'
                 && signupPayload.role.value === 'other' && signupPayload.role.suggestion === 'Custom role'
-                && signupPayload.placement === (place.closest('dialog') ? 'tracker' : 'legacy-shortcode')
+                && signupPayload.placement === (place.closest('dialog') ? 'tracker' :
+                    place.closest('footer') ? 'footer' : 'legacy-shortcode')
                 && form.querySelector('.tit-signup-result').textContent.includes('Check your inbox')
                 && place.value === '' && role.value === '';
         """)
@@ -288,16 +293,41 @@ def test_place_search_finds_cities_states_and_keeps_not_listed_last(signup_marku
         page.eval_js("new Promise(resolve => setTimeout(resolve, 300))", await_promise=True)
         rows = page.eval_js("[...list.children].map(item => item.textContent)")
         assert rows[0] == "Not listed? Use Netherlands" and rows[-1] == "Not listed", rows
+        assert page.eval_js("!list.firstElementChild.querySelector('.tit-signup-pin')")
         page.eval_js("place.value = ''")
         page.call("Input.insertText", {"text": "seat"})
         page.eval_js("new Promise(resolve => setTimeout(resolve, 300))", await_promise=True)
+        assert page.eval_js("""
+            const city = list.firstElementChild;
+            const flag = city.querySelector('.tit-signup-flag');
+            const pin = city.querySelector('.tit-signup-pin');
+            flag && getComputedStyle(flag).backgroundImage.startsWith('url("data:image/png;')
+                && pin && !pin.hidden && pin.getAttribute('aria-hidden') === 'true'
+                && document.documentElement.scrollWidth <= innerWidth;
+        """)
         if screenshots := os.environ.get("SIGNUP_SCREENSHOTS"):
             image = page.call("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
             (Path(screenshots) / f"tit-place-search-{width}.png").write_bytes(base64.b64decode(image["data"]))
+        page.eval_js("list.firstElementChild.click()")
+        assert page.eval_js("!place.parentElement.querySelector('.tit-signup-pin').hidden")
+        page.eval_js("""
+            form.querySelector('[data-add-place]').click();
+            const other = form.querySelector('[data-other] [role=combobox]');
+            other.value = 'paris';
+            other.dispatchEvent(new Event('input'));
+            document.getElementById(other.getAttribute('aria-controls')).firstElementChild.click();
+            form.querySelector('[data-save-place]').click();
+        """)
+        assert page.eval_js("""
+            const chip = form.querySelector('.tit-signup-chips li');
+            chip.textContent.includes('Paris, France')
+                && chip.querySelector('.tit-signup-flag') && chip.querySelector('.tit-signup-pin')
+                && document.documentElement.scrollWidth <= innerWidth;
+        """)
 
 
 @pytest.mark.parametrize("width,height", [(1280, 900), (375, 812)])
-def test_profile_fields_are_required_only_for_hiring_or_layoff_emails(width, height):
+def test_profile_fields_are_required_for_every_consent_state(width, height):
     with Browser(width=width, height=height) as page:
         fixture = Path(__file__).with_name("php") / "signup_form.php"
         legacy = json.loads(subprocess.check_output(["php", str(fixture), "placements"], text=True))["legacy"]
@@ -308,15 +338,17 @@ def test_profile_fields_are_required_only_for_hiring_or_layoff_emails(width, hei
             const required = () => [...form.querySelectorAll('[role=combobox]')].slice(0, 3).map(field => field.required);
             const flip = (box, on) => { box.checked = on; box.dispatchEvent(new Event('change', {bubbles: true})); };
         """)
-        assert page.eval_js("required().every(value => value === false)")
+        assert page.eval_js("required().every(Boolean)")
+        page.eval_js("form.requestSubmit()")
+        assert page.eval_js("!form.querySelector('.tit-signup-error').hidden")
         page.eval_js("flip(boxes.articles, true)")
-        assert page.eval_js("required().every(value => value === false)")
+        assert page.eval_js("required().every(Boolean) && form.querySelector('.tit-signup-error').hidden")
         page.eval_js("flip(boxes.layoff, true)")
         assert page.eval_js("required().every(value => value === true)")
         page.eval_js("flip(boxes.layoff, false); flip(boxes.talent, true)")
         assert page.eval_js("required().every(value => value === true)")
         page.eval_js("flip(boxes.talent, false)")
-        assert page.eval_js("required().every(value => value === false)")
+        assert page.eval_js("required().every(Boolean)")
         page.eval_js("form.scrollIntoView(); window.scrollBy(0, 560)")
         if screenshots := os.environ.get("SIGNUP_SCREENSHOTS"):
             image = page.call("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
