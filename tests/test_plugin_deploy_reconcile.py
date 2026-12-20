@@ -90,7 +90,8 @@ class DeployReceiverTests(unittest.TestCase):
         self.assertIn("inputs.expected_sha", step["env"]["EXPECTED_SHA"])
         self.code = compile(step["run"], str(wf), "exec")
 
-    def check_receiver(self, runs, *, sha=SHA, expected=SHA, actor="github-actions[bot]", event="workflow_dispatch"):
+    def check_receiver(self, runs, *, sha=SHA, expected=SHA, actor="github-actions[bot]",
+                       event="workflow_dispatch", current=SHA):
         import json
         from io import BytesIO
         from unittest.mock import patch
@@ -98,9 +99,23 @@ class DeployReceiverTests(unittest.TestCase):
         env = dict(GITHUB_REPOSITORY="org/repo", GITHUB_SHA=sha, EXPECTED_SHA=expected,
                    GITHUB_EVENT_NAME=event, GITHUB_ACTOR=actor, GITHUB_REF="refs/heads/main")
         with patch.dict(pr.os.environ, env), patch("urllib.request.urlopen") as fetch:
-            fetch.return_value = BytesIO(json.dumps({"workflow_runs": runs}).encode())
+            fetch.side_effect = [
+                BytesIO(json.dumps({"workflow_runs": runs}).encode()),
+                BytesIO(json.dumps({"object": {"sha": current}}).encode()),
+            ]
             exec(self.code, {})
+            if fetch.call_count > 1:
+                self.assertEqual(fetch.call_args.args[0].full_url,
+                                 "https://api.github.com/repos/org/repo/git/ref/heads/main")
             return fetch.call_count
+
+    def test_delayed_green_deploy_cannot_replace_newer_main(self):
+        green = dict(head_sha=self.SHA, head_branch="main", status="completed", conclusion="success")
+        for tip in ("b" * 40, None):
+            with self.subTest(tip=tip), self.assertRaisesRegex(SystemExit, "current main"):
+                self.check_receiver([green], current=tip)
+        self.assertEqual(self.check_receiver([], actor="maintainer", expected="", current="b" * 40), 0)
+
 
     def test_tip_moves_after_final_read(self):
         with self.assertRaisesRegex(SystemExit, "differs"):
@@ -113,7 +128,7 @@ class DeployReceiverTests(unittest.TestCase):
 
     def test_only_latest_success_on_exact_sha_can_deploy(self):
         ok = dict(head_sha=self.SHA, head_branch="main", status="completed", conclusion="success")
-        self.assertEqual(self.check_receiver([ok]), 1)
+        self.assertEqual(self.check_receiver([ok]), 2)
         for bad in ([], [dict(ok, head_sha="b"*40)], [dict(ok, head_branch="other")],
                     [dict(ok, status="in_progress", conclusion=None), ok],
                     [dict(ok, conclusion="failure"), ok], [dict(ok, conclusion="cancelled")]):

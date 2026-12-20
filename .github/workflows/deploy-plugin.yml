@@ -344,4 +344,12 @@ jobs:
               if not (latest.get("head_sha") == sha and latest.get("head_branch") == "main"
                       and latest.get("status") == "completed" and latest.get("conclusion") == "success"):
                   raise SystemExit("Latest main tests are not conclusively green for this deployment SHA")
-              print(f"Tests verified for {sha}")
+              # A queued run may still have green tests after a newer deployment.
+              # Read the tip last, while holding the workflow-wide deploy lock.
+              ref = urllib.request.Request(f"https://api.github.com/repos/{repo}/git/ref/heads/main",
+                                           headers={"Cache-Control": "no-cache"})
+              with urllib.request.urlopen(ref, timeout=30) as response:
+                  tip = json.load(response).get("object", {}).get("sha")
+              if tip != sha:
+                  raise SystemExit("Refusing automatic deployment: SHA is not current main")
+              print(f"Tests and main tip verified for {sha}")
