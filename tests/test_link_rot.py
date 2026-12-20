@@ -679,3 +679,13 @@ def test_moved_is_recorded_and_summarised_apart_from_drift(stocked):
     assert summary["states"].get("moved") == 1
     assert summary["rot"] == 0
     assert summary["states"].get("drifted", 0) == 0
+
+
+@pytest.mark.parametrize("suffix", """
+    gov.cz go.jp or.kr gov.sg com.pl co.ug com.vn com.na org.br org.mt qc.ca
+    gov.br org.eg edu.vn com.mk org.vn gov.vn gob.ar coop.br com.tn co.rw gob.mx wroclaw.pl
+""".split())
+def test_a_shared_country_suffix_does_not_identify_the_publisher(suffix):
+    original = f"https://www.publisher.{suffix}/release"
+    assert link_check.classify(200, f"https://other.{suffix}/release", original)[0] == "drifted"
+    assert link_check.classify(200, f"https://m.publisher.{suffix}/release", original)[0] == "live"

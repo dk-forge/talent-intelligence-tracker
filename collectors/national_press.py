@@ -218,6 +218,8 @@ FEED_HEALTH: list[dict] = []
 # backstop reaches: `guardian.co.tt` reduced to "co.tt" before they were
 # listed, which made any two Trinidadian hosts compare equal — the guard
 # passing for the wrong reason, which is worse than it failing.
+# The final two lines are ICANN public suffixes observed in current source
+# URLs (publicsuffix.org/list/public_suffix_list.dat, 2026-12-20).
 _MULTI_SUFFIXES = frozenset("""
     co.uk co.za co.bw co.ke co.tz co.zw co.il co.jp co.kr co.in co.id co.th
     co.nz com.au com.br com.mx com.ar com.co com.pe com.tr com.sg com.my
@@ -227,6 +229,8 @@ _MULTI_SUFFIXES = frozenset("""
     net.au gov.uk ac.uk or.ke go.ke
     co.tt com.bb com.lc com.vc com.ag com.kn com.dm com.gd com.fj com.bn
     com.lk com.mn com.ly com.aw com.cw com.ht com.rw
+    gov.cz go.jp or.kr gov.sg com.pl co.ug com.vn com.na org.br org.mt qc.ca
+    gov.br org.eg edu.vn com.mk org.vn gov.vn gob.ar coop.br com.tn co.rw gob.mx wroclaw.pl
 """.split())
 
 
