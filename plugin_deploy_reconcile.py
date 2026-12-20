@@ -20,6 +20,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.request
 
 PLUGIN_FILE = "wordpress-plugin/talent-intelligence-tracker/talent-intelligence-tracker.php"
@@ -84,18 +85,35 @@ def main() -> int:
     deploys = sum(1 for r in runs if r["head_sha"] == sha and r["status"] == "completed"
                   and r["conclusion"] in ("success", "failure", "timed_out"))
     suites = json.loads(_gh(f"repos/{repo}/actions/workflows/tests.yml/runs?branch=main&head_sha={sha}&per_page=5"))
-    tests_ok = None
-    for r in suites["workflow_runs"]:
-        if r["status"] == "completed":
-            tests_ok = r["conclusion"] == "success"
-            break
+    # Never fall back to an older success while the latest rerun is pending.
+    latest = next(iter(suites["workflow_runs"]), {})
+    tests_ok = latest.get("status") == "completed" and latest.get("conclusion") == "success"
     action, reason = decide(main_version(php), live_versions(html), tests_ok, deploys, running)
+    if action == "ok":
+        # Give the public cache time to converge within the five-minute job.
+        # A persistent mismatch must reach ci-alert.yml, never another upload.
+        bare = urllib.request.Request(LIVE_URL, headers={"User-Agent": UA})
+        for attempt in range(3):
+            if attempt:
+                time.sleep(30)
+            try:
+                with urllib.request.urlopen(bare, timeout=20) as response:
+                    reader = live_versions(response.read().decode("utf-8", "replace"))
+            except OSError as exc:
+                print(f"deploy-reconcile: wait: reader page unavailable ({type(exc).__name__})")
+                continue
+            if reader == live_versions(html):
+                break
+            print(f"deploy-reconcile: wait: origin matches main but readers see {sorted(reader)}")
+        else:
+            print("::error::Public tracker did not confirm the origin plugin version after three reads")
+            return 1
     print(f"deploy-reconcile: {action}: {reason}")
     if action == "deploy" and main_moved(sha, json.loads(_gh(f"repos/{repo}/commits/main"))["sha"]):
         print("deploy-reconcile: wait: main moved while checking; the next run re-checks the new commit")
     elif action == "deploy":
         _gh("-X", "POST", f"repos/{repo}/actions/workflows/deploy-plugin.yml/dispatches",
-            "-f", "ref=main", "-f", "inputs[dry_run]=false")
+            "-f", "ref=main", "-f", f"inputs[expected_sha]={sha}", "-f", "inputs[dry_run]=false")
         print("dispatched deploy-plugin.yml (dry_run=false)")
     elif action == "alert":
         title = "Plugin deploy did not reach the live page"
