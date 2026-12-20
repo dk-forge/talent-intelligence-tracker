@@ -1094,7 +1094,11 @@ _HIRING_ACTION = (
     r"\s+(?:(?:over|more than|about|another)\s+)?"
 )
 _HIRING_VERB = re.compile(rf"\b{_HIRING_ACTION}$", re.I)
-_NEGATED_COUNT = re.compile(rf"\b(?:no|not|never|won't|isn't)\s+(?:{_HIRING_ACTION})?$", re.I)
+_NEGATED_COUNT = re.compile(
+    r"\b(?:no|not|never|(?:wo|is|are|was|were|has|have|had|do|does|did|would|could|ca)n['’]t)\s+"
+    r"(?:(?:be|been|being|have|currently|actually|actively|yet|now|going\s+to|plans?\s+to|planning\s+to)\s+){0,3}"
+    rf"(?:{_HIRING_ACTION})?$", re.I
+)
 
 
 def _machine_count_only(count: int, text: str, scope: str | None = None) -> bool:

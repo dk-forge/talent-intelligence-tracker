@@ -455,9 +455,20 @@ class SignalFields(unittest.TestCase):
                            _raw={"raw_text": "Apple robotics announcement. Apple " + evidence
                                  + " The company announced the change in September."})
 
+    def test_negated_hiring_cannot_confirm_a_matching_machine_quantity(self):
+        for denial in ("will not be hiring", "is not currently hiring",
+                       "won’t be hiring", "isn't currently hiring",
+                       "has never actually hired", "will not be adding over",
+                       "has no plans to hire", "is not planning to hire"):
+            with self.subTest(denial=denial), self.assertRaisesRegex(validate.Rejected, "machine"):
+                self.build(headcount=1000, headcount_scope="new_roles", signal_direction="hiring",
+                           _raw={"raw_text": f"Apple deploys 1,000 robots. It {denial} 1,000 workers."})
+
     def test_separate_hiring_evidence_can_match_a_robot_quantity(self):
         for hiring in ("will hire 1,000 people", "will create 1,000 new jobs",
-                       "will hire over 1,000 employees",
+                       "will hire over 1,000 employees", "will be hiring 1,000 workers",
+                       "is currently hiring 1,000 workers", "plans to hire 1,000 workers",
+                       "is not closing. It will be hiring 1,000 workers",
                        "is hiring 1,000 robot technicians", "1,000人を新規採用", "1,000名を採用"):
             with self.subTest(hiring=hiring):
                 signal = self.build(headcount=1000, headcount_scope="new_roles",
