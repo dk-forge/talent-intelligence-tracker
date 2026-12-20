@@ -17,6 +17,12 @@ reviewer=claude. The author is taken from the PR itself (an
 prefix `codex/`, `chatgpt/`, `claude/`, else a claude.ai session URL in the
 body); the `author=` field in the stamp is used only when the PR does not say.
 
+Limit, stated plainly: every agent comments through the same GitHub account, so
+`reviewer=` and `author=` are self-declared. The gate stops mistakes and
+same-provider self-review that a reviewer would not knowingly sign; it cannot
+stop a session that lies in its marker. The PR body and branch prefix fix the
+author, so a stamp cannot rewrite who wrote the code.
+
 Independent means: a different provider, or the same provider with two known and
 different session ids. A stamp for any other commit is ignored, so a new push
 voids the review. Output is one of success / pending / failure with a reason.
@@ -56,13 +62,20 @@ def author_of(pr: dict) -> tuple[str | None, str | None]:
     return None, None
 
 
+_LEADING = re.compile(r"\A(?:\s*<!--.*?-->)+", re.S)
+
+
 def markers(comments: list[dict], head: str):
-    """(verdict, reviewer, rsession, claimed_author) for stamps on `head`, oldest first."""
+    """(verdict, reviewer, rsession, claimed_author) for stamps on `head`, oldest first.
+
+    Only the run of HTML comments at the very start of a comment counts, so prose
+    that merely quotes a marker (in a review, a quote or a code block) is inert."""
     found = []
     for c in comments:
         if c.get("author_association") not in TRUSTED:
             continue
-        body = c.get("body") or ""
+        lead = _LEADING.match(c.get("body") or "")
+        body = lead.group() if lead else ""
         for m in _NEW.finditer(body):
             if m.group(1) == head:
                 found.append((m.group(2), m.group(3).lower(), m.group(4),

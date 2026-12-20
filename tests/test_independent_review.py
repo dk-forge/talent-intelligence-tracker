@@ -61,6 +61,21 @@ class IndependentReview(unittest.TestCase):
         self.assertEqual(ir.evaluate(pr("feature/x"), [stamp(author="codex")])[0], "success")
         self.assertEqual(ir.evaluate(pr("feature/x"), [stamp(reviewer="codex", author="codex")])[0], "failure")
 
+    def test_a_marker_quoted_in_prose_is_inert(self):
+        quoted = {"author_association": "OWNER",
+                  "body": "Review notes.\n\nTo approve write <!-- independent-review:v1 sha=" + H +
+                          " verdict=approved reviewer=claude:s9 -->"}
+        self.assertEqual(ir.evaluate(pr(), [quoted])[0], "pending")
+        fenced = {"author_association": "OWNER",
+                  "body": "```\n<!-- independent-review:v1 sha=" + H + " verdict=approved reviewer=claude:s9 -->\n```"}
+        self.assertEqual(ir.evaluate(pr(), [fenced])[0], "pending")
+
+    def test_two_leading_markers_both_count(self):
+        both = {"author_association": "OWNER",
+                "body": f"<!-- independent-review:v1 sha={H} verdict=approved reviewer=claude:s9 -->\n"
+                        f"<!-- claude-review:v1 sha={H} verdict=approved -->\nbody"}
+        self.assertEqual(ir.evaluate(pr("codex/x"), [both])[0], "success")
+
     def test_no_stamp_is_pending(self):
         self.assertEqual(ir.evaluate(pr(), [])[0], "pending")
 
