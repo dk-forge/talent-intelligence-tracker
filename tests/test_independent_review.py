@@ -79,6 +79,22 @@ class IndependentReview(unittest.TestCase):
     def test_no_stamp_is_pending(self):
         self.assertEqual(ir.evaluate(pr(), [])[0], "pending")
 
+    def test_a_later_changes_requested_beats_an_earlier_legacy_approval(self):
+        both = {"author_association": "OWNER",
+                "body": f"<!-- claude-review:v1 sha={H} verdict=approved -->\n"
+                        f"<!-- independent-review:v1 sha={H} verdict=changes-requested reviewer=claude:s9 -->"}
+        self.assertEqual(ir.evaluate(pr("codex/x"), [both])[0], "failure")
+        reverse = {"author_association": "OWNER",
+                   "body": f"<!-- independent-review:v1 sha={H} verdict=changes-requested reviewer=claude:s9 -->\n"
+                           f"<!-- claude-review:v1 sha={H} verdict=approved -->"}
+        self.assertEqual(ir.evaluate(pr("codex/x"), [reverse])[0], "success")
+
+    def test_a_claude_branch_without_a_session_uses_the_stamps_author_session(self):
+        author_s = "claude:session_A"
+        self.assertEqual(ir.evaluate(pr("claude/x"), [stamp(reviewer="claude:session_B", author=author_s)])[0], "success")
+        self.assertEqual(ir.evaluate(pr("claude/x"), [stamp(reviewer="claude:session_A", author=author_s)])[0], "failure")
+        self.assertEqual(ir.evaluate(pr("claude/x"), [stamp(reviewer="claude:session_B")])[0], "failure")
+
 
 if __name__ == "__main__":
     unittest.main()

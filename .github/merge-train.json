@@ -22,6 +22,8 @@
     "do-not-merge",
     "blocked"
   ],
+  "_required_statuses": "Dk 20 Dec 2026: a PR merges only with a green independent-review status on its exact head (independent_review.py). Absent counts as not started.",
+  "required_statuses": ["independent-review"],
   "fixture_prefix": "fixture:",
   "unstick_enabled": true,
   "_mechanical": "The ONLY conflicts the train may resolve. docs/TECHLOG.md is append-only, so both entries are kept. docs/HANDOVER.md is deliberately absent: it is in self_heal.FORBIDDEN and it is how two sessions avoid colliding.",
