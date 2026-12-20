@@ -62,16 +62,60 @@ def test_reconcile_checks_the_reader_before_reporting_success(monkeypatch, capsy
         return '{"workflow_runs":[]}'
 
     monkeypatch.setattr(pr, "_gh", api)
+    sleeps = []
+    monkeypatch.setattr("time.sleep", sleeps.append)
     for reader, expected in (("1.2.3", "wait"), ("", "wait"), ("1.2.4", "ok")):
+        samples = iter([reader, "1.2.4"])
+        sleeps.clear()
         def page(req, timeout):
-            version = reader if req.full_url == pr.LIVE_URL else "1.2.4"
+            version = next(samples) if req.full_url == pr.LIVE_URL else "1.2.4"
             if not version:
                 raise OSError("reader unavailable")
             return BytesIO(f'/plugins/talent-intelligence-tracker/a.css?ver={version}'.encode())
 
         monkeypatch.setattr(pr.urllib.request, "urlopen", page)
         assert pr.main() == 0
-        assert f"deploy-reconcile: {expected}:" in capsys.readouterr().out
+        output = capsys.readouterr().out
+        assert f"deploy-reconcile: {expected}:" in output
+        assert output.count("deploy-reconcile: ok:") == 1
+        assert sleeps == ([30] if expected == "wait" else [])
+
+
+def test_persistent_reader_problem_fails_for_ci_alert_without_dispatch(monkeypatch, capsys):
+    from io import BytesIO
+
+    monkeypatch.setenv("GITHUB_REPOSITORY", "test/tit")
+
+    def api(*args):
+        assert "POST" not in args
+        if args[-1].endswith("/commits/main"):
+            return '{"sha":"abcd"}'
+        if "/contents/" in args[-1]:
+            return "define('TIT_VERSION', '1.2.4');"
+        return '{"workflow_runs":[]}'
+
+    monkeypatch.setattr(pr, "_gh", api)
+    for problem in ("stale", "unavailable", "missing"):
+        sleeps, reads = [], []
+        monkeypatch.setattr("time.sleep", sleeps.append)
+
+        def page(req, timeout):
+            if req.full_url != pr.LIVE_URL:
+                return BytesIO(b"/plugins/talent-intelligence-tracker/a.css?ver=1.2.4")
+            reads.append(req.full_url)
+            if problem == "unavailable":
+                raise OSError("reader unavailable")
+            if problem == "missing":
+                return BytesIO(b"no plugin")
+            return BytesIO(b"/plugins/talent-intelligence-tracker/a.css?ver=1.2.3")
+
+        monkeypatch.setattr(pr.urllib.request, "urlopen", page)
+        assert pr.main() == 1
+        output = capsys.readouterr().out
+        assert "deploy-reconcile: ok:" not in output
+        assert "::error::" in output
+        assert sleeps == [30, 30]
+        assert reads == [pr.LIVE_URL] * 3
 
 
 class DeployReceiverTests(unittest.TestCase):

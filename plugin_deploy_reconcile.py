@@ -20,6 +20,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.request
 
 PLUGIN_FILE = "wordpress-plugin/talent-intelligence-tracker/talent-intelligence-tracker.php"
@@ -89,17 +90,24 @@ def main() -> int:
     tests_ok = latest.get("status") == "completed" and latest.get("conclusion") == "success"
     action, reason = decide(main_version(php), live_versions(html), tests_ok, deploys, running)
     if action == "ok":
-        # The origin can be current while readers still see the old cached version.
-        try:
-            bare = urllib.request.Request(LIVE_URL, headers={"User-Agent": UA})
-            with urllib.request.urlopen(bare, timeout=60) as response:
-                reader = live_versions(response.read().decode("utf-8", "replace"))
-        except OSError as exc:
-            print(f"deploy-reconcile: wait: reader page unavailable ({type(exc).__name__})")
-            return 0
-        if reader != live_versions(html):
+        # Give the public cache time to converge within the five-minute job.
+        # A persistent mismatch must reach ci-alert.yml, never another upload.
+        bare = urllib.request.Request(LIVE_URL, headers={"User-Agent": UA})
+        for attempt in range(3):
+            if attempt:
+                time.sleep(30)
+            try:
+                with urllib.request.urlopen(bare, timeout=20) as response:
+                    reader = live_versions(response.read().decode("utf-8", "replace"))
+            except OSError as exc:
+                print(f"deploy-reconcile: wait: reader page unavailable ({type(exc).__name__})")
+                continue
+            if reader == live_versions(html):
+                break
             print(f"deploy-reconcile: wait: origin matches main but readers see {sorted(reader)}")
-            return 0
+        else:
+            print("::error::Public tracker did not confirm the origin plugin version after three reads")
+            return 1
     print(f"deploy-reconcile: {action}: {reason}")
     if action == "deploy" and main_moved(sha, json.loads(_gh(f"repos/{repo}/commits/main"))["sha"]):
         print("deploy-reconcile: wait: main moved while checking; the next run re-checks the new commit")
