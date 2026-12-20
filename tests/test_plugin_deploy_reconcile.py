@@ -44,3 +44,28 @@ def test_failed_deploys_count_toward_the_limit():
 def test_a_moved_main_is_never_deployed_on_the_old_commits_tests():
     assert pr.main_moved("a" * 40, "b" * 40) is True
     assert pr.main_moved("a" * 40, "a" * 40) is False
+
+
+def test_reconcile_checks_the_reader_before_reporting_success(monkeypatch, capsys):
+    from io import BytesIO
+
+    monkeypatch.setenv("GITHUB_REPOSITORY", "test/tit")
+    def api(*args):
+        assert "POST" not in args
+        if args[-1].endswith("/commits/main"):
+            return '{"sha":"abcd"}'
+        if "/contents/" in args[-1]:
+            return "define('TIT_VERSION', '1.2.4');"
+        return '{"workflow_runs":[]}'
+
+    monkeypatch.setattr(pr, "_gh", api)
+    for reader, expected in (("1.2.3", "wait"), ("", "wait"), ("1.2.4", "ok")):
+        def page(req, timeout):
+            version = reader if req.full_url == pr.LIVE_URL else "1.2.4"
+            if not version:
+                raise OSError("reader unavailable")
+            return BytesIO(f'/plugins/talent-intelligence-tracker/a.css?ver={version}'.encode())
+
+        monkeypatch.setattr(pr.urllib.request, "urlopen", page)
+        assert pr.main() == 0
+        assert f"deploy-reconcile: {expected}:" in capsys.readouterr().out

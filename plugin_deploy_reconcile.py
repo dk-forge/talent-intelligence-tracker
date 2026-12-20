@@ -90,6 +90,18 @@ def main() -> int:
             tests_ok = r["conclusion"] == "success"
             break
     action, reason = decide(main_version(php), live_versions(html), tests_ok, deploys, running)
+    if action == "ok":
+        # The origin can be current while readers still see the old cached version.
+        try:
+            bare = urllib.request.Request(LIVE_URL, headers={"User-Agent": UA})
+            with urllib.request.urlopen(bare, timeout=60) as response:
+                reader = live_versions(response.read().decode("utf-8", "replace"))
+        except OSError as exc:
+            print(f"deploy-reconcile: wait: reader page unavailable ({type(exc).__name__})")
+            return 0
+        if reader != live_versions(html):
+            print(f"deploy-reconcile: wait: origin matches main but readers see {sorted(reader)}")
+            return 0
     print(f"deploy-reconcile: {action}: {reason}")
     if action == "deploy" and main_moved(sha, json.loads(_gh(f"repos/{repo}/commits/main"))["sha"]):
         print("deploy-reconcile: wait: main moved while checking; the next run re-checks the new commit")
