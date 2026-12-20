@@ -533,6 +533,16 @@ def _repair(body: bytes) -> bytes:
 
 def _text(node, *tags: str) -> str:
     for tag in tags:
+        if tag == f"{ATOM}link":
+            # Atom defaults a missing rel to alternate. Self links identify
+            # feed metadata and enclosures identify attachments.
+            for link in node.findall(tag):
+                if link.get("rel", "alternate").strip().lower() != "alternate":
+                    continue
+                target = (link.get("href") or link.text or "").strip()
+                if target:
+                    return target
+            continue
         el = node.find(tag)
         if el is not None:
             if el.text and el.text.strip():

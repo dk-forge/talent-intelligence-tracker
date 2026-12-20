@@ -188,6 +188,20 @@ def test_atom_feeds_read_the_link_out_of_the_href_attribute():
     assert items[0]["published_date"].startswith("2026-07-20")
 
 
+def test_atom_uses_the_article_not_the_metadata_or_attachment():
+    metadata = (b'<link rel="self" href="https://example.org/entry.atom"/>'
+                b'<link rel="enclosure" href="https://example.org/file.mp3"/>')
+    body = ATOM.replace(b'<link rel="alternate"', metadata + b'<link rel="alternate"')
+    article = press.parse(ATOM, GLOBES)[0]["source_url"]
+    for payload in (body, body.replace(b'rel="alternate"', b'')):
+        item, = press.parse(payload, GLOBES)
+        assert item["source_url"] == item["discovery_url"] == article
+
+
+def test_an_atom_entry_without_an_article_link_is_not_a_receipt():
+    assert press.parse(ATOM.replace(b'rel="alternate"', b'rel="self"'), GLOBES) == []
+
+
 def test_a_feed_with_junk_after_the_closing_tag_still_parses():
     """Maddyness appends a WordPress debug notice AFTER </rss>. A strict parse
     raises 'junk after document element', which reads as a dead feed — France
