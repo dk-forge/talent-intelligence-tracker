@@ -126,6 +126,18 @@ def test_collect_reads_files_sequentially_and_keeps_the_item_shape(monkeypatch):
     assert gdelt.STATS["files_read"] == 2 and gdelt.STATS["duplicate_url"] == 1
 
 
+def test_malformed_source_does_not_abort_or_displace_valid_story(monkeypatch):
+    bad = [HIRE.replace("https://www.example.com/", prefix)
+           for prefix in ("https://[bad/", "http:///", "httpx://invalid/",
+                          "https://bad host/", "https://example.com:bad/")]
+    url = gdelt.update_urls("20261014101500", 1)[0]
+    monkeypatch.setattr(gdelt, "_get", fake_get({url: (200, gkg_zip(*bad, HIRE, CEO))}, []))
+    items = gdelt.collect(list(registry.GDELT_QUERIES), files=1)
+    assert [item["source_url"] for item in items] == [HIRE.split("\t")[4], CEO.split("\t")[4]]
+    assert gdelt.STATS["files_read"] == 1
+    assert gdelt.STATS["files_failed"] == 0
+
+
 def test_corrupt_deflate_stream_does_not_discard_neighboring_files(monkeypatch):
     broken = bytearray(gkg_zip(HIRE))
     # The test ZIP has one member and no extra fields. Set the reserved
