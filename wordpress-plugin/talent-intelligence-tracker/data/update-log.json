@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.36",
+   "date": "2026-12-20",
+   "tag": "Fix",
+   "text": "Explain recall using the measured categories without assuming US leadership ranks first."
+  },
+  {
    "version": "1.122.35",
    "date": "2026-12-19",
    "tag": "Change",

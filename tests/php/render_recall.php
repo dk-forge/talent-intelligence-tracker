@@ -236,6 +236,9 @@ $page_data = array(
                            'missed' => 76, 'held' => 13,
                            'held_pct' => 14.6, 'clean_pct' => 10.1),
         'by_segment' => array(
+            'US leadership' => array('total' => 8, 'found' => 2, 'found_partial' => 0,
+                                     'missed' => 6, 'held' => 2,
+                                     'held_pct' => 25.0, 'clean_pct' => 25.0),
             'US funding' => array('total' => 22, 'found' => 3, 'found_partial' => 1,
                                   'missed' => 18, 'held' => 4,
                                   'held_pct' => 18.2, 'clean_pct' => 13.6),
@@ -270,6 +273,11 @@ ob_start();
 tit_recall_render($page_data);
 $page = ob_get_clean();
 $flat = preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($page), ENT_QUOTES, 'UTF-8'));
+
+check(strpos($flat, 'US leadership changes: we hold 2 of 8 (25%)') !== false,
+      'the weak category must show the measured counts');
+check(stripos($flat, 'best cell is US leadership') === false,
+      'the explanation must not give US leadership a permanent first place');
 
 check(strpos($flat, 'Held has gone from') === false,
       'the bare-metric sentence is back. "Held has gone from 9% to 19.5%" made '

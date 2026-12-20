@@ -1050,27 +1050,10 @@ function tit_recall_render($data) {
         <?php endforeach; ?>
       </ul>
       <p>
-        Part of this is structural and will never fully close. In the United
-        States a listed company changing an officer must file an 8-K, and a
-        company selling securities must file a Form D. Those are mandatory,
-        machine readable and free, which is why our best cell is US leadership
-        changes. There is no equivalent anywhere in the world for a private
-        funding round. A seed round in Nairobi, Jakarta or Bogota exists as a
-        press release and whatever local outlet chose to write it up, in
-        whatever language. Anyone telling you their private funding coverage
-        outside the United States is complete has not measured it.
-      </p>
-      <p>
-        <strong>The rest of it is simply us, and we are not going to dress that
-        up as a structural problem.</strong> Filing regimes do not explain a gap
-        this wide. It is a young tracker reading a small number of
-        collectors, at a volume far below what the world actually announces in a
-        month. The events it does catch skew to the ones that arrive as
-        machine readable filings. Even in the category with a mandatory filing
-        we are well short of complete. This number is bad. We publish it anyway.
-        A bad measured number is worth more than a good unmeasured claim. This
-        is also the only version of this page that can improve for a reason you
-        can check.
+        Read each percentage alongside the number of events in that category.
+        A single missed event changes the percentage more in a small sample
+        than in a large one. These results describe the events we checked.
+        Coverage can change when we check a different set.
       </p>
       <?php endif; ?>
 
