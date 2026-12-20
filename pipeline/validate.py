@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from urllib.parse import urlparse
 
-from . import (capital_event, identity, language, money_raised, place_fallback,
+from . import (capital_event, count_meaning, identity, language, money_raised, place_fallback,
                planned_hiring, prefilter, vocab)
 
 
@@ -820,7 +820,10 @@ def build_signal(classified: dict, raw: dict, collector: str, conn=None) -> Sign
     # Figures get the same treatment as every other number on a record: if the
     # source text does not contain it, it is not stored. A headcount a model
     # inferred is exactly the plausible-but-wrong fact this product cannot carry.
-    headcount = _sourced_int(classified.get("headcount"), raw_text)
+    scope = vocab.normalize_headcount_scope(classified.get("headcount_scope", "") or "")
+    if collector in planned_hiring.COLLECTORS:
+        scope = planned_hiring.HEADCOUNT_SCOPE
+    headcount = _sourced_int(classified.get("headcount"), raw_text, scope=scope)
     funding = _sourced_figure(classified.get("funding_amount"), raw_text)
 
     # The same funding figure as an integer of US dollars, re-derived in Python
@@ -836,10 +839,7 @@ def build_signal(classified: dict, raw: dict, collector: str, conn=None) -> Sign
     # Only meaningful alongside a number. A scope with no headcount describes
     # nothing, and storing it would put "Total workforce" on a row that never
     # said how many people that is.
-    headcount_scope = (
-        vocab.normalize_headcount_scope(classified.get("headcount_scope", "") or "")
-        if headcount is not None else None
-    )
+    headcount_scope = scope if headcount is not None else None
 
     work_mode = vocab.normalize_work_mode(classified.get("work_mode", "") or "")
 
@@ -965,8 +965,6 @@ def build_signal(classified: dict, raw: dict, collector: str, conn=None) -> Sign
     # PLANNED_HIRING_ENABLED is on.
     if collector in planned_hiring.COLLECTORS:
         site_event = planned_hiring.SITE_EVENT
-        headcount_scope = (planned_hiring.HEADCOUNT_SCOPE
-                           if headcount is not None else None)
         basis = money_raised.STATE_FUNDING
         deal_type = deal_type or money_raised.STATE_FUNDING
 
@@ -1079,15 +1077,74 @@ def build_signal(classified: dict, raw: dict, collector: str, conn=None) -> Sign
     return signal
 
 
-def _sourced_int(value, raw_text: str) -> int | None:
-    """A headcount is stored only if that number appears in the source text."""
+# A matching number alone cannot turn a deployment target into jobs.
+# Japanese 台 counts machines, while 人 and 名 can count people.
+# Use a separate counter scan: the general figure tokenizer reads the m
+# of "mobile robots" as a monetary magnitude. Do not change funding tokens.
+_COUNT_TOKEN = re.compile(r"\d[\d,]*\d|\d")
+_PERCENT_UNIT = re.compile(
+    r"[\s‐‑-]*(?:[%％]|per[\s‐‑-]*cent(?:age)?\b)", re.I
+)
+_MACHINE_UNIT = re.compile(
+    r"\s*\+?\s*(?:台(?!北|風|湾)|(?:(?:autonomous|mobile|industrial|service|humanoid|warehouse|delivery)\s+){0,2}"
+    r"(?:robots|robot units)\b)", re.I
+)
+_PERSON = (
+    r"(?:people|employees|workers|hires|jobs|roles|positions|"
+    r"(?:(?:software|hardware|robotics|robot|mechanical|electrical|data)\s+)?"
+    r"(?:engineers|technicians|developers|analysts))\b"
+)
+_PEOPLE_UNIT = re.compile(rf"\s*\+?\s*(?:人|名|(?:new\s+)?{_PERSON})", re.I)
+_NEW_ROLES = re.compile(rf"\s*\+?\s*(?:new\s+{_PERSON}|hires\b|[人名](?:を)?(?:新規)?採用)", re.I)
+_HIRING_ACTION = (
+    r"(?:hir(?:e|es|ing|ed)|creat(?:e|es|ing|ed)|(?:add|recruit)(?:s|ing|ed)?)"
+    r"\s+(?:(?:over|more than|about|another)\s+)?"
+)
+_HIRING_VERB = re.compile(rf"\b{_HIRING_ACTION}$", re.I)
+_NEGATED_COUNT = re.compile(
+    r"\b(?:no|not|never|(?:wo|is|are|was|were|has|have|had|do|does|did|would|could|ca)n['’]t)\s+"
+    r"(?:(?:be|been|being|have|currently|actually|actively|yet|now|going\s+to|plans?\s+to|planning\s+to)\s+){0,3}"
+    rf"(?:{_HIRING_ACTION})?$", re.I
+)
+
+
+def _machine_count_only(count: int, text: str, scope: str | None = None) -> bool:
+    """An existing workforce cannot independently substantiate new hires."""
+    machine = False
+    for match in _COUNT_TOKEN.finditer(text):
+        if match.group().replace(",", "") != str(count):
+            continue
+        if _MACHINE_UNIT.match(text, match.end()):
+            machine = True
+        elif _PEOPLE_UNIT.match(text, match.end()):
+            prefix = text[max(0, match.start() - 64):match.start()]
+            if _NEGATED_COUNT.search(prefix):
+                continue
+            if (scope in count_meaning.EXISTING_EMPLOYEE_SCOPES
+                    or _NEW_ROLES.match(text, match.end()) or _HIRING_VERB.search(prefix)):
+                return False
+    return machine
+
+
+def _sourced_int(value, raw_text: str, *, scope: str | None = None) -> int | None:
+    """A headcount needs source support for the kind of count being claimed."""
     try:
         n = int(str(value).strip().replace(",", ""))
     except (TypeError, ValueError):
         return None
     if n <= 0:
         return None
-    return n if _normalize_number(str(n)) in _numbers_in(raw_text) else None
+    if _machine_count_only(n, raw_text or "", scope):
+        # Dropping only the field would still publish a false hiring direction.
+        raise Rejected("machine quantity lacks independent support for this headcount scope")
+    # Inspect the unit at each occurrence before normalization loses decimal
+    # punctuation (2.5% becomes 25). A separate headcount can still qualify.
+    for token in _NUMBER.finditer(raw_text or ""):
+        if _PERCENT_UNIT.match(raw_text, token.end()):
+            continue
+        if _normalize_number(token.group()) == str(n):
+            return n
+    return None
 
 
 def _sourced_figure(value, raw_text: str) -> str | None:

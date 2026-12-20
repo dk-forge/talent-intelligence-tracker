@@ -429,6 +429,89 @@ class SignalFields(unittest.TestCase):
         self.assertIsNone(self.build(_raw={"cik": ""}).cik)
         self.assertIsNone(self.build(_raw={"cik": "not-a-cik"}).cik)
 
+    def test_machine_units_cannot_substantiate_a_hiring_signal(self):
+        for evidence in ("KDDI plans to deploy over 1000 robots in stores.",
+                         "KDDIはロボット1,000台以上の導入を目指す。専門組織は300人。",
+                         "KDDI plans to deploy 1,000+ robots and train 300 people."):
+            with self.subTest(evidence=evidence), self.assertRaisesRegex(validate.Rejected, "machine"):
+                self.build(company="KDDI", pillar="how_we_work", signal_direction="hiring",
+                           headline="KDDI robotics rollout", summary="KDDI plans a robotics rollout.",
+                           headcount="1,000", headcount_scope="new_roles",
+                           _raw={"raw_text": evidence + " Retail and logistics sites are included."})
+
+    def test_robot_variants_and_existing_staff_do_not_support_new_roles(self):
+        for evidence, scope in (
+            ("deploys 1,000 autonomous robots.", "new_roles"),
+            ("deploys 1,000 warehouse robots.", "new_roles"),
+            ("deploys 1,000 autonomous delivery robots.", "new_roles"),
+            ("deploys 1,000 robot units.", "new_roles"),
+            ("deploys 1,000 robots. It will not hire 1,000 workers.", "new_roles"),
+            ("deploys 1,000 robots. No 1,000 new roles are planned.", "new_roles"),
+            ("deploys 1,000 mobile robots.", "new_roles"),
+            ("deploys 1,000 robots. It currently employs 1,000 people.", "new jobs"),
+            ("deploys 1,000 robots. It trains 1,000 workers.", None),
+            ("deploys 1,000 robots. It already employs 1,000 engineers.", "new_roles"),
+            ("deploys 1,000 robots. It will not recruit 1,000 engineers.", "new_roles"),
+            ("ロボット1,000台を導入。従業員は1,000名。", "new_roles"),
+        ):
+            with self.subTest(evidence=evidence), self.assertRaisesRegex(validate.Rejected, "machine"):
+                self.build(headcount=1000, headcount_scope=scope, signal_direction="hiring",
+                           _raw={"raw_text": "Apple robotics announcement. Apple " + evidence
+                                 + " The company announced the change in September."})
+
+    def test_negated_hiring_cannot_confirm_a_matching_machine_quantity(self):
+        for denial in ("will not be hiring", "is not currently hiring",
+                       "won’t be hiring", "isn't currently hiring",
+                       "has never actually hired", "will not be adding over",
+                       "has no plans to hire", "is not planning to hire"):
+            with self.subTest(denial=denial), self.assertRaisesRegex(validate.Rejected, "machine"):
+                self.build(headcount=1000, headcount_scope="new_roles", signal_direction="hiring",
+                           _raw={"raw_text": f"Apple deploys 1,000 robots. It {denial} 1,000 workers."})
+
+    def test_separate_hiring_evidence_can_match_a_robot_quantity(self):
+        for hiring in ("will hire 1,000 people", "will create 1,000 new jobs",
+                       "will hire over 1,000 employees", "will be hiring 1,000 workers",
+                       "is currently hiring 1,000 workers", "plans to hire 1,000 workers",
+                       "is hiring 1,000 engineers", "will recruit 1,000 workers",
+                       "is recruiting 1,000 software engineers",
+                       "is not closing. It will be hiring 1,000 workers",
+                       "is hiring 1,000 robot technicians", "1,000人を新規採用", "1,000名を採用"):
+            with self.subTest(hiring=hiring):
+                signal = self.build(headcount=1000, headcount_scope="new_roles",
+                                    signal_direction="hiring",
+                                    _raw={"raw_text": "Apple deploys 1,000 robots. Apple " + hiring
+                                          + " in September."})
+                self.assertEqual(signal.headcount, 1000)
+
+    def test_preserve_separately_supported_people_even_with_matching_robot_count(self):
+        for people in ("1000人", "1,000名", "1,000 employees"):
+            with self.subTest(people=people):
+                signal = self.build(headcount=1000, headcount_scope="total_workforce",
+                                    _raw={"raw_text": "Apple deploys 1,000 robots. Apple employs "
+                                          + people + " across its manufacturing sites."})
+                self.assertEqual(signal.headcount, 1000)
+
+    def test_different_machine_quantity_and_robot_jobs_do_not_block_headcount(self):
+        for evidence in ("ロボット1,000台を導入。300名を採用。", "Employs 300 robot technicians."):
+            with self.subTest(evidence=evidence):
+                signal = self.build(headcount=300, _raw={"raw_text": "Apple robotics update. "
+                                    + evidence + " The company announced the change in September."})
+                self.assertEqual(signal.headcount, 300)
+
+    def test_percentage_alone_cannot_support_a_headcount(self):
+        for rate in ("25%", "25 %", "25 percent", "25 per cent", "2.5%", "25％",
+                     "25-percent", "25-per-cent", "25 percentage points", "25‑percent"):
+            with self.subTest(rate=rate):
+                signal = self.build(headcount=25, headcount_scope="new_roles",
+                                    _raw={"raw_text": f"Apple expects hiring to rise by {rate} in September."})
+                self.assertIsNone(signal.headcount)
+                self.assertIsNone(signal.headcount_scope)
+
+    def test_percentage_does_not_hide_a_separate_headcount(self):
+        signal = self.build(headcount=25, headcount_scope="new_roles",
+                            _raw={"raw_text": "Apple sales rose 25%. Apple will hire 25 workers in September."})
+        self.assertEqual(signal.headcount, 25)
+
     def test_headcount_scope_needs_a_headcount(self):
         """A scope with no number describes nothing, and would put 'Total
         workforce' on a row that never said how many people that is."""
