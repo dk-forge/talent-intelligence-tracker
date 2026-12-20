@@ -236,6 +236,9 @@ $page_data = array(
                            'missed' => 76, 'held' => 13,
                            'held_pct' => 14.6, 'clean_pct' => 10.1),
         'by_segment' => array(
+            'US leadership' => array('total' => 8, 'found' => 2, 'found_partial' => 0,
+                                     'missed' => 6, 'held' => 2,
+                                     'held_pct' => 25.0, 'clean_pct' => 25.0),
             'US funding' => array('total' => 22, 'found' => 3, 'found_partial' => 1,
                                   'missed' => 18, 'held' => 4,
                                   'held_pct' => 18.2, 'clean_pct' => 13.6),
@@ -270,6 +273,11 @@ ob_start();
 tit_recall_render($page_data);
 $page = ob_get_clean();
 $flat = preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($page), ENT_QUOTES, 'UTF-8'));
+
+check(strpos($flat, 'US leadership changes: we hold 2 of 8 (25%)') !== false,
+      'the weak category must show the measured counts');
+check(stripos($flat, 'best cell is US leadership') === false,
+      'the explanation must not give US leadership a permanent first place');
 
 check(strpos($flat, 'Held has gone from') === false,
       'the bare-metric sentence is back. "Held has gone from 9% to 19.5%" made '
@@ -423,6 +431,22 @@ check(strpos($flat_us, 'Funding rounds only') !== false,
       . 'number is, not only in a method note further down');
 check(strpos($flat_us, 'This set covers FUNDING ONLY') !== false,
       'the set\'s own caveats reach the page rather than staying in the repo');
+
+check(strpos($flat_us, 'Leadership changes, pay actions and ways of working') === false,
+      'avoid a fixed exclusion list that can contradict the measured types');
+
+// A small leadership sample is measured. Keep its caveat visible.
+$with_leadership = $us;
+$with_leadership['goldset']['signal_types'][] = 'leadership';
+$with_leadership['goldset']['caveats'] = array('Leadership is thin in this sample.');
+ob_start();
+tit_recall_family_section('us', $with_leadership);
+$both = preg_replace('/\s+/', ' ', html_entity_decode(strip_tags(ob_get_clean()), ENT_QUOTES, 'UTF-8'));
+check(strpos($both, 'Funding rounds and Leadership changes only') !== false
+      && strpos($both, 'Leadership is thin in this sample.') !== false,
+      'name both measured categories and preserve the reference set caveat');
+check(strpos($both, 'are not tested here') === false && strpos($both, 'is unmeasured') === false,
+      'the US callout must not deny the leadership measurement');
 
 // The two populations are never blended. Different reference sets, different
 // windows, different denominators: one table holding both would be a number
