@@ -96,5 +96,55 @@ class IndependentReview(unittest.TestCase):
         self.assertEqual(ir.evaluate(pr("claude/x"), [stamp(reviewer="claude:session_B")])[0], "failure")
 
 
+
+class HostedReview(unittest.TestCase):
+    def evaluate(self, comments, permission):
+        import json
+        from unittest.mock import patch
+
+        def api(*args):
+            if "--paginate" in args:
+                self.assertIn("user", args[-1])
+                return "\n".join(json.dumps(c) for c in comments)
+            self.assertEqual(args, ("repos/org/project/collaborators/alice/permission",))
+            if isinstance(permission, Exception):
+                raise permission
+            return json.dumps(permission)
+
+        with patch.object(ir, "_api", side_effect=api):
+            return ir.hosted_verdict("org/project", "42", pr())[0]
+
+    user = {"login": "alice", "id": 17, "type": "User"}
+    writer = {"permission": "write", "user": user}
+
+    def test_verified_writer_with_hidden_membership(self):
+        review = dict(stamp(assoc="NONE"), user=self.user)
+        self.assertEqual(self.evaluate([review], self.writer), "success")
+        own = dict(stamp(assoc="NONE", reviewer="codex"), user=self.user)
+        self.assertEqual(self.evaluate([own], self.writer), "failure")
+        block = dict(stamp("changes-requested", assoc="NONE"), user=self.user)
+        self.assertEqual(self.evaluate([stamp(), block], self.writer), "failure")
+
+    def test_unverified_login_and_read_only_access_do_not_approve(self):
+        review = dict(stamp(assoc="NONE"), user=self.user)
+        for permission in (dict(self.writer, permission="read"),
+                           dict(self.writer, user=dict(self.user, id=23)),
+                           dict(self.writer, user=dict(self.user, login="other"))):
+            with self.subTest(permission=permission):
+                self.assertEqual(self.evaluate([review], permission), "pending")
+
+    def test_unknown_permission_cannot_resurrect_an_earlier_approval(self):
+        unknown = dict(stamp("changes-requested", assoc="NONE"), user=self.user)
+        self.assertEqual(self.evaluate([stamp(), unknown], ir.subprocess.CalledProcessError(1, "gh")), "pending")
+
+    def test_no_permission_lookup_for_old_stamps_prose_bots_or_known_members(self):
+        comments = [dict(stamp(assoc="NONE", sha=OTHER), user=self.user),
+                    dict(stamp(assoc="NONE"), user=self.user, body="quoted " + stamp()["body"]),
+                    dict(stamp(assoc="NONE"), user=dict(self.user, type="Bot")),
+                    dict(stamp(assoc="NONE"), user=dict(self.user, login="../alice"))]
+        self.assertEqual(self.evaluate(comments, AssertionError()), "pending")
+        self.assertEqual(self.evaluate(comments + [stamp()], AssertionError()), "success")
+
+
 if __name__ == "__main__":
     unittest.main()
