@@ -442,6 +442,8 @@ class SignalFields(unittest.TestCase):
     def test_robot_variants_and_existing_staff_do_not_support_new_roles(self):
         for evidence, scope in (
             ("deploys 1,000 autonomous robots.", "new_roles"),
+            ("deploys 1,000 warehouse robots.", "new_roles"),
+            ("deploys 1,000 autonomous delivery robots.", "new_roles"),
             ("deploys 1,000 robot units.", "new_roles"),
             ("deploys 1,000 robots. It will not hire 1,000 workers.", "new_roles"),
             ("deploys 1,000 robots. No 1,000 new roles are planned.", "new_roles"),

@@ -1083,7 +1083,7 @@ def build_signal(classified: dict, raw: dict, collector: str, conn=None) -> Sign
 # of "mobile robots" as a monetary magnitude. Do not change funding tokens.
 _COUNT_TOKEN = re.compile(r"\d[\d,]*\d|\d")
 _MACHINE_UNIT = re.compile(
-    r"\s*\+?\s*(?:台(?!北|風|湾)|(?:(?:autonomous|mobile|industrial|service|humanoid)\s+){0,2}"
+    r"\s*\+?\s*(?:台(?!北|風|湾)|(?:(?:autonomous|mobile|industrial|service|humanoid|warehouse|delivery)\s+){0,2}"
     r"(?:robots|robot units)\b)", re.I
 )
 _PERSON = r"(?:people|employees|workers|hires|jobs|roles|positions|robot technicians)\b"
