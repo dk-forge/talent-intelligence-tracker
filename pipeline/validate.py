@@ -1082,7 +1082,9 @@ def build_signal(classified: dict, raw: dict, collector: str, conn=None) -> Sign
 # Use a separate counter scan: the general figure tokenizer reads the m
 # of "mobile robots" as a monetary magnitude. Do not change funding tokens.
 _COUNT_TOKEN = re.compile(r"\d[\d,]*\d|\d")
-_PERCENT_UNIT = re.compile(r"\s*(?:[%％]|per\s*cent\b)", re.I)
+_PERCENT_UNIT = re.compile(
+    r"[\s‐‑-]*(?:[%％]|per[\s‐‑-]*cent(?:age)?\b)", re.I
+)
 _MACHINE_UNIT = re.compile(
     r"\s*\+?\s*(?:台(?!北|風|湾)|(?:(?:autonomous|mobile|industrial|service|humanoid|warehouse|delivery)\s+){0,2}"
     r"(?:robots|robot units)\b)", re.I

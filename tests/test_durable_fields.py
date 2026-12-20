@@ -495,7 +495,8 @@ class SignalFields(unittest.TestCase):
                 self.assertEqual(signal.headcount, 300)
 
     def test_percentage_alone_cannot_support_a_headcount(self):
-        for rate in ("25%", "25 %", "25 percent", "25 per cent", "2.5%", "25％"):
+        for rate in ("25%", "25 %", "25 percent", "25 per cent", "2.5%", "25％",
+                     "25-percent", "25-per-cent", "25 percentage points", "25‑percent"):
             with self.subTest(rate=rate):
                 signal = self.build(headcount=25, headcount_scope="new_roles",
                                     _raw={"raw_text": f"Apple expects hiring to rise by {rate} in September."})
