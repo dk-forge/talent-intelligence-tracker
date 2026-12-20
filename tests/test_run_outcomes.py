@@ -25,6 +25,31 @@ def latest(conn: sqlite3.Connection) -> sqlite3.Row:
     return conn.execute("SELECT * FROM source_health ORDER BY run_at DESC LIMIT 1").fetchone()
 
 
+@pytest.mark.parametrize(("missing", "limited", "status"), [
+    (2, 0, "degraded"), (0, 1, "degraded"), (0, 0, "ok"),
+])
+def test_gdelt_partial_file_coverage_survives_successful_run(
+    conn, monkeypatch, tmp_path, missing, limited, status
+):
+    import run_collect
+    from pipeline import classify, gate_ledger, schema
+
+    url = "https://example.org/news/apple-hiring"
+    headline = "Apple hiring software engineers in London"
+    item = dict(headline=headline, raw_text=headline, source_url=url, discovery_url=url)
+    store.mark_seen(conn, url, "gdelt", "stored")
+    monkeypatch.setattr(schema, "connect", lambda: conn)
+    monkeypatch.setattr(run_collect.gdelt, "collect", lambda queries: [item])
+    monkeypatch.setattr(run_collect.gdelt, "STATS", dict(
+        run_collect.gdelt.STATS, files_read=3, files_failed=missing, throttled_out=limited))
+    monkeypatch.setattr(gate_ledger, "LEDGER_DIR", str(tmp_path / "labels"))
+    monkeypatch.setattr(classify, "STATS", classify.STATS.copy())
+    monkeypatch.setattr(classify, "classify", lambda *a, **kw: pytest.fail("unexpected read"))
+    assert run_collect.run(dry_run=False, offline=False, run_index=1,
+                           limit=None, source="gdelt") == 0
+    assert latest(conn)["status"] == status
+
+
 def test_zero_found_is_degraded(conn):
     store.report_health(conn, "google_news", status="ok", items_found=0, items_stored=0)
     assert latest(conn)["status"] == "degraded"

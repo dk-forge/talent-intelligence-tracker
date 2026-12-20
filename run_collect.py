@@ -1369,13 +1369,18 @@ def run(*, dry_run: bool, offline: bool, run_index: int, limit: int | None,
                                                       or deadline_stopped),
                                  gdelt_gate_only=gdelt_gate_only)
 
+    # A productive GDELT run can still miss entire 15-minute files. Keep
+    # the run's exit code and report the lost coverage alongside its markers.
+    incomplete_gdelt = source == "gdelt" and (
+        gdelt.STATS.get("files_failed") or gdelt.STATS.get("throttled_out"))
+
     # The health row is also the spend ledger now. Every number printed above
     # is persisted with it, so drift shows up the next time anyone runs
     # ops_status instead of in a month-end total, and cost per stored row is
     # something you can plot rather than something you can remember.
     store.report_health(
         conn, collector,
-        status="degraded" if broken else "ok",
+        status="degraded" if broken or incomplete_gdelt else "ok",
         items_found=observed, items_stored=stored,
         # The funnel goes into the ledger with the cost, so the coverage gap
         # (what the gate KEPT and the budget would not read) survives the step
