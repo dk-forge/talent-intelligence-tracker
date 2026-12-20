@@ -998,3 +998,17 @@ def test_the_feeds_withdrawn_for_robots_stay_withdrawn():
             if row["name"] in withdrawn:
                 assert not row["rss"].strip(), (
                     f"{row['name']} is wired and its publisher disallows it")
+
+
+@pytest.mark.parametrize("stamp", ["2026-02-29", "2024-02-30T08:00:00Z", "2026-13-01", "0000-01-01"])
+def test_invalid_iso_day_is_unknown_even_with_an_older_permalink(stamp):
+    assert validate._normalize_date(stamp) is None
+    assert validate._normalize_date(stamp, "https://example.org/2021/07/article") is None
+
+
+def test_one_bad_date_cannot_break_a_publishers_freshness_measurement():
+    now = datetime(2024, 3, 2, tzinfo=timezone.utc)
+    items = [{"published_date": "2024-02-31T10:30:00Z"}]
+    assert press.newest_item_age_days(items, now=now) is None
+    items.append({"published_date": "2024-02-29T23:30:00-05:00"})
+    assert press.newest_item_age_days(items, now=now) == 2
