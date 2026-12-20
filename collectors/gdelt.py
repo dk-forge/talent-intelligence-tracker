@@ -106,6 +106,7 @@ import re
 import time
 import urllib.parse
 import zipfile
+import zlib
 from datetime import date, datetime, timedelta, timezone
 
 import requests
@@ -453,7 +454,7 @@ def parse_gkg(payload: bytes) -> list[dict]:
             if member.file_size > GKG_CSV_BYTES:
                 raise ValueError(f"GKG member is {member.file_size} bytes")
             text = z.read(member).decode("utf8", "replace")
-    except (zipfile.BadZipFile, IndexError) as exc:
+    except (zipfile.BadZipFile, zlib.error, IndexError) as exc:
         raise ValueError(f"not a GKG zip: {exc}") from exc
 
     rows = []

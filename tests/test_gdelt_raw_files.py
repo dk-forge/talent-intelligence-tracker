@@ -126,6 +126,23 @@ def test_collect_reads_files_sequentially_and_keeps_the_item_shape(monkeypatch):
     assert gdelt.STATS["files_read"] == 2 and gdelt.STATS["duplicate_url"] == 1
 
 
+def test_corrupt_deflate_stream_does_not_discard_neighboring_files(monkeypatch):
+    broken = bytearray(gkg_zip(HIRE))
+    # The test ZIP has one member and no extra fields. Set the reserved
+    # DEFLATE block type, leaving the ZIP directory and headers intact.
+    with zipfile.ZipFile(io.BytesIO(broken)) as archive:
+        member = archive.infolist()[0]
+        broken[member.header_offset + 30 + len(member.filename)] |= 0b110
+    urls = gdelt.update_urls("20261014101500", 3)
+    files = dict(zip(urls, [(200, gkg_zip(CEO)), (200, bytes(broken)), (200, gkg_zip(HIRE))]))
+    monkeypatch.setattr(gdelt, "_get", fake_get(files, []))
+    monkeypatch.setattr(gdelt.time, "sleep", lambda *_: None)
+    items = gdelt.collect(list(registry.GDELT_QUERIES), files=3)
+    assert sorted(item["headline"][:5] for item in items) == ["Aegea", "Tesco"]
+    assert gdelt.STATS["files_read"] == 2
+    assert gdelt.STATS["files_failed"] == 1
+
+
 def test_a_missing_file_is_counted_and_the_rest_still_land(monkeypatch):
     base = "https://data.gdeltproject.org/gdeltv2/"
     files = {base + "20261014100000.gkg.csv.zip": (200, gkg_zip(CEO))}
