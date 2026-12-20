@@ -861,13 +861,8 @@ function tit_recall_family_section($family, $data = null) {
       <strong>This set covers <?php
         echo esc_html(implode(' and ', array_map('tit_recall_label', $covers)));
       ?> only.</strong>
-      Leadership changes, pay actions and ways of working are not tested here.
-      Their coverage in this market is unmeasured. The reason is worth stating
-      plainly. Executive appointments at privately held US employers could not
-      be enumerated from original sources. Open search returns commercial
-      people databases, which we will not cite. The only free index left is the
-      filings system we already read, so a set built from it would be scoring
-      us against our own feed.
+      The percentage applies to the events in this set. A category with
+      only a few examples tells us little about coverage across the market.
     </div>
     <?php endif; ?>
 

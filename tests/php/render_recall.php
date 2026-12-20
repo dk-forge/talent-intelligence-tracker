@@ -432,6 +432,22 @@ check(strpos($flat_us, 'Funding rounds only') !== false,
 check(strpos($flat_us, 'This set covers FUNDING ONLY') !== false,
       'the set\'s own caveats reach the page rather than staying in the repo');
 
+check(strpos($flat_us, 'Leadership changes, pay actions and ways of working') === false,
+      'avoid a fixed exclusion list that can contradict the measured types');
+
+// A small leadership sample is measured. Keep its caveat visible.
+$with_leadership = $us;
+$with_leadership['goldset']['signal_types'][] = 'leadership';
+$with_leadership['goldset']['caveats'] = array('Leadership is thin in this sample.');
+ob_start();
+tit_recall_family_section('us', $with_leadership);
+$both = preg_replace('/\s+/', ' ', html_entity_decode(strip_tags(ob_get_clean()), ENT_QUOTES, 'UTF-8'));
+check(strpos($both, 'Funding rounds and Leadership changes only') !== false
+      && strpos($both, 'Leadership is thin in this sample.') !== false,
+      'name both measured categories and preserve the reference set caveat');
+check(strpos($both, 'are not tested here') === false && strpos($both, 'is unmeasured') === false,
+      'the US callout must not deny the leadership measurement');
+
 // The two populations are never blended. Different reference sets, different
 // windows, different denominators: one table holding both would be a number
 // that is true of nothing.
