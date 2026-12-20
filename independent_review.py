@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Provider-neutral independent-review gate (Dk, 20 Dec 2026).
+
+A pull request may merge only when a reviewer that is genuinely independent of
+its author approved the exact head commit. Codex, ChatGPT and Claude are all
+acceptable reviewers; none is mandatory. Authors never review their own work.
+
+Reviewer marker, posted as a PR comment by a repository owner, member or
+collaborator account:
+
+    <!-- independent-review:v1 sha=<40 hex> verdict=approved reviewer=<provider>[:<session>] author=<provider>[:<session>] -->
+
+`verdict` is `approved` or `changes-requested`. The legacy
+`<!-- claude-review:v1 sha=<40 hex> verdict=approved -->` stamp still counts, as
+reviewer=claude. The author is taken from the PR itself (an
+`<!-- author-agent: provider[:session] -->` line in the body, else the branch
+prefix `codex/`, `chatgpt/`, `claude/`, else a claude.ai session URL in the
+body); the `author=` field in the stamp is used only when the PR does not say.
+
+Independent means: a different provider, or the same provider with two known and
+different session ids. A stamp for any other commit is ignored, so a new push
+voids the review. Output is one of success / pending / failure with a reason.
+Stdlib only; the workflow runs it against the default branch, never PR code.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import sys
+
+TRUSTED = {"OWNER", "MEMBER", "COLLABORATOR"}
+_NEW = re.compile(
+    r"<!--\s*independent-review:v1\s+sha=([0-9a-f]{40})\s+verdict=(approved|changes-requested)"
+    r"\s+reviewer=([\w.-]+)(?::([\w.-]+))?(?:\s+author=([\w.-]+)(?::([\w.-]+))?)?\s*-->")
+_OLD = re.compile(r"<!--\s*claude-review:v1\s+sha=([0-9a-f]{40})\s+verdict=(approved)\s*-->")
+_AUTHOR_LINE = re.compile(r"<!--\s*author-agent:\s*([\w.-]+)(?::([\w.-]+))?\s*-->")
+_SESSION = re.compile(r"claude\.ai/code/(session_[A-Za-z0-9]+)")
+_PREFIX = {"codex/": "codex", "chatgpt/": "chatgpt", "claude/": "claude"}
+
+
+def author_of(pr: dict) -> tuple[str | None, str | None]:
+    body = pr.get("body") or ""
+    m = _AUTHOR_LINE.search(body)
+    if m:
+        return m.group(1).lower(), m.group(2)
+    ref = (pr.get("head") or {}).get("ref", "")
+    for prefix, provider in _PREFIX.items():
+        if ref.startswith(prefix):
+            s = _SESSION.search(body)
+            return provider, (s.group(1) if s and provider == "claude" else None)
+    s = _SESSION.search(body)
+    if s:
+        return "claude", s.group(1)
+    return None, None
+
+
+def markers(comments: list[dict], head: str):
+    """(verdict, reviewer, rsession, claimed_author) for stamps on `head`, oldest first."""
+    found = []
+    for c in comments:
+        if c.get("author_association") not in TRUSTED:
+            continue
+        body = c.get("body") or ""
+        for m in _NEW.finditer(body):
+            if m.group(1) == head:
+                found.append((m.group(2), m.group(3).lower(), m.group(4),
+                              (m.group(5) or "").lower() or None))
+        for m in _OLD.finditer(body):
+            if m.group(1) == head:
+                found.append(("approved", "claude", None, None))
+    return found
+
+
+def independent(author: tuple[str | None, str | None], reviewer: str, rsession: str | None) -> bool:
+    provider, session = author
+    if provider is None:
+        return False
+    if reviewer != provider:
+        return True
+    return bool(session and rsession and session != rsession)
+
+
+def evaluate(pr: dict, comments: list[dict]) -> tuple[str, str]:
+    head = (pr.get("head") or {}).get("sha", "")
+    if pr.get("draft"):
+        return "pending", "draft pull request: independent review starts when it is ready"
+    stamps = markers(comments, head)
+    if not stamps:
+        return "pending", f"no independent review of {head[:8]} yet"
+    verdict, reviewer, rsession, claimed = stamps[-1]
+    if verdict == "changes-requested":
+        return "failure", f"{reviewer} requested changes on {head[:8]}"
+    author = author_of(pr)
+    if author[0] is None and claimed:
+        author = (claimed, None)
+    if author[0] is None:
+        return "pending", "cannot tell who authored this PR: add <!-- author-agent: provider --> to its body"
+    if not independent(author, reviewer, rsession):
+        return "failure", f"{reviewer} is not independent of the author ({author[0]}); a different provider or session must review"
+    return "success", f"{reviewer} approved {head[:8]}; author {author[0]}"
+
+
+def _api(*args: str) -> str:
+    return subprocess.run(["gh", "api", *args], capture_output=True, text=True, check=True).stdout
+
+
+def main() -> int:
+    repo, number = os.environ["GITHUB_REPOSITORY"], os.environ["PR_NUMBER"]
+    pr = json.loads(_api(f"repos/{repo}/pulls/{number}"))
+    lines = _api("--paginate", f"repos/{repo}/issues/{number}/comments?per_page=100",
+                 "--jq", ".[] | {author_association, body} | @json")
+    comments = [json.loads(line) for line in lines.splitlines() if line.strip()]
+    state, reason = evaluate(pr, comments)
+    print(f"independent-review: {state}: {reason}")
+    _api("-X", "POST", f"repos/{repo}/statuses/{pr['head']['sha']}", "-f", f"state={state}",
+         "-f", "context=independent-review", "-f", f"description={reason[:140]}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
