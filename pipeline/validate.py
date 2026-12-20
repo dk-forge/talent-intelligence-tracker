@@ -1226,9 +1226,14 @@ def _normalize_date(value, source_url: str | None = None) -> str | None:
         # every RSS 1.0 feed. Refusing digits and a hyphen still rejects the
         # thing the anchor is for ("2026-08-021", "2026-08-02-03").
         m = re.match(r"\s*(\d{4}-\d{2}-\d{2})(?![\d-])", text)
-        parsed = m.group(1) if m else None
-    if parsed is None:
-        return None
+        if not m:
+            return None
+        # A date-shaped prefix may have failed the first pass because the
+        # day does not exist. Do not revive it or let the URL invent a date.
+        try:
+            parsed = datetime.strptime(m.group(1), "%Y-%m-%d").date().isoformat()
+        except ValueError:
+            return None
 
     if source_url:
         m = re.search(r"/((?:19|20)\d{2})/(0[1-9]|1[0-2])(?:/|\b)", str(source_url))
