@@ -115,6 +115,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from correct_funding_amount import ADJUDICATED_PREFIX
 from pipeline import money_raised, publish, schema, vocab
 
 #: The published corpus, read the way a reader reads it.
@@ -165,7 +166,13 @@ class Unsafe(RuntimeError):
 
 def rows_with_a_figure(conn) -> list[dict]:
     conn.row_factory = sqlite3.Row
-    return [dict(r) for r in conn.execute(
+    # Read the sparse revision history once. A correlated lookup by amount
+    # repeatedly scans every row with NULL USD on the production snapshot.
+    ruled = {tuple(r) for r in conn.execute(
+        "SELECT signal_id, funding_amount, funding_amount_usd, money_basis "
+        "FROM signals WHERE substr(notes, 1, ?) = ?",
+        (len(ADJUDICATED_PREFIX), ADJUDICATED_PREFIX))}
+    rows = [dict(r) for r in conn.execute(
         "SELECT row_id, signal_id, company, headline, summary, deal_type, "
         "       money_basis, funding_amount, funding_amount_usd, "
         "       published_at, collector "
@@ -174,6 +181,10 @@ def rows_with_a_figure(conn) -> list[dict]:
         "   AND ((funding_amount IS NOT NULL AND funding_amount <> '') "
         "        OR funding_amount_usd IS NOT NULL) "
         " ORDER BY row_id")]
+    for row in rows:
+        row["ruled_basis"] = (row["signal_id"], row["funding_amount"],
+                              row["funding_amount_usd"], row["money_basis"]) in ruled
+    return rows
 
 
 def verdict(row: dict) -> str:
@@ -193,7 +204,12 @@ def verdict(row: dict) -> str:
 
 def changes(rows: list[dict], *, force: bool = False) -> list[tuple[dict, str]]:
     """(row, new basis) for every row whose stored value is not the verdict."""
-    out = [(r, verdict(r)) for r in rows]
+    # A source ruling can exclude a figure that the shorter headline and
+    # summary would count as a raise (#4270). Keep that exclusion through
+    # unrelated revisions. --force only relaxes the batch size ceiling.
+    out = [(r, verdict(r)) for r in rows
+           if not (r.get("ruled_basis")
+                   and r.get("money_basis") in money_raised.EXCLUDING_DEAL_TYPES)]
     out = [(r, v) for r, v in out if (r.get("money_basis") or None) != v]
     excluded = sum(1 for _, v in out if v != money_raised.COMPANY_RAISE)
     if rows and not force and excluded > len(rows) * MAX_EXCLUDED_SHARE:
