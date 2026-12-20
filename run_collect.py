@@ -530,6 +530,7 @@ def run_outcome(*, observed: int, everything_rejected: bool,
                 mostly_throttled: bool, running_degraded: bool,
                 mostly_errored: bool = False,
                 slots_throttled: bool = False,
+                incomplete_files: bool = False,
                 gdelt_gate_only: bool = False) -> tuple[bool, bool]:
     """-> (health_is_degraded, the_run_failed). TWO QUESTIONS, TWO ANSWERS.
 
@@ -578,7 +579,8 @@ def run_outcome(*, observed: int, everything_rejected: bool,
     """
     failed = bool(observed == 0 or mostly_throttled or mostly_errored
                   or (everything_rejected and not gdelt_gate_only))
-    degraded = failed or everything_rejected or running_degraded or slots_throttled
+    degraded = (failed or everything_rejected or running_degraded
+                or slots_throttled or incomplete_files)
     return degraded, failed
 
 
@@ -1360,6 +1362,9 @@ def run(*, dry_run: bool, offline: bool, run_index: int, limit: int | None,
         and gate_rejects > 0 and gate_rejects == len(kept) - skipped
         and gate_rejects == rejected
     )
+    # Missing 15-minute files reduce coverage even if other files yielded rows.
+    incomplete_gdelt = source == "gdelt" and bool(
+        gdelt.STATS.get("files_failed") or gdelt.STATS.get("throttled_out"))
     broken, failed = run_outcome(observed=observed,
                                  everything_rejected=everything_rejected,
                                  mostly_throttled=mostly_throttled,
@@ -1367,6 +1372,7 @@ def run(*, dry_run: bool, offline: bool, run_index: int, limit: int | None,
                                  running_degraded=running_degraded,
                                  slots_throttled=bool(throttled_slots
                                                       or deadline_stopped),
+                                 incomplete_files=incomplete_gdelt,
                                  gdelt_gate_only=gdelt_gate_only)
 
     # The health row is also the spend ledger now. Every number printed above

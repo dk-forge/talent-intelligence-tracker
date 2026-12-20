@@ -106,6 +106,7 @@ import re
 import time
 import urllib.parse
 import zipfile
+import zlib
 from datetime import date, datetime, timedelta, timezone
 
 import requests
@@ -453,23 +454,35 @@ def parse_gkg(payload: bytes) -> list[dict]:
             if member.file_size > GKG_CSV_BYTES:
                 raise ValueError(f"GKG member is {member.file_size} bytes")
             text = z.read(member).decode("utf8", "replace")
-    except (zipfile.BadZipFile, IndexError) as exc:
+    except (zipfile.BadZipFile, zlib.error, IndexError) as exc:
         raise ValueError(f"not a GKG zip: {exc}") from exc
 
     rows = []
     for line in text.split("\n"):
         cols = line.split("\t")
-        if len(cols) < 27 or not cols[4].startswith("http"):
+        if len(cols) < 27:
             continue
         found = _TITLE.search(cols[26])
         title = html.unescape(found.group(1)).strip() if found else ""
         if not title:
             continue
+        # Discard malformed links before slug matching or syndication
+        # deduplication can lose the valid copy of the same headline.
+        url = cols[4].strip()
+        if re.search(r"\s", url):
+            continue
+        try:
+            parsed = urllib.parse.urlsplit(url)
+            if parsed.scheme not in ("http", "https") or not parsed.hostname:
+                continue
+            _ = parsed.port  # invalid ports raise only when accessed
+        except ValueError:
+            continue
         themes = {t.split(",")[0] for t in cols[8].split(";") if t}
         if not themes:
             themes = {t for t in cols[7].split(";") if t}
         rows.append({
-            "url": cols[4].strip(),
+            "url": url,
             "title": title,
             "domain": cols[3].strip(),
             "date": _parse_seendate(cols[1]),
