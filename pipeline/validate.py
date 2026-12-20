@@ -1082,6 +1082,7 @@ def build_signal(classified: dict, raw: dict, collector: str, conn=None) -> Sign
 # Use a separate counter scan: the general figure tokenizer reads the m
 # of "mobile robots" as a monetary magnitude. Do not change funding tokens.
 _COUNT_TOKEN = re.compile(r"\d[\d,]*\d|\d")
+_PERCENT_UNIT = re.compile(r"\s*(?:[%％]|per\s*cent\b)", re.I)
 _MACHINE_UNIT = re.compile(
     r"\s*\+?\s*(?:台(?!北|風|湾)|(?:(?:autonomous|mobile|industrial|service|humanoid|warehouse|delivery)\s+){0,2}"
     r"(?:robots|robot units)\b)", re.I
@@ -1130,7 +1131,14 @@ def _sourced_int(value, raw_text: str, *, scope: str | None = None) -> int | Non
     if _machine_count_only(n, raw_text or "", scope):
         # Dropping only the field would still publish a false hiring direction.
         raise Rejected("machine quantity lacks independent support for this headcount scope")
-    return n if _normalize_number(str(n)) in _numbers_in(raw_text) else None
+    # Inspect the unit at each occurrence before normalization loses decimal
+    # punctuation (2.5% becomes 25). A separate headcount can still qualify.
+    for token in _NUMBER.finditer(raw_text or ""):
+        if _PERCENT_UNIT.match(raw_text, token.end()):
+            continue
+        if _normalize_number(token.group()) == str(n):
+            return n
+    return None
 
 
 def _sourced_figure(value, raw_text: str) -> str | None:

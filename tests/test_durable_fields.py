@@ -494,6 +494,19 @@ class SignalFields(unittest.TestCase):
                                     + evidence + " The company announced the change in September."})
                 self.assertEqual(signal.headcount, 300)
 
+    def test_percentage_alone_cannot_support_a_headcount(self):
+        for rate in ("25%", "25 %", "25 percent", "25 per cent", "2.5%", "25％"):
+            with self.subTest(rate=rate):
+                signal = self.build(headcount=25, headcount_scope="new_roles",
+                                    _raw={"raw_text": f"Apple expects hiring to rise by {rate} in September."})
+                self.assertIsNone(signal.headcount)
+                self.assertIsNone(signal.headcount_scope)
+
+    def test_percentage_does_not_hide_a_separate_headcount(self):
+        signal = self.build(headcount=25, headcount_scope="new_roles",
+                            _raw={"raw_text": "Apple sales rose 25%. Apple will hire 25 workers in September."})
+        self.assertEqual(signal.headcount, 25)
+
     def test_headcount_scope_needs_a_headcount(self):
         """A scope with no number describes nothing, and would put 'Total
         workforce' on a row that never said how many people that is."""
