@@ -4,10 +4,11 @@ name: Independent review
 # `independent-review` on a PR's head: success only when a reviewer independent
 # of the author (Codex, ChatGPT or Claude, any of them) approved THIS head.
 # Reads comments through the API and runs the script from the default branch;
-# it never checks out or executes pull-request code.
+# it never executes pull-request code: it checks out the default branch only.
+# (pull_request_target was tried first and failed to start in this repo.)
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize, ready_for_review, converted_to_draft]
   issue_comment:
     types: [created, edited]
@@ -24,7 +25,7 @@ concurrency:
 
 jobs:
   gate:
-    if: github.event_name == 'pull_request_target' || github.event.issue.pull_request
+    if: github.event_name == 'pull_request' || github.event.issue.pull_request
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
