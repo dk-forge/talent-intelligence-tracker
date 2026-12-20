@@ -8,6 +8,10 @@ on:
   #   paths: ['wordpress-plugin/**']
   workflow_dispatch:
     inputs:
+      expected_sha:
+        description: 'Reconciler commit. Leave blank for the existing manual or rollback path.'
+        type: string
+        required: false
       dry_run:
         description: 'Run every check but upload nothing'
         type: boolean
@@ -53,6 +57,7 @@ permissions:
 
 jobs:
   deploy:
+    needs: verify-revision
     runs-on: [self-hosted, linux, contabo]
     # SIZED FROM MEASUREMENT, 2026-08-13: over the last 60 successful runs the
     # median is 0.8 min, but that median is two eras averaged. Everything before
@@ -67,7 +72,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # THIS SHA'S OWN TESTS MUST BE GREEN.
+      # Manual rollback policy only. Automatic runs require verify-revision above the upload.
       #
       # On 2026-08-19 a deploy was dispatched onto a main whose `tests` run was
       # RED with a PHP fatal. That fatal turned out to be a harness gap rather
@@ -82,7 +87,7 @@ jobs:
       # continues, so this can never be the reason a live fix cannot ship.
       # A dry run is not a deploy, so it is exempt.
       - name: Refuse to deploy a SHA whose tests are failing
-        if: ${{ !inputs.dry_run && !inputs.probe }}
+        if: ${{ !inputs.expected_sha && !inputs.dry_run && !inputs.probe }}
         timeout-minutes: 2
         env:
           GH_TOKEN: ${{ github.token }}
@@ -305,3 +310,38 @@ jobs:
           path: contrast.json
           if-no-files-found: warn
           retention-days: 3
+
+  # Keep the entire FTPS job (including always() cleanup) behind the guard.
+  verify-revision:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify automatic deployment against the latest exact-commit tests
+        shell: python
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          import json
+          import os
+          import re
+          import urllib.request
+
+          expected = os.environ.get("EXPECTED_SHA", "")
+          sha = os.environ["GITHUB_SHA"]
+          manual = (os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch"
+                    and not expected and os.environ["GITHUB_ACTOR"] != "github-actions[bot]")
+          if not manual:
+              if not re.fullmatch("[0-9a-f]{40}", expected) or sha != expected:
+                  raise SystemExit("Deployment SHA differs from the tested SHA or is missing")
+              if os.environ["GITHUB_REF"] != "refs/heads/main":
+                  raise SystemExit("Automatic deployments require main")
+              # Public read only. No new token permissions. Errors block the job.
+              repo = os.environ["GITHUB_REPOSITORY"]
+              url = (f"https://api.github.com/repos/{repo}/actions/workflows/tests.yml/runs"
+                     f"?branch=main&head_sha={sha}&per_page=1")
+              with urllib.request.urlopen(url, timeout=30) as response:
+                  runs = json.load(response)["workflow_runs"]
+              latest = runs[0] if runs else {}
+              if not (latest.get("head_sha") == sha and latest.get("head_branch") == "main"
+                      and latest.get("status") == "completed" and latest.get("conclusion") == "success"):
+                  raise SystemExit("Latest main tests are not conclusively green for this deployment SHA")
+              print(f"Tests verified for {sha}")

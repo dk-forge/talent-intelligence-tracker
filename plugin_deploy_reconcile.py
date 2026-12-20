@@ -84,11 +84,9 @@ def main() -> int:
     deploys = sum(1 for r in runs if r["head_sha"] == sha and r["status"] == "completed"
                   and r["conclusion"] in ("success", "failure", "timed_out"))
     suites = json.loads(_gh(f"repos/{repo}/actions/workflows/tests.yml/runs?branch=main&head_sha={sha}&per_page=5"))
-    tests_ok = None
-    for r in suites["workflow_runs"]:
-        if r["status"] == "completed":
-            tests_ok = r["conclusion"] == "success"
-            break
+    # Never fall back to an older success while the latest rerun is pending.
+    latest = next(iter(suites["workflow_runs"]), {})
+    tests_ok = latest.get("status") == "completed" and latest.get("conclusion") == "success"
     action, reason = decide(main_version(php), live_versions(html), tests_ok, deploys, running)
     if action == "ok":
         # The origin can be current while readers still see the old cached version.
@@ -107,7 +105,7 @@ def main() -> int:
         print("deploy-reconcile: wait: main moved while checking; the next run re-checks the new commit")
     elif action == "deploy":
         _gh("-X", "POST", f"repos/{repo}/actions/workflows/deploy-plugin.yml/dispatches",
-            "-f", "ref=main", "-f", "inputs[dry_run]=false")
+            "-f", "ref=main", "-f", f"inputs[expected_sha]={sha}", "-f", "inputs[dry_run]=false")
         print("dispatched deploy-plugin.yml (dry_run=false)")
     elif action == "alert":
         title = "Plugin deploy did not reach the live page"
