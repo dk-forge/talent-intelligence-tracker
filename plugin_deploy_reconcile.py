@@ -74,8 +74,10 @@ def main() -> int:
         html = ""
     runs = json.loads(_gh(f"repos/{repo}/actions/workflows/deploy-plugin.yml/runs?per_page=30"))["workflow_runs"]
     running = any(r["status"] != "completed" for r in runs)
-    deploys = sum(1 for r in runs if r["head_sha"] == sha and r["event"] == "workflow_dispatch"
-                  and r["status"] == "completed" and r["conclusion"] == "success")
+    # Every finished attempt on this commit counts, failures included: a down FTP
+    # host must reach the alert, not a redeploy every 30 minutes forever.
+    deploys = sum(1 for r in runs if r["head_sha"] == sha and r["status"] == "completed"
+                  and r["conclusion"] in ("success", "failure", "timed_out"))
     suites = json.loads(_gh(f"repos/{repo}/actions/workflows/tests.yml/runs?branch=main&head_sha={sha}&per_page=5"))
     tests_ok = None
     for r in suites["workflow_runs"]:
@@ -89,10 +91,17 @@ def main() -> int:
             "-f", "ref=main", "-f", "inputs[dry_run]=false")
         print("dispatched deploy-plugin.yml (dry_run=false)")
     elif action == "alert":
-        subprocess.run(["gh", "issue", "create", "-R", repo, "--title", "Plugin deploy did not reach the live page",
-                        "--label", "needs-human", "--body", reason + f"\n\nCommit {sha}. Auto-deploy stopped after "
-                        f"{MAX_DEPLOYS_PER_SHA} tries; roll back by reverting the commit."], check=False)
-        return 1
+        title = "Plugin deploy did not reach the live page"
+        body = reason + f"\n\nCommit {sha}. Auto-deploy stopped after {MAX_DEPLOYS_PER_SHA} tries; roll back by reverting the commit."
+        found = subprocess.run(["gh", "issue", "list", "-R", repo, "--state", "open", "--label", "needs-human",
+                                "--search", f'"{title}" in:title', "--json", "number", "--jq", ".[0].number"],
+                               capture_output=True, text=True).stdout.strip()
+        if found:
+            subprocess.run(["gh", "issue", "comment", found, "-R", repo, "--body", body], check=False)
+        else:
+            subprocess.run(["gh", "issue", "create", "-R", repo, "--title", title, "--label", "needs-human",
+                            "--body", body], check=False)
+        print(f"alerted: {reason}")
     return 0
 
 

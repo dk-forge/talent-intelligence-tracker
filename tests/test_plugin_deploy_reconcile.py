@@ -33,3 +33,9 @@ def test_version_parsing():
     html = '<link href="/blog/wp-content/plugins/talent-intelligence-tracker/assets/a.css?ver=1.122.36.1797416432"><script src="/plugins/talent-intelligence-tracker/assets/signup.css?ver=1.122.36">'
     assert pr.live_versions(html) == {"1.122.36"}
     assert pr.main_version("nothing") is None
+
+
+def test_failed_deploys_count_toward_the_limit():
+    # three finished attempts, however they ended, must alert rather than redeploy
+    assert pr.decide("1.2.4", {"1.2.3"}, True, 2, False)[0] == "alert"
+    assert pr.decide("1.2.4", {"1.2.3"}, True, 3, False)[0] == "alert"
