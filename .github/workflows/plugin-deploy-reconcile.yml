@@ -1,0 +1,32 @@
+name: Plugin deploy reconcile
+
+# Auto-deploy for merges the train makes (an Actions-token merge starts no
+# push workflow, and deploy-plugin.yml is dispatch-only). Compares main's plugin
+# version with the live page and dispatches the deploy when they differ and
+# main's tests are green. Never deploys on an unreadable live page. See
+# plugin_deploy_reconcile.py. Rollback: revert the commit, this redeploys it.
+
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+  issues: write
+
+concurrency:
+  group: plugin-deploy-reconcile
+  cancel-in-progress: false
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconcile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 plugin_deploy_reconcile.py
