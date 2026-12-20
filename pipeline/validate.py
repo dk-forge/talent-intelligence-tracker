@@ -821,6 +821,10 @@ def build_signal(classified: dict, raw: dict, collector: str, conn=None) -> Sign
     # source text does not contain it, it is not stored. A headcount a model
     # inferred is exactly the plausible-but-wrong fact this product cannot carry.
     headcount = _sourced_int(classified.get("headcount"), raw_text)
+    if headcount is not None and _machine_count_only(headcount, raw_text):
+        # Dropping only the field would still publish the hiring direction
+        # and any invented roles in the model-written copy.
+        raise Rejected("headcount is supported by a machine count, not a people count")
     funding = _sourced_figure(classified.get("funding_amount"), raw_text)
 
     # The same funding figure as an integer of US dollars, re-derived in Python
@@ -1077,6 +1081,26 @@ def build_signal(classified: dict, raw: dict, collector: str, conn=None) -> Sign
         city=signal.city,
     )
     return signal
+
+
+# A matching number alone cannot turn a deployment target into jobs.
+# Japanese 台 counts machines, while 人 and 名 can count people.
+_MACHINE_UNIT = re.compile(r"\s*\+?\s*(?:台(?!北|風|湾)|robots\b)", re.I)
+_PEOPLE_UNIT = re.compile(
+    r"\s*\+?\s*(?:人|名|(?:new\s+)?(?:people|employees|workers|hires|jobs|roles|positions)\b)", re.I
+)
+
+
+def _machine_count_only(count: int, text: str) -> bool:
+    machine = False
+    for match in _NUMBER.finditer(text):
+        if _normalize_number(match.group()) != str(count):
+            continue
+        if _PEOPLE_UNIT.match(text, match.end()):
+            return False
+        if _MACHINE_UNIT.match(text, match.end()):
+            machine = True
+    return machine
 
 
 def _sourced_int(value, raw_text: str) -> int | None:

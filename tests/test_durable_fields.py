@@ -429,6 +429,31 @@ class SignalFields(unittest.TestCase):
         self.assertIsNone(self.build(_raw={"cik": ""}).cik)
         self.assertIsNone(self.build(_raw={"cik": "not-a-cik"}).cik)
 
+    def test_machine_units_cannot_substantiate_a_hiring_signal(self):
+        for evidence in ("KDDI plans to deploy over 1000 robots in stores.",
+                         "KDDIはロボット1,000台以上の導入を目指す。専門組織は300人。",
+                         "KDDI plans to deploy 1,000+ robots and train 300 people."):
+            with self.subTest(evidence=evidence), self.assertRaisesRegex(validate.Rejected, "machine"):
+                self.build(company="KDDI", pillar="how_we_work", signal_direction="hiring",
+                           headline="KDDI robotics rollout", summary="KDDI plans a robotics rollout.",
+                           headcount="1,000", headcount_scope="new_roles",
+                           _raw={"raw_text": evidence + " Retail and logistics sites are included."})
+
+    def test_preserve_separately_supported_people_even_with_matching_robot_count(self):
+        for people in ("1000人", "1,000名", "1,000 employees"):
+            with self.subTest(people=people):
+                signal = self.build(headcount=1000, headcount_scope="total_workforce",
+                                    _raw={"raw_text": "Apple deploys 1,000 robots. Apple employs "
+                                          + people + " across its manufacturing sites."})
+                self.assertEqual(signal.headcount, 1000)
+
+    def test_different_machine_quantity_and_robot_jobs_do_not_block_headcount(self):
+        for evidence in ("ロボット1,000台を導入。300名を採用。", "Employs 300 robot technicians."):
+            with self.subTest(evidence=evidence):
+                signal = self.build(headcount=300, _raw={"raw_text": "Apple robotics update. "
+                                    + evidence + " The company announced the change in September."})
+                self.assertEqual(signal.headcount, 300)
+
     def test_headcount_scope_needs_a_headcount(self):
         """A scope with no number describes nothing, and would put 'Total
         workforce' on a row that never said how many people that is."""
