@@ -39,3 +39,8 @@ def test_failed_deploys_count_toward_the_limit():
     # three finished attempts, however they ended, must alert rather than redeploy
     assert pr.decide("1.2.4", {"1.2.3"}, True, 2, False)[0] == "alert"
     assert pr.decide("1.2.4", {"1.2.3"}, True, 3, False)[0] == "alert"
+
+
+def test_a_moved_main_is_never_deployed_on_the_old_commits_tests():
+    assert pr.main_moved("a" * 40, "b" * 40) is True
+    assert pr.main_moved("a" * 40, "a" * 40) is False

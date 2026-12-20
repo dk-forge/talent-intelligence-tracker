@@ -58,6 +58,11 @@ def decide(main_ver, live: set[str], tests_ok: bool | None, deploys_for_sha: int
     return "deploy", f"main is {main_ver}, live serves {sorted(live)}"
 
 
+def main_moved(checked_sha: str, current_sha: str) -> bool:
+    """dispatch can only name a branch, so the tests we read must still describe main's tip."""
+    return checked_sha != current_sha
+
+
 def _gh(*args: str) -> str:
     return subprocess.run(["gh", "api", *args], capture_output=True, text=True, check=True).stdout
 
@@ -65,7 +70,7 @@ def _gh(*args: str) -> str:
 def main() -> int:
     repo = os.environ["GITHUB_REPOSITORY"]
     sha = json.loads(_gh(f"repos/{repo}/commits/main"))["sha"]
-    php = _gh("-H", "Accept: application/vnd.github.raw", f"repos/{repo}/contents/{PLUGIN_FILE}?ref=main")
+    php = _gh("-H", "Accept: application/vnd.github.raw", f"repos/{repo}/contents/{PLUGIN_FILE}?ref={sha}")
     req = urllib.request.Request(f"{LIVE_URL}?cb={os.getpid()}", headers={"User-Agent": UA})
     try:
         html = urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
@@ -86,7 +91,9 @@ def main() -> int:
             break
     action, reason = decide(main_version(php), live_versions(html), tests_ok, deploys, running)
     print(f"deploy-reconcile: {action}: {reason}")
-    if action == "deploy":
+    if action == "deploy" and main_moved(sha, json.loads(_gh(f"repos/{repo}/commits/main"))["sha"]):
+        print("deploy-reconcile: wait: main moved while checking; the next run re-checks the new commit")
+    elif action == "deploy":
         _gh("-X", "POST", f"repos/{repo}/actions/workflows/deploy-plugin.yml/dispatches",
             "-f", "ref=main", "-f", "inputs[dry_run]=false")
         print("dispatched deploy-plugin.yml (dry_run=false)")
