@@ -591,3 +591,18 @@ def test_anything_short_of_an_accepted_verdict_on_this_figure_still_fails(conn, 
 def test_the_real_aurelion_verdict_is_read_from_the_committed_specs():
     accepted = cmb.accepted_amounts()
     assert accepted.get("5b398e3739f5e6fcd3a6c90b094f6eb3") == 2_000_000
+
+
+def test_referee_batch_matches_the_twenty_largest_displayed_figures(conn):
+    # The oldest row is the smallest. It should wait for the next batch.
+    for n in range(1, 22):
+        _published(conn, signal_id=f"{n:032x}", company="Acme", usd=n * 1_000_000,
+                   headline=f"Site {n} opens a ${n}M factory")
+    verdict, lines = cmb.check(conn, offline=True)
+    assert verdict == cmb.FAIL
+    assert any("FAIL  figure: 21 published" in line for line in lines)
+    displayed = [line.split("Site ")[1].split()[0] for line in lines if "Site " in line]
+    assert displayed == [str(n) for n in range(21, 1, -1)]
+    command = next(line for line in lines if "enqueue=adjudicate-rows.yml" in line)
+    expected = ",".join(f"{int(n):032x}" for n in displayed)
+    assert f'"rows":"{expected}"' in command

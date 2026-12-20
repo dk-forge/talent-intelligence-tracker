@@ -387,13 +387,15 @@ def _contradiction_lines(conn) -> tuple[list[str], list[str]]:
             f"text attributes to something other than a raise and to no raise "
             f"(${total / 1e9:,.2f}bn): "
             + ", ".join(f"{k} {n}" for k, n in kinds.most_common()))
-        for row, label in sorted(figures, key=lambda rv: -(rv[0].get("funding_amount_usd") or 0))[:20]:
+        # The suggested referee command must address exactly the rows shown.
+        batch = sorted(figures, key=lambda rv: -(rv[0].get("funding_amount_usd") or 0))[:20]
+        for row, label in batch:
             lines.append(f"          {label:<20} ${(row.get('funding_amount_usd') or 0) / 1e9:>7.3f}bn  "
                          f"{(row.get('headline') or '')[:60]}")
         lines.append(
             "          The basis is right and the AMOUNT is the question, which only the "
             "source can answer. Two referees, never a hand edit:")
-        hashes = ",".join(r["signal_id"] for r, _ in figures[:20])
+        hashes = ",".join(r["signal_id"] for r, _ in batch)
         lines.append(
             "          gh workflow run drain-writers.yml -f enqueue=adjudicate-rows.yml "
             f"-f inputs_json='{{\"rows\":\"{hashes}\",\"reason\":\"stored amount is a "
