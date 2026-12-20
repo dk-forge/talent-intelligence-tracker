@@ -450,6 +450,8 @@ class SignalFields(unittest.TestCase):
             ("deploys 1,000 mobile robots.", "new_roles"),
             ("deploys 1,000 robots. It currently employs 1,000 people.", "new jobs"),
             ("deploys 1,000 robots. It trains 1,000 workers.", None),
+            ("deploys 1,000 robots. It already employs 1,000 engineers.", "new_roles"),
+            ("deploys 1,000 robots. It will not recruit 1,000 engineers.", "new_roles"),
             ("ロボット1,000台を導入。従業員は1,000名。", "new_roles"),
         ):
             with self.subTest(evidence=evidence), self.assertRaisesRegex(validate.Rejected, "machine"):
@@ -470,6 +472,8 @@ class SignalFields(unittest.TestCase):
         for hiring in ("will hire 1,000 people", "will create 1,000 new jobs",
                        "will hire over 1,000 employees", "will be hiring 1,000 workers",
                        "is currently hiring 1,000 workers", "plans to hire 1,000 workers",
+                       "is hiring 1,000 engineers", "will recruit 1,000 workers",
+                       "is recruiting 1,000 software engineers",
                        "is not closing. It will be hiring 1,000 workers",
                        "is hiring 1,000 robot technicians", "1,000人を新規採用", "1,000名を採用"):
             with self.subTest(hiring=hiring):

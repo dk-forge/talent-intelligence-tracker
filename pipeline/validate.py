@@ -1089,11 +1089,15 @@ _MACHINE_UNIT = re.compile(
     r"\s*\+?\s*(?:台(?!北|風|湾)|(?:(?:autonomous|mobile|industrial|service|humanoid|warehouse|delivery)\s+){0,2}"
     r"(?:robots|robot units)\b)", re.I
 )
-_PERSON = r"(?:people|employees|workers|hires|jobs|roles|positions|robot technicians)\b"
+_PERSON = (
+    r"(?:people|employees|workers|hires|jobs|roles|positions|"
+    r"(?:(?:software|hardware|robotics|robot|mechanical|electrical|data)\s+)?"
+    r"(?:engineers|technicians|developers|analysts))\b"
+)
 _PEOPLE_UNIT = re.compile(rf"\s*\+?\s*(?:人|名|(?:new\s+)?{_PERSON})", re.I)
 _NEW_ROLES = re.compile(rf"\s*\+?\s*(?:new\s+{_PERSON}|hires\b|[人名](?:を)?(?:新規)?採用)", re.I)
 _HIRING_ACTION = (
-    r"(?:hir(?:e|es|ing|ed)|creat(?:e|es|ing|ed)|add(?:s|ing|ed)?)"
+    r"(?:hir(?:e|es|ing|ed)|creat(?:e|es|ing|ed)|(?:add|recruit)(?:s|ing|ed)?)"
     r"\s+(?:(?:over|more than|about|another)\s+)?"
 )
 _HIRING_VERB = re.compile(rf"\b{_HIRING_ACTION}$", re.I)
