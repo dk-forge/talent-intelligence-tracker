@@ -249,71 +249,6 @@
   "tickets": [
     {
       "attempts": 0,
-      "dispatched_at": "2026-12-20T09:47:46Z",
-      "history": [
-        {
-          "at": "2026-12-20T09:42:32Z",
-          "detail": "scheduled link hygiene (40 9 * * *)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-20T09:47:46Z",
-          "detail": "",
-          "event": "dispatched"
-        }
-      ],
-      "id": "20261220T094232Z-enrich",
-      "inputs": {
-        "dry_run": "false"
-      },
-      "priority": 0,
-      "reason": "scheduled link hygiene (40 9 * * *)",
-      "requested_at": "2026-12-20T09:42:32Z",
-      "requested_by": "dakotta-labs",
-      "run_id": null,
-      "state": "dispatched",
-      "workflow": "enrich.yml"
-    },
-    {
-      "attempts": 0,
-      "dispatched_at": "2026-12-10T00:55:09Z",
-      "history": [
-        {
-          "at": "2026-12-10T00:50:53Z",
-          "detail": "scheduled link hygiene (20 */8 * * *)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-10T00:55:09Z",
-          "detail": "",
-          "event": "dispatched"
-        },
-        {
-          "at": "2026-12-10T01:12:16Z",
-          "detail": "run 48443952539",
-          "event": "bound"
-        },
-        {
-          "at": "2026-12-10T01:22:22Z",
-          "detail": "run 48443952539",
-          "event": "landed"
-        }
-      ],
-      "id": "20261210T005053Z-archive-sources",
-      "inputs": {
-        "dry_run": "false"
-      },
-      "landed_at": "2026-12-10T01:22:22Z",
-      "priority": 0,
-      "reason": "scheduled link hygiene (20 */8 * * *)",
-      "requested_at": "2026-12-10T00:50:53Z",
-      "requested_by": "dakotta-labs",
-      "run_id": "48443952539",
-      "state": "landed",
-      "workflow": "archive-sources.yml"
-    },
-    {
-      "attempts": 0,
       "dispatched_at": "2026-12-10T05:37:55Z",
       "history": [
         {
@@ -2556,6 +2491,44 @@
       "run_id": "50602396894",
       "state": "landed",
       "workflow": "archive-sources.yml"
+    },
+    {
+      "attempts": 0,
+      "dispatched_at": "2026-12-20T09:47:46Z",
+      "history": [
+        {
+          "at": "2026-12-20T09:42:32Z",
+          "detail": "scheduled link hygiene (40 9 * * *)",
+          "event": "queued"
+        },
+        {
+          "at": "2026-12-20T09:47:46Z",
+          "detail": "",
+          "event": "dispatched"
+        },
+        {
+          "at": "2026-12-20T09:52:13Z",
+          "detail": "run 50609503801",
+          "event": "bound"
+        },
+        {
+          "at": "2026-12-20T09:52:13Z",
+          "detail": "run 50609503801",
+          "event": "landed"
+        }
+      ],
+      "id": "20261220T094232Z-enrich",
+      "inputs": {
+        "dry_run": "false"
+      },
+      "landed_at": "2026-12-20T09:52:13Z",
+      "priority": 0,
+      "reason": "scheduled link hygiene (40 9 * * *)",
+      "requested_at": "2026-12-20T09:42:32Z",
+      "requested_by": "dakotta-labs",
+      "run_id": "50609503801",
+      "state": "landed",
+      "workflow": "enrich.yml"
     }
   ],
   "version": 1
