@@ -18124,3 +18124,22 @@ human step). Month spend $1.08 of $8.00, projected $5.55, 26 days left. `ci_stat
 could not read (GraphQL refused from this session, not checked); REST shows no red run
 on main in the last 40. 54 cited URLs resolve to a different domain (review). No
 ranking claimed.
+
+## 2026-12-20 - weekly benchmark (talent), docs only
+Own benchmark = landmarks plus recall gold sets. Landmarks 14/20 held (last week 14/20), same 6
+standing gaps (Databricks, Anysphere x2, Helsing, Reflection AI, Anduril), 0 regressions. Recall
+held: world 93/152 (61.2%), EU 30/50 (60.0%), US 32/52 (61.5%), unchanged; all three DEGRADED
+only because the gold sets are stale (a human step by design). Last 7 days ingest
+(`ops_status.py` on origin/main 7dc428f, a fresh worktree; the session checkout was 696 commits
+stale and would have read 2026-12-05): $1.6918 over 26 runs, 2,514 reads -> 1,099 rows (43%),
+$0.00151 per stored row. Latest per-collector found/stored: national_press 10,474/20 (260
+rejected, 4 deferred), google_news 2,518/98 (56/1,500 links kept a homepage on HTTP 403/429),
+gdelt 18/2 (2 GDELT files failed), ats_boards 273/0, sec_edgar 12/0, sec_form_d 4/0. DEGRADED:
+link_check (1 source URL now resolves to a different domain) and the three recall sets.
+`collect.yml` and `collect-press.yml`: the last 10 scheduled runs of each (2026-12-16 to
+2026-12-20) all succeeded (REST). Month spend $7.87 of $16.00 (committed $7.87 of $14.23, stop
+line $12.80), projected $12.19, 12 days left; OpenRouter `limit_remaining` not read (no key in
+this session). `money-basis-check.yml` is red on main (2026-12-18, 19 and 20 06:45Z; todo#4270),
+reported only, no data touched. `ci_status.py` could not read (GraphQL refused from this
+session, not checked); the REST reads above stand in. 11 employer slugs are claimed by two keys
+each, so neither is published. No ranking claimed; no competitor was run. No code change.
