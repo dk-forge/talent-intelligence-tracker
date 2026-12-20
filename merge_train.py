@@ -159,6 +159,8 @@ class Config:
     max_unstick_per_sha: int = 2
     max_unstick_per_pr: int = 3
     needs_human_label: str = "needs-human"
+    # Status contexts that must EXIST on the head and be green. An absent one is "not started".
+    required_statuses: tuple[str, ...] = ()
 
     @property
     def mechanical_paths(self) -> tuple[str, ...]:
@@ -217,6 +219,7 @@ class Config:
             max_unstick_per_sha=int(raw.get("max_unstick_per_sha", 2)),
             max_unstick_per_pr=int(raw.get("max_unstick_per_pr", 3)),
             needs_human_label=str(raw.get("needs_human_label", "needs-human")),
+            required_statuses=tup("required_statuses"),
         )
 
 
@@ -358,6 +361,12 @@ def judge(pr: dict,
         return Verdict(WAIT, f"{len(pending)} check(s) still running",
                        pending=pending, counted=counted,
                        stale_dropped=stale, fixture_dropped=fixtures)
+    present = {str(c.get("name")) for c in checks}
+    missing = [n for n in cfg.required_statuses if n not in present]
+    if missing:
+        # A required status that was never reported is "not started", never "nothing failed".
+        return Verdict(WAIT, f"required status {missing[0]} has not been reported on this head",
+                       counted=counted, stale_dropped=stale, fixture_dropped=fixtures)
     if counted < cfg.min_checks:
         # AN EMPTY OR TINY ROLLUP IS "CI HAS NOT STARTED", NOT "GREEN".
         return Verdict(WAIT,

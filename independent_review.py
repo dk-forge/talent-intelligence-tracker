@@ -66,23 +66,25 @@ _LEADING = re.compile(r"\A(?:\s*<!--.*?-->)+", re.S)
 
 
 def markers(comments: list[dict], head: str):
-    """(verdict, reviewer, rsession, claimed_author) for stamps on `head`, oldest first.
+    """(verdict, reviewer, rsession, (claimed_provider, claimed_session)) for stamps on `head`, oldest first.
 
     Only the run of HTML comments at the very start of a comment counts, so prose
     that merely quotes a marker (in a review, a quote or a code block) is inert."""
     found = []
-    for c in comments:
+    for c in comments:  # stamps are collected in textual order inside a comment, so the last one wins
         if c.get("author_association") not in TRUSTED:
             continue
         lead = _LEADING.match(c.get("body") or "")
         body = lead.group() if lead else ""
+        here = []
         for m in _NEW.finditer(body):
             if m.group(1) == head:
-                found.append((m.group(2), m.group(3).lower(), m.group(4),
-                              (m.group(5) or "").lower() or None))
+                here.append((m.start(), (m.group(2), m.group(3).lower(), m.group(4),
+                                         ((m.group(5) or "").lower() or None, m.group(6)))))
         for m in _OLD.finditer(body):
             if m.group(1) == head:
-                found.append(("approved", "claude", None, None))
+                here.append((m.start(), ("approved", "claude", None, (None, None))))
+        found.extend(stamp for _, stamp in sorted(here, key=lambda t: t[0]))
     return found
 
 
@@ -106,8 +108,13 @@ def evaluate(pr: dict, comments: list[dict]) -> tuple[str, str]:
     if verdict == "changes-requested":
         return "failure", f"{reviewer} requested changes on {head[:8]}"
     author = author_of(pr)
-    if author[0] is None and claimed:
-        author = (claimed, None)
+    claimed_provider, claimed_session = claimed
+    if author[0] is None and claimed_provider:
+        author = (claimed_provider, claimed_session)
+    elif author[0] == claimed_provider and author[1] is None and claimed_session:
+        # The PR names the provider (branch prefix) but no session: take the stamp's word for it,
+        # otherwise a second session of the same provider could never be independent.
+        author = (author[0], claimed_session)
     if author[0] is None:
         return "pending", "cannot tell who authored this PR: add <!-- author-agent: provider --> to its body"
     if not independent(author, reviewer, rsession):

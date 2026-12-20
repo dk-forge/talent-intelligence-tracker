@@ -163,6 +163,25 @@ class _Quiet(unittest.TestCase):
 
 # ---------------------------------------------------------------- judgement
 
+class TheRequiredStatusTest(_Quiet):
+    def test_an_absent_required_status_waits(self):
+        c = cfg(required_statuses=["independent-review"])
+        v = mt.judge(pr(), green(3), c)
+        self.assertEqual(v.state, mt.WAIT)
+        self.assertIn("independent-review", v.reason)
+
+    def test_a_green_required_status_lets_it_through(self):
+        c = cfg(required_statuses=["independent-review"])
+        self.assertEqual(mt.judge(pr(), green(3) + [check("independent-review")], c).state, mt.READY)
+
+    def test_a_pending_or_failing_required_status_blocks(self):
+        c = cfg(required_statuses=["independent-review"])
+        pend = check("independent-review", conclusion="", status="in_progress")
+        self.assertEqual(mt.judge(pr(), green(3) + [pend], c).state, mt.WAIT)
+        self.assertEqual(mt.judge(pr(), green(3) + [check("independent-review", "failure")], c).state, mt.SKIP_RED)
+
+
+
 class TheGreenTest(_Quiet):
 
     def test_cancelled_is_not_green(self):
