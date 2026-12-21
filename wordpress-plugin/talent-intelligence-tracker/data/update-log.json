@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.43",
+   "tag": "Change",
+   "text": "Both tracker text files now link directly to the form for reporting data issues.",
+   "date": "2026-12-21"
+  },
+  {
    "version": "1.122.42",
    "tag": "Change",
    "text": "The dashboard now reports the primary source share without assuming every other record came from a news report.",

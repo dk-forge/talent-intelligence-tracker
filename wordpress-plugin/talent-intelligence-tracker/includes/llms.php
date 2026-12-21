@@ -87,7 +87,8 @@ function tit_llms_txt_content() {
     $out .= "- [Places and topics]({$hub}places/): Browse the public landing pages.\n";
     $out .= "- [Sources]({$hub}sources/): Documents and feeds used by the tracker.\n";
     $out .= "- [Recall]({$hub}recall/): How the tracker measures coverage.\n";
-    $out .= "- [Corrections]({$hub}corrections/): Changes to published records.\n\n";
+    $out .= "- [Corrections]({$hub}corrections/): Changes to published records.\n";
+    $out .= "- [Report a data issue](" . home_url('/contact/') . "): Name the update you want us to check.\n\n";
     $out .= "## How to cite\n";
     $out .= "Attribute to the Talent Intelligence Tracker by AskTheRecruiter.com. "
           . "Link to the relevant tracker page and give the date you accessed it.\n";
