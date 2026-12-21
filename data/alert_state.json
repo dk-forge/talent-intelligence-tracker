@@ -44,8 +44,13 @@
       "first": 1787880119,
       "last": 1787880119,
       "subject": "Spend is at the monthly allowance"
+    },
+    "tests:main:5fe290006219d4ba": {
+      "first": 1797811755,
+      "last": 1797811755,
+      "subject": "CI RED: tests: +  where False = any(<generator object test_freshness_flags_a_stalled_collector_and_a_stalled_source.<locals>.<genexpr> at 0x7f921ede45f0>)"
     }
   },
-  "updated_at": "2026-12-20T15:59:33+00:00",
+  "updated_at": "2026-12-21T00:09:16+00:00",
   "version": 1
 }

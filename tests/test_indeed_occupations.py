@@ -133,9 +133,12 @@ def test_freshness_flags_a_stalled_collector_and_a_stalled_source(tmp_path):
     # test red once they are 21 days old (it did on 2026-10-17).
     now = datetime(2026, 10, 5, tzinfo=timezone.utc)
     io_.store(io_.build(agg, sec, now=now), tmp_path)
+    # Building freezes the payload only. Pin the collector check independently.
+    reference_store.touch(io_.SOURCE, tmp_path, now=now)
     spec = {"indeed_occupations": reference_freshness.SPECS["indeed_occupations"]}
     rows = reference_freshness.check(tmp_path, now, spec)
     assert rows[0]["source"] == "indeed_occupations" and not rows[0]["problems"]
+    assert rows[0]["collector_days"] == 0
     later = datetime(2027, 1, 1, tzinfo=timezone.utc)
     problems = reference_freshness.check(tmp_path, later, spec)[0]["problems"]
     assert any("collector" in x for x in problems) and any("source" in x for x in problems)

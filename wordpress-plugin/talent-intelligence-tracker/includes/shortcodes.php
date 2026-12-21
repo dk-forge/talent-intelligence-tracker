@@ -904,6 +904,9 @@ function tit_dashboard_html() {
               ));
             ?></div>
             <span class="tit-fine-say">No figure appears unless its source states it.</span>
+            <?php if (function_exists('is_page') && is_page('talent-intelligence-tracker')) : ?>
+            <span class="tit-fine-say">By Ask The Recruiter Editorial Team</span>
+            <?php endif; ?>
             <?php if (function_exists('tit_primary_source_line_html')) {
                 echo tit_primary_source_line_html($facts);
                 echo tit_dataset_jsonld_html($facts);
