@@ -88,8 +88,7 @@ function tit_primary_source_line_html(array $facts) {
     if ($share === null) return '';
     return '<span class="tit-fine-say" data-testid="tit-primary-share">'
          . esc_html(sprintf('At least %d%% of the %s tracked records link a primary source: '
-                          . 'a filing, register entry or official announcement. '
-                          . 'The rest link the news report.',
+                          . 'a filing, register entry or official announcement.',
                             $share, number_format_i18n($total)))
          . '</span>';
 }
