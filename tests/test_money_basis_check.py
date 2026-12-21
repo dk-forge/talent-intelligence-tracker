@@ -637,3 +637,13 @@ def test_unruled_exclusion_can_still_be_rejudged(conn):
     _row(conn, money_basis="acquisition", notes="automatic extraction")
     rows = cmb.rows_with_a_figure(conn)
     assert cmb.changes(rows) == [(rows[0], "company_raise")]
+
+
+def test_later_ruling_supersedes_earlier_exclusion_for_same_figure(conn):
+    note = "funding figure adjudicated by two referees"
+    _row(conn, revision=1, is_current=0, money_basis="acquisition", notes=note)
+    _row(conn, revision=2, is_current=0, money_basis="company_raise", notes=note)
+    # A subsequent automatic revision repeats the first, superseded basis.
+    _row(conn, revision=3, money_basis="acquisition", notes="automatic extraction")
+    rows = cmb.rows_with_a_figure(conn)
+    assert cmb.changes(rows) == [(rows[0], "company_raise")]

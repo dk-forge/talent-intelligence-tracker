@@ -168,9 +168,11 @@ def rows_with_a_figure(conn) -> list[dict]:
     conn.row_factory = sqlite3.Row
     # Read the sparse revision history once. A correlated lookup by amount
     # repeatedly scans every row with NULL USD on the production snapshot.
-    ruled = {tuple(r) for r in conn.execute(
+    # A later referee or owner decision supersedes every earlier ruling
+    # for this signal, even if a later extraction repeats the old figure.
+    ruled = {r[0]: tuple(r[1:]) for r in conn.execute(
         "SELECT signal_id, funding_amount, funding_amount_usd, money_basis "
-        "FROM signals WHERE substr(notes, 1, ?) = ?",
+        "FROM signals WHERE substr(notes, 1, ?) = ? ORDER BY revision, row_id",
         (len(ADJUDICATED_PREFIX), ADJUDICATED_PREFIX))}
     rows = [dict(r) for r in conn.execute(
         "SELECT row_id, signal_id, company, headline, summary, deal_type, "
@@ -182,8 +184,8 @@ def rows_with_a_figure(conn) -> list[dict]:
         "        OR funding_amount_usd IS NOT NULL) "
         " ORDER BY row_id")]
     for row in rows:
-        row["ruled_basis"] = (row["signal_id"], row["funding_amount"],
-                              row["funding_amount_usd"], row["money_basis"]) in ruled
+        figure = (row["funding_amount"], row["funding_amount_usd"], row["money_basis"])
+        row["ruled_basis"] = ruled.get(row["signal_id"]) == figure
     return rows
 
 
