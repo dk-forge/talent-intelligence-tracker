@@ -105,6 +105,9 @@ $check(strpos($html, 'href="https://asktherecruiter.com/resume-score?utm_source=
        'UTM-tagged free match check CTA');
 $check(stripos($html, 'Adapt my resume') === false, 'old adapt wording gone (DECISIONS 2026-11-17)');
 $check(strpos($html, 'Data licensed CC BY 4.0') !== false, 'licence line kept');
+$check(strpos($html, 'News Report') !== false, 'reported row retains its evidence label');
+$check(stripos($html, 'primary source') === false, 'no primary-only claim for a reported row');
+$check(strpos($html, 'news reports') !== false, 'method note identifies news as a possible source');
 $check(strpos($html, 'This profile is thin') !== false, 'thin-profile note kept');
 $check(strpos($html, 'application/ld+json') === false, 'no structured data on a noindex profile');
 $check(strpos($html, '—') === false, 'no em-dash in rendered copy');

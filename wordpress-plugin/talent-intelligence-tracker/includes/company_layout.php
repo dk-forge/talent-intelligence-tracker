@@ -91,8 +91,8 @@ function tit_company_method_html($name, $tracker_url, $sources_url, $tools_url) 
     $h  = '<section class="tit-co-section tit-co-method" aria-labelledby="tit-co-method-h">';
     $h .= '<h2 id="tit-co-method-h" class="tit-co-h2">Sources and method</h2>';
     $h .= '<p class="tit-cite">The read-through on each line is our interpretation. The headline and'
-        . ' figures come from the linked source. We only publish what we have read on a primary'
-        . ' source and can link to, and we never fill a profile from an estimate. Data licensed CC BY 4.0. '
+        . ' figures come from the linked source. Sources include official filings and news reports.'
+        . ' We never fill a profile from an estimate. Data licensed CC BY 4.0. '
         . '<a href="' . esc_url($sources_url) . '">How we collect</a> · '
         . '<a href="' . esc_url($tracker_url) . '">talent market signals tracker</a></p>';
     $h .= '</section>';
