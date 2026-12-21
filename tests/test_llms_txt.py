@@ -104,3 +104,15 @@ def test_full_map_with_no_snapshot_keeps_links_and_omits_totals():
     out = _php("function tit_table_name(){return 'items';} function tit_dashboard_facts($t){return [];}"
                "$_SERVER['REQUEST_URI']='/blog/talent-intelligence-tracker/llms-full.txt';tit_serve_llms_txt();")
     assert "How to cite" in out and "As of" not in out
+
+
+@needs_php
+def test_figure_links_keep_identity_when_optional_geography_drops_out():
+    for facts in (FACTS, dict(FACTS, countries=0, newest_run="2026-10-13")):
+        html = _php("echo tit_key_numbers_html(json_decode(%s, true));" % json.dumps(json.dumps(facts)))
+        for slug in ("signals", "reach", "primary"):
+            count = int(slug != "reach" or facts["countries"] > 0)
+            target = "tit-figure-" + slug
+            assert html.count('id="' + target + '"') == count
+            assert html.count('href="https://example.org/blog/talent-intelligence-tracker/#' + target + '"') == count
+        assert "primary source" in html.split('id="tit-figure-primary">')[1].split("</li>")[0]
