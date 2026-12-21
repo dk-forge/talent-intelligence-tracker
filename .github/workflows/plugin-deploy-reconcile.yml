@@ -10,6 +10,10 @@ on:
   schedule:
     - cron: '17,47 * * * *'
   workflow_dispatch:
+  workflow_run:
+    workflows: [tests]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -22,6 +26,15 @@ concurrency:
 
 jobs:
   reconcile:
+    # Recheck promptly before another data commit moves main. Never load
+    # artifacts or code from the triggering run. The reconciler rechecks
+    # the latest tests and the receiver still verifies the exact main SHA.
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       github.event.workflow_run.head_sha == github.sha &&
+       contains(fromJSON('["push","schedule","workflow_dispatch"]'), github.event.workflow_run.event))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
