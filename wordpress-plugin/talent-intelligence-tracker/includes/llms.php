@@ -84,16 +84,31 @@ function tit_llms_txt_content() {
 }
 
 /** PURE. Is this request path this tracker's llms.txt? */
-function tit_llms_is_request($uri) {
+function tit_llms_is_request($uri, $full = false) {
     $path = (string) parse_url((string) $uri, PHP_URL_PATH);
-    return (bool) preg_match('#/talent-intelligence-tracker/llms\.txt/?$#', $path);
+    $base = (string) parse_url(home_url('/talent-intelligence-tracker/'), PHP_URL_PATH);
+    return rtrim($path, '/') === $base . ($full ? 'llms-full.txt' : 'llms.txt');
 }
 
 function tit_serve_llms_txt() {
-    if (!tit_llms_is_request($_SERVER['REQUEST_URI'] ?? '')) return;
+    $uri = $_SERVER['REQUEST_URI'] ?? '';
+    $full = tit_llms_is_request($uri, true);
+    if (!$full && !tit_llms_is_request($uri)) return;
     header('Content-Type: text/plain; charset=utf-8');
     header('X-Robots-Tag: noindex');
-    echo tit_llms_txt_content();
+    $out = tit_llms_txt_content();
+    if ($full) {
+        $out .= "\n## Using the data\n";
+        $out .= "Count employer signals separately from job openings and people hired.\n";
+        $out .= "Public API: " . rest_url('talent/v1/') . "\n";
+        $lines = tit_key_number_lines(tit_dashboard_facts(tit_table_name()));
+        if ($lines) {
+            $out .= "\n## Key numbers\n";
+            foreach ($lines as $line) $out .= "- $line\n";
+            $out .= "Source: " . home_url('/talent-intelligence-tracker/#tit-key-numbers-h') . "\n";
+        }
+    }
+    echo $out;
     exit;
 }
 add_action('init', 'tit_serve_llms_txt', -1);
