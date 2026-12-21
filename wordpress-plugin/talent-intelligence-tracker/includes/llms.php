@@ -75,7 +75,7 @@ function tit_key_numbers_html(array $facts) {
     $q = $facts['quarter_hiring'] ?? array();
     if (($q['total'] ?? 0) > 0) {
         $url = rest_url('talent/v1/query') . '?direction=hiring&since=' . $q['start']
-             . '&until=' . $q['through'] . '&per_page=200';
+             . '&until=' . $q['through'] . '&detail=notable&per_page=200';
         $text = number_format($q['total']) . ($q['total'] === 1 ? ' hiring update' : ' hiring updates')
               . ' from ' . $q['start'] . ' through ' . $q['through'] . ' in the default view. ';
         foreach (array('city', 'country') as $field) {

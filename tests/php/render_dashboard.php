@@ -2228,15 +2228,30 @@ function finish($phase) {
     $start = tit_glance_periods($today)[2][1];
     foreach (array(
         array('published_date' => $start, 'city' => 'Oslo', 'country' => 'NO', 'hq_city' => 'London'),
-        array('published_date' => null, 'city' => '', 'country' => '', 'hq_city' => 'Paris', 'hq_country' => 'FR'),
+        array('signal_id' => 'fallback', 'published_date' => null, 'city' => '', 'country' => '', 'hq_city' => 'Paris', 'hq_country' => 'FR'),
         array('published_date' => $today, 'hq_city' => '', 'country' => 'GB'),
         array('published_date' => '2000-01-01'),
         array('published_date' => '2099-12-31'),
         array('published_date' => $today, 'is_current' => 0),
-        array('published_date' => $today, 'materiality' => 'routine'),
+        array('signal_id' => 'routine', 'published_date' => $today, 'materiality' => 'routine'),
         array('published_date' => $today, 'signal_direction' => 'neutral'),
     ) as $sample) $db->insert_row($sample);
     $summary = tit_key_numbers_html(tit_dashboard_facts(tit_table_name()));
+    // Replay the rendered evidence link through the REST query's own filters.
+    if (!preg_match('~href="([^"]+/talent/v1/query[?][^"]+)"~', $summary, $link)) {
+        fwrite(STDERR, "missing quarterly hiring query URL\n");
+        exit(1);
+    }
+    parse_str(parse_url(html_entity_decode($link[1]), PHP_URL_QUERY), $filters);
+    $params = array();
+    $where = tit_build_where(new WP_REST_Request($filters), $params);
+    $sql = $db->prepare("SELECT signal_id FROM " . tit_table_name() . " WHERE {$where}", $params);
+    $ids = $db->pdo->query($sql)->fetchAll(PDO::FETCH_COLUMN);
+    if (($filters['detail'] ?? '') !== 'notable' || count($ids) !== 3 ||
+        in_array('routine', $ids, true) || !in_array('fallback', $ids, true)) {
+        fwrite(STDERR, "quarter evidence mismatch: " . implode(',', $ids) . "\n");
+        exit(1);
+    }
     if (strpos($summary, '3 hiring updates') === false ||
         strpos($summary, 'City: 1 reported, 1 headquarters only, 1 unknown') === false ||
         strpos($summary, 'Country: 2 reported, 1 headquarters only, 0 unknown') === false ||
