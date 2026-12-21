@@ -40,6 +40,12 @@ function tit_dataset_node(array $facts) {
         'name'        => 'Talent Intelligence Tracker',
         'description' => $desc,
         'url'         => $hub,
+        '@id'         => $hub . '#dataset',
+        'includedInDataCatalog' => array(
+            '@type' => 'DataCatalog',
+            '@id'   => home_url('/') . '#tracker-catalog',
+            'name'  => 'Ask The Recruiter trackers',
+        ),
         'isAccessibleForFree' => true,
         'license'     => 'https://creativecommons.org/licenses/by/4.0/',
         'creator'     => array('@type' => 'Organization', 'name' => 'Ask The Recruiter',
@@ -54,6 +60,10 @@ function tit_dataset_node(array $facts) {
             '@type' => 'DataDownload',
             'encodingFormat' => 'text/csv',
             'contentUrl' => admin_url('admin-post.php?action=tit_export_csv'),
+        ), array(
+            '@type' => 'DataDownload',
+            'encodingFormat' => 'application/json',
+            'contentUrl' => rest_url('talent/v1/query'),
         )),
     );
     $lo = substr((string) ($facts['span_lo'] ?? ''), 0, 10);

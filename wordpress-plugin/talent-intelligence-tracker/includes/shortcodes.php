@@ -4140,9 +4140,7 @@ function tit_glance_matrix_html(array $m) {
                 <td><button type="button"
                     class="tit-cell<?php echo $n === 0 ? ' tit-cell-zero' : ''; ?><?php
                       echo $money ? ' tit-cell-money' : ''; ?>"
-                    style="--i:<?php echo esc_attr($intensity); ?>"
-                    data-filter="<?php echo esc_attr($r['filter']); ?>"
-                    data-since="<?php echo esc_attr($m['starts'][$i]); ?>"
+                    style="--i:<?php echo esc_attr($intensity); ?>" data-filter="<?php echo esc_attr($r['filter']); ?>" data-since="<?php echo esc_attr($m['starts'][$i]); ?>"
                     <?php if ($money) : ?>title="<?php echo esc_attr($full); ?>"<?php endif; ?>
                     aria-pressed="false"
                     aria-label="<?php echo esc_attr($spoken); ?>"><?php
