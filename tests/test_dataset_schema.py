@@ -23,6 +23,7 @@ STUBS = (
     "define('ABSPATH', '/');\n"
     "function home_url($p = '') { return 'https://example.org/blog' . $p; }\n"
     "function admin_url($p = '') { return 'https://example.org/blog/wp-admin/' . $p; }\n"
+    "function rest_url($p) { return home_url('/wp-json/' . $p); }\n"
     "function esc_html($s) { return htmlspecialchars((string) $s, ENT_QUOTES); }\n"
     "function esc_attr($s) { return htmlspecialchars((string) $s, ENT_QUOTES); }\n"
     "function number_format_i18n($n) { return number_format($n); }\n"
@@ -135,3 +136,15 @@ def test_new_dataset_fields_remain_inside_one_jsonld_script():
     node = json.loads(out[len(prefix):-len("</script>")])
     assert node["publisher"]["name"] == "Ask The Recruiter Research"
     assert node["isBasedOn"]["url"].endswith("/talent-intelligence-tracker/sources/")
+
+
+@needs_php
+def test_catalog_and_query_distribution_use_the_installed_blog_root():
+    node = json.loads(_php("echo json_encode(tit_dataset_node(%s));" % _facts()))
+    assert node["includedInDataCatalog"] == {
+        "@type": "DataCatalog", "@id": "https://example.org/blog/#tracker-catalog",
+        "name": "Ask The Recruiter trackers",
+    }
+    assert node["@id"] == node["url"] + "#dataset"
+    assert {"@type": "DataDownload", "encodingFormat": "application/json",
+            "contentUrl": "https://example.org/blog/wp-json/talent/v1/query"} in node["distribution"]
