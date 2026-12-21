@@ -130,10 +130,6 @@ def _api(*args: str) -> str:
 
 
 def hosted_verdict(repo: str, number: str, pr: dict) -> tuple[str, str]:
-    lines = _api("--paginate", f"repos/{repo}/issues/{number}/comments?per_page=100",
-                 "--jq", ".[] | {author_association, body, user} | @json")
-    comments = [json.loads(line) for line in lines.splitlines() if line.strip()]
-
     @lru_cache(maxsize=64)
     def permission(login: str) -> dict:
         return json.loads(_api(f"repos/{repo}/collaborators/{login}/permission"))
@@ -153,6 +149,9 @@ def hosted_verdict(repo: str, number: str, pr: dict) -> tuple[str, str]:
                 and account.get("id") == uid and account.get("login") == login)
 
     try:
+        lines = _api("--paginate", f"repos/{repo}/issues/{number}/comments?per_page=100",
+                     "--jq", ".[] | {author_association, body, user} | @json")
+        comments = [json.loads(line) for line in lines.splitlines() if line.strip()]
         return evaluate(pr, comments, verify=verified_writer)
     except (subprocess.CalledProcessError, json.JSONDecodeError):
         # A later veto may be hidden. Do not fall back to an older approval.
