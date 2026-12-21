@@ -40,6 +40,7 @@ def _php(expr: str) -> str:
 @needs_php
 def test_map_links_to_live_tracker_and_methodology_without_figures():
     out = _php("echo tit_llms_txt_content();")
+    assert out.count("https://example.org/blog/contact/") == 1
     hub = "https://example.org/blog/talent-intelligence-tracker/"
     assert f"[Live tracker]({hub})" in out
     assert f"[Methodology]({hub}methodology/)" in out
@@ -94,6 +95,7 @@ def test_full_map_uses_dashboard_figures_only_on_exact_path():
         if uri.startswith("/blog/talent-intelligence-tracker/"):
             assert "As of 2026-10-12" in out and "4,000 sourced employer signals" in out
             assert "https://example.org/blog/talent-intelligence-tracker/#tit-key-numbers-h" in out
+            assert out.count("https://example.org/blog/contact/") == 1
             assert "https://example.org/blog/wp-json/talent/v1/" in out
         else:
             assert out == ""
@@ -104,6 +106,7 @@ def test_full_map_with_no_snapshot_keeps_links_and_omits_totals():
     out = _php("function tit_table_name(){return 'items';} function tit_dashboard_facts($t){return [];}"
                "$_SERVER['REQUEST_URI']='/blog/talent-intelligence-tracker/llms-full.txt';tit_serve_llms_txt();")
     assert "How to cite" in out and "As of" not in out
+    assert out.count("https://example.org/blog/contact/") == 1
 
 
 @needs_php
