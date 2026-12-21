@@ -15,6 +15,7 @@ MODS = [PLUGIN / "includes" / "dataset_schema.php", PLUGIN / "includes" / "atr_s
 STUBS = (
     "define('ABSPATH', '/');\n"
     "function home_url($p = '') { return 'https://example.org/blog' . $p; }\n"
+    "function rest_url($p) { return home_url('/wp-json/' . $p); }\n"
     "function admin_url($p = '') { return 'https://example.org/blog/wp-admin/' . $p; }\n"
     "function esc_url($s) { return (string) $s; }\n"
          "function esc_attr($s) { return htmlspecialchars((string) $s, ENT_QUOTES); }\n"
@@ -80,3 +81,26 @@ def test_hub_key_numbers_block_is_empty_without_a_corpus():
 def test_hub_renders_the_block_under_the_dashboard():
     sc = (PLUGIN / "includes" / "shortcodes.php").read_text()
     assert "$html .= tit_key_numbers_html(tit_dashboard_facts(tit_table_name()));" in sc
+
+
+@needs_php
+def test_full_map_uses_dashboard_figures_only_on_exact_path():
+    stub = "function tit_table_name(){return 'items';} function tit_dashboard_facts($t){return json_decode(%s,true);}"
+    for uri in ("/blog/talent-intelligence-tracker/llms-full.txt?x=1",
+                "/blog/ai-layoff-tracker/llms-full.txt", "/blog/llms-full.txt",
+                "/blog/x/talent-intelligence-tracker/llms-full.txt"):
+        out = _php(stub % json.dumps(json.dumps(FACTS)) +
+                   "$_SERVER['REQUEST_URI']=" + json.dumps(uri) + ";tit_serve_llms_txt();")
+        if uri.startswith("/blog/talent-intelligence-tracker/"):
+            assert "As of 2026-10-12" in out and "4,000 sourced employer signals" in out
+            assert "https://example.org/blog/talent-intelligence-tracker/#tit-key-numbers-h" in out
+            assert "https://example.org/blog/wp-json/talent/v1/" in out
+        else:
+            assert out == ""
+
+
+@needs_php
+def test_full_map_with_no_snapshot_keeps_links_and_omits_totals():
+    out = _php("function tit_table_name(){return 'items';} function tit_dashboard_facts($t){return [];}"
+               "$_SERVER['REQUEST_URI']='/blog/talent-intelligence-tracker/llms-full.txt';tit_serve_llms_txt();")
+    assert "How to cite" in out and "As of" not in out
