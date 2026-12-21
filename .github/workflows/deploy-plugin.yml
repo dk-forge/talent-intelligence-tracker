@@ -319,6 +319,7 @@ jobs:
         shell: python
         env:
           EXPECTED_SHA: ${{ inputs.expected_sha }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           import json
           import os
@@ -334,22 +335,29 @@ jobs:
                   raise SystemExit("Deployment SHA differs from the tested SHA or is missing")
               if os.environ["GITHUB_REF"] != "refs/heads/main":
                   raise SystemExit("Automatic deployments require main")
-              # Public read only. No new token permissions. Errors block the job.
+              # Use the existing read-only permissions. Keep credentials off
+              # redirects and fail closed on any missing token or API error.
+              def read_github(url):
+                  token = os.environ.get("GH_TOKEN")
+                  if not token:
+                      raise SystemExit("Missing GitHub token for revision verification")
+                  req = urllib.request.Request(url, headers={"Cache-Control": "no-cache"})
+                  req.add_unredirected_header("Authorization", "Bearer " + token)
+                  with urllib.request.urlopen(req, timeout=30) as response:
+                      return json.load(response)
+
               repo = os.environ["GITHUB_REPOSITORY"]
               url = (f"https://api.github.com/repos/{repo}/actions/workflows/tests.yml/runs"
                      f"?branch=main&head_sha={sha}&per_page=1")
-              with urllib.request.urlopen(url, timeout=30) as response:
-                  runs = json.load(response)["workflow_runs"]
+              runs = read_github(url)["workflow_runs"]
               latest = runs[0] if runs else {}
               if not (latest.get("head_sha") == sha and latest.get("head_branch") == "main"
                       and latest.get("status") == "completed" and latest.get("conclusion") == "success"):
                   raise SystemExit("Latest main tests are not conclusively green for this deployment SHA")
               # A queued run may still have green tests after a newer deployment.
               # Read the tip last, while holding the workflow-wide deploy lock.
-              ref = urllib.request.Request(f"https://api.github.com/repos/{repo}/git/ref/heads/main",
-                                           headers={"Cache-Control": "no-cache"})
-              with urllib.request.urlopen(ref, timeout=30) as response:
-                  tip = json.load(response).get("object", {}).get("sha")
+              ref = read_github(f"https://api.github.com/repos/{repo}/git/ref/heads/main")
+              tip = ref.get("object", {}).get("sha")
               if tip != sha:
                   raise SystemExit("Refusing automatic deployment: SHA is not current main")
               print(f"Tests and main tip verified for {sha}")
