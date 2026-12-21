@@ -51,6 +51,26 @@ function tit_key_number_map(array $facts) {
     return $lines;
 }
 
+/** Share the same dated breakdown and source filters in HTML and plain text. */
+function tit_quarter_hiring_evidence(array $facts) {
+    $q = $facts['quarter_hiring'] ?? array();
+    if (($q['total'] ?? 0) <= 0) return array();
+    $url = rest_url('talent/v1/query') . '?direction=hiring&since=' . $q['start']
+         . '&until=' . $q['through'] . '&detail=notable&per_page=200';
+    $text = number_format($q['total']) . ($q['total'] === 1 ? ' hiring update' : ' hiring updates')
+          . ' from ' . $q['start'] . ' through ' . $q['through'] . ' in the default view. ';
+    foreach (array('city', 'country') as $field) {
+        $reported = $q[$field];
+        $hq = $q['hq_' . $field];
+        $text .= ucfirst($field) . ': ' . number_format($reported) . ' reported, '
+               . number_format($hq) . ' headquarters only, '
+               . number_format($q['total'] - $reported - $hq) . ' unknown. ';
+    }
+    $text .= 'These counts describe updates. Headquarters may differ from the hiring location.';
+    return array('text' => $text, 'url' => $url,
+                 'cite' => home_url('/talent-intelligence-tracker/#tit-quarter-hiring'));
+}
+
 /**
  * The hub's "Key numbers" block: the same sentences as llms.txt, visible,
  * dated, and in the DOM for crawlers and answer engines (todo#1881 item 10).
@@ -72,25 +92,12 @@ function tit_key_numbers_html(array $facts) {
               . ' <a href="' . esc_url(home_url('/talent-intelligence-tracker/#' . $id))
               . '">' . esc_html($labels[$key]) . '</a></li>';
     }
-    $q = $facts['quarter_hiring'] ?? array();
-    if (($q['total'] ?? 0) > 0) {
-        $url = rest_url('talent/v1/query') . '?direction=hiring&since=' . $q['start']
-             . '&until=' . $q['through'] . '&detail=notable&per_page=200';
-        $text = number_format($q['total']) . ($q['total'] === 1 ? ' hiring update' : ' hiring updates')
-              . ' from ' . $q['start'] . ' through ' . $q['through'] . ' in the default view. ';
-        foreach (array('city', 'country') as $field) {
-            $reported = $q[$field];
-            $hq = $q['hq_' . $field];
-            $text .= ucfirst($field) . ': ' . number_format($reported) . ' reported, '
-                   . number_format($hq) . ' headquarters only, '
-                   . number_format($q['total'] - $reported - $hq) . ' unknown. ';
-        }
-        $out .= '<li id="tit-quarter-hiring">' . esc_html($text)
-              . 'These counts describe updates. Headquarters may differ from the hiring location. '
-              . '<a href="' . esc_url($url) . '">Hiring updates and sources (first page)</a></li>';
+    $quarter = tit_quarter_hiring_evidence($facts);
+    if ($quarter) {
+        $out .= '<li id="tit-quarter-hiring">' . esc_html($quarter['text'])
+              . ' <a href="' . esc_url($quarter['url']) . '">Hiring updates and sources (first page)</a>'
+              . ' <a href="' . esc_url($quarter['cite']) . '">Link to quarterly hiring figures</a></li>';
     }
-    $out .= '</ul><p>Cite as: "According to the Talent Intelligence Tracker by AskTheRecruiter.com." '
-          . '<a href="' . esc_url(home_url('/talent-intelligence-tracker/press/')) . '">Press page</a></p></section>';
     return $out;
 }
 
@@ -133,11 +140,18 @@ function tit_serve_llms_txt() {
         $out .= "\n## Using the data\n";
         $out .= "Count employer signals separately from job openings and people hired.\n";
         $out .= "Public API: " . rest_url('talent/v1/') . "\n";
-        $lines = tit_key_number_lines(tit_dashboard_facts(tit_table_name()));
+        $facts = tit_dashboard_facts(tit_table_name());
+        $lines = tit_key_number_lines($facts);
         if ($lines) {
             $out .= "\n## Key numbers\n";
             foreach ($lines as $line) $out .= "- $line\n";
             $out .= "Source: " . home_url('/talent-intelligence-tracker/#tit-key-numbers-h') . "\n";
+            $quarter = tit_quarter_hiring_evidence($facts);
+            if ($quarter) {
+                $out .= "\n## Quarterly hiring\n" . $quarter['text'] . "\n";
+                $out .= "Cite these figures: " . $quarter['cite'] . "\n";
+                $out .= "Hiring updates and sources (first page): " . $quarter['url'] . "\n";
+            }
         }
     }
     echo $out;
