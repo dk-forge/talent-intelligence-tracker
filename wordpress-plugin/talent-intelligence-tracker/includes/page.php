@@ -146,6 +146,22 @@ add_filter('rank_math/opengraph/facebook/title', 'tit_dashboard_title');
 add_filter('rank_math/opengraph/twitter/title', 'tit_dashboard_title');
 add_filter('wpseo_title', 'tit_dashboard_title');
 add_filter('wpseo_opengraph_title', 'tit_dashboard_title');
+
+/** The dashboard's editorial byline is independent of the WP account and publisher.
+ * Run after freshness filters. Leave linked articles and other schema intact.
+ */
+function tit_dashboard_author($data) {
+    if (!is_array($data) || !is_page('talent-intelligence-tracker')) return $data;
+    $page = home_url('/talent-intelligence-tracker/') . '#webpage';
+    foreach ($data as $key => $node) {
+        if (!is_array($node) || ($node['@type'] ?? '') !== 'Article') continue;
+        if (($node['mainEntityOfPage']['@id'] ?? '') !== $page) continue;
+        $data[$key]['author'] = array('@type' => 'Organization', 'name' => 'Ask The Recruiter Editorial Team');
+    }
+    return $data;
+}
+add_filter('rank_math/json_ld', 'tit_dashboard_author', 30);
+
 add_filter('wpseo_twitter_title', 'tit_dashboard_title');
 
 function tit_dashboard_description($description) {

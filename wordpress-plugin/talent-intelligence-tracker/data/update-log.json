@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.37",
+   "date": "2026-12-20",
+   "tag": "Fix",
+   "text": "Credit the Ask The Recruiter Editorial Team on the tracker and in article metadata."
+  },
+  {
    "version": "1.122.36",
    "date": "2026-12-20",
    "tag": "Fix",
