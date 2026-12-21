@@ -15,6 +15,11 @@ if (!defined('ABSPATH')) exit;
  * Empty when the corpus is empty.
  */
 function tit_key_number_lines(array $facts) {
+    return array_values(tit_key_number_map($facts));
+}
+
+// Optional figures can disappear. Their links must never shift to another statistic.
+function tit_key_number_map(array $facts) {
     $total = (int) ($facts['notable'] ?? 0);
     $asof  = substr((string) ($facts['newest_run'] ?? ''), 0, 10);
     if ($total <= 0 || $asof === '') return array();
@@ -24,21 +29,21 @@ function tit_key_number_lines(array $facts) {
     $lo = substr((string) ($facts['view_lo'] ?? ''), 0, 10);
     $hi = substr((string) ($facts['view_hi'] ?? ''), 0, 10);
     $span = ($lo !== '' && $hi !== '') ? " dated $lo to $hi" : '';
-    $lines[] = "As of $asof, the Talent Intelligence Tracker by AskTheRecruiter.com holds "
+    $lines['signals'] = "As of $asof, the Talent Intelligence Tracker by AskTheRecruiter.com holds "
              . number_format($total) . " sourced employer signals$span.";
     $companies = (int) ($facts['companies'] ?? 0);
     $countries = (int) ($facts['countries'] ?? 0);
     if ($companies > 0 && $countries > 0) {
         // "Records from N countries", never "covering": the hub's own wording,
         // because measured coverage varies by country.
-        $lines[] = "As of $asof, those signals name " . number_format($companies) . " employers, with records from "
+        $lines['reach'] = "As of $asof, those signals name " . number_format($companies) . " employers, with records from "
                  . number_format($countries) . " countries; measured coverage varies by country.";
     }
     $share = function_exists('tit_primary_source_share')
         ? tit_primary_source_share($facts['verified'] ?? 0, $total) : null;
     if ($share !== null) {
         // The hub prints this share; /sources/ does not.
-        $lines[] = "As of $asof, at least $share% of them link a primary source "
+        $lines['primary'] = "As of $asof, at least $share% of them link a primary source "
                  . "(a filing, register entry or official announcement); the rest link the news report.";
     }
     return $lines;
@@ -49,7 +54,7 @@ function tit_key_number_lines(array $facts) {
  * dated, and in the DOM for crawlers and answer engines (todo#1881 item 10).
  */
 function tit_key_numbers_html(array $facts) {
-    $lines = tit_key_number_lines($facts);
+    $lines = tit_key_number_map($facts);
     if (!$lines) return '';
     $asof = substr((string) ($facts['newest_run'] ?? ''), 0, 10);
     $ts = strtotime($asof . ' 00:00:00 UTC');
@@ -57,7 +62,14 @@ function tit_key_numbers_html(array $facts) {
     $out = '<section class="tit-wrap tit-key-numbers" aria-labelledby="tit-key-numbers-h">'
          . '<h2 id="tit-key-numbers-h">Key numbers (updated <time datetime="' . esc_attr($asof) . '">'
          . esc_html($label) . '</time>)</h2><ul>';
-    foreach ($lines as $line) $out .= '<li>' . esc_html($line) . '</li>';
+    $labels = array('signals' => 'Link to signal count', 'reach' => 'Link to coverage figures',
+                    'primary' => 'Link to primary source share');
+    foreach ($lines as $key => $line) {
+        $id = 'tit-figure-' . $key;
+        $out .= '<li id="' . esc_attr($id) . '">' . esc_html($line)
+              . ' <a href="' . esc_url(home_url('/talent-intelligence-tracker/#' . $id))
+              . '">' . esc_html($labels[$key]) . '</a></li>';
+    }
     $out .= '</ul><p>Cite as: "According to the Talent Intelligence Tracker by AskTheRecruiter.com." '
           . '<a href="' . esc_url(home_url('/talent-intelligence-tracker/press/')) . '">Press page</a></p></section>';
     return $out;
