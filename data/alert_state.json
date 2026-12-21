@@ -55,6 +55,11 @@
       "last": 1797836893,
       "subject": "STILL FAILING: CI RED: Finish line (weekly): Finish line not met; see the summary above."
     },
+    "independent-review:main:37933c278af91a95": {
+      "first": 1797890716,
+      "last": 1797890716,
+      "subject": "CI RED: Independent review: subprocess.CalledProcessError: Command '['gh', 'api', '--paginate', 'repos/dk-forge/talent-intelligence-tracker/issues/492/comments?per_page=100', '--jq"
+    },
     "live-sign-up-submit-check:main:6b77cbd958364890": {
       "first": 1796932596,
       "last": 1796932596,
@@ -71,6 +76,6 @@
       "subject": "Spend is at the monthly allowance"
     }
   },
-  "updated_at": "2026-12-21T12:48:51+00:00",
+  "updated_at": "2026-12-21T22:05:17+00:00",
   "version": 1
 }
