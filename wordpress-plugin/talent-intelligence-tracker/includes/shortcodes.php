@@ -227,8 +227,17 @@ function tit_dashboard_facts($table) {
     $money_where = function_exists('tit_money_where')
         ? tit_money_where() : "money_basis = 'company_raise'";
 
+    // Quarter to date only. Keep missing locations separate from employer HQ.
+    $through = current_time('Y-m-d');
+    $quarter = tit_glance_periods($through)[2][1];
+    $hiring = "({$notable_sql}) AND signal_direction = 'hiring' AND {$date_expr} BETWEEN '{$quarter}' AND '{$through}'";
     $head = $wpdb->get_row(
         "SELECT COUNT(*) total_all,
+                SUM({$hiring}) q_hiring,
+                SUM({$hiring} AND NULLIF(TRIM(city), '') IS NOT NULL) q_city,
+                SUM({$hiring} AND NULLIF(TRIM(city), '') IS NULL AND NULLIF(TRIM(hq_city), '') IS NOT NULL) q_hq_city,
+                SUM({$hiring} AND NULLIF(TRIM(country), '') IS NOT NULL) q_country,
+                SUM({$hiring} AND NULLIF(TRIM(country), '') IS NULL AND NULLIF(TRIM(hq_country), '') IS NOT NULL) q_hq_country,
                 SUM(materiality = 'routine') routine,
                 SUM({$notable_sql}) notable,
                 SUM(({$notable_sql}) AND confidence = 'verified') verified,
@@ -251,6 +260,11 @@ function tit_dashboard_facts($table) {
     $span_hi = $head['hi_all'] ?? '';
 
     $facts = array(
+        'quarter_hiring' => array(
+            'start' => $quarter, 'through' => $through, 'total' => (int) ($head['q_hiring'] ?? 0),
+            'city' => (int) ($head['q_city'] ?? 0), 'hq_city' => (int) ($head['q_hq_city'] ?? 0),
+            'country' => (int) ($head['q_country'] ?? 0), 'hq_country' => (int) ($head['q_hq_country'] ?? 0),
+        ),
         'total_all' => $total_all,
         'routine'   => (int) ($head['routine'] ?? 0),
         'notable'   => (int) ($head['notable'] ?? $total_all),

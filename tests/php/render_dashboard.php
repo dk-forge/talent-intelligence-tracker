@@ -2221,6 +2221,29 @@ function finish($phase) {
                . escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__FILE__) . ' budget';
     passthru($command, $status);
     if ($status !== 0) exit(1);
+    // Isolated quarter-to-date evidence, after all budget and dump checks.
+    $GLOBALS['tit_transients'] = array();
+    $db = $GLOBALS['wpdb'] = new DashHarnessDb();
+    $today = current_time('Y-m-d');
+    $start = tit_glance_periods($today)[2][1];
+    foreach (array(
+        array('published_date' => $start, 'city' => 'Oslo', 'country' => 'NO', 'hq_city' => 'London'),
+        array('published_date' => null, 'city' => '', 'country' => '', 'hq_city' => 'Paris', 'hq_country' => 'FR'),
+        array('published_date' => $today, 'hq_city' => '', 'country' => 'GB'),
+        array('published_date' => '2000-01-01'),
+        array('published_date' => '2099-12-31'),
+        array('published_date' => $today, 'is_current' => 0),
+        array('published_date' => $today, 'materiality' => 'routine'),
+        array('published_date' => $today, 'signal_direction' => 'neutral'),
+    ) as $sample) $db->insert_row($sample);
+    $summary = tit_key_numbers_html(tit_dashboard_facts(tit_table_name()));
+    if (strpos($summary, '3 hiring updates') === false ||
+        strpos($summary, 'City: 1 reported, 1 headquarters only, 1 unknown') === false ||
+        strpos($summary, 'Country: 2 reported, 1 headquarters only, 0 unknown') === false ||
+        strpos(html_entity_decode($summary), "query?direction=hiring&since={$start}&until={$today}") === false) {
+        fwrite(STDERR, "quarter hiring evidence or source link missing or incorrect\n");
+        exit(1);
+    }
     printf("dashboard ok: markup, controls, %s bytes of it today, and a %d-query "
            . "cold render.\n",
            number_format($GLOBALS['tit_bytes']), TIT_DASH_QUERY_BUDGET);

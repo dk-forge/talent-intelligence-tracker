@@ -72,6 +72,23 @@ function tit_key_numbers_html(array $facts) {
               . ' <a href="' . esc_url(home_url('/talent-intelligence-tracker/#' . $id))
               . '">' . esc_html($labels[$key]) . '</a></li>';
     }
+    $q = $facts['quarter_hiring'] ?? array();
+    if (($q['total'] ?? 0) > 0) {
+        $url = rest_url('talent/v1/query') . '?direction=hiring&since=' . $q['start']
+             . '&until=' . $q['through'] . '&per_page=200';
+        $text = number_format($q['total']) . ($q['total'] === 1 ? ' hiring update' : ' hiring updates')
+              . ' from ' . $q['start'] . ' through ' . $q['through'] . ' in the default view. ';
+        foreach (array('city', 'country') as $field) {
+            $reported = $q[$field];
+            $hq = $q['hq_' . $field];
+            $text .= ucfirst($field) . ': ' . number_format($reported) . ' reported, '
+                   . number_format($hq) . ' headquarters only, '
+                   . number_format($q['total'] - $reported - $hq) . ' unknown. ';
+        }
+        $out .= '<li id="tit-quarter-hiring">' . esc_html($text)
+              . 'These counts describe updates. Headquarters may differ from the hiring location. '
+              . '<a href="' . esc_url($url) . '">Hiring updates and sources (first page)</a></li>';
+    }
     $out .= '</ul><p>Cite as: "According to the Talent Intelligence Tracker by AskTheRecruiter.com." '
           . '<a href="' . esc_url(home_url('/talent-intelligence-tracker/press/')) . '">Press page</a></p></section>';
     return $out;
