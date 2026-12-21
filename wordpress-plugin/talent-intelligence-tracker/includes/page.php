@@ -148,7 +148,7 @@ add_filter('wpseo_title', 'tit_dashboard_title');
 add_filter('wpseo_opengraph_title', 'tit_dashboard_title');
 
 /** The dashboard's editorial byline is independent of the WP account and publisher.
- * Run after freshness filters. Leave linked articles and other schema intact.
+ * Rank Math adds mainEntityOfPage at priority 99. Leave linked articles and other schema intact.
  */
 function tit_dashboard_author($data) {
     if (!is_array($data) || !is_page('talent-intelligence-tracker')) return $data;
@@ -160,7 +160,7 @@ function tit_dashboard_author($data) {
     }
     return $data;
 }
-add_filter('rank_math/json_ld', 'tit_dashboard_author', 30);
+add_filter('rank_math/json_ld', 'tit_dashboard_author', 100);
 
 add_filter('wpseo_twitter_title', 'tit_dashboard_title');
 
