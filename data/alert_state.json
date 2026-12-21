@@ -32,7 +32,7 @@
     },
     "finish-line-weekly:main:a4c9bb7cd8144f4a": {
       "first": 1795036827,
-      "last": 1796626867,
+      "last": 1797836893,
       "subject": "STILL FAILING: CI RED: Finish line (weekly): Finish line not met; see the summary above."
     },
     "live-sign-up-submit-check:main:6b77cbd958364890": {
@@ -51,6 +51,6 @@
       "subject": "Spend is at the monthly allowance"
     }
   },
-  "updated_at": "2026-12-21T01:46:38+00:00",
+  "updated_at": "2026-12-21T07:08:14+00:00",
   "version": 1
 }
