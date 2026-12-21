@@ -44,7 +44,7 @@ function tit_key_number_map(array $facts) {
     if ($share !== null) {
         // The hub prints this share; /sources/ does not.
         $lines['primary'] = "As of $asof, at least $share% of them link a primary source "
-                 . "(a filing, register entry or official announcement); the rest link the news report.";
+                 . "(a filing, register entry or official announcement).";
     }
     return $lines;
 }

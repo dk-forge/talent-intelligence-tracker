@@ -116,3 +116,17 @@ def test_figure_links_keep_identity_when_optional_geography_drops_out():
             assert html.count('id="' + target + '"') == count
             assert html.count('href="https://example.org/blog/talent-intelligence-tracker/#' + target + '"') == count
         assert "primary source" in html.split('id="tit-figure-primary">')[1].split("</li>")[0]
+
+
+@needs_php
+@pytest.mark.parametrize("verified, floor", [(1234, 30), (4000, 100)])
+def test_primary_share_does_not_assign_a_source_to_the_remainder(verified, floor):
+    facts = json.dumps(json.dumps(dict(FACTS, verified=verified)))
+    hero, figure = json.loads(_php(
+        "$f = json_decode(%s, true); echo json_encode(array("
+        "tit_primary_source_line_html($f), tit_key_number_map($f)['primary']));" % facts
+    ))
+    for line in (hero, figure):
+        assert f"at least {floor}%" in line.lower()
+        assert "primary source" in line
+        assert "the rest" not in line.lower()
