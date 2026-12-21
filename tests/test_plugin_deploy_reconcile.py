@@ -212,3 +212,23 @@ def test_dispatch_includes_the_tested_sha(monkeypatch):
     assert pr.main() == 0
     assert "inputs[expected_sha]=abcd" in calls[-1]
     assert "inputs[dry_run]=false" in calls[-1]
+
+
+def test_trusted_main_tests_wake_reconciliation_without_loading_trigger_code():
+    import yaml
+    root = Path(pr.__file__).resolve().parent / ".github/workflows"
+    wf = yaml.safe_load((root / "plugin-deploy-reconcile.yml").read_text())
+    tests = yaml.safe_load((root / "tests.yml").read_text())
+    assert wf[True]["workflow_run"] == {
+        "workflows": [tests["name"]], "types": ["completed"], "branches": ["main"],
+    }
+    job = wf["jobs"]["reconcile"]
+    assert " ".join(job["if"].split()) == (
+        "github.event_name != 'workflow_run' || "
+        "(github.event.workflow_run.conclusion == 'success' && "
+        "github.event.workflow_run.head_repository.full_name == github.repository && "
+        "github.event.workflow_run.head_sha == github.sha && "
+        "contains(fromJSON('[\"push\",\"schedule\",\"workflow_dispatch\"]'), github.event.workflow_run.event))"
+    )
+    assert job["steps"][0] == {"uses": "actions/checkout@v4"}
+    assert [step.get("run") for step in job["steps"]] == [None, "python3 plugin_deploy_reconcile.py"]
