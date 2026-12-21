@@ -228,7 +228,7 @@ def store(payload: dict, store_dir: Path = reference_store.STORE) -> dict:
     return reference_store.write(
         SOURCE, {"latest.json": body}, rows=payload["rows"], as_of=payload["as_of"],
         licence=LICENCE, attribution=ATTRIBUTION, source_url=SOURCE_PAGE,
-        store=store_dir,
+        store=store_dir, now=datetime.fromisoformat(payload["generated_at"]),
         extra={"categories_unpublished": payload["categories_unpublished"]})
 
 
