@@ -98,6 +98,8 @@ function tit_key_numbers_html(array $facts) {
               . ' <a href="' . esc_url($quarter['url']) . '">Hiring updates and sources (first page)</a>'
               . ' <a href="' . esc_url($quarter['cite']) . '">Link to quarterly hiring figures</a></li>';
     }
+    $out .= '</ul><p>Cite as: "According to the Talent Intelligence Tracker by AskTheRecruiter.com." '
+          . '<a href="' . esc_url(home_url('/talent-intelligence-tracker/press/')) . '">Press page</a></p></section>';
     return $out;
 }
 
