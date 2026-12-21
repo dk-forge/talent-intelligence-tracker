@@ -132,15 +132,16 @@ class DeployReceiverTests(unittest.TestCase):
         step = jobs["verify-revision"]["steps"][0]
         self.assertEqual(step["shell"], "python")
         self.assertIn("inputs.expected_sha", step["env"]["EXPECTED_SHA"])
+        self.step_env = step["env"]
         self.code = compile(step["run"], str(wf), "exec")
 
     def check_receiver(self, runs, *, sha=SHA, expected=SHA, actor="github-actions[bot]",
-                       event="workflow_dispatch", current=SHA):
+                       event="workflow_dispatch", current=SHA, token="fixture"):
         import json
         from io import BytesIO
         from unittest.mock import patch
 
-        env = dict(GITHUB_REPOSITORY="org/repo", GITHUB_SHA=sha, EXPECTED_SHA=expected,
+        env = dict(GH_TOKEN=token, GITHUB_REPOSITORY="org/repo", GITHUB_SHA=sha, EXPECTED_SHA=expected,
                    GITHUB_EVENT_NAME=event, GITHUB_ACTOR=actor, GITHUB_REF="refs/heads/main")
         with patch.dict(pr.os.environ, env), patch("urllib.request.urlopen") as fetch:
             fetch.side_effect = [
@@ -148,10 +149,21 @@ class DeployReceiverTests(unittest.TestCase):
                 BytesIO(json.dumps({"object": {"sha": current}}).encode()),
             ]
             exec(self.code, {})
+            for call in fetch.call_args_list:
+                req = call.args[0]
+                self.assertEqual(req.host, "api.github.com")
+                self.assertEqual(req.unredirected_hdrs.get("Authorization"), "Bearer fixture")
             if fetch.call_count > 1:
                 self.assertEqual(fetch.call_args.args[0].full_url,
                                  "https://api.github.com/repos/org/repo/git/ref/heads/main")
             return fetch.call_count
+
+    def test_missing_token_cannot_fall_back_to_anonymous_reads(self):
+        with self.assertRaisesRegex(SystemExit, "Missing GitHub token"):
+            self.check_receiver([], token="")
+
+    def test_verification_uses_the_workflow_token(self):
+        self.assertEqual(self.step_env.get("GH_TOKEN"), "${{ github.token }}")
 
     def test_delayed_green_deploy_cannot_replace_newer_main(self):
         green = dict(head_sha=self.SHA, head_branch="main", status="completed", conclusion="success")
