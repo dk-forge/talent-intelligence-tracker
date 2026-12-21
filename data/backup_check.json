@@ -1197,6 +1197,78 @@
         "source_links": 25493
       },
       "verdict": "PASS"
+    },
+    {
+      "blob": "59937bd9973d4679746cbc7f12a4a1af878a1b8f",
+      "bytes": 87580672,
+      "checked_at": "2026-12-21T10:10:52Z",
+      "checks": [
+        {
+          "check": "integrity",
+          "detail": "PRAGMA integrity_check: ok",
+          "status": "PASS"
+        },
+        {
+          "check": "core_tables",
+          "detail": "6 core table(s) present and populated",
+          "status": "PASS"
+        },
+        {
+          "check": "no_shrink",
+          "detail": "no table is smaller than it was on 2026-12-14T10:14:17Z",
+          "status": "PASS"
+        },
+        {
+          "check": "archive_disjoint",
+          "detail": "every archived row is in exactly one place",
+          "status": "PASS"
+        },
+        {
+          "check": "republishable",
+          "detail": "all 44 republished column(s) present",
+          "status": "PASS"
+        },
+        {
+          "check": "push_size",
+          "detail": "83.5 MiB of GitHub's 100 MiB per-file push limit",
+          "status": "PASS"
+        }
+      ],
+      "commit": "2292db012cff46b94933396e21db6ec00b852340",
+      "files": {
+        "data/archive/signals-2026-11-16.db": {
+          "blob": "5d995628ea761e6062fdcf1d6b28b569307acc9b",
+          "bytes": 9732096,
+          "integrity": "ok"
+        },
+        "data/archive/signals-2026-12-18.db": {
+          "blob": "7151aef0092edf1d46c37c5fc2ecc3cb3a690c7c",
+          "bytes": 21258240,
+          "integrity": "ok"
+        },
+        "data/talent_intel.db": {
+          "blob": "59937bd9973d4679746cbc7f12a4a1af878a1b8f",
+          "bytes": 72491008,
+          "integrity": "ok"
+        },
+        "data/talent_intel_cache.db": {
+          "blob": "da95d67a20013e1a97efa610d2a76b00d250ddad",
+          "bytes": 87580672,
+          "integrity": "ok"
+        }
+      },
+      "integrity": "ok",
+      "largest_file": "data/talent_intel_cache.db",
+      "tables": {
+        "employer_identity": 11411,
+        "funding_corroborations": 0,
+        "publish_guardrails": 118,
+        "seen_urls": 213500,
+        "signals": 59897,
+        "source_health": 1852,
+        "source_links": 28420
+      },
+      "verdict": "PASS"
     }
   ],
   "version": 1
