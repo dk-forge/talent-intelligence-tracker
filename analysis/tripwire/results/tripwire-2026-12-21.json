@@ -1,0 +1,550 @@
+{
+ "ran_at": "2026-12-21T08:20:55+01:00",
+ "ran_on": "2026-12-21",
+ "plan": {
+  "cycle": 710,
+  "planned_on": "2026-12-21",
+  "lookback_days": 45,
+  "basis": "recall measured 2026-12-14 against gold set 2026-10-v1",
+  "countries": [
+   {
+    "iso2": "PK",
+    "name": "Pakistan",
+    "tier": "zero",
+    "measured": {
+     "total": 2,
+     "held": 0,
+     "held_pct": 0.0
+    }
+   },
+   {
+    "iso2": "JP",
+    "name": "Japan",
+    "tier": "zero",
+    "measured": {
+     "total": 1,
+     "held": 0,
+     "held_pct": 0.0
+    }
+   },
+   {
+    "iso2": "KR",
+    "name": "South Korea",
+    "tier": "zero",
+    "measured": {
+     "total": 1,
+     "held": 0,
+     "held_pct": 0.0
+    }
+   },
+   {
+    "iso2": "MA",
+    "name": "Morocco",
+    "tier": "covered",
+    "measured": {
+     "total": 1,
+     "held": 1,
+     "held_pct": 100.0
+    }
+   }
+  ],
+  "industries": [],
+  "industry_sweep_reason": "the full sweep already ran this month",
+  "query_count": 4,
+  "estimated_usd": 0.08,
+  "leads_per_query": 8
+ },
+ "queries_asked": [
+  {
+   "dimension": "country",
+   "key": "PK",
+   "tier": "zero",
+   "measured": {
+    "total": 2,
+    "held": 0,
+    "held_pct": 0.0
+   }
+  },
+  {
+   "dimension": "country",
+   "key": "JP",
+   "tier": "zero",
+   "measured": {
+    "total": 1,
+    "held": 0,
+    "held_pct": 0.0
+   }
+  },
+  {
+   "dimension": "country",
+   "key": "KR",
+   "tier": "zero",
+   "measured": {
+    "total": 1,
+    "held": 0,
+    "held_pct": 0.0
+   }
+  },
+  {
+   "dimension": "country",
+   "key": "MA",
+   "tier": "covered",
+   "measured": {
+    "total": 1,
+    "held": 1,
+    "held_pct": 100.0
+   }
+  }
+ ],
+ "counts": {
+  "leads": 18,
+  "held": 6,
+  "missing": 12,
+  "unusable": 0,
+  "usable": 18
+ },
+ "by_country": {
+  "PK": {
+   "leads": 7,
+   "held": 1,
+   "missing": 6,
+   "unusable": 0
+  },
+  "KR": {
+   "leads": 6,
+   "held": 3,
+   "missing": 3,
+   "unusable": 0
+  },
+  "MA": {
+   "leads": 4,
+   "held": 2,
+   "missing": 2,
+   "unusable": 0
+  },
+  "JP": {
+   "leads": 1,
+   "held": 0,
+   "missing": 1,
+   "unusable": 0
+  }
+ },
+ "by_industry": {},
+ "cost": {
+  "run_usd": 0.0228,
+  "queries": 4,
+  "usd_per_query": 0.0057,
+  "usd_per_lead": 0.0013,
+  "usd_per_candidate_miss": 0.0019,
+  "lifetime_usd": 1.2183,
+  "confirmed_misses_lifetime": 0,
+  "usd_per_confirmed_miss": null,
+  "confirmed_miss_note": "a confirmed miss is a stored record the chase found from a lead \u2014 not a lead, and never the model's own claim"
+ },
+ "diagnostics": [
+  {
+   "query": "country:PK",
+   "leads": 7,
+   "usd": 0.00587,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 333,
+   "completion_tokens": 534,
+   "finish_reason": "stop"
+  },
+  {
+   "query": "country:JP",
+   "leads": 1,
+   "usd": 0.0054,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 333,
+   "completion_tokens": 69,
+   "finish_reason": "stop"
+  },
+  {
+   "query": "country:KR",
+   "leads": 6,
+   "usd": 0.00574,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 334,
+   "completion_tokens": 410,
+   "finish_reason": "stop"
+  },
+  {
+   "query": "country:MA",
+   "leads": 5,
+   "usd": 0.00578,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 333,
+   "completion_tokens": 443,
+   "finish_reason": "stop"
+  }
+ ],
+ "leads": [
+  {
+   "dimension": "country",
+   "dimension_key": "PK",
+   "dimension_tier": "zero",
+   "claimed_company": "Security Papers Limited",
+   "claimed_country": "PK",
+   "claimed_city": "Karachi",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-11",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Profit by Pakistan Today",
+   "claimed_url": "https://profit.pakistantoday.com.pk/2026/12/11/security-papers-appoints-asim-jamil-as-acting-ceo-following-imran-qureshis-resignation",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "d4544e65b415dfe619adb13127d54c3e",
+    "company": "Security Papers Limited",
+    "pillar": "leadership_change",
+    "country": "PK",
+    "published_date": "2026-12-11",
+    "source_url": "https://www.techjuice.pk/spl-names-asim-jamil-acting-ceo-after-imran-qureshi-exits/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "PK",
+   "dimension_tier": "zero",
+   "claimed_company": "Security Investment Bank Limited",
+   "claimed_country": "PK",
+   "claimed_city": "Karachi",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-15",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "ProPakistani",
+   "claimed_url": "https://propakistani.pk/?p=1134510",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "PK",
+   "dimension_tier": "zero",
+   "claimed_company": "PIDCL",
+   "claimed_country": "PK",
+   "claimed_city": "",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-07",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "The News",
+   "claimed_url": "https://www.thenews.pk/print/1453088-shahid-hussain-appointed-pidcl-ceo",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "PK",
+   "dimension_tier": "zero",
+   "claimed_company": "Farmevo Technologies Inc.",
+   "claimed_country": "PK",
+   "claimed_city": "Islamabad",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-21",
+   "claimed_amount": "$4 million",
+   "claimed_stage": "seed",
+   "claimed_outlet": "DAWN",
+   "claimed_url": "https://www.dawn.com/news/2052735/seed-funding",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "PK",
+   "dimension_tier": "zero",
+   "claimed_company": "NayaPay",
+   "claimed_country": "PK",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-20",
+   "claimed_amount": "$13M",
+   "claimed_stage": "seed",
+   "claimed_outlet": "TechShots",
+   "claimed_url": "https://www.techshotsapp.com/business/pakistans-essaging-and-payment-platform-nayapay-raises-13m",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "PK",
+   "dimension_tier": "zero",
+   "claimed_company": "Bazaar",
+   "claimed_country": "PK",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-20",
+   "claimed_amount": "$70M",
+   "claimed_stage": "series_b",
+   "claimed_outlet": "TechShots",
+   "claimed_url": "https://www.techshotsapp.com/business/tiger-global-dragoneer-invest-70m-in-bazaar-to-digitise-paks-retail-sector",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "PK",
+   "dimension_tier": "zero",
+   "claimed_company": "Dbank",
+   "claimed_country": "PK",
+   "claimed_city": "Islamabad",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-19",
+   "claimed_amount": "$17.6M",
+   "claimed_stage": "seed",
+   "claimed_outlet": "TechShots",
+   "claimed_url": "https://www.techshotsapp.com/startup/sequoia-capital-group-invests-in-pakistani-fintech-company-dbank-",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "JP",
+   "dimension_tier": "zero",
+   "claimed_company": "Eisai",
+   "claimed_country": "JP",
+   "claimed_city": "Tokyo",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-16",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Fundz",
+   "claimed_url": "https://app.fundz.net/executives/eisai-hired-24fe",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "KR",
+   "dimension_tier": "zero",
+   "claimed_company": "Korean Air",
+   "claimed_country": "KR",
+   "claimed_city": "Seoul",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-03",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Aju Press",
+   "claimed_url": "https://www.ajupress.com/view/20261203170870866",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "958cdfc5af3081777bb2a077c133ddb8",
+    "company": "Korean Air",
+    "pillar": "company_development",
+    "country": "KR",
+    "published_date": "2026-12-17",
+    "source_url": "https://www.koreaherald.com/article/10972156"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "KR",
+   "dimension_tier": "zero",
+   "claimed_company": "Hanjin",
+   "claimed_country": "KR",
+   "claimed_city": "",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-15",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Maeil Business Newspaper",
+   "claimed_url": "https://www.mk.co.kr/en/society/12234808",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "KR",
+   "dimension_tier": "zero",
+   "claimed_company": "LG Electronics",
+   "claimed_country": "KR",
+   "claimed_city": "Seoul",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-11-19",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "LG Electronics",
+   "claimed_url": "https://lg.com/content/lge/en/global/newsroom/news/corporate/lg-electronics-announces-2027-organizational-changes-and-executive-appointments.html",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "b1d69053d07352c02a631045cf65092b",
+    "company": "LG",
+    "pillar": "how_we_work",
+    "country": "KR",
+    "published_date": "2026-09-22",
+    "source_url": "https://rri.co.id/surakarta/iptek/2746266/kolaborasi-lg-dan-nvidia-pusat-riset-robotik-hadir-di-seoul"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "KR",
+   "dimension_tier": "zero",
+   "claimed_company": "SeAH Group",
+   "claimed_country": "KR",
+   "claimed_city": "Seoul",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-01",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Maeil Business Newspaper",
+   "claimed_url": "https://www.mk.co.kr/en/business/12222801",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "KR",
+   "dimension_tier": "zero",
+   "claimed_company": "Atinum Investment",
+   "claimed_country": "KR",
+   "claimed_city": "Seoul",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-10",
+   "claimed_amount": "1 trillion won",
+   "claimed_stage": "",
+   "claimed_outlet": "Maeil Business Newspaper",
+   "claimed_url": "https://www.mk.co.kr/en/business/12231157",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "KR",
+   "dimension_tier": "zero",
+   "claimed_company": "SK Group",
+   "claimed_country": "KR",
+   "claimed_city": "Seoul",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-03",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Maeil Business Newspaper",
+   "claimed_url": "https://www.mk.co.kr/en/business/12225219",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "af393c21f242db660e35ce4d1e749265",
+    "company": "SK Hynix",
+    "pillar": "rewards_comp",
+    "country": "ID",
+    "published_date": "2026-10-08",
+    "source_url": "https://www.cnbcindonesia.com/tech/20261007151048-37-774125/ijazah-enggak-penting-buat-kerja-di-tempat-impian-bonus-3000x-gaji"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "MA",
+   "dimension_tier": "covered",
+   "claimed_company": "Globex Investissement",
+   "claimed_country": "MA",
+   "claimed_city": "Marrakech",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-16",
+   "claimed_amount": "$220 million",
+   "claimed_stage": "",
+   "claimed_outlet": "Morocco World News",
+   "claimed_url": "https://www.moroccoworldnews.com/2026/12/351463/danish-fund-a-p-moller-capital-acquires-70-stake-in-moroccos-globex/",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "a69b4b22bc631b97e9b2a4048f73726e",
+    "company": "Globex",
+    "pillar": "company_development",
+    "country": null,
+    "published_date": "2026-12-16",
+    "source_url": "http://ledesk.ma/encontinu/logistique-le-danois-a-p-moller-capital-prend-le-controle-de-globex/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "MA",
+   "dimension_tier": "covered",
+   "claimed_company": "Allianz Trade Morocco",
+   "claimed_country": "MA",
+   "claimed_city": "Casablanca",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-20",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Industrie du Maroc",
+   "claimed_url": "https://en.industries.ma/allianz-trade-appoints-francis-jespers-as-new-ceo-of-allianz-trade-morocco/",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "MA",
+   "dimension_tier": "covered",
+   "claimed_company": "Casablanca Finance City",
+   "claimed_country": "MA",
+   "claimed_city": "Casablanca",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-14",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Africa Banking Brief",
+   "claimed_url": "https://africanbankingbrief.com/story/casablanca-finance-city-names-yasmine-aboudrar-as-new-managing-director-9321a5d1",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "MA",
+   "dimension_tier": "covered",
+   "claimed_company": "Saham Bank",
+   "claimed_country": "MA",
+   "claimed_city": "Casablanca",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-11-26",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Riotimes Online",
+   "claimed_url": "https://www.riotimesonline.com/saham-bank-elalamy-management-board-chairman-2027/",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "15ea6dbac2b096e036b34067eebf696d",
+    "company": "Saham Bank",
+    "pillar": "leadership_change",
+    "country": "MA",
+    "published_date": "2026-11-26",
+    "source_url": "https://telquel.ma/instant-t/2026/11/26/saham-bank-moulay-mhamed-elalamy-prend-la-presidence-du-directoire_2020063/"
+   },
+   "why": "we already hold this employer inside the date window"
+  }
+ ]
+}
