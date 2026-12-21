@@ -2221,6 +2221,44 @@ function finish($phase) {
                . escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__FILE__) . ' budget';
     passthru($command, $status);
     if ($status !== 0) exit(1);
+    // Isolated quarter-to-date evidence, after all budget and dump checks.
+    $GLOBALS['tit_transients'] = array();
+    $db = $GLOBALS['wpdb'] = new DashHarnessDb();
+    $today = current_time('Y-m-d');
+    $start = tit_glance_periods($today)[2][1];
+    foreach (array(
+        array('published_date' => $start, 'city' => 'Oslo', 'country' => 'NO', 'hq_city' => 'London'),
+        array('signal_id' => 'fallback', 'published_date' => null, 'city' => '', 'country' => '', 'hq_city' => 'Paris', 'hq_country' => 'FR'),
+        array('published_date' => $today, 'hq_city' => '', 'country' => 'GB'),
+        array('published_date' => '2000-01-01'),
+        array('published_date' => '2099-12-31'),
+        array('published_date' => $today, 'is_current' => 0),
+        array('signal_id' => 'routine', 'published_date' => $today, 'materiality' => 'routine'),
+        array('published_date' => $today, 'signal_direction' => 'neutral'),
+    ) as $sample) $db->insert_row($sample);
+    $summary = tit_key_numbers_html(tit_dashboard_facts(tit_table_name()));
+    // Replay the rendered evidence link through the REST query's own filters.
+    if (!preg_match('~href="([^"]+/talent/v1/query[?][^"]+)"~', $summary, $link)) {
+        fwrite(STDERR, "missing quarterly hiring query URL\n");
+        exit(1);
+    }
+    parse_str(parse_url(html_entity_decode($link[1]), PHP_URL_QUERY), $filters);
+    $params = array();
+    $where = tit_build_where(new WP_REST_Request($filters), $params);
+    $sql = $db->prepare("SELECT signal_id FROM " . tit_table_name() . " WHERE {$where}", $params);
+    $ids = $db->pdo->query($sql)->fetchAll(PDO::FETCH_COLUMN);
+    if (($filters['detail'] ?? '') !== 'notable' || count($ids) !== 3 ||
+        in_array('routine', $ids, true) || !in_array('fallback', $ids, true)) {
+        fwrite(STDERR, "quarter evidence mismatch: " . implode(',', $ids) . "\n");
+        exit(1);
+    }
+    if (strpos($summary, '3 hiring updates') === false ||
+        strpos($summary, 'City: 1 reported, 1 headquarters only, 1 unknown') === false ||
+        strpos($summary, 'Country: 2 reported, 1 headquarters only, 0 unknown') === false ||
+        strpos(html_entity_decode($summary), "query?direction=hiring&since={$start}&until={$today}") === false) {
+        fwrite(STDERR, "quarter hiring evidence or source link missing or incorrect\n");
+        exit(1);
+    }
     printf("dashboard ok: markup, controls, %s bytes of it today, and a %d-query "
            . "cold render.\n",
            number_format($GLOBALS['tit_bytes']), TIT_DASH_QUERY_BUDGET);
