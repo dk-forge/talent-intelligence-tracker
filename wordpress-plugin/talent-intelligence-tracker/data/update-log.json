@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.38",
+   "date": "2026-12-21",
+   "tag": "Change",
+   "text": "Match the dashboard article author to the editorial team after Rank Math links the page."
+  },
+  {
    "version": "1.122.37",
    "date": "2026-12-20",
    "tag": "Fix",
