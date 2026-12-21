@@ -606,3 +606,44 @@ def test_referee_batch_matches_the_twenty_largest_displayed_figures(conn):
     command = next(line for line in lines if "enqueue=adjudicate-rows.yml" in line)
     expected = ",".join(f"{int(n):032x}" for n in displayed)
     assert f'"rows":"{expected}"' in command
+
+
+@pytest.mark.parametrize("force", [False, True])
+def test_rejudging_cannot_promote_an_adjudicated_exclusion(conn, force):
+    # The short text suggests a raise but the source identified a different recipient.
+    _row(conn, money_basis="acquisition", notes="funding figure adjudicated by two referees")
+    rows = cmb.rows_with_a_figure(conn)
+    assert cmb.verdict(rows[0]) == "company_raise"
+    assert cmb.changes(rows, force=force) == []
+
+
+@pytest.mark.parametrize("over,protected", [
+    ({}, True),
+    ({"funding_amount_usd": 71_000_000}, False),
+    ({"funding_amount": "$71M"}, False),
+    ({"money_basis": "merger"}, False),
+    ({"money_basis": None}, False),
+])
+def test_ruling_follows_the_same_figure_and_basis_across_revisions(conn, over, protected):
+    _row(conn, revision=1, is_current=0, money_basis="acquisition",
+         notes="funding figure adjudicated by two referees")
+    fields = {"money_basis": "acquisition", **over}
+    _row(conn, revision=2, notes="corrected city", **fields)
+    rows = cmb.rows_with_a_figure(conn)
+    assert cmb.changes(rows) == ([] if protected else [(rows[0], "company_raise")])
+
+
+def test_unruled_exclusion_can_still_be_rejudged(conn):
+    _row(conn, money_basis="acquisition", notes="automatic extraction")
+    rows = cmb.rows_with_a_figure(conn)
+    assert cmb.changes(rows) == [(rows[0], "company_raise")]
+
+
+def test_later_ruling_supersedes_earlier_exclusion_for_same_figure(conn):
+    note = "funding figure adjudicated by two referees"
+    _row(conn, revision=1, is_current=0, money_basis="acquisition", notes=note)
+    _row(conn, revision=2, is_current=0, money_basis="company_raise", notes=note)
+    # A subsequent automatic revision repeats the first, superseded basis.
+    _row(conn, revision=3, money_basis="acquisition", notes="automatic extraction")
+    rows = cmb.rows_with_a_figure(conn)
+    assert cmb.changes(rows) == [(rows[0], "company_raise")]
