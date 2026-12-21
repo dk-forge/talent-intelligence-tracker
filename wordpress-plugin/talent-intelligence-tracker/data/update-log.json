@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.47",
+   "tag": "Change",
+   "text": "Quarterly hiring figures now link to the same sources on the dashboard and in the full text guide.",
+   "date": "2026-12-21"
+  },
+  {
    "version": "1.122.46",
    "tag": "Change",
    "text": "The dashboard separates reported locations from employer headquarters for hiring updates this quarter.",

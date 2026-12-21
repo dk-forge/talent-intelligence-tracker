@@ -137,3 +137,36 @@ def test_primary_share_does_not_assign_a_source_to_the_remainder(verified, floor
         assert f"at least {floor}%" in line.lower()
         assert "primary source" in line
         assert "the rest" not in line.lower()
+
+
+@needs_php
+def test_quarter_coverage_has_same_citation_and_evidence_on_hub_and_full_map():
+    quarter = dict(start="2026-10-01", through="2026-10-12", total=12, city=3,
+                   hq_city=2, country=8, hq_country=1)
+    encoded = json.dumps(json.dumps(dict(FACTS, quarter_hiring=quarter)))
+    hub = _php("echo tit_key_numbers_html(json_decode(%s, true));" % encoded)
+    full = _php("function tit_table_name(){return 'items';}"
+                "function tit_dashboard_facts($t){return json_decode(%s,true);}" % encoded +
+                "$_SERVER['REQUEST_URI']='/blog/talent-intelligence-tracker/llms-full.txt';tit_serve_llms_txt();")
+    for output in (hub, full):
+        assert output.count("https://example.org/blog/talent-intelligence-tracker/#tit-quarter-hiring") == 1
+        assert "12 hiring updates from 2026-10-01 through 2026-10-12" in output
+        assert "City: 3 reported, 2 headquarters only, 7 unknown" in output
+        assert "Country: 8 reported, 1 headquarters only, 3 unknown" in output
+        assert "Headquarters may differ from the hiring location" in output
+        assert "query?direction=hiring&since=2026-10-01&until=2026-10-12&detail=notable&per_page=200" in output
+    assert "<li" not in full and "<a " not in full
+    assert "\n## Quarterly hiring\n12 hiring updates" in full
+
+
+@needs_php
+@pytest.mark.parametrize("total", [0, 1])
+def test_key_numbers_closes_after_press_citation_with_or_without_quarter(total):
+    quarter = dict(start="2026-10-01", through="2026-10-12", total=total,
+                   city=total, country=total, hq_city=0, hq_country=0)
+    facts = json.dumps(json.dumps(dict(FACTS, quarter_hiring=quarter)))
+    hub = _php("echo tit_key_numbers_html(json_decode(%s, true));" % facts)
+    assert hub.count("</ul><p>Cite as:") == 1
+    assert hub.endswith('<a href="https://example.org/blog/talent-intelligence-tracker/press/">'
+                        'Press page</a></p></section>')
+    assert hub.count('id="tit-quarter-hiring"') == total
