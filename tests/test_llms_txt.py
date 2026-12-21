@@ -71,6 +71,9 @@ def test_hub_key_numbers_block_uses_dated_facts():
     lines = _php("echo json_encode(tit_key_number_lines(json_decode(%s, true)));" % json.dumps(json.dumps(FACTS)))
     for line in json.loads(lines):
         assert line in html.replace("&#039;", "'")
+    assert "57 countries" in html
+    assert "headquarters country" in html
+    assert "hiring locations" in html
     assert 'aria-labelledby="tit-key-numbers-h"' in html
 
 
@@ -94,6 +97,7 @@ def test_full_map_uses_dashboard_figures_only_on_exact_path():
                    "$_SERVER['REQUEST_URI']=" + json.dumps(uri) + ";tit_serve_llms_txt();")
         if uri.startswith("/blog/talent-intelligence-tracker/"):
             assert "As of 2026-10-12" in out and "4,000 sourced employer signals" in out
+            assert "headquarters country" in out and "hiring locations" in out
             assert "https://example.org/blog/talent-intelligence-tracker/#tit-key-numbers-h" in out
             assert out.count("https://example.org/blog/contact/") == 1
             assert "https://example.org/blog/wp-json/talent/v1/" in out

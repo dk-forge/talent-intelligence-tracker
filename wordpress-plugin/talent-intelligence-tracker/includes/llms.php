@@ -37,7 +37,9 @@ function tit_key_number_map(array $facts) {
         // "Records from N countries", never "covering": the hub's own wording,
         // because measured coverage varies by country.
         $lines['reach'] = "As of $asof, those signals name " . number_format($companies) . " employers, with records from "
-                 . number_format($countries) . " countries; measured coverage varies by country.";
+                 . number_format($countries) . " countries. Measured coverage varies by country. "
+                 . "When a record lacks a country, the tracker uses the employer’s headquarters country if available. "
+                 . "Actual hiring locations may differ from headquarters.";
     }
     $share = function_exists('tit_primary_source_share')
         ? tit_primary_source_share($facts['verified'] ?? 0, $total) : null;
