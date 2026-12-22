@@ -191,7 +191,7 @@ function tit_export_csv() {
         'source_attribution',
         // Appended, never inserted: existing readers index by position.
         'tier', 'rumored',
-    ));
+    ), ',', '"', '\\');
 
     tit_export_walk(function ($row) use ($out) {
         $t = function_exists('tit_tier_of_row') ? tit_tier_of_row($row)
@@ -231,7 +231,7 @@ function tit_export_csv() {
             'Talent Intelligence Tracker - asktherecruiter.com - CC BY 4.0',
             $t['tier'],
             $t['rumored'] ? 'true' : 'false',
-        ));
+        ), ',', '"', '\\');
     });
 
     fclose($out);
