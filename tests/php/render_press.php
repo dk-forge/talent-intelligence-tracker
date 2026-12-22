@@ -316,6 +316,20 @@ $expect_n = (int) $wpdb->get_var("SELECT COUNT(*) FROM wp_tit_signals WHERE {$no
 $expect_c = (int) $wpdb->get_var("SELECT COUNT(DISTINCT company_key) FROM wp_tit_signals WHERE {$notable_where}");
 $expect_v = (int) $wpdb->get_var(
     "SELECT COUNT(*) FROM wp_tit_signals WHERE {$notable_where} AND confidence = 'verified'");
+preg_match_all('~<script type="application/ld\+json">(.*?)</script>~s', $html, $scripts);
+$datasets = array();
+foreach ($scripts[1] as $raw) {
+    $node = json_decode($raw, true);
+    if (($node['@type'] ?? '') === 'Dataset') $datasets[] = $node;
+}
+check(count($datasets) === 1, 'press must emit exactly one Dataset');
+$dataset = $datasets[0] ?? array();
+check(($dataset['url'] ?? '') === tit_press_url(), 'press Dataset must use the canonical URL');
+$latest = $wpdb->get_var("SELECT MAX(captured_at) FROM wp_tit_signals WHERE {$notable_where}");
+check(($dataset['dateModified'] ?? '') === substr($latest, 0, 10), 'use the latest included collection date');
+check(strpos($dataset['description'] ?? '', number_format_i18n($expect_n) . ' updates') !== false,
+      'Dataset must use the same current updates as the visible totals');
+
 check(strpos($html, '>' . number_format_i18n($expect_n) . '<') !== false,
       'the update total has to be the one the database holds ('
       . number_format_i18n($expect_n) . ')');
