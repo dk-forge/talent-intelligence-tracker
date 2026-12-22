@@ -1,6 +1,6 @@
 name: Sign-up count (for the Company OS dashboard)
 
-# Read-only and count-only. Prints "TIT sign-ups: total N, new 24h M" to the job log
+# Read-only and count-only. Prints "TIT sign-ups: total N" to the job log
 # and step summary so the hourly sheet routine can read it from the run log. No
 # addresses or names are fetched or printed. Never writes. Self-hosted runner only
 # (this repo is public, GitHub-hosted minutes are emergency-only).
@@ -42,7 +42,10 @@ jobs:
           }
           base="subscribers.attribs->>'tit_signup' IS NOT NULL"
           total=$(count "$base")
-          new24=$(count "$base AND subscribers.created_at > NOW() - INTERVAL '24 hours'")
-          line="TIT sign-ups: total $total, new 24h $new24"
+          # The tit_signup attribute carries no timestamp and subscribers.created_at is
+          # the shared Listmonk record's date, so a "new in 24h" figure would miss
+          # existing subscribers who join TIT later. Report the total; the sheet
+          # routine takes the day-over-day difference.
+          line="TIT sign-ups: total $total"
           echo "$line"
           echo "$line" >> "$GITHUB_STEP_SUMMARY"
