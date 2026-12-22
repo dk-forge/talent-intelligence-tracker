@@ -566,6 +566,9 @@ class SignalFields(unittest.TestCase):
             ("deploys 1,000 warehouse robots.", "new_roles"),
             ("deploys 1,000 autonomous delivery robots.", "new_roles"),
             ("deploys 1,000 robot units.", "new_roles"),
+            ("installs 1,000 robot arms.", "new_roles"),
+            ("installs 1,000 industrial robotic arms.", "new_roles"),
+            ("deploys 1,000 robotic arms and hires 300 workers.", "new_roles"),
             ("deploys 1,000 robots. It will not hire 1,000 workers.", "new_roles"),
             ("deploys 1,000 robots. No 1,000 new roles are planned.", "new_roles"),
             ("deploys 1,000 mobile robots.", "new_roles"),
@@ -579,6 +582,15 @@ class SignalFields(unittest.TestCase):
                 self.build(headcount=1000, headcount_scope=scope, signal_direction="hiring",
                            _raw={"raw_text": "Apple robotics announcement. Apple " + evidence
                                  + " The company announced the change in September."})
+
+    def test_robot_arm_installations_do_not_hide_real_hires(self):
+        for evidence in ("is hiring 1,000 robotic arm technicians.",
+                         "installs 1,000 robotic arms and will hire 1,000 workers."):
+            with self.subTest(evidence=evidence):
+                signal = self.build(headcount=1000, headcount_scope="new_roles",
+                                    signal_direction="hiring",
+                                    _raw={"raw_text": "Apple " + evidence})
+                self.assertEqual(signal.headcount, 1000)
 
     def test_negated_hiring_cannot_confirm_a_matching_machine_quantity(self):
         for denial in ("will not be hiring", "is not currently hiring",
