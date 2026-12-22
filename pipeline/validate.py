@@ -1108,6 +1108,31 @@ _NEGATED_COUNT = re.compile(
 )
 
 
+_INDIRECT_JOBS = re.compile(
+    r"\s*\+?\s*(?:new\s+)?(?:direct\s+(?:and|&)\s+)?indirect\s+(?:jobs|roles|positions)\b", re.I
+)
+_EMPLOYER_HIRING = re.compile(
+    r"\b(?:hir(?:e|es|ing|ed)|recruit(?:s|ing|ed)?)\s+(?:(?:over|more than|about|another)\s+)?$", re.I
+)
+
+
+def _indirect_jobs_only(count: int, text: str) -> bool:
+    """A project's direct and indirect impact is not the employer's openings."""
+    impact = False
+    for match in _COUNT_TOKEN.finditer(text):
+        if match.group().replace(",", "") != str(count):
+            continue
+        if _INDIRECT_JOBS.match(text, match.end()):
+            impact = True
+        elif _PEOPLE_UNIT.match(text, match.end()):
+            # A headline announcing the same jobs can paraphrase the impact
+            # figure. Require a separate, affirmative hiring statement.
+            prefix = text[max(0, match.start() - 64):match.start()]
+            if _EMPLOYER_HIRING.search(prefix) and not _NEGATED_COUNT.search(prefix):
+                return False
+    return impact
+
+
 def _machine_count_only(count: int, text: str, scope: str | None = None) -> bool:
     """An existing workforce cannot independently substantiate new hires."""
     machine = False
@@ -1134,6 +1159,8 @@ def _sourced_int(value, raw_text: str, *, scope: str | None = None) -> int | Non
         return None
     if n <= 0:
         return None
+    if scope == "new_roles" and _indirect_jobs_only(n, raw_text or ""):
+        raise Rejected("indirect jobs cannot substantiate an employer hiring count")
     if _machine_count_only(n, raw_text or "", scope):
         # Dropping only the field would still publish a false hiring direction.
         raise Rejected("machine quantity lacks independent support for this headcount scope")
