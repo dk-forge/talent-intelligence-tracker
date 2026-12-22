@@ -382,6 +382,28 @@ class SignalFields(unittest.TestCase):
             _classified(**overrides), _raw(**raw_overrides), "test"
         )
 
+    def test_san_francisco_in_cordoba_is_not_california(self):
+        publisher = "https://noticiasd.com/argentina/cordoba/san-francisco/store-opening"
+        for city, country, url in (
+            ("San Francisco", "US", publisher),
+            ("San Francisco", "Argentina", "https://example.org/store"),
+            ("San Francisco, Cordoba", None, "https://example.org/store"),
+        ):
+            with self.subTest(city=city, country=country):
+                signal = self.build(city=city, country=country, state="CA",
+                                    headquarters_city="San Francisco", _raw={"source_url": url})
+                self.assertEqual((signal.city, signal.country, signal.region, signal.state),
+                                 ("San Francisco, Córdoba", "AR", "Latin America", None))
+                self.assertEqual(signal.hq_country, "US")
+
+    def test_san_francisco_default_and_unrelated_routes_stay_in_california(self):
+        for url in ("https://example.org/argentina/cordoba/san-francisco/store",
+                    "https://noticiasd.com/argentina/cordoba/san-francisco-other/store",
+                    "https://noticiasd.com/news/story?next=/argentina/cordoba/san-francisco/"):
+            with self.subTest(url=url):
+                signal = self.build(city="San Francisco", _raw={"source_url": url})
+                self.assertEqual((signal.city, signal.country, signal.state), ("San Francisco", "US", "CA"))
+
     def test_lending_figures_are_not_employer_funding(self):
         for company, amount, source in (
             ("Moniepoint", "$700m", "Moniepoint disburses $700m to MSMEs, targets six regional offices"),
