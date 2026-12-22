@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.48",
+   "tag": "Change",
+   "text": "Company and place descriptions omit the final source sentence if it would be cut short.",
+   "date": "2026-12-21"
+  },
+  {
    "version": "1.122.47",
    "tag": "Change",
    "text": "Quarterly hiring figures now link to the same sources on the dashboard and in the full text guide.",

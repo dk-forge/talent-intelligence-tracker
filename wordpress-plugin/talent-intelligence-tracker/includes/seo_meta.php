@@ -24,6 +24,10 @@ function tit_publisher_org() {
 function tit_seo_cap_description($text, $max = 154) {
     $text = trim(preg_replace('/\s+/u', ' ', (string) $text));
     if ($text === '' || mb_strlen($text, 'UTF-8') <= $max) return $text;
+    // Company and place pages end with an optional source sentence.
+    // Preserve the dated summary when only that suffix exceeds the limit.
+    $summary = preg_replace('/(?<=\.) Each linked to the filing or report behind it\.$/u', '', $text);
+    if (mb_strlen($summary, 'UTF-8') <= $max) return $summary;
     $cut = mb_substr($text, 0, $max - 1, 'UTF-8');
     $sp = mb_strrpos($cut, ' ', 0, 'UTF-8');
     if ($sp !== false && $sp > (int) ($max * 0.6)) $cut = mb_substr($cut, 0, $sp, 'UTF-8');

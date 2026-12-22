@@ -127,3 +127,15 @@ def test_place_page_dates():
 def test_places_hub_lastmod_is_newest_child():
     body = _fn(PLACES, "tit_places_sitemap_entries")
     assert "$entries[0]['lastmod'] = $newest" in body
+
+
+@needs_php
+def test_source_sentence_is_never_cut_in_half():
+    source = " Each linked to the filing or report behind it."
+    summary = ("3 updates tracked for Google Cloud since August 2026, 1 leadership change. "
+               "Pay and benefits, last update 3 days ago.")
+    for text in (summary, summary.replace("Google Cloud", "Hãng bay của nữ tỷ phú")):
+        result = _php("echo tit_seo_cap_description(%s);" % json.dumps(text + source, ensure_ascii=False))
+        assert result == text
+    short = "3 updates tracked for Acme." + source
+    assert _php("echo tit_seo_cap_description(%s);" % json.dumps(short)) == short
