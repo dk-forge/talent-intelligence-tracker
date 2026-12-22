@@ -137,6 +137,15 @@ class HostedReview(unittest.TestCase):
         unknown = dict(stamp("changes-requested", assoc="NONE"), user=self.user)
         self.assertEqual(self.evaluate([stamp(), unknown], ir.subprocess.CalledProcessError(1, "gh")), "pending")
 
+    def test_a_failed_comment_listing_is_pending_not_a_crash(self):
+        from unittest.mock import patch
+
+        def api(*args):
+            raise ir.subprocess.CalledProcessError(1, "gh")
+
+        with patch.object(ir, "_api", side_effect=api):
+            self.assertEqual(ir.hosted_verdict("org/project", "42", pr())[0], "pending")
+
     def test_no_permission_lookup_for_old_stamps_prose_bots_or_known_members(self):
         comments = [dict(stamp(assoc="NONE", sha=OTHER), user=self.user),
                     dict(stamp(assoc="NONE"), user=self.user, body="quoted " + stamp()["body"]),
