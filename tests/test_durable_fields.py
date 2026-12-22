@@ -382,6 +382,47 @@ class SignalFields(unittest.TestCase):
             _classified(**overrides), _raw(**raw_overrides), "test"
         )
 
+    def test_lending_figures_are_not_employer_funding(self):
+        for company, amount, source in (
+            ("Moniepoint", "$700m", "Moniepoint disburses $700m to MSMEs, targets six regional offices"),
+            ("Moniepoint", "$700m", "Moniepoint disbursed over $700m in MSME loans in 2025."),
+            ("Baobab Microfinance Bank", "US$100 Million",
+             "Baobab Reinforces Commitment to Nigeria as Loan Portfolio Surpasses US$100 Million"),
+            ("Baobab", "$100m", "Baobab exceeded $100m in its gross loan portfolio in Nigeria."),
+        ):
+            with self.subTest(source=source):
+                signal = self.build(company=company, headline=source, summary=source,
+                                    funding_amount=amount, _raw={"raw_text": source})
+                self.assertEqual(signal.headline, source)
+                self.assertIsNone(signal.funding_amount)
+                self.assertIsNone(signal.funding_amount_usd)
+                self.assertIsNone(signal.money_basis)
+
+    def test_lending_balance_needs_raise_evidence_for_the_same_company(self):
+        source = "The loan book reached $100m. Atlas raised $100m. Apple did not raise $100m."
+        signal = self.build(funding_amount="$100m", summary=source, _raw={"raw_text": source})
+        self.assertIsNone(signal.funding_amount_usd)
+
+    def test_loan_to_the_company_is_not_its_own_payout(self):
+        source = "The bank disbursed $100m to Apple for expansion."
+        signal = self.build(funding_amount="$100m", summary=source, _raw={"raw_text": source})
+        self.assertEqual(signal.funding_amount_usd, 100_000_000)
+
+    def test_lending_balance_preserves_qualified_raise(self):
+        for qualifier in ("over", "about", "more than", "nearly", "approximately"):
+            with self.subTest(qualifier=qualifier):
+                source = f"Apple raised {qualifier} $100m in funding. Its loan book reached $100m."
+                signal = self.build(funding_amount="$100m", summary=source, _raw={"raw_text": source})
+                self.assertEqual(signal.funding_amount_usd, 100_000_000)
+                self.assertEqual(signal.money_basis, "company_raise")
+
+    def test_lending_distinct_employer_raise_survives(self):
+        for amount in ("$100m", "$25m"):
+            source = f"Apple raised {amount} in funding. Its loan book reached $100m."
+            signal = self.build(funding_amount=amount, summary=source, _raw={"raw_text": source})
+            self.assertEqual(signal.funding_amount, amount)
+            self.assertEqual(signal.money_basis, "company_raise")
+
     def test_all_new_fields_default_to_none(self):
         signal = self.build()
         for column in NEW_COLUMNS:
