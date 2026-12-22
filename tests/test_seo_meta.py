@@ -139,3 +139,14 @@ def test_source_sentence_is_never_cut_in_half():
         assert result == text
     short = "3 updates tracked for Acme." + source
     assert _php("echo tit_seo_cap_description(%s);" % json.dumps(short)) == short
+
+
+@needs_php
+@pytest.mark.parametrize("suffix", ["", "–", "—", ".,"])
+def test_description_trims_whole_punctuation_without_damaging_place_name(suffix):
+    # 道 ends in byte 0x93, also the final byte of an en dash.
+    prefix = "Hiring updates in 北海道"
+    text = prefix + suffix + " from local employers"
+    result = _php("echo tit_seo_cap_description(%s, %d);" %
+                  (json.dumps(text, ensure_ascii=False), len(prefix + suffix) + 2))
+    assert result == prefix + "…"

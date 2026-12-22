@@ -31,7 +31,7 @@ function tit_seo_cap_description($text, $max = 154) {
     $cut = mb_substr($text, 0, $max - 1, 'UTF-8');
     $sp = mb_strrpos($cut, ' ', 0, 'UTF-8');
     if ($sp !== false && $sp > (int) ($max * 0.6)) $cut = mb_substr($cut, 0, $sp, 'UTF-8');
-    return rtrim($cut, " ,;:.-\u{2013}\u{2014}") . "\u{2026}";
+    return preg_replace('/[ ,;:.–—-]+$/u', '', $cut) . "\u{2026}";
 }
 
 /**
