@@ -642,12 +642,17 @@ def supplier_facility_only(company: str, amount_usd: int | None, source: str) ->
         r"\s+(?:[\w-]+\s+){0,3}financing\s+(?:facility|deal)\b", re.I)
     if amount_usd not in figures(supply, source):
         return False
-    # A distinct statement that the same company raised the same amount wins.
-    received = re.compile(
-        subject + r"(?:has\s+)?(?:raise|secure|receive|close)[sd]\s+"
-        r"(?:(?:a|an|another|an\s+additional|a\s+(?:new|further|fresh))\s+)?("
-        + _AMOUNT_RUN + r")", re.I)
-    return amount_usd not in figures(received, source)
+    # "Raised" identifies the transaction. "Secured", "received" and
+    # "closed" can also describe orders, contracts or acquisitions, so
+    # require a financing term attached to that same amount.
+    amount = (r"\s+(?:(?:a|an|another|an\s+additional|a\s+(?:new|further|fresh))\s+)?("
+              + _AMOUNT_RUN + r")")
+    financing = (r"\s+(?:in\s+)?(?:a\s+)?(?:series\s+[a-k]|seed\s+(?:round|funding)|"
+                 r"round|(?:equity\s+|debt\s+)?(?:funding|financing|investment))\b")
+    raised = re.compile(
+        subject + r"(?:has\s+)?(?:raise[sd]" + amount
+        + r"|(?:secure|receive|close)[sd]" + amount + financing + r")", re.I)
+    return amount_usd not in figures(raised, source)
 
 
 def figure_is_valuation(amount_usd: int | None, *texts: str | None) -> bool:

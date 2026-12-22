@@ -468,12 +468,19 @@ class SignalFields(unittest.TestCase):
 
         for statement in ("Acme raises $50 million in Series B funding.",
                           "Acme has raised an additional $50 million.",
-                          "Acme secures a further $50 million.",
+                          "Acme secures a further $50 million in financing.",
                           "Acme closes a new $50 million round.",
-                          "Acme receives another $50 million."):
+                          "Acme receives another $50 million in Series B funding."):
             with self.subTest(statement=statement):
-                self.assertEqual(build_with(statement).funding_amount_usd, 50_000_000)
-        for statement in ("Acme has not raised an additional $50 million.",
+                signal = build_with(statement)
+                self.assertEqual(signal.funding_amount_usd, 50_000_000)
+                self.assertEqual(signal.money_basis, "company_raise")
+        for statement in ("Acme receives $50 million in purchase orders under the facility.",
+                          "Acme secures $50 million in supply contracts.",
+                          "Acme closes a $50 million acquisition.",
+                          "Acme receives another $50 million.",
+                          "Acme secures a further $50 million.",
+                          "Acme has not raised an additional $50 million.",
                           "Another firm raises $50 million in Series B funding.",
                           "Acme raises $5 million in Series B funding."):
             with self.subTest(statement=statement), self.assertRaisesRegex(validate.Rejected, "supplier"):
