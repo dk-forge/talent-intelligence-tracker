@@ -569,6 +569,9 @@ class SignalFields(unittest.TestCase):
             ("installs 1,000 robot arms.", "new_roles"),
             ("installs 1,000 industrial robotic arms.", "new_roles"),
             ("deploys 1,000 robotic arms and hires 300 workers.", "new_roles"),
+            ("installs 1,000 robotic arms and will hire 300 robotic arm technicians.", "new_roles"),
+            ("installs 1,000 robotic arms and will not hire 1,000 robotic arm technicians.", "new_roles"),
+            ("installs 1,000 robot arms and employs 1,000 robot arm technicians.", "new_roles"),
             ("deploys 1,000 robots. It will not hire 1,000 workers.", "new_roles"),
             ("deploys 1,000 robots. No 1,000 new roles are planned.", "new_roles"),
             ("deploys 1,000 mobile robots.", "new_roles"),
@@ -585,7 +588,9 @@ class SignalFields(unittest.TestCase):
 
     def test_robot_arm_installations_do_not_hide_real_hires(self):
         for evidence in ("is hiring 1,000 robotic arm technicians.",
-                         "installs 1,000 robotic arms and will hire 1,000 workers."):
+                         "installs 1,000 robotic arms and will hire 1,000 workers.",
+                         "installs 1,000 robotic arms and will hire 1,000 robotic arm technicians.",
+                         "installs 1,000 robot arms and will hire 1,000 robot-arm technicians."):
             with self.subTest(evidence=evidence):
                 signal = self.build(headcount=1000, headcount_scope="new_roles",
                                     signal_direction="hiring",
