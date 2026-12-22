@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.49",
+   "tag": "Change",
+   "text": "City descriptions and job board summaries now use the singular for one role or one employer.",
+   "date": "2026-12-22"
+  },
+  {
    "version": "1.122.48",
    "tag": "Change",
    "text": "Company and place descriptions omit the final source sentence if it would be cut short.",

@@ -204,7 +204,8 @@ function tit_board_series_city_panel($city) {
       <h2 class="tit-place-h2">Open Roles On Employer Job Boards</h2>
       <p class="tit-note">
         <strong><?php echo esc_html(number_format_i18n((int) $cell['open_roles'])); ?></strong>
-        open roles listed in <?php echo esc_html($city); ?> on
+        <?php echo esc_html(_n('open role listed in', 'open roles listed in', (int) $cell['open_roles'], 'tit')); ?>
+        <?php echo esc_html($city); ?> on
         <?php echo esc_html(sprintf(_n('the job board of %s employer we track', 'the job boards of %s employers we track', $count, 'tit'),
                                     number_format_i18n($count))); ?>,
         counted by us on <?php echo esc_html($cell['as_of'] ?? ''); ?>.
