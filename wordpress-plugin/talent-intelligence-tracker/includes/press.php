@@ -274,6 +274,25 @@ function tit_press_render(array $f) {
     $money = function ($v) {
         return function_exists('tit_money_short') ? tit_money_short($v) : '$' . number_format((float) $v);
     };
+    // Reuse the visible totals and collection timestamp, including on a cache hit.
+    $dataset = array(
+        '@context' => 'https://schema.org',
+        '@type' => 'Dataset',
+        '@id' => tit_press_url() . '#dataset',
+        'url' => tit_press_url(),
+        'name' => 'Talent Intelligence Tracker press figures',
+        'description' => sprintf(
+            'We tracked %s updates across %s employers. The tables link each period to the underlying records.',
+            $n($all['n']), $n($all['c'])
+        ),
+        'isBasedOn' => array('@id' => home_url('/talent-intelligence-tracker/') . '#dataset'),
+        'publisher' => array('@type' => 'Organization', 'name' => 'Ask The Recruiter Research',
+                             'url' => 'https://asktherecruiter.com/'),
+        'isAccessibleForFree' => true,
+    );
+    if ($all['newest']) $dataset['dateModified'] = substr($all['newest'], 0, 10);
+    echo '<script type="application/ld+json">'
+        . wp_json_encode($dataset, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES) . '</script>';
     ?>
     <div class="tit-wrap tit-press" id="tit-press">
       <?php if (function_exists('tit_breadcrumbs_html')) echo tit_breadcrumbs_html(tit_breadcrumbs_section_trail('Press', tit_press_url())); ?>
