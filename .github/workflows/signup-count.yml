@@ -1,0 +1,48 @@
+name: Sign-up count (for the Company OS dashboard)
+
+# Read-only and count-only. Prints "TIT sign-ups: total N, new 24h M" to the job log
+# and step summary so the hourly sheet routine can read it from the run log. No
+# addresses or names are fetched or printed. Never writes. Self-hosted runner only
+# (this repo is public, GitHub-hosted minutes are emergency-only).
+
+on:
+  schedule:
+    - cron: '50 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tit-signup-count
+  cancel-in-progress: false
+
+jobs:
+  count:
+    runs-on: [self-hosted, linux, contabo]
+    timeout-minutes: 5
+    steps:
+      - name: Count TIT sign-ups in Listmonk
+        env:
+          LM_URL: ${{ secrets.LISTMONK_URL }}
+          LM_USER: ${{ secrets.LISTMONK_API_USER }}
+          LM_TOKEN: ${{ secrets.LISTMONK_API_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$LM_URL" ] || [ -z "$LM_TOKEN" ]; then
+            echo "TIT sign-ups: UNKNOWN (Listmonk secrets not set in this repo)"; exit 3
+          fi
+          count() {
+            curl -sS --fail-with-body --max-time 30 -G \
+              -H "Authorization: token $LM_USER:$LM_TOKEN" \
+              --data-urlencode "query=$1" --data-urlencode "per_page=1" \
+              "$LM_URL/api/subscribers" \
+              | python3 -c "import json,sys; print(int(json.load(sys.stdin)['data']['total']))"
+          }
+          base="subscribers.attribs->>'tit_signup' IS NOT NULL"
+          total=$(count "$base")
+          new24=$(count "$base AND subscribers.created_at > NOW() - INTERVAL '24 hours'")
+          line="TIT sign-ups: total $total, new 24h $new24"
+          echo "$line"
+          echo "$line" >> "$GITHUB_STEP_SUMMARY"
