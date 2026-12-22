@@ -644,7 +644,8 @@ def supplier_facility_only(company: str, amount_usd: int | None, source: str) ->
         return False
     # A distinct statement that the same company raised the same amount wins.
     received = re.compile(
-        subject + r"(?:has\s+)?(?:raised|secured|received|closed)\s+(?:a\s+)?("
+        subject + r"(?:has\s+)?(?:raise|secure|receive|close)[sd]\s+"
+        r"(?:(?:a|an|another|an\s+additional|a\s+(?:new|further|fresh))\s+)?("
         + _AMOUNT_RUN + r")", re.I)
     return amount_usd not in figures(received, source)
 

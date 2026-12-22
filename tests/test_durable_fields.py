@@ -459,6 +459,26 @@ class SignalFields(unittest.TestCase):
                                 _raw={"raw_text": source})
             self.assertEqual(signal.funding_amount, amount)
 
+    def test_supplier_same_amount_requires_independent_raise_by_named_company(self):
+        facility = "Acme will supply computers under a $50 million financing facility. "
+
+        def build_with(statement):
+            return self.build(company="Acme", funding_amount="$50 million",
+                              summary="Acme raised $50 million.", _raw={"raw_text": facility + statement})
+
+        for statement in ("Acme raises $50 million in Series B funding.",
+                          "Acme has raised an additional $50 million.",
+                          "Acme secures a further $50 million.",
+                          "Acme closes a new $50 million round.",
+                          "Acme receives another $50 million."):
+            with self.subTest(statement=statement):
+                self.assertEqual(build_with(statement).funding_amount_usd, 50_000_000)
+        for statement in ("Acme has not raised an additional $50 million.",
+                          "Another firm raises $50 million in Series B funding.",
+                          "Acme raises $5 million in Series B funding."):
+            with self.subTest(statement=statement), self.assertRaisesRegex(validate.Rejected, "supplier"):
+                build_with(statement)
+
     def test_project_impact_is_not_employer_hiring(self):
         title = "Brightness International opens AfriMall in Afienya, announces over 30,000 jobs"
         for body in ("The project had created more than 30,000 direct and indirect jobs.",
