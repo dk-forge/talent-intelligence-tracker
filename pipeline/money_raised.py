@@ -627,6 +627,34 @@ def figures(pattern: re.Pattern, text: str) -> set[int]:
     return out
 
 
+def supplier_facility_only(company: str, amount_usd: int | None, source: str) -> bool:
+    """A supplier under a financing deal did not necessarily raise its face value.
+
+    Match the named supplier and the amount in the source alone. A generated
+    summary can itself misstate who secured the financing (row 58222).
+    """
+    if not company or not amount_usd or "supply" not in source.lower():
+        return False
+    subject = r"\b" + re.escape(company.strip()) + r"\s+"
+    supply = re.compile(
+        subject + r"(?:(?:is expected to|will|to)\s+)?supply\s+(?:[\w-]+\s+){1,6}"
+        r"under\s+(?:(?:a|the|[\w-]+[’']s)\s+)?(" + _AMOUNT_RUN + r")"
+        r"\s+(?:[\w-]+\s+){0,3}financing\s+(?:facility|deal)\b", re.I)
+    if amount_usd not in figures(supply, source):
+        return False
+    # "Raised" identifies the transaction. "Secured", "received" and
+    # "closed" can also describe orders, contracts or acquisitions, so
+    # require a financing term attached to that same amount.
+    amount = (r"\s+(?:(?:a|an|another|an\s+additional|a\s+(?:new|further|fresh))\s+)?("
+              + _AMOUNT_RUN + r")")
+    financing = (r"\s+(?:in\s+)?(?:a\s+)?(?:series\s+[a-k]|seed\s+(?:round|funding)|"
+                 r"round|(?:equity\s+|debt\s+)?(?:funding|financing|investment))\b")
+    raised = re.compile(
+        subject + r"(?:has\s+)?(?:raise[sd]" + amount
+        + r"|(?:secure|receive|close)[sd]" + amount + financing + r")", re.I)
+    return amount_usd not in figures(raised, source)
+
+
 def figure_is_valuation(amount_usd: int | None, *texts: str | None) -> bool:
     """True when the source attaches `amount_usd` to a valuation and to no
     raise: the figure is the company's price, and it must never be summed."""

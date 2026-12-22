@@ -439,6 +439,53 @@ class SignalFields(unittest.TestCase):
                            headcount="1,000", headcount_scope="new_roles",
                            _raw={"raw_text": evidence + " Retail and logistics sites are included."})
 
+    def test_supplier_is_not_the_recipient_of_a_financing_facility(self):
+        title = "Dangote Refinery to supply fuel under Afreximbank’s $10 billion African Financing deal"
+        body = ("Dangote Refinery is expected to supply the initial fuel volumes under a "
+                "$10 billion African fuel financing facility led by the African Export-Import Bank.")
+        for source in (title, body, title + ". " + body,
+                       body + " Another firm raised $10 billion.",
+                       body + " Dangote Refinery did not raise $10 billion."):
+            with self.subTest(source=source), self.assertRaisesRegex(validate.Rejected, "supplier"):
+                self.build(company="Dangote Refinery", headline=title,
+                           summary="Dangote Refinery has secured a $10 billion financing deal.",
+                           funding_amount="$10 billion", _raw={"raw_text": source})
+
+    def test_supplier_separate_raise_survives(self):
+        for amount in ("$50 million", "$10 billion"):
+            source = ("Apple will supply computers under a $10 billion financing facility. "
+                      f"Apple raised {amount} in September.")
+            signal = self.build(funding_amount=amount, summary=f"Apple raised {amount}.",
+                                _raw={"raw_text": source})
+            self.assertEqual(signal.funding_amount, amount)
+
+    def test_supplier_same_amount_requires_independent_raise_by_named_company(self):
+        facility = "Acme will supply computers under a $50 million financing facility. "
+
+        def build_with(statement):
+            return self.build(company="Acme", funding_amount="$50 million",
+                              summary="Acme raised $50 million.", _raw={"raw_text": facility + statement})
+
+        for statement in ("Acme raises $50 million in Series B funding.",
+                          "Acme has raised an additional $50 million.",
+                          "Acme secures a further $50 million in financing.",
+                          "Acme closes a new $50 million round.",
+                          "Acme receives another $50 million in Series B funding."):
+            with self.subTest(statement=statement):
+                signal = build_with(statement)
+                self.assertEqual(signal.funding_amount_usd, 50_000_000)
+                self.assertEqual(signal.money_basis, "company_raise")
+        for statement in ("Acme receives $50 million in purchase orders under the facility.",
+                          "Acme secures $50 million in supply contracts.",
+                          "Acme closes a $50 million acquisition.",
+                          "Acme receives another $50 million.",
+                          "Acme secures a further $50 million.",
+                          "Acme has not raised an additional $50 million.",
+                          "Another firm raises $50 million in Series B funding.",
+                          "Acme raises $5 million in Series B funding."):
+            with self.subTest(statement=statement), self.assertRaisesRegex(validate.Rejected, "supplier"):
+                build_with(statement)
+
     def test_project_impact_is_not_employer_hiring(self):
         title = "Brightness International opens AfriMall in Afienya, announces over 30,000 jobs"
         for body in ("The project had created more than 30,000 direct and indirect jobs.",
