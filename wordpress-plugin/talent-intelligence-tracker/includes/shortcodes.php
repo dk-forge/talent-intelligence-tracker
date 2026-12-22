@@ -2415,24 +2415,24 @@ function tit_dashboard_html() {
       -->
       <div class="tit-export">
         <span class="tit-export-label">Download This View</span>
-        <a class="tit-export-link" id="tit-export-csv"
+        <a class="tit-export-link" rel="nofollow" id="tit-export-csv"
            data-base="<?php echo esc_url(admin_url('admin-post.php?action=tit_export_csv')); ?>"
            href="<?php echo esc_url(admin_url('admin-post.php?action=tit_export_csv')); ?>">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
           CSV<span class="tit-export-scope" id="tit-export-csv-scope"> · all</span></a>
-        <a class="tit-export-link" id="tit-export-json"
+        <a class="tit-export-link" rel="nofollow" id="tit-export-json"
            data-base="<?php echo esc_url(admin_url('admin-post.php?action=tit_export_json')); ?>"
            href="<?php echo esc_url(admin_url('admin-post.php?action=tit_export_json')); ?>">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
           JSON<span class="tit-export-scope" id="tit-export-json-scope"> · all</span></a>
         <?php /* The same rows with headers each CRM's import wizard maps by
                  name. Mapping and vendor docs: includes/export_crm.php. */ ?>
-        <a class="tit-export-link" id="tit-export-hubspot"
+        <a class="tit-export-link" rel="nofollow" id="tit-export-hubspot"
            data-base="<?php echo esc_url(admin_url('admin-post.php?action=tit_export_hubspot')); ?>"
            href="<?php echo esc_url(admin_url('admin-post.php?action=tit_export_hubspot')); ?>">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
           CSV for HubSpot<span class="tit-export-scope" id="tit-export-hubspot-scope"> · all</span></a>
-        <a class="tit-export-link" id="tit-export-salesforce"
+        <a class="tit-export-link" rel="nofollow" id="tit-export-salesforce"
            data-base="<?php echo esc_url(admin_url('admin-post.php?action=tit_export_salesforce')); ?>"
            href="<?php echo esc_url(admin_url('admin-post.php?action=tit_export_salesforce')); ?>">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
