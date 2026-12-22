@@ -45,6 +45,7 @@ def test_map_links_to_live_tracker_and_methodology_without_figures():
     assert f"[Live tracker]({hub})" in out
     assert f"[Methodology]({hub}methodology/)" in out
     assert not any(char.isdecimal() for char in out)
+    assert f"({hub}llms-full.txt)" in out
 
 
 @needs_php

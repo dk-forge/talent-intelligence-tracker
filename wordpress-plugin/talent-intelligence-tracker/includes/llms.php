@@ -117,6 +117,9 @@ function tit_llms_txt_content() {
     $out .= "- [Recall]({$hub}recall/): How the tracker measures coverage.\n";
     $out .= "- [Corrections]({$hub}corrections/): Changes to published records.\n";
     $out .= "- [Report a data issue](" . home_url('/contact/') . "): Name the update you want us to check.\n\n";
+    $out .= "## Current figures and data\n";
+    $out .= "- [Full version with dated key numbers]({$hub}llms-full.txt): The same map plus the public API and today's totals, each with its as-of date.\n";
+    $out .= "\n";
     $out .= "## How to cite\n";
     $out .= "Attribute to the Talent Intelligence Tracker by AskTheRecruiter.com. "
           . "Link to the relevant tracker page and give the date you accessed it.\n";
