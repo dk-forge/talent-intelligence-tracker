@@ -624,6 +624,7 @@ _CITY_ALIASES.update({
     "belo horizonte": ("Belo Horizonte", "Latin America", "BR"),
     "florianopolis": ("Florianopolis", "Latin America", "BR"),
     "florianópolis": ("Florianopolis", "Latin America", "BR"),
+    "san francisco, córdoba": ("San Francisco, Córdoba", "Latin America", "AR"),
     "buenos aires": ("Buenos Aires", "Latin America", "AR"),
     "cordoba": ("Cordoba", "Latin America", "AR"),
     "córdoba": ("Cordoba", "Latin America", "AR"),

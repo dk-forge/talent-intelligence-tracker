@@ -761,7 +761,17 @@ def build_signal(classified: dict, raw: dict, collector: str, conn=None) -> Sign
     # "Unknown" must not shadow the collector's own (a filing's stated address).
     country = (vocab.normalize_country(classified.get("country", "") or "")
                or vocab.normalize_country(raw.get("country", "") or ""))
-    hit = vocab.normalize_city(classified.get("city", ""))
+    city_name = classified.get("city") or ""
+    # Noticias D puts the country, province and municipality in its news route.
+    # Keep the qualified name so a later city-only lookup also returns Argentina.
+    if " ".join(city_name.lower().split()) == "san francisco" and (
+        country == "AR" or (
+            host in {"noticiasd.com", "www.noticiasd.com"}
+            and urlparse(source_url).path.startswith("/argentina/cordoba/san-francisco/")
+        )
+    ):
+        city_name = "San Francisco, Córdoba"
+    hit = vocab.normalize_city(city_name)
     if hit:
         city, region, city_country = hit
         # The city list is curated and outranks a freeform country string.
