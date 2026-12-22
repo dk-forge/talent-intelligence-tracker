@@ -253,73 +253,6 @@
   "tickets": [
     {
       "attempts": 0,
-      "dispatched_at": "2026-12-22T15:34:52Z",
-      "history": [
-        {
-          "at": "2026-12-22T15:34:47Z",
-          "detail": "Dk 22 Dec: keep Digital Realty row as investment (issue 180)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-22T15:34:52Z",
-          "detail": "",
-          "event": "dispatched"
-        }
-      ],
-      "id": "20261222T153447Z-adjudicate-rows",
-      "inputs": {
-        "accept_keys": "vehicle_name/1d25565b6c846e96871ee76fa08f94c8",
-        "dry_run": "false",
-        "note": "Owner (Dk, 22 Dec) ruled: keep the Digital Realty $466.9M row; it is a reported data center investment already stored as outbound_investment and excluded from money raised. Issuer name is not a fund vehicle."
-      },
-      "priority": 0,
-      "reason": "Dk 22 Dec: keep Digital Realty row as investment (issue 180)",
-      "requested_at": "2026-12-22T15:34:47Z",
-      "requested_by": "dakotta-labs",
-      "run_id": null,
-      "state": "dispatched",
-      "workflow": "adjudicate-rows.yml"
-    },
-    {
-      "attempts": 0,
-      "dispatched_at": "2026-12-12T08:37:45Z",
-      "history": [
-        {
-          "at": "2026-12-12T08:30:56Z",
-          "detail": "scheduled link hygiene (20 */8 * * *)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-12T08:37:45Z",
-          "detail": "",
-          "event": "dispatched"
-        },
-        {
-          "at": "2026-12-12T08:48:02Z",
-          "detail": "run 48953266529",
-          "event": "bound"
-        },
-        {
-          "at": "2026-12-12T09:05:34Z",
-          "detail": "run 48953266529",
-          "event": "landed"
-        }
-      ],
-      "id": "20261212T083056Z-archive-sources",
-      "inputs": {
-        "dry_run": "false"
-      },
-      "landed_at": "2026-12-12T09:05:34Z",
-      "priority": 0,
-      "reason": "scheduled link hygiene (20 */8 * * *)",
-      "requested_at": "2026-12-12T08:30:56Z",
-      "requested_by": "dakotta-labs",
-      "run_id": "48953266529",
-      "state": "landed",
-      "workflow": "archive-sources.yml"
-    },
-    {
-      "attempts": 0,
       "dispatched_at": "2026-12-12T09:47:55Z",
       "history": [
         {
@@ -2560,6 +2493,46 @@
       "run_id": "51026171806",
       "state": "failed",
       "workflow": "enrich.yml"
+    },
+    {
+      "attempts": 0,
+      "dispatched_at": "2026-12-22T15:34:52Z",
+      "history": [
+        {
+          "at": "2026-12-22T15:34:47Z",
+          "detail": "Dk 22 Dec: keep Digital Realty row as investment (issue 180)",
+          "event": "queued"
+        },
+        {
+          "at": "2026-12-22T15:34:52Z",
+          "detail": "",
+          "event": "dispatched"
+        },
+        {
+          "at": "2026-12-22T15:37:09Z",
+          "detail": "run 51097523455",
+          "event": "bound"
+        },
+        {
+          "at": "2026-12-22T15:37:09Z",
+          "detail": "run 51097523455",
+          "event": "landed"
+        }
+      ],
+      "id": "20261222T153447Z-adjudicate-rows",
+      "inputs": {
+        "accept_keys": "vehicle_name/1d25565b6c846e96871ee76fa08f94c8",
+        "dry_run": "false",
+        "note": "Owner (Dk, 22 Dec) ruled: keep the Digital Realty $466.9M row; it is a reported data center investment already stored as outbound_investment and excluded from money raised. Issuer name is not a fund vehicle."
+      },
+      "landed_at": "2026-12-22T15:37:09Z",
+      "priority": 0,
+      "reason": "Dk 22 Dec: keep Digital Realty row as investment (issue 180)",
+      "requested_at": "2026-12-22T15:34:47Z",
+      "requested_by": "dakotta-labs",
+      "run_id": "51097523455",
+      "state": "landed",
+      "workflow": "adjudicate-rows.yml"
     }
   ],
   "version": 1
