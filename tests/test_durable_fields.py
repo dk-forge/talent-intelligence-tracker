@@ -408,6 +408,14 @@ class SignalFields(unittest.TestCase):
         signal = self.build(funding_amount="$100m", summary=source, _raw={"raw_text": source})
         self.assertEqual(signal.funding_amount_usd, 100_000_000)
 
+    def test_lending_balance_preserves_qualified_raise(self):
+        for qualifier in ("over", "about", "more than", "nearly", "approximately"):
+            with self.subTest(qualifier=qualifier):
+                source = f"Apple raised {qualifier} $100m in funding. Its loan book reached $100m."
+                signal = self.build(funding_amount="$100m", summary=source, _raw={"raw_text": source})
+                self.assertEqual(signal.funding_amount_usd, 100_000_000)
+                self.assertEqual(signal.money_basis, "company_raise")
+
     def test_lending_distinct_employer_raise_survives(self):
         for amount in ("$100m", "$25m"):
             source = f"Apple raised {amount} in funding. Its loan book reached $100m."

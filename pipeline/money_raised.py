@@ -672,7 +672,8 @@ def _named_raise(subject: str, amount_usd: int, source: str) -> bool:
     # "Raised" identifies the transaction. "Secured", "received" and
     # "closed" can also describe orders, contracts or acquisitions, so
     # require a financing term attached to that same amount.
-    amount = (r"\s+(?:(?:a|an|another|an\s+additional|a\s+(?:new|further|fresh))\s+)?("
+    amount = (r"\s+(?:(?:a|an|another|an\s+additional|a\s+(?:new|further|fresh))\s+)?"
+              r"(?:(?:over|about|more\s+than|nearly|approximately|around)\s+)?("
               + _AMOUNT_RUN + r")")
     financing = (r"\s+(?:in\s+)?(?:a\s+)?(?:series\s+[a-k]|seed\s+(?:round|funding)|"
                  r"round|(?:equity\s+|debt\s+)?(?:funding|financing|investment))\b")
