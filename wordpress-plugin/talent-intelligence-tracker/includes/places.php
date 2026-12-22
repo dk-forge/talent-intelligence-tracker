@@ -1685,9 +1685,12 @@ function tit_place_head() {
     if (!empty($kinds[$current['kind']]['open_roles']) && function_exists('tit_board_series_city')) {
         $roles = tit_board_series_city($cell['key']);
         if ($roles) {
-            $bits[] = sprintf('%s open roles on the job boards of %s employers we track',
-                number_format_i18n((int) $roles['open_roles']),
-                number_format_i18n((int) ($roles['employer_count'] ?? 0)));
+            $open = (int) $roles['open_roles'];
+            $count = (int) ($roles['employer_count'] ?? 0);
+            $bits[] = sprintf(_n('%s open role', '%s open roles', $open, 'tit'), number_format_i18n($open))
+                . ' ' . sprintf(_n('on the job board of %s employer we track',
+                                   'on the job boards of %s employers we track', $count, 'tit'),
+                                number_format_i18n($count));
         }
     }
     $bits[] = 'Each linked to the filing or report behind it';

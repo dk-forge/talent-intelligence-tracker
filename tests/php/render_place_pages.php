@@ -86,7 +86,9 @@ function current_time($t, $gmt = 0) {
     // failure rather than a date.
     return $t === 'timestamp' ? time() : gmdate($t);
 }
-function get_option($k, $d = false) { return $d; }
+function get_option($k, $d = false) {
+    return $k === 'tit_board_series' ? ($GLOBALS['test_boards'] ?? $d) : $d;
+}
 function update_option($k, $v, $a = null) { return true; }
 function delete_transient($k) { unset($GLOBALS['tit_transients'][$k]); return true; }
 function get_transient($k) { return $GLOBALS['tit_transients'][$k] ?? false; }
@@ -626,6 +628,25 @@ check(tit_follow_rows('city', 'London', '1990-01-01', '1990-12-31') === array(),
 $uk_follow_form = render('city', 'london');
 check(!function_exists('alt_follow_form_html') && strpos($uk_follow_form, 'alt_follow') === false,
       'without the sibling plugin no email form renders (RSS only)');
+
+// City headlines count roles and employers independently (Hanoi and Lagos).
+$GLOBALS['tit_query_vars'] = array('tit_place_kind' => 'city', 'tit_place' => 'london');
+tit_place_forget();
+foreach (array(
+    array(1, 1, '1 open role on the job board of 1 employer we track'),
+    array(15, 1, '15 open roles on the job board of 1 employer we track'),
+    array(842, 80, '842 open roles on the job boards of 80 employers we track'),
+) as list($roles, $employers, $expected)) {
+    $GLOBALS['test_boards'] = array('boards' => array('fixture' => true), 'places' => array(
+        'London' => array('open_roles' => $roles, 'employer_count' => $employers),
+    ));
+    ob_start(); tit_place_head(); $city_head = ob_get_clean();
+    check(strpos($city_head, $expected) !== false, $expected);
+    $panel = strip_tags(tit_board_series_city_panel('London'));
+    check(strpos(preg_replace('/\s+/', ' ', $panel), $roles === 1 ? '1 open role listed' : "$roles open roles listed") !== false,
+          'visible panel agrees with role count');
+}
+unset($GLOBALS['test_boards']);
 
 // SEO furniture.
 $GLOBALS['tit_query_vars'] = array('tit_place_kind' => 'country', 'tit_place' => 'united-kingdom');
