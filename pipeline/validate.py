@@ -1099,7 +1099,7 @@ _PERCENT_UNIT = re.compile(
 )
 _MACHINE_UNIT = re.compile(
     r"\s*\+?\s*(?:台(?!北|風|湾)|(?:(?:autonomous|mobile|industrial|service|humanoid|warehouse|delivery)\s+){0,2}"
-    r"(?:robots|robot units)\b)", re.I
+    r"(?:robots|robot units|robot(?:ic)?\s+arms)\b)", re.I
 )
 _PERSON = (
     r"(?:people|employees|workers|hires|jobs|roles|positions|"
