@@ -642,6 +642,33 @@ def supplier_facility_only(company: str, amount_usd: int | None, source: str) ->
         r"\s+(?:[\w-]+\s+){0,3}financing\s+(?:facility|deal)\b", re.I)
     if amount_usd not in figures(supply, source):
         return False
+    return not _named_raise(subject, amount_usd, source)
+
+
+# A lender's assets or loans paid out to borrowers are not incoming funding.
+# Match the extracted amount in the source, never the generated summary.
+_LOAN_BALANCE = re.compile(
+    r"\bloan\s+(?:book|portfolio)(?:\s+balance)?\s+(?:surpass(?:es|ed)|reach(?:es|ed)|"
+    r"exceed(?:s|ed)|stood\s+at)\s+(" + _AMOUNT_RUN + r")"
+    r"|(" + _AMOUNT_RUN + r")\s+in\s+(?:its\s+)?(?:gross\s+)?loan\s+(?:portfolio|book)\b", re.I)
+
+
+def lending_figure_only(company: str, amount_usd: int | None, source: str) -> bool:
+    if not company or not amount_usd or not source:
+        return False
+    subject = r"\b" + re.escape(company.strip()) + r"\s+"
+    if amount_usd not in figures(_LOAN_BALANCE, source):
+        if "disburs" not in source.lower():
+            return False
+        payout = re.compile(
+            subject + r"(?:has\s+)?disburse[sd]\s+(?:over\s+|more\s+than\s+)?("
+            + _AMOUNT_RUN + r")\s+(?:to\s+(?:m?smes|borrowers)|in\s+(?:m?sme\s+)?loans?)\b", re.I)
+        if amount_usd not in figures(payout, source):
+            return False
+    return not _named_raise(subject, amount_usd, source)
+
+
+def _named_raise(subject: str, amount_usd: int, source: str) -> bool:
     # "Raised" identifies the transaction. "Secured", "received" and
     # "closed" can also describe orders, contracts or acquisitions, so
     # require a financing term attached to that same amount.
@@ -652,7 +679,7 @@ def supplier_facility_only(company: str, amount_usd: int | None, source: str) ->
     raised = re.compile(
         subject + r"(?:has\s+)?(?:raise[sd]" + amount
         + r"|(?:secure|receive|close)[sd]" + amount + financing + r")", re.I)
-    return amount_usd not in figures(raised, source)
+    return amount_usd in figures(raised, source)
 
 
 def figure_is_valuation(amount_usd: int | None, *texts: str | None) -> bool:

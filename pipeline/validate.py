@@ -945,6 +945,13 @@ def build_signal(classified: dict, raw: dict, collector: str, conn=None) -> Sign
             company, funding_usd, raw_text):
         raise Rejected("supplier financing facility is not evidence of a company raise")
 
+    # Keep the expansion signal, but do not count the lender's loan book or payouts.
+    if basis == money_raised.COMPANY_RAISE and money_raised.lending_figure_only(
+            company, funding_usd, raw_text):
+        funding = None
+        funding_usd = None
+        basis = None
+
     # A VALUATION IS NOT A RAISE (2026-11-11). "Kalepa is valued at $470
     # million in a new funding round" is a real round with an undisclosed
     # raise; the $470M is the company's price. Null the figure, exactly as
