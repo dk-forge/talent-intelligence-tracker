@@ -122,6 +122,7 @@ function tit_export_crm($preset) {
     tit_export_ready();
     tit_export_throttle();
     nocache_headers();
+    header('X-Robots-Tag: noindex, nofollow', true);
     header('Content-Type: text/csv; charset=utf-8');
     header('Content-Disposition: attachment; filename="talent-intelligence-tracker-'
         . $preset . '-' . (tit_export_is_filtered() ? 'filtered-' : '')

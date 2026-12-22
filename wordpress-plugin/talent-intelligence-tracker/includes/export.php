@@ -163,6 +163,7 @@ function tit_export_csv() {
     tit_export_ready();
     tit_export_throttle();
     nocache_headers();
+    header('X-Robots-Tag: noindex, nofollow', true);
     header('Content-Type: text/csv; charset=utf-8');
     header('Content-Disposition: attachment; filename="' . tit_export_filename('csv') . '"');
 
@@ -241,6 +242,7 @@ function tit_export_json() {
     tit_export_ready();
     tit_export_throttle();
     nocache_headers();
+    header('X-Robots-Tag: noindex, nofollow', true);
     header('Content-Type: application/json; charset=utf-8');
     header('Content-Disposition: attachment; filename="' . tit_export_filename('json') . '"');
 
