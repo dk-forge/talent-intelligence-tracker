@@ -439,6 +439,26 @@ class SignalFields(unittest.TestCase):
                            headcount="1,000", headcount_scope="new_roles",
                            _raw={"raw_text": evidence + " Retail and logistics sites are included."})
 
+    def test_supplier_is_not_the_recipient_of_a_financing_facility(self):
+        title = "Dangote Refinery to supply fuel under Afreximbank’s $10 billion African Financing deal"
+        body = ("Dangote Refinery is expected to supply the initial fuel volumes under a "
+                "$10 billion African fuel financing facility led by the African Export-Import Bank.")
+        for source in (title, body, title + ". " + body,
+                       body + " Another firm raised $10 billion.",
+                       body + " Dangote Refinery did not raise $10 billion."):
+            with self.subTest(source=source), self.assertRaisesRegex(validate.Rejected, "supplier"):
+                self.build(company="Dangote Refinery", headline=title,
+                           summary="Dangote Refinery has secured a $10 billion financing deal.",
+                           funding_amount="$10 billion", _raw={"raw_text": source})
+
+    def test_supplier_separate_raise_survives(self):
+        for amount in ("$50 million", "$10 billion"):
+            source = ("Apple will supply computers under a $10 billion financing facility. "
+                      f"Apple raised {amount} in September.")
+            signal = self.build(funding_amount=amount, summary=f"Apple raised {amount}.",
+                                _raw={"raw_text": source})
+            self.assertEqual(signal.funding_amount, amount)
+
     def test_project_impact_is_not_employer_hiring(self):
         title = "Brightness International opens AfriMall in Afienya, announces over 30,000 jobs"
         for body in ("The project had created more than 30,000 direct and indirect jobs.",

@@ -940,6 +940,11 @@ def build_signal(classified: dict, raw: dict, collector: str, conn=None) -> Sign
         # money", which is the ordinary case for four rows in five.
         basis = None
 
+    # Dropping the number alone would still publish a false recipient in the summary.
+    if basis == money_raised.COMPANY_RAISE and money_raised.supplier_facility_only(
+            company, funding_usd, raw_text):
+        raise Rejected("supplier financing facility is not evidence of a company raise")
+
     # A VALUATION IS NOT A RAISE (2026-11-11). "Kalepa is valued at $470
     # million in a new funding round" is a real round with an undisclosed
     # raise; the $470M is the company's price. Null the figure, exactly as
