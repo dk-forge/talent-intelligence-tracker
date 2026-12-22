@@ -1102,9 +1102,10 @@ _MACHINE_UNIT = re.compile(
     r"(?:robots|robot units|robot(?:ic)?\s+arms)\b)", re.I
 )
 _PERSON = (
+    r"(?:robot(?:ic)?[ -]arm\s+technicians|"
     r"(?:people|employees|workers|hires|jobs|roles|positions|"
     r"(?:(?:software|hardware|robotics|robot|mechanical|electrical|data)\s+)?"
-    r"(?:engineers|technicians|developers|analysts))\b"
+    r"(?:engineers|technicians|developers|analysts)))\b"
 )
 _PEOPLE_UNIT = re.compile(rf"\s*\+?\s*(?:人|名|(?:new\s+)?{_PERSON})", re.I)
 _NEW_ROLES = re.compile(rf"\s*\+?\s*(?:new\s+{_PERSON}|hires\b|[人名](?:を)?(?:新規)?採用)", re.I)
