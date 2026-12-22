@@ -1112,7 +1112,7 @@ _INDIRECT_JOBS = re.compile(
     r"\s*\+?\s*(?:new\s+)?(?:direct\s+(?:and|&)\s+)?indirect\s+(?:jobs|roles|positions)\b", re.I
 )
 _EMPLOYER_HIRING = re.compile(
-    r"\b(?:hire|hires|hiring|recruit|recruits|recruiting)\s+(?:(?:over|more than|about|another)\s+)?$", re.I
+    r"\b(?:hir(?:e|es|ing|ed)|recruit(?:s|ing|ed)?)\s+(?:(?:over|more than|about|another)\s+)?$", re.I
 )
 
 

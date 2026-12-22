@@ -458,6 +458,20 @@ class SignalFields(unittest.TestCase):
                                 signal_direction="hiring", _raw={"raw_text": text})
             self.assertEqual(signal.headcount, count)
 
+    def test_past_hiring_can_independently_support_an_impact_count(self):
+        impact = "Apple supported 30,000 direct and indirect jobs last year. "
+        for verb in ("has hired", "recruited"):
+            with self.subTest(verb=verb):
+                text = impact + f"Apple {verb} 30,000 employees this year."
+                signal = self.build(headcount=30000, headcount_scope="new_roles",
+                                    signal_direction="hiring", _raw={"raw_text": text})
+                self.assertEqual(signal.headcount, 30000)
+        for denial in ("has not hired", "never recruited"):
+            with self.subTest(denial=denial), self.assertRaisesRegex(validate.Rejected, "indirect"):
+                text = impact + f"Apple {denial} 30,000 employees this year."
+                self.build(headcount=30000, headcount_scope="new_roles",
+                           signal_direction="hiring", _raw={"raw_text": text})
+
     def test_robot_variants_and_existing_staff_do_not_support_new_roles(self):
         for evidence, scope in (
             ("deploys 1,000 autonomous robots.", "new_roles"),
