@@ -15,6 +15,11 @@
       "last": 1788728374,
       "subject": "CI RED: backfill-gnews-2026: above, then: python backfill_slices.py status"
     },
+    "collect-national-press:main:27efd99e386194c6": {
+      "first": 1797990312,
+      "last": 1797990312,
+      "subject": "CI RED: collect national press: ValueError: invalid literal for int() with base 10: '1-03'"
+    },
     "collect-national-press:main:3824a06556f3cd16": {
       "first": 1797817592,
       "last": 1797817592,
@@ -76,6 +81,6 @@
       "subject": "Spend is at the monthly allowance"
     }
   },
-  "updated_at": "2026-12-22T16:03:07+00:00",
+  "updated_at": "2026-12-23T01:45:13+00:00",
   "version": 1
 }
