@@ -1,6 +1,6 @@
 {
-  "last_dispatch": "2026-12-23T05:33:31Z",
-  "last_tick": "2026-12-23T05:33:31Z",
+  "last_dispatch": "2026-12-23T08:11:15Z",
+  "last_tick": "2026-12-23T08:11:15Z",
   "orphans": [
     {
       "created_at": "2026-07-29T06:56:09Z",
@@ -251,6 +251,35 @@
     "ticket:20261222T094259Z-enrich": "2026-12-22T09:51:39Z"
   },
   "tickets": [
+    {
+      "attempts": 0,
+      "dispatched_at": "2026-12-23T08:11:15Z",
+      "history": [
+        {
+          "at": "2026-12-23T08:11:11Z",
+          "detail": "Dk 23 Dec: reject Digital Realty $600M and Strawberry Fields $85M (todo#4315)",
+          "event": "queued"
+        },
+        {
+          "at": "2026-12-23T08:11:15Z",
+          "detail": "",
+          "event": "dispatched"
+        }
+      ],
+      "id": "20261223T081111Z-adjudicate-rows",
+      "inputs": {
+        "dry_run": "false",
+        "note": "Owner (Dk, 23 Dec 08:09Z, typed): reject TIT rows Digital Realty $600M and Strawberry Fields REIT $85M. Held-back rows, not published; issuer is not a raising company vehicle.",
+        "reject_keys": "vehicle_name/eadedd9c490c9d173af20ed0311898d3,vehicle_name/0d50e35b84b73fa1cd94a8de1c79577e"
+      },
+      "priority": 0,
+      "reason": "Dk 23 Dec: reject Digital Realty $600M and Strawberry Fields $85M (todo#4315)",
+      "requested_at": "2026-12-23T08:11:11Z",
+      "requested_by": "dakotta-labs",
+      "run_id": null,
+      "state": "dispatched",
+      "workflow": "adjudicate-rows.yml"
+    },
     {
       "attempts": 0,
       "dispatched_at": "2026-12-13T05:34:52Z",
