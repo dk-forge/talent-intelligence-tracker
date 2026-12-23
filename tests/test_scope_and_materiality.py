@@ -350,6 +350,18 @@ class NamedEmployer(unittest.TestCase):
         "International Paper Company", "Air Industries Group", "AT&T Inc.",
     )
 
+    def test_firma_with_an_existing_team_is_not_a_name(self):
+        headline = "Firma s 30 radnika vratila se iz inostranstva: Danas širi poslovanje u BiH"
+        for lead in ("Firma s 30 radnika", "Cijela firma sa 30 radnika"):
+            with self.subTest(lead=lead), self.assertRaisesRegex(validate.Rejected, "not named"):
+                build(text=headline.replace("Firma s 30 radnika", lead), company="Firma")
+
+    def test_firma_is_not_a_global_blacklist(self):
+        self.assertEqual(build(text="Firma opens a new Dublin office and is hiring staff",
+                               company="Firma").company, "Firma")
+        self.assertEqual(build(text="Firma s 30 radnika vratila se iz inostranstva: FGA Džananović",
+                               company="FGA Džananović").company, "FGA Džananović")
+
     def test_placeholders_are_rejected(self):
         for name in self.PLACEHOLDERS:
             with self.subTest(name=name):
