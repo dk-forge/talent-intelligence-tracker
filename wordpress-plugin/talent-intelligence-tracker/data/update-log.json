@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.56",
+   "date": "2026-12-23",
+   "tag": "Fix",
+   "text": "Company pages keep reported locations separate from employer headquarters."
+  },
+  {
    "version": "1.122.55",
    "date": "2026-12-23",
    "tag": "Fix",
