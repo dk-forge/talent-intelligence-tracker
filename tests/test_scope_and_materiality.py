@@ -362,6 +362,18 @@ class NamedEmployer(unittest.TestCase):
         self.assertEqual(build(text="Firma s 30 radnika vratila se iz inostranstva: FGA Džananović",
                                company="FGA Džananović").company, "FGA Džananović")
 
+    def test_airline_owner_description_is_not_an_employer(self):
+        description = "Hãng bay của nữ tỷ phú Nguyễn Thị Phương Thảo"
+        for label in (description, "HÃNG BAY CỦA TỶ PHÚ A", "Hãng hàng không của tỉ phú B"):
+            with self.subTest(label=label), self.assertRaisesRegex(validate.Rejected, "not named"):
+                build(text=label + " tuyển dụng 20 nhân sự", company=label)
+
+    def test_named_airline_in_source_body_survives(self):
+        text = ("Hãng bay của nữ tỷ phú Nguyễn Thị Phương Thảo tuyển dụng 20 nhân sự. "
+                "Vietjet tuyển nhân viên tại Nội Bài.")
+        self.assertEqual(build(text=text, company="Vietjet").company, "Vietjet")
+        validate.assert_employer_is_named("Hãng hàng không Quốc gia Việt Nam")
+
     def test_placeholders_are_rejected(self):
         for name in self.PLACEHOLDERS:
             with self.subTest(name=name):

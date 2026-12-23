@@ -426,11 +426,17 @@ def assert_employer_is_named(company: str) -> None:
     """Reject a company field that describes an employer instead of naming one.
 
     Raises Rejected. Passes silently for anything with a single non-generic
-    token in it, which is every real name we have ever stored.
+    token in it unless the whole label matches a known description.
     """
     name = (company or "").strip()
     if not re.search(r"[^\W_]", name, re.UNICODE):
         raise Rejected(f"company name has no letters or digits: {company!r}")
+
+    # Vietnamese "airline of [female] billionaire …" names the owner.
+    # Check only the proposed label so a name from the body can still pass.
+    if re.match(r"hãng (?:bay|hàng không) của (?:nữ )?t[ỷỉ] phú .+",
+                " ".join(name.casefold().split())):
+        raise Rejected("employer not named: airline described by its owner")
 
     core = []
     for token in re.split(r"[\s,]+", name.lower()):
