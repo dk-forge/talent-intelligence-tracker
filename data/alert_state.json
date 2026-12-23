@@ -30,11 +30,6 @@
       "last": 1797817592,
       "subject": "CI RED: collect national press: [guardrail] finding(s) are past their grace window. The collection itself is reported by the collect-press job. Answer them: python3 guardrails.py"
     },
-    "collect:main:a94980ef710c99fe": {
-      "first": 1797857330,
-      "last": 1797857330,
-      "subject": "CI RED: collect: [guardrail] finding(s) are past their grace window. The collection itself is reported by the collect job. Answer them: python3 guardrails.py"
-    },
     "drain-writers:main:2e81661ce7c364f0": {
       "first": 1797846715,
       "last": 1797846715,
@@ -76,6 +71,6 @@
       "subject": "Spend is at the monthly allowance"
     }
   },
-  "updated_at": "2026-12-23T09:51:43+00:00",
+  "updated_at": "2026-12-23T12:48:29+00:00",
   "version": 1
 }
