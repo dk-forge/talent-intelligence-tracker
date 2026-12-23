@@ -651,7 +651,7 @@ function tit_place_facts($kind, $key) {
     // rows it links to is a page that disagrees with the product it is part of.
     $recent = $wpdb->get_results($wpdb->prepare(
         "SELECT headline, talent_readthrough, company, company_key, pillar,
-                signal_direction, city, country, hq_city, hq_country, headcount,
+                signal_direction, city, country, hq_city, hq_country, headcount, headcount_scope,
                 funding_amount, funding_amount_usd, confidence, source_url,
                 source_name, archive_url,
                 collector, published_date, captured_at, language
@@ -1367,7 +1367,7 @@ function tit_place_render($kind, $cell, $facts) {
                   <?php echo esc_html($r['company']); ?> ·
                 <?php endif; ?>
                 <?php if ($where_label) : ?><?php echo esc_html($where_label); ?> · <?php endif; ?>
-                <?php if ($r['headcount']) : ?><strong><?php echo (int) $r['headcount']; ?></strong> roles · <?php endif; ?>
+                <?php if (function_exists('tit_event_headcount_html')) echo tit_event_headcount_html($r); ?>
                 <?php /* Never the source's raw string. tit_amount_raised_html
                          prints OUR parsed dollars when we have them, the
                          source's words when they name a currency, and nothing

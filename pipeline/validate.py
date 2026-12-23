@@ -695,6 +695,13 @@ def build_signal(classified: dict, raw: dict, collector: str, conn=None) -> Sign
     if not company:
         raise Rejected("no company identified")
     assert_employer_is_named(company)
+    # "Firma s 30 radnika" means a company with 30 workers (todo#4333).
+    # Use source wording, not a translated model headline or a global name ban.
+    if company.casefold() == "firma" and re.search(
+        r"\bfirma\s+sa?\s+\d+\s+radnika\b",
+        raw.get("headline") or raw_text, re.IGNORECASE,
+    ):
+        raise Rejected("employer not named: Firma describes a company with workers")
 
     pillar = vocab.normalize_pillar(classified.get("pillar", ""))
     if not pillar:

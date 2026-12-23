@@ -4334,6 +4334,20 @@ function tit_amount_names_a_currency($text) {
         $text);
 }
 
+/** Keep workforce size distinct from openings. Old cached rows may lack scope. */
+function tit_event_headcount_html($row) {
+    $count = (int) ($row['headcount'] ?? 0);
+    $scope = $row['headcount_scope'] ?? '';
+    $labels = array(
+        'total_workforce' => 'total workforce',
+        'new_roles'       => $count === 1 ? 'new role' : 'new roles',
+        'single_site'     => 'at one site',
+        'affected'        => $count === 1 ? 'role affected' : 'roles affected',
+    );
+    if ($count <= 0 || !isset($labels[$scope])) return '';
+    return '<strong>' . $count . '</strong> ' . $labels[$scope] . ' · ';
+}
+
 /**
  * The "N raised" fragment for one row, or '' when there is nothing honest to
  * print. Returns escaped HTML, ready to echo.

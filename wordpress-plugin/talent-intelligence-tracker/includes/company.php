@@ -701,7 +701,7 @@ function tit_company_rows($slug) {
     $table = tit_table_name();
     $columns = "headline, summary, talent_readthrough, company, company_key, pillar, signal_direction,
                 city, region, country, hq_city, hq_country, state, functions, industry,
-                headcount, funding_amount, funding_amount_usd, funding_stage, money_basis,
+                headcount, headcount_scope, funding_amount, funding_amount_usd, funding_stage, money_basis,
                 confidence, source_url, source_name, archive_url,
                 published_date, captured_at, collector, language";
     $order = "ORDER BY COALESCE(published_date, DATE(captured_at)) DESC";
@@ -1112,7 +1112,7 @@ function tit_company_render($rows, $key, $profile) {
               <p class="tit-rt"><?php echo esc_html($r['talent_readthrough']); ?></p>
               <p class="tit-event-meta">
                 <?php if ($where) : ?><?php echo esc_html($where); ?> · <?php endif; ?>
-                <?php if ($r['headcount']) : ?><strong><?php echo (int) $r['headcount']; ?></strong> roles · <?php endif; ?>
+                <?php if (function_exists('tit_event_headcount_html')) echo tit_event_headcount_html($r); ?>
                 <?php /* Never the source's raw string. tit_amount_raised_html
                          prints OUR parsed dollars when we have them, the
                          source's words when they name a currency, and nothing
