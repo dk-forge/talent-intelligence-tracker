@@ -1,10 +1,5 @@
 {
   "open": {
-    "adjudicate-rows:main:801ca931501bcc2d": {
-      "first": 1798013576,
-      "last": 1798013576,
-      "subject": "CI RED: adjudicate-rows: rejected vehicle_name/eadedd9c490c9d173af20ed0311898d3"
-    },
     "backfill-gdelt-2026:main:50bce181f01d6d18": {
       "first": 1788722284,
       "last": 1788722284,
@@ -71,6 +66,6 @@
       "subject": "Spend is at the monthly allowance"
     }
   },
-  "updated_at": "2026-12-23T12:48:29+00:00",
+  "updated_at": "2026-12-23T12:58:51+00:00",
   "version": 1
 }
