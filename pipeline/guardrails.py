@@ -1275,7 +1275,7 @@ class SharedNoteRefused(Exception):
 
 
 def review(conn, key: str, state: str, note: str, who: str = "",
-           allow_shared_note: bool = False) -> int:
+           allow_shared_note: bool = False, *, commit: bool = True) -> int:
     """Accept or reject one finding. `key` is 'check/subject'.
 
     REFUSES A NOTE THAT ALREADY DECIDED A DIFFERENT EVENT, and that guard is
@@ -1329,7 +1329,8 @@ def review(conn, key: str, state: str, note: str, who: str = "",
         " WHERE check_name = ? AND subject = ?",
         (state, datetime.now(timezone.utc).isoformat(timespec="seconds"),
          who, note, check, subject))
-    conn.commit()
+    if commit:
+        conn.commit()
     return cur.rowcount
 
 

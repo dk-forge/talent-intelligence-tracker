@@ -182,20 +182,23 @@ def main(argv=None) -> int:
         if not args.note:
             parser.error("--accept and --reject need a --note saying why")
         changed = 0
+        messages = []
         try:
-            for key in args.accept:
-                n = guardrails.review(conn, key, "accepted", args.note, args.who,
-                                      allow_shared_note=args.allow_shared_note)
-                print(f"accepted {key}" if n else f"NOT FOUND {key}")
-                changed += n
-            for key in args.reject:
-                n = guardrails.review(conn, key, "rejected", args.note, args.who,
-                                      allow_shared_note=args.allow_shared_note)
-                print(f"rejected {key}" if n else f"NOT FOUND {key}")
-                changed += n
+            # The workflow saves the database even on refusal. Commit the
+            # batch once, and only report decisions after that commit.
+            with conn:
+                for state, keys in (("accepted", args.accept), ("rejected", args.reject)):
+                    for key in keys:
+                        n = guardrails.review(
+                            conn, key, state, args.note, args.who,
+                            allow_shared_note=args.allow_shared_note, commit=False)
+                        messages.append(f"{state} {key}" if n else f"NOT FOUND {key}")
+                        changed += n
         except guardrails.SharedNoteRefused as exc:
             print(f"\nREFUSED, nothing written: {exc}", file=sys.stderr)
             return 2
+        for message in messages:
+            print(message)
         if not changed:
             print("\nNothing matched. Keys look like 'amount/<content_hash>'; "
                   "run with no arguments to list them.", file=sys.stderr)
