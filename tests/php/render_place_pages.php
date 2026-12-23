@@ -154,7 +154,7 @@ class PlaceHarnessDb {
                 city TEXT, region TEXT, country TEXT,
                 hq_city TEXT, hq_country TEXT, state TEXT,
                 functions TEXT, industry TEXT,
-                headcount INTEGER, funding_amount TEXT,
+                headcount INTEGER, headcount_scope TEXT, funding_amount TEXT,
                 funding_amount_usd INTEGER, funding_stage TEXT, money_basis TEXT,
                 materiality TEXT,
                 confidence TEXT NOT NULL DEFAULT "verified",
@@ -210,6 +210,7 @@ class PlaceHarnessDb {
         static $n = 0;
         $n++;
         $row = array_merge(array(
+            'headcount' => 30, 'headcount_scope' => 'total_workforce',
             'signal_id' => 'sig' . $n,
             'revision' => 1, 'is_current' => 1,
             'headline' => 'An update numbered ' . $n,
@@ -775,6 +776,12 @@ if (($argv[1] ?? '') === 'revenue_company') {
     exit;
 }
 ob_start(); tit_company_render($company['rows'], $company_slug, $company['profile']); $company_page = ob_get_clean();
+foreach (array('country' => $uk_page, 'company' => $company_page) as $kind => $markup) {
+    check(strpos($markup, '<strong>30</strong> total workforce') !== false,
+          "$kind timeline preserves workforce scope");
+    check(strpos($markup, '<strong>30</strong> roles') === false,
+          "$kind timeline never turns an existing workforce into openings");
+}
 $company_url = tit_company_url($company_key);
 $peer_url = tit_company_url($company_entries[1]['company_key']);
 check(strpos($company_page, 'href="' . esc_url($peer_url) . '"') !== false

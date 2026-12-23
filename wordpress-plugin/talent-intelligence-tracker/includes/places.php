@@ -1367,7 +1367,7 @@ function tit_place_render($kind, $cell, $facts) {
                   <?php echo esc_html($r['company']); ?> ·
                 <?php endif; ?>
                 <?php if ($where_label) : ?><?php echo esc_html($where_label); ?> · <?php endif; ?>
-                <?php echo tit_event_headcount_html($r); ?>
+                <?php if (function_exists('tit_event_headcount_html')) echo tit_event_headcount_html($r); ?>
                 <?php /* Never the source's raw string. tit_amount_raised_html
                          prints OUR parsed dollars when we have them, the
                          source's words when they name a currency, and nothing

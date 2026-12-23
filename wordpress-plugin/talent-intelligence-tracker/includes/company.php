@@ -1112,7 +1112,7 @@ function tit_company_render($rows, $key, $profile) {
               <p class="tit-rt"><?php echo esc_html($r['talent_readthrough']); ?></p>
               <p class="tit-event-meta">
                 <?php if ($where) : ?><?php echo esc_html($where); ?> · <?php endif; ?>
-                <?php echo tit_event_headcount_html($r); ?>
+                <?php if (function_exists('tit_event_headcount_html')) echo tit_event_headcount_html($r); ?>
                 <?php /* Never the source's raw string. tit_amount_raised_html
                          prints OUR parsed dollars when we have them, the
                          source's words when they name a currency, and nothing
