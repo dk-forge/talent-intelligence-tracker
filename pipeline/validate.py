@@ -1332,7 +1332,11 @@ def _normalize_date(value, source_url: str | None = None) -> str | None:
                 # one of them stored published_date NULL.
                 "%a, %d %b %y %H:%M:%S %z", "%a, %d %b %y %H:%M:%S %Z"):
         try:
-            parsed = datetime.strptime(text, fmt).strftime("%Y-%m-%d")
+            # Not .strftime("%Y-%m-%d"): glibc's %Y does not zero-pad years
+            # below 1000, so a stray 4-digit-but-small year (e.g. "0001")
+            # came back as "1-03-04" instead of "0001-03-04" and broke every
+            # caller that assumes a fixed-width YYYY-MM-DD.
+            parsed = datetime.strptime(text, fmt).date().isoformat()
             break
         except ValueError:
             continue

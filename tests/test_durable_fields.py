@@ -467,7 +467,8 @@ class SignalFields(unittest.TestCase):
         self.assertIsNone(signal.effective_date)
 
     def test_effective_date_ignores_junk(self):
-        for value in ("soon", "next quarter", "2026", "", None, "1902-01-01"):
+        for value in ("soon", "next quarter", "2026", "", None, "1902-01-01",
+                      "0001-03-04"):
             with self.subTest(value=value):
                 self.assertIsNone(self.build(effective_date=value).effective_date)
 
