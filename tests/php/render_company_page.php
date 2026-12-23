@@ -115,5 +115,27 @@ foreach (array('blind', 'honest', 'hallucinat') as $w) {
     $check(stripos($html, $w) === false, "banned word: $w");
 }
 
+// Intel's China order names no city. Santa Clara belongs only to its US headquarters.
+foreach (array(
+    array(null, 'CN', 'CN'),
+    array('Shanghai', null, 'Shanghai'),
+    array('Shanghai', 'CN', 'Shanghai, CN'),
+    array(null, null, 'Santa Clara, United States'),
+) as list($city, $country, $expected)) {
+    $sample = array(array_merge($rows[0], array(
+        'city' => $city, 'country' => $country, 'hq_city' => 'Santa Clara', 'hq_country' => 'US',
+    )));
+    $summary = tit_company_profile($sample);
+    $check($summary['place'] === $expected, "profile place: $expected");
+    $summary['indexable'] = false;
+    ob_start();
+    tit_company_render($sample, 'blue-arbor-technologies', $summary);
+    $rendered = ob_get_clean();
+    $check(strpos($rendered, 'class="tit-event-meta">') !== false &&
+           preg_match('/class="tit-event-meta">\s*' . preg_quote($expected, '/') . ' ·/u', $rendered),
+           "timeline place: $expected");
+    $check(strpos($rendered, 'Headquarters</span> Santa Clara, United States') !== false, 'HQ kept');
+}
+
 if ($fails) { echo "render_company_page FAILED:\n  - " . implode("\n  - ", $fails) . "\n"; exit(1); }
 echo "render_company_page OK\n";
