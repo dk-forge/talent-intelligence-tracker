@@ -181,3 +181,29 @@ def test_the_escape_hatch_is_explicit(conn):
     assert guardrails.review(conn, "amount/85a1b6", "rejected",
                              "not a company raise", "somebody",
                              allow_shared_note=True) == 1
+
+
+@pytest.mark.parametrize("first", ["--reject", "--accept"])
+def test_cli_refusal_rolls_back_previous_decisions(conn, monkeypatch, capsys, first):
+    import guardrails as cli
+
+    monkeypatch.setattr(schema, "connect", lambda: conn)
+    query = "SELECT * FROM publish_guardrails ORDER BY subject"
+    before = conn.execute(query).fetchall()
+    assert cli.main([first, "amount/85a1b6", "--reject", "amount/26c3c9",
+                     "--note", "one note for unrelated events"]) == 2
+    assert conn.execute(query).fetchall() == before
+    output = capsys.readouterr()
+    assert "nothing written" in output.err
+    assert "amount/85a1b6" not in output.out
+
+
+def test_cli_commits_both_sibling_decisions(conn, monkeypatch):
+    import guardrails as cli
+
+    monkeypatch.setattr(schema, "connect", lambda: conn)
+    assert cli.main(["--reject", "amount/85a1b6", "--reject", "amount/9b9198",
+                     "--note", "same Alibaba announcement"]) == 0
+    conn.rollback()
+    assert conn.execute("SELECT COUNT(*) FROM publish_guardrails WHERE "
+                        "state='rejected' AND review_note='same Alibaba announcement'").fetchone()[0] == 2
