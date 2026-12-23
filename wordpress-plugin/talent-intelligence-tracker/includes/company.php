@@ -726,6 +726,17 @@ function tit_company_rows($slug) {
     ), ARRAY_A) ?: array();
 }
 
+/** Use headquarters only when the signal supplies neither part of its location. */
+function tit_company_signal_place($row) {
+    $city = $row['city'] ?? '';
+    $country = $row['country'] ?? '';
+    if ($city === '' && $country === '') {
+        $city = $row['hq_city'] ?? '';
+        $country = $row['hq_country'] ?? '';
+    }
+    return trim($city . ', ' . tit_country_name($country), ', ');
+}
+
 /**
  * Everything the page, its title, its description and the gate need, derived
  * from the rows we already have. One pass, no second query.
@@ -783,9 +794,7 @@ function tit_company_profile($rows) {
         if ($seen && $seen > $last_updated) $last_updated = $seen;
 
         if ($latest_place === '') {
-            $place = $r['city'] ?: $r['hq_city'];
-            $cc    = $r['country'] ?: $r['hq_country'];
-            $latest_place = trim(($place ? $place . ', ' : '') . tit_country_name($cc), ', ');
+            $latest_place = tit_company_signal_place($r);
         }
     }
 
@@ -1096,9 +1105,7 @@ function tit_company_render($rows, $key, $profile) {
       </p>
       <ol class="tit-timeline">
         <?php foreach ($rows as $r) :
-            $place = $r['city'] ?: $r['hq_city'];
-            $cc    = $r['country'] ?: $r['hq_country'];
-            $where = trim(($place ? $place . ', ' : '') . tit_country_name($cc), ', '); ?>
+            $where = tit_company_signal_place($r); ?>
           <li class="tit-event">
             <div class="tit-event-when">
               <?php echo esc_html($r['published_date'] ?: substr($r['captured_at'], 0, 10)); ?>
