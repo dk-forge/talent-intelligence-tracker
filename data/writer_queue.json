@@ -1,6 +1,6 @@
 {
-  "last_dispatch": "2026-12-24T05:34:11Z",
-  "last_tick": "2026-12-24T05:34:11Z",
+  "last_dispatch": "2026-12-24T07:18:38Z",
+  "last_tick": "2026-12-24T07:18:38Z",
   "orphans": [
     {
       "created_at": "2026-07-29T06:56:09Z",
@@ -252,12 +252,17 @@
   "tickets": [
     {
       "attempts": 0,
-      "dispatched_at": null,
+      "dispatched_at": "2026-12-24T07:18:38Z",
       "history": [
         {
           "at": "2026-12-24T07:06:23Z",
           "detail": "scheduled link hygiene (0 7 * * 1,4)",
           "event": "queued"
+        },
+        {
+          "at": "2026-12-24T07:18:38Z",
+          "detail": "",
+          "event": "dispatched"
         }
       ],
       "id": "20261224T070623Z-tripwire",
@@ -269,7 +274,7 @@
       "requested_at": "2026-12-24T07:06:23Z",
       "requested_by": "dakotta-labs",
       "run_id": null,
-      "state": "queued",
+      "state": "dispatched",
       "workflow": "tripwire.yml"
     },
     {
