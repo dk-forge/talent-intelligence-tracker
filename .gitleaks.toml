@@ -1,0 +1,24 @@
+# Reviewed 24 Dec 2026 (Refs dk-forge/todo#3516). A full-history scan found 8,284 generic-api-key
+# matches and no real secret. Each allowance below is a pattern, not a value.
+title = "talent-intelligence-tracker gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Reviewed false positives"
+paths = [
+  # "key" is a 16-character hex content hash used as a record id (8,184 matches, grows daily)
+  '''^data/gate_labels/.*\.jsonl$''',
+  # public Legal Entity Identifier codes
+  '''^wordpress-plugin/talent-intelligence-tracker/data/company_lei\.json$''',
+  # test strings that exercise the redaction code, and a saved third-party page used as a parser fixture
+  '''^tests/''',
+]
+regexTarget = "line"
+regexes = [
+  # claimed_url fields pointing at a public FT markets page
+  '''"claimed_url": "https://markets(-origin)?\.ft\.com/''',
+  # gold-set provenance line naming a record id
+  '''"provenance": "data/[A-Za-z0-9_/\-]+\.jsonl key=[0-9a-f]+"''',
+]
