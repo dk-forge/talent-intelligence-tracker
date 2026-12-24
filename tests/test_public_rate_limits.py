@@ -184,7 +184,7 @@ class PublicLimits(unittest.TestCase):
                 current = None
             elif current is not None and line.startswith('Header '):
                 current.append(line)
-        self.assertEqual(len(blocks), 2)
+        self.assertEqual(len(blocks), 3)
         for block in blocks:
             with self.subTest(block=block):
                 # Late mod_headers expressions see the final response status.
