@@ -36,7 +36,7 @@ def directives():
     for m in re.finditer(r"^\s*'(<If .*|Header .*|</?IfModule.*|</If>)',?$", body, re.M):
         line = m.group(1)
         line = line.replace("' . $anon . '", anon)
-        line = re.sub(r"' \. \$(rest|assets) \. '", r"{\1}", line)
+        line = re.sub(r"' \. \$(rest|assets|page) \. '", r"{\1}", line)
         assert "$" not in line, f"unresolved PHP in a directive: {line}"
         lines.append(line)
     return lines
@@ -106,7 +106,7 @@ def test_every_block_strips_the_hosts_duplicate_before_setting_its_own():
         elif current is not None:
             current.append(line)
 
-    assert len(blocks) == 2, f"expected an endpoint block and an asset block, got {len(blocks)}"
+    assert len(blocks) == 3, f"expected an endpoint, a page and an asset block, got {len(blocks)}"
     for block in blocks:
         for directive in required:
             assert directive in block, f"{directive} missing from {block}"

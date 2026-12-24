@@ -138,7 +138,7 @@ function tit_head_description($description) {
 }
 
 function tit_dashboard_title($title) {
-    return is_page(TIT_PAGE_SLUG) ? 'Talent Market Signals and Hiring Signals by City' : $title;
+    return is_page(TIT_PAGE_SLUG) ? 'Talent Intelligence Tracker: Hiring Signals by City' : $title;
 }
 add_filter('pre_get_document_title', 'tit_dashboard_title');
 add_filter('rank_math/frontend/title', 'tit_dashboard_title');
@@ -166,7 +166,7 @@ add_filter('wpseo_twitter_title', 'tit_dashboard_title');
 
 function tit_dashboard_description($description) {
     return is_page(TIT_PAGE_SLUG)
-        ? 'Track talent market signals from filings and reports. Explore hiring signals by city alongside funding and leadership updates.'
+        ? 'Talent Intelligence Tracker: hiring signals by city, with funding and leadership updates from filings and reports.'
         : $description;
 }
 add_filter('rank_math/frontend/description', 'tit_dashboard_description');

@@ -801,7 +801,7 @@ check(substr_count($head, 'rel="canonical"') === 1
       'the company head uses the canonical URL and strict search lengths');
 
 $GLOBALS['tit_current_page'] = TIT_PAGE_SLUG;
-$target = 'Talent Market Signals and Hiring Signals by City';
+$target = 'Talent Intelligence Tracker: Hiring Signals by City';
 $theme_title = tit_dashboard_heading('<h1>Tracker</h1>', array(), (object) array('context' => array('postId' => 100)));
 check($theme_title === '<h1>' . $target . '</h1>'
       && tit_dashboard_title('') === $target && mb_strlen($target) < 60,
