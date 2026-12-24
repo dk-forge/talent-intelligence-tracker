@@ -166,7 +166,7 @@ add_filter('wpseo_twitter_title', 'tit_dashboard_title');
 
 function tit_dashboard_description($description) {
     return is_page(TIT_PAGE_SLUG)
-        ? 'Talent Intelligence Tracker: hiring signals by city, with funding and leadership updates from filings and reports.'
+        ? 'Talent Intelligence Tracker: talent market signals and hiring signals by city, from filings and reports.'
         : $description;
 }
 add_filter('rank_math/frontend/description', 'tit_dashboard_description');

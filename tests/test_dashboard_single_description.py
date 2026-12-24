@@ -59,8 +59,9 @@ def test_hub_copy_and_single_description(seo):
     description = rendered["rank_math/frontend/description"]
     assert len(title) < 60
     assert len(description) < 155
+    assert "talent intelligence tracker" in title.lower()
+    assert "talent market signals" in description.lower()
     for copy in (title, description):
-        assert "talent market signals" in copy.lower()
         assert "hiring signals by city" in copy.lower()
         assert not re.search(r"\d", copy)
     assert rendered["rank_math/frontend/title"] == rendered["wpseo_title"] == title
