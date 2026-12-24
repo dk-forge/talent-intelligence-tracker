@@ -45,6 +45,7 @@ tit_require('includes/llms.php');
 tit_require('includes/atr_bar.php');
 tit_require('includes/breadcrumbs.php');
 tit_require('includes/freshness.php');
+tit_require('includes/hub_modified.php');
 tit_require('includes/tiers.php');
 tit_require('includes/api.php');
 tit_require('includes/public-rate-limits.php');
