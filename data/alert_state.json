@@ -15,16 +15,6 @@
       "last": 1788728374,
       "subject": "CI RED: backfill-gnews-2026: above, then: python backfill_slices.py status"
     },
-    "collect-national-press:main:27efd99e386194c6": {
-      "first": 1797990312,
-      "last": 1797990312,
-      "subject": "CI RED: collect national press: ValueError: invalid literal for int() with base 10: '1-03'"
-    },
-    "collect-national-press:main:3824a06556f3cd16": {
-      "first": 1797817592,
-      "last": 1797817592,
-      "subject": "CI RED: collect national press: [guardrail] finding(s) are past their grace window. The collection itself is reported by the collect-press job. Answer them: python3 guardrails.py"
-    },
     "drain-writers:main:2e81661ce7c364f0": {
       "first": 1797846715,
       "last": 1797846715,
@@ -66,6 +56,6 @@
       "subject": "Spend is at the monthly allowance"
     }
   },
-  "updated_at": "2026-12-23T12:58:51+00:00",
+  "updated_at": "2026-12-24T01:56:28+00:00",
   "version": 1
 }
