@@ -13,7 +13,9 @@ paths = [
   # public Legal Entity Identifier codes
   '''^wordpress-plugin/talent-intelligence-tracker/data/company_lei\.json$''',
   # test strings that exercise the redaction code, and a saved third-party page used as a parser fixture
-  '''^tests/''',
+  '''^tests/test_security_alerts_mirror\.py$''',
+  '''^tests/test_sentry_error_alert\.py$''',
+  '''^tests/fixtures/press_article_head\.html$''',
 ]
 regexTarget = "line"
 regexes = [
