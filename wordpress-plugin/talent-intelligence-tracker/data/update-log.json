@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.58",
+   "date": "2026-12-24",
+   "tag": "Change",
+   "text": "The hub's modified date now follows the newest data run, in the page schema, the share tags and the sitemap."
+  },
+  {
    "version": "1.122.56",
    "date": "2026-12-23",
    "tag": "Fix",

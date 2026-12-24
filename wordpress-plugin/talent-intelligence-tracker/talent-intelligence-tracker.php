@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Talent Intelligence Tracker
  * Description: Hiring, leadership, compensation and location signals, sourced to primary documents.
- * Version: 1.122.56
+ * Version: 1.122.58
  * Author: dk-forge
  * License: MIT
  *
@@ -18,7 +18,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('TIT_VERSION', '1.122.56');
+define('TIT_VERSION', '1.122.58');
 define('TIT_PATH', plugin_dir_path(__FILE__));
 define('TIT_URL', plugin_dir_url(__FILE__));
 define('TIT_TABLE_SUFFIX', 'tit_signals');
@@ -45,6 +45,7 @@ tit_require('includes/llms.php');
 tit_require('includes/atr_bar.php');
 tit_require('includes/breadcrumbs.php');
 tit_require('includes/freshness.php');
+tit_require('includes/hub_modified.php');
 tit_require('includes/tiers.php');
 tit_require('includes/api.php');
 tit_require('includes/public-rate-limits.php');
