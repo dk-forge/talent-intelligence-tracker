@@ -8,6 +8,12 @@
    "text": "The hub's modified date now follows the newest data run, in the page schema, the share tags and the sitemap."
   },
   {
+   "version": "1.122.57",
+   "date": "2026-12-24",
+   "tag": "Change",
+   "text": "The hub names the Talent Intelligence Tracker in its title and heading, and the page can now be cached."
+  },
+  {
    "version": "1.122.56",
    "date": "2026-12-23",
    "tag": "Fix",

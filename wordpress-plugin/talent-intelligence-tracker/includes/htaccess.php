@@ -55,8 +55,9 @@ function tit_htaccess_safe_path($url) {
 
 function tit_htaccess_block_lines() {
     $rest   = tit_htaccess_safe_path(rest_url('talent/v1/'));           // /blog/wp-json/talent/v1/
-    $assets = tit_htaccess_safe_path(TIT_URL . 'assets/');              // /blog/wp-content/plugins/talent-intelligence-tracker/assets/
-    if ($rest === '' || $assets === '') return array();
+    $assets = tit_htaccess_safe_path(TIT_URL . 'assets/');
+    $page   = tit_htaccess_safe_path(home_url('/talent-intelligence-tracker/'));              // /blog/wp-content/plugins/talent-intelligence-tracker/assets/
+    if ($rest === '' || $assets === '' || $page === '') return array();
 
     $anon = '%{HTTP_COOKIE} !~ /wordpress_logged_in/';
     return array(
@@ -72,6 +73,19 @@ function tit_htaccess_block_lines() {
         'Header unset Pragma',
         'Header unset Expires',
         'Header set Cache-Control "public, max-age=300, s-maxage=300, stale-while-revalidate=600"',
+        'Header unset Cache-Control "expr=%{REQUEST_STATUS} >= 400"',
+        'Header always set Cache-Control "no-store, private" "expr=%{REQUEST_STATUS} >= 400"',
+        '</If>',
+        '# The anonymous hub page: the host sent "no-store", so Cloudflare and',
+        '# LiteSpeed could never keep it. Short, no stale-while-revalidate (see the',
+        '# sibling tracker), stale-if-error for outages.',
+        '<If "%{THE_REQUEST} =~ m#^(GET|HEAD) ' . $page . '[ ?]# && ' . $anon . '">',
+        'Header always unset Cache-Control',
+        'Header always unset Pragma',
+        'Header always unset Expires',
+        'Header unset Pragma',
+        'Header unset Expires',
+        'Header set Cache-Control "public, max-age=60, s-maxage=60, stale-if-error=600"',
         'Header unset Cache-Control "expr=%{REQUEST_STATUS} >= 400"',
         'Header always set Cache-Control "no-store, private" "expr=%{REQUEST_STATUS} >= 400"',
         '</If>',
