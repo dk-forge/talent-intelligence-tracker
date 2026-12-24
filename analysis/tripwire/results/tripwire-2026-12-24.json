@@ -1,0 +1,456 @@
+{
+ "ran_at": "2026-12-24T08:19:45+01:00",
+ "ran_on": "2026-12-24",
+ "plan": {
+  "cycle": 716,
+  "planned_on": "2026-12-24",
+  "lookback_days": 45,
+  "basis": "recall measured 2026-12-21 against gold set 2026-10-v1",
+  "countries": [
+   {
+    "iso2": "KR",
+    "name": "South Korea",
+    "tier": "zero",
+    "measured": {
+     "total": 1,
+     "held": 0,
+     "held_pct": 0.0
+    }
+   },
+   {
+    "iso2": "ZA",
+    "name": "South Africa",
+    "tier": "zero",
+    "measured": {
+     "total": 1,
+     "held": 0,
+     "held_pct": 0.0
+    }
+   },
+   {
+    "iso2": "CO",
+    "name": "Colombia",
+    "tier": "zero",
+    "measured": {
+     "total": 1,
+     "held": 0,
+     "held_pct": 0.0
+    }
+   },
+   {
+    "iso2": "TW",
+    "name": "Taiwan",
+    "tier": "covered",
+    "measured": {
+     "total": 1,
+     "held": 1,
+     "held_pct": 100.0
+    }
+   }
+  ],
+  "industries": [],
+  "industry_sweep_reason": "the full sweep already ran this month",
+  "query_count": 4,
+  "estimated_usd": 0.08,
+  "leads_per_query": 8
+ },
+ "queries_asked": [
+  {
+   "dimension": "country",
+   "key": "KR",
+   "tier": "zero",
+   "measured": {
+    "total": 1,
+    "held": 0,
+    "held_pct": 0.0
+   }
+  },
+  {
+   "dimension": "country",
+   "key": "ZA",
+   "tier": "zero",
+   "measured": {
+    "total": 1,
+    "held": 0,
+    "held_pct": 0.0
+   }
+  },
+  {
+   "dimension": "country",
+   "key": "CO",
+   "tier": "zero",
+   "measured": {
+    "total": 1,
+    "held": 0,
+    "held_pct": 0.0
+   }
+  },
+  {
+   "dimension": "country",
+   "key": "TW",
+   "tier": "covered",
+   "measured": {
+    "total": 1,
+    "held": 1,
+    "held_pct": 100.0
+   }
+  }
+ ],
+ "counts": {
+  "leads": 12,
+  "held": 8,
+  "missing": 4,
+  "unusable": 0,
+  "usable": 12
+ },
+ "by_country": {
+  "KR": {
+   "leads": 6,
+   "held": 2,
+   "missing": 4,
+   "unusable": 0
+  },
+  "CO": {
+   "leads": 4,
+   "held": 4,
+   "missing": 0,
+   "unusable": 0
+  },
+  "TW": {
+   "leads": 1,
+   "held": 1,
+   "missing": 0,
+   "unusable": 0
+  },
+  "ZA": {
+   "leads": 1,
+   "held": 1,
+   "missing": 0,
+   "unusable": 0
+  }
+ },
+ "by_industry": {},
+ "cost": {
+  "run_usd": 0.0226,
+  "queries": 4,
+  "usd_per_query": 0.0056,
+  "usd_per_lead": 0.0019,
+  "usd_per_candidate_miss": 0.0056,
+  "lifetime_usd": 1.2409,
+  "confirmed_misses_lifetime": 0,
+  "usd_per_confirmed_miss": null,
+  "confirmed_miss_note": "a confirmed miss is a stored record the chase found from a lead \u2014 not a lead, and never the model's own claim"
+ },
+ "diagnostics": [
+  {
+   "query": "country:KR",
+   "leads": 6,
+   "usd": 0.00586,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 334,
+   "completion_tokens": 524,
+   "finish_reason": "stop"
+  },
+  {
+   "query": "country:ZA",
+   "leads": 3,
+   "usd": 0.00559,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 334,
+   "completion_tokens": 254,
+   "finish_reason": "stop"
+  },
+  {
+   "query": "country:CO",
+   "leads": 5,
+   "usd": 0.0057,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 333,
+   "completion_tokens": 364,
+   "finish_reason": "stop"
+  },
+  {
+   "query": "country:TW",
+   "leads": 1,
+   "usd": 0.00542,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 333,
+   "completion_tokens": 88,
+   "finish_reason": "stop"
+  }
+ ],
+ "leads": [
+  {
+   "dimension": "country",
+   "dimension_key": "KR",
+   "dimension_tier": "zero",
+   "claimed_company": "Philoptics",
+   "claimed_country": "KR",
+   "claimed_city": "Gwangju",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-23",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Seoul Economic Daily",
+   "claimed_url": "https://en.sedaily.com/business/2026/12/23/philoptics-names-co-ceo-to-accelerate-glass-substrate-push",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "526de9525d502498203415f4965774ed",
+    "company": "PHILOPTICS CO., LTD.",
+    "pillar": "leadership_change",
+    "country": "KR",
+    "published_date": "2026-12-22",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222900553"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "KR",
+   "dimension_tier": "zero",
+   "claimed_company": "Nexon Korea",
+   "claimed_country": "KR",
+   "claimed_city": "Seongnam",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-22",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Seoul Economic Daily",
+   "claimed_url": "https://en.sedaily.com/business/2026/12/22/nexon-korea-shifts-to-co-ceo-system-under-kang-dae-hyun-and",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "efb359594edc438cc909291ab02c6513",
+    "company": "Nexon",
+    "pillar": "leadership_change",
+    "country": "JP",
+    "published_date": "2026-12-09",
+    "source_url": "https://tr.investing.com/news/company-news/nexon-yeni-ceo-olarak-daehyun-kang-atad-93CH-4189305"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "KR",
+   "dimension_tier": "zero",
+   "claimed_company": "Hanmi Pharmaceutical",
+   "claimed_country": "KR",
+   "claimed_city": "Seoul",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-17",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Seoul Economic Daily",
+   "claimed_url": "https://en.sedaily.com/business/2026/12/17/hanmi-pharmaceutical-names-choi-in-young-as-new-ceo",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "KR",
+   "dimension_tier": "zero",
+   "claimed_company": "WorksPia",
+   "claimed_country": "KR",
+   "claimed_city": "Seoul",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-22",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "ChosunBiz",
+   "claimed_url": "https://www.chosun.com/english/industry-en/2026/12/22/EHRD3XYLVRCBDBD2KDYGJH3KBY/",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "KR",
+   "dimension_tier": "zero",
+   "claimed_company": "NH-Amundi Asset Management",
+   "claimed_country": "KR",
+   "claimed_city": "Seoul",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-22",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Seoul Economic Daily",
+   "claimed_url": "https://en.sedaily.com/market/2026/12/22/nh-amundi-names-marketing-chief-shin-yong-in-as-next-ceo",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "KR",
+   "dimension_tier": "zero",
+   "claimed_company": "AdOasis",
+   "claimed_country": "KR",
+   "claimed_city": "Seoul",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-24",
+   "claimed_amount": "\u20a94 billion",
+   "claimed_stage": "seed",
+   "claimed_outlet": "[dp-c8cff1]",
+   "claimed_url": "https://app.[dp-c8cff1].co/news/note/kaist-adtech-startup-adoasis-raises-2-9m-led-by-kyobo-securities",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "ZA",
+   "dimension_tier": "zero",
+   "claimed_company": "Valternative",
+   "claimed_country": "ZA",
+   "claimed_city": "Johannesburg",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-03",
+   "claimed_amount": "R737 million",
+   "claimed_stage": "",
+   "claimed_outlet": "StartupNews Africa",
+   "claimed_url": "https://startupnews.africa/2026/12/03/valternative-raises-r737-million-electric-fleet/",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "647f32195c76104a22930c9f3f5d16e9",
+    "company": "Valternative",
+    "pillar": "company_development",
+    "country": "ZA",
+    "published_date": "2026-12-03",
+    "source_url": "https://thecondia.com/valternative-raises-42-million-south-africa/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "CO",
+   "dimension_tier": "zero",
+   "claimed_company": "Palomma",
+   "claimed_country": "CO",
+   "claimed_city": "Medell\u00edn",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-11",
+   "claimed_amount": "$10M",
+   "claimed_stage": "series_a",
+   "claimed_outlet": "Very Frontier",
+   "claimed_url": "https://www.veryfrontier.com/news/palomma-10m-series-a-latam-rent-fintech",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "d57a09ab41ad8f46f098ef2042fb78ab",
+    "company": "Palomma",
+    "pillar": "company_development",
+    "country": "CO",
+    "published_date": "2026-11-12",
+    "source_url": "https://startupslatam.com/la-colombiana-palomma-levanta-us14-millones-para-construir-el-banco-de-ia-del-arriendo-en-america-latina/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "CO",
+   "dimension_tier": "zero",
+   "claimed_company": "Vuun",
+   "claimed_country": "CO",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-17",
+   "claimed_amount": "$525K",
+   "claimed_stage": "pre_seed",
+   "claimed_outlet": "The SaaS News",
+   "claimed_url": "https://www.thesaasnews.com/news/vuun-raises-525k-pre-seed/",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "5973b69538f44d6c44b4d8297ed81670",
+    "company": "Vuun",
+    "pillar": "company_development",
+    "country": "CO",
+    "published_date": "2026-11-16",
+    "source_url": "https://startupslatam.com/vuun-cierra-ronda-pre-seed-de-us525-000-con-500-global-reach-y-adn-para-expandirse-a-mexico-y-peru/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "CO",
+   "dimension_tier": "zero",
+   "claimed_company": "Motai",
+   "claimed_country": "CO",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-18",
+   "claimed_amount": "$110M",
+   "claimed_stage": "seed",
+   "claimed_outlet": "[dp-c8cff1]",
+   "claimed_url": "https://[dp-c8cff1].co/news/183846-colombia-s-motai-raises-110m-seed-round-for-motorcycle-finance/",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "d430abfa6a5524e1ee8224f8af25f9f8",
+    "company": "Motai",
+    "pillar": "company_development",
+    "country": null,
+    "published_date": "2026-12-18",
+    "source_url": "https://latamlist.com/motai-raises-110m-in-a-seed-round-through-equity-and-debt/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "CO",
+   "dimension_tier": "zero",
+   "claimed_company": "Trii",
+   "claimed_country": "CO",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-03",
+   "claimed_amount": "$9M",
+   "claimed_stage": "series_a",
+   "claimed_outlet": "BNamericas",
+   "claimed_url": "",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "933a36f21ebe68646ed5673b391b454d",
+    "company": "Trii",
+    "pillar": "company_development",
+    "country": "CO",
+    "published_date": "2026-12-03",
+    "source_url": "https://www.valoraanalitik.com/trii-consigue-us9-millones-en-nueva-ronda-y-prepara-su-expansion-en-colombia-y-america-latina/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "TW",
+   "dimension_tier": "covered",
+   "claimed_company": "TylSemi",
+   "claimed_country": "TW",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-17",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "MarketScreener",
+   "claimed_url": "https://www.marketscreener.com/news/tylsemi-inc-announced-that-it-has-received-funding-from-mediatek-inc-ce7850dddd88f724",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "b4e95bd85c34a983202acd0278d71c10",
+    "company": "TYLsemi",
+    "pillar": "company_development",
+    "country": "US",
+    "published_date": "2026-12-22",
+    "source_url": "https://www.digitimes.com/news/a20261222PD230/mediatek-startup-technology-investment-2026.html"
+   },
+   "why": "we already hold this employer inside the date window"
+  }
+ ]
+}
