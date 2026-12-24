@@ -138,7 +138,7 @@ function tit_head_description($description) {
 }
 
 function tit_dashboard_title($title) {
-    return is_page(TIT_PAGE_SLUG) ? 'Talent Intelligence Tracker: Hiring Signals by City' : $title;
+    return is_page(TIT_PAGE_SLUG) ? 'Talent Intelligence Tracker: Talent Market Signals' : $title;
 }
 add_filter('pre_get_document_title', 'tit_dashboard_title');
 add_filter('rank_math/frontend/title', 'tit_dashboard_title');
