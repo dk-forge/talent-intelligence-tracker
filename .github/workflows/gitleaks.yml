@@ -1,0 +1,29 @@
+# Daily full-history leaked-key scan (todo#3516). Public repo: GitHub-hosted runner.
+name: gitleaks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks (full history, redacted)
+        run: |
+          GL_VER=8.18.4
+          GL_SHA256=ba6dbb656933921c775ee5a2d1c13a91046e7952e9d919f9bac4cec61d628e7d
+          curl -fsSL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GL_VER}/gitleaks_${GL_VER}_linux_x64.tar.gz"
+          echo "${GL_SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks detect --no-banner --redact --report-format json --report-path gitleaks.json
+      - if: failure()
+        run: python3 -c "import json;[print(f['RuleID'],f['File'],f['StartLine'],f['Commit'][:8]) for f in json.load(open('gitleaks.json'))]" | tee -a "$GITHUB_STEP_SUMMARY" || true
