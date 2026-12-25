@@ -1365,7 +1365,7 @@
           // 860px the table is laid out as one card per row, which drops the
           // implicit table roles and with them the column header; this is the
           // real text that replaces it. Hidden by CSS on desktop.
-          '<span class="tit-cell-p">' + esc(m.periods[i]) + '</span>' +
+          '<span class="tit-cell-p">' + esc(m.periods[i]) + '</span> ' +
           esc(text) + '</button></td>';
       });
       h += '</tr>';

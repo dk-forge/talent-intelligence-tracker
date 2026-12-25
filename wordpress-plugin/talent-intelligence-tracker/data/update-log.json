@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.61",
+   "date": "2026-12-25",
+   "tag": "Fix",
+   "text": "On phones the at-a-glance table now puts a space between the period and the figure in each button, so the spoken name matches what is on screen."
+  },
+  {
    "version": "1.122.60",
    "date": "2026-12-25",
    "tag": "Fix",

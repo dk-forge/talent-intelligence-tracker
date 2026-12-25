@@ -4171,7 +4171,7 @@ function tit_glance_matrix_html(array $m) {
                        mirrored in matrixHtml(), and hidden by the stylesheet on
                        desktop where the real <th> is doing the job. */
                     ?><span class="tit-cell-p"><?php
-                      echo esc_html($m['periods'][$i]); ?></span><?php
+                      echo esc_html($m['periods'][$i]); ?></span> <?php
                     echo esc_html($text);
                 ?></button></td>
               <?php endforeach; ?>
