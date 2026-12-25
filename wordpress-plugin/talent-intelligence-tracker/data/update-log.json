@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.60",
+   "date": "2026-12-25",
+   "tag": "Fix",
+   "text": "The numbers in the At a glance table can now be spoken to voice-control software and are read aloud with their figure by screen readers."
+  },
+  {
    "version": "1.122.59",
    "date": "2026-12-25",
    "tag": "Fix",

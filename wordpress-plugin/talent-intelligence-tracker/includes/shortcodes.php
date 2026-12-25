@@ -4147,9 +4147,11 @@ function tit_glance_matrix_html(array $m) {
                 // unit rather than leaving "1.2" to be read as a count.
                 $text  = $money ? tit_money_short($n) : number_format_i18n($n);
                 $full  = $money ? tit_money_full($n)  : number_format_i18n($n);
+                // WCAG 2.5.3 Label in Name: the visible figure ($text) must be
+                // inside the accessible name, or voice-control users cannot say it.
                 $spoken = $money
-                    ? sprintf('%s, %s, %s in US dollars', $r['label'], $m['periods'][$i], $full)
-                    : sprintf('%s, %s', $r['label'], $m['periods'][$i]);
+                    ? sprintf('%s, %s, %s (%s in US dollars)', $r['label'], $m['periods'][$i], $text, $full)
+                    : sprintf('%s, %s, %s', $r['label'], $m['periods'][$i], $text);
                 ?>
                 <td><button type="button"
                     class="tit-cell<?php echo $n === 0 ? ' tit-cell-zero' : ''; ?><?php
