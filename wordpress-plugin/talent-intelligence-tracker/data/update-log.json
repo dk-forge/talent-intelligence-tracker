@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.60",
+   "date": "2026-12-25",
+   "tag": "Fix",
+   "text": "The numbers in the at-a-glance table are now part of each button's spoken name, so voice control and screen readers hear the same thing that is on screen."
+  },
+  {
    "version": "1.122.59",
    "date": "2026-12-25",
    "tag": "Fix",
