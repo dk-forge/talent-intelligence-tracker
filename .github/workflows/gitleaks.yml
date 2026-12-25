@@ -17,7 +17,25 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      # A pull request is scanned over ITS OWN commits (base..head), about 7 minutes
+      # including the checkout. The full history (about 45 minutes) is scanned on every
+      # push to main and daily, so nothing is left unscanned: a secret in a PR's
+      # commits is caught before merge, and anything else is caught on main within
+      # the day. Pinned by tests/test_gitleaks_pr_scope.py.
+      - name: gitleaks (this PR's commits, redacted)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          GL_VER=8.18.4
+          GL_SHA256=ba6dbb656933921c775ee5a2d1c13a91046e7952e9d919f9bac4cec61d628e7d
+          curl -fsSL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GL_VER}/gitleaks_${GL_VER}_linux_x64.tar.gz"
+          echo "${GL_SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks detect --no-banner --redact --report-format json --report-path gitleaks.json --log-opts "${BASE_SHA}..${HEAD_SHA}"
       - name: gitleaks (full history, redacted)
+        if: github.event_name != 'pull_request'
         run: |
           GL_VER=8.18.4
           GL_SHA256=ba6dbb656933921c775ee5a2d1c13a91046e7952e9d919f9bac4cec61d628e7d
