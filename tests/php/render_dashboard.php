@@ -1567,7 +1567,7 @@ foreach ($board_windows as $bucket => $since) {
     $expect = (int) $wpdb->get_var(
         "SELECT COUNT(*) FROM wp_tit_signals WHERE {$base_where} AND {$dg_date} >= '{$since}'");
     if (preg_match_all('/data-filter=""\s+data-since="' . preg_quote($since, '/')
-                       . '".*?<\/span>([\d,]+)<\/button>/s', $html, $m)) {
+                       . '".*?<\/span>\s*([\d,]+)<\/button>/s', $html, $m)) {
         check((int) str_replace(',', '', $m[1][0]) === $expect,
               "the {$bucket} column\'s total cell prints {$m[1][0]} and the database holds "
               . number_format($expect) . '. Every cell on this board is computed.');
