@@ -1351,9 +1351,10 @@
           ? Math.max(0.14, Math.round(Math.sqrt(n / rowMax) * 1000) / 1000) : 0;
         var text = money ? moneyShort(n) : nfmt(n);
         var full = money ? moneyFull(n) : nfmt(n);
+        // WCAG 2.5.3 Label in Name: visible "<period> <figure>" stays inside the name.
         var spoken = money
-          ? r.label + ', ' + m.periods[i] + ', ' + full + ' in US dollars'
-          : r.label + ', ' + m.periods[i];
+          ? r.label + ', ' + m.periods[i] + ' ' + text + ', ' + full + ' in US dollars'
+          : r.label + ', ' + m.periods[i] + ' ' + text;
         h += '<td><button type="button" class="tit-cell' + (n === 0 ? ' tit-cell-zero' : '') +
           (money ? ' tit-cell-money' : '') +
           '" style="--i:' + intensity + '" data-filter="' + esc(r.filter) +
