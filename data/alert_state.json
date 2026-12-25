@@ -20,6 +20,11 @@
       "last": 1797846715,
       "subject": "CI RED: drain-writers: reconcile step above, or run: python writer_queue.py status"
     },
+    "drain-writers:main:e92ac66766d479a4": {
+      "first": 1798161546,
+      "last": 1798161546,
+      "subject": "CI RED: drain-writers: RuntimeError: gh run list -L 200 --json databaseId,workflowName,status,conclusion,createdAt,updatedAt,event failed: failed to get runs: HTTP 403: API rate li"
+    },
     "extraction-benchmark:main:8b663f6538c039df": {
       "first": 1789556570,
       "last": 1789556570,
@@ -56,6 +61,6 @@
       "subject": "Spend is at the monthly allowance"
     }
   },
-  "updated_at": "2026-12-24T01:56:28+00:00",
+  "updated_at": "2026-12-25T01:19:07+00:00",
   "version": 1
 }
