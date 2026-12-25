@@ -125,7 +125,7 @@ function tit_export_walk($cb) {
  * not be able to hammer the origin. 20 exports / 10 min per IP.
  */
 function tit_export_throttle() {
-    $ip = isset($_SERVER['REMOTE_ADDR']) ? preg_replace('/[^0-9a-f:.]/i', '', (string) $_SERVER['REMOTE_ADDR']) : '0';
+    $ip = preg_replace('/[^0-9a-f:.]/i', '', (string) ((function_exists('tit_public_client_ip') ? tit_public_client_ip() : null) ?? ($_SERVER['REMOTE_ADDR'] ?? ''))) ?: '0';
     // An OPTION, via tit_ephemeral_* in db.php, not a transient. As a transient
     // this key matched `_transient_tit_%`, so tit_flush_caches() deleted it on
     // every write route - four-plus times a day - and the counter a caller had

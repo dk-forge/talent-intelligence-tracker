@@ -195,3 +195,12 @@ class PublicLimits(unittest.TestCase):
                     '"expr=%{REQUEST_STATUS} >= 400"'])
                 self.assertTrue(any(line.startswith('Header set Cache-Control "public,')
                                     for line in block))
+
+
+class LimitAddressSource(unittest.TestCase):
+    def test_export_and_feed_limits_use_the_trusted_client_address(self):
+        for name in ('export.php', 'feed.php'):
+            src = (SITE / 'includes' / name).read_text()
+            self.assertIn('tit_public_client_ip()', src, name)
+            self.assertEqual(src.count("$_SERVER['REMOTE_ADDR']"), 1, name)  # only the peer fallback
+
