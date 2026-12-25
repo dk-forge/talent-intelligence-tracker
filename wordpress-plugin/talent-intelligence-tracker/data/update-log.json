@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.59",
+   "date": "2026-12-25",
+   "tag": "Fix",
+   "text": "The export and feed limits now count each visitor separately behind Cloudflare, instead of counting every visitor as the Cloudflare server."
+  },
+  {
    "version": "1.122.58",
    "date": "2026-12-24",
    "tag": "Change",

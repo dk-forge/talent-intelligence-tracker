@@ -130,8 +130,7 @@ function tit_feed_rows(WP_REST_Request $req) {
  * far below what would let one client hammer the origin.
  */
 function tit_feed_over_cap() {
-    $ip = isset($_SERVER['REMOTE_ADDR'])
-        ? preg_replace('/[^0-9a-f:.]/i', '', (string) $_SERVER['REMOTE_ADDR']) : '0';
+    $ip = preg_replace('/[^0-9a-f:.]/i', '', (string) ((function_exists('tit_public_client_ip') ? tit_public_client_ip() : null) ?? ($_SERVER['REMOTE_ADDR'] ?? ''))) ?: '0';
     // An OPTION, via tit_ephemeral_* in db.php. As a transient this counter was
     // swept by tit_flush_caches() on every write - the one thing a rate limit
     // must not be, since our own collectors were resetting it several times a
