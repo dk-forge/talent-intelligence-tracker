@@ -830,7 +830,7 @@ check(strpos($directory, '/country/israel/') === false,
 check(strpos($directory, '/city/belfast/') === false, 'nor Belfast');
 check(strpos($directory, '/city/st-louis/') === false, 'nor a refused slug');
 $hub_links = tit_hub_geography_links_html();
-foreach (array('city', 'region', 'country') as $kind) {
+foreach (array('city', 'region', 'country', 'industry', 'signal') as $kind) {
     foreach (tit_place_index($kind)['cells'] as $cell) {
         $href = 'href="' . esc_url(tit_place_url($kind, $cell['key'])) . '"';
         check((strpos($hub_links, $href) !== false) === $cell['gated'],

@@ -1483,7 +1483,7 @@ function tit_place_render($kind, $cell, $facts) {
 function tit_hub_geography_links_html() {
     $kinds = tit_place_kinds();
     $lists = array();
-    foreach (array('city', 'region', 'country') as $kind) {
+    foreach (array('city', 'region', 'country', 'industry', 'signal') as $kind) {
         $items = '';
         foreach (tit_place_published($kind) as $cell) {
             $items .= '<li><a href="' . esc_url(tit_place_url($kind, $cell['key'])) . '">'
@@ -1495,7 +1495,7 @@ function tit_hub_geography_links_html() {
         }
     }
     if (!$lists) return '';
-    return '<details class="tit-wrap tit-place"><summary>Browse by city, region or country</summary>'
+    return '<details class="tit-wrap tit-place"><summary>Browse by city, region, country, industry or topic</summary>'
         . implode('', $lists) . '</details>';
 }
 

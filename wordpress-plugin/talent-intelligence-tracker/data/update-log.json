@@ -8,6 +8,12 @@
    "text": "When a page shows the sign-up form twice, the second one now has its own name for screen readers instead of repeating the first."
   },
   {
+   "version": "1.122.62",
+   "date": "2026-12-25",
+   "tag": "Change",
+   "text": "The tracker page's browse list now also links the industry and update-topic pages, so every public landing page is one click from the page people arrive on."
+  },
+  {
    "version": "1.122.61",
    "date": "2026-12-25",
    "tag": "Fix",
