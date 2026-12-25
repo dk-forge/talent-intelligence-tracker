@@ -75,8 +75,16 @@ function tit_signup_form($placement = 'shortcode') {
     $id = 'tit-signup-' . ++$count;
     ob_start();
     ?>
+    <?php
+    // Two forms on one page (top and end of an article) share one heading, so
+    // two landmarks would share one name (axe landmark-unique, WCAG 1.3.1). The
+    // first keeps the heading as its name; later ones get a numbered name.
+    $name_attr = $count === 1
+        ? 'aria-labelledby="' . esc_attr($id) . '-heading"'
+        : 'aria-label="' . esc_attr(sprintf('Get hiring signals for where you work, form %d', $count)) . '"';
+    ?>
     <section class="tit-signup" data-placement="<?php echo esc_attr($placement); ?>"
-        aria-labelledby="<?php echo esc_attr($id); ?>-heading">
+        <?php echo $name_attr; // phpcs:ignore WordPress.Security.EscapeOutput -- built from esc_attr() above ?>>
         <div class="tit-signup-heading">
             <h2 id="<?php echo esc_attr($id); ?>-heading">Get hiring signals for where you work</h2>
             <p>Free. Choose the emails you want.</p>

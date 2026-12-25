@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.63",
+   "date": "2026-12-25",
+   "tag": "Fix",
+   "text": "When a page shows the sign-up form twice, the second one now has its own name for screen readers instead of repeating the first."
+  },
+  {
    "version": "1.122.61",
    "date": "2026-12-25",
    "tag": "Fix",
