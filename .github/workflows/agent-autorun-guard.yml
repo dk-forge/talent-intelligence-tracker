@@ -1,0 +1,16 @@
+# dk-forge/todo#4345: fail on the files the AI Hulud worm plants (loader, agent auto-run entries, malicious action).
+name: Agent auto-run guard
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/test_agent_autorun_guard.py
+      - run: python3 scripts/agent_autorun_guard.py
