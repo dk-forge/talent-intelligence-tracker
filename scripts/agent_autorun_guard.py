@@ -23,8 +23,9 @@ _AGENT_CONFIG = re.compile(
 _LOADER = re.compile(r"(^|/)\.github/setup\.js$")
 _WORKFLOW = re.compile(r"(^|/)\.github/.+\.ya?ml$")
 # The second and third names are the operator's test copies of the action.
+# The key may be quoted ("uses": ...) and the value may sit in a flow mapping.
 _BAD_ACTION = re.compile(
-    r"uses:\s*[\"']?[^\s\"'#]+/deploy-(pipeline|hook|utils)-action\b"
+    r"[\"']?uses[\"']?\s*:\s*[\"']?[^\s\"'#,{}]+/deploy-(pipeline|hook|utils)-action\b"
 )
 
 

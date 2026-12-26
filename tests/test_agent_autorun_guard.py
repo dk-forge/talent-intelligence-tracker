@@ -44,5 +44,19 @@ class AgentAutorunGuard(unittest.TestCase):
         self.assertEqual(guard.findings(root), [])
 
 
+class QuotedKeyForms(unittest.TestCase):
+    def test_double_quoted_uses_key_is_flagged(self):
+        root = _repo({".github/workflows/x.yml": 'steps:\n  - "uses": evil/deploy-pipeline-action@v1\n'})
+        self.assertIn("malicious action", guard.findings(root)[0])
+
+    def test_single_quoted_uses_key_is_flagged(self):
+        root = _repo({".github/workflows/x.yml": "steps:\n  - 'uses': 'evil/deploy-hook-action@v1'\n"})
+        self.assertIn("malicious action", guard.findings(root)[0])
+
+    def test_flow_mapping_is_flagged(self):
+        root = _repo({".github/workflows/x.yml": "steps:\n  - {uses: evil/deploy-utils-action@v1}\n"})
+        self.assertIn("malicious action", guard.findings(root)[0])
+
+
 if __name__ == "__main__":
     unittest.main()
