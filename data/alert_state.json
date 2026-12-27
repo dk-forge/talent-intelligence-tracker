@@ -112,8 +112,8 @@
     },
     "money-basis-check:main:dedcf2329403bf13": {
       "first": 1797058423,
-      "last": 1797058423,
-      "subject": "CI RED: money-basis check: VERDICT: FAIL"
+      "last": 1798354017,
+      "subject": "STILL FAILING: CI RED: money-basis check: VERDICT: FAIL"
     },
     "sign-up-count-for-the-company-os-dashboard:main:3dcedc97fe0d06fb": {
       "first": 1797955385,
@@ -126,6 +126,6 @@
       "subject": "Spend is at the monthly allowance"
     }
   },
-  "updated_at": "2026-12-27T05:34:26+00:00",
+  "updated_at": "2026-12-27T06:46:58+00:00",
   "version": 1
 }
