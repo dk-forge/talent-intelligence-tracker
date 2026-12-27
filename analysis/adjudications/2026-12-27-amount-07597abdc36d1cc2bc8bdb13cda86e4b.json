@@ -1,7 +1,7 @@
 {
  "key": "amount/07597abdc36d1cc2bc8bdb13cda86e4b",
  "label": "Holambique Energia, Lda. $20,000,000",
- "status": "agree-dry-run",
+ "status": "disagree",
  "referees": [
   "anthropic/claude-sonnet-4.5",
   "openai/gpt-4o"
@@ -14,16 +14,25 @@
    "corrected_amount": 20000000,
    "corrected_basis": "project_finance",
    "confidence": 85,
-   "reasoning": "The source states the facility is \"Valued at approximately USD 20 million\" - this is the valuation of the manufacturing facility/project itself, not a venture capital raise. The text describes a groundbreaking ceremony for building a factory, which is capital investment in a physical asset/project. Per the rules, \"project_finance: a loan or bank facility advanced against an asset or a project.\" This is infrastructure/project investment, not company_raise."
+   "reasoning": "The source states the facility is \"Valued at approximately USD 20 million\" - this is the valuation of the manufacturing facility/project being built, not a venture capital raise. The text describes a groundbreaking ceremony for a factory construction project. This is capital expenditure for building industrial infrastructure (a factory), which falls under project_finance as it's investment in a specific asset/project, not venture capital arriving at the company from private investors."
   },
   "openai/gpt-4o": {
    "amount_stated_for_this_event": false,
-   "money_basis": "project_finance",
-   "recommended": "edit",
+   "money_basis": null,
+   "recommended": "reject",
    "corrected_amount": null,
-   "corrected_basis": "project_finance",
-   "confidence": 95,
-   "reasoning": "The source text states 'Valued at approximately USD 20 million, the investment is expected to create more than 200 direct jobs,' indicating the amount is an investment for a project, not a company raise. The basis should be 'project_finance' as it refers to building a facility, not new capital arriving at the company."
+   "corrected_basis": null,
+   "confidence": 100,
+   "reasoning": "The source text states 'Valued at approximately USD 20 million,' which indicates the value of the investment, not a company raise. There is no mention of new capital arriving at Holambique Energia, Lda. from private investors or venture lenders, which is required for a 'company_raise' basis."
+  },
+  "google/gemini-2.5-flash-lite": {
+   "amount_stated_for_this_event": true,
+   "money_basis": "company_raise",
+   "recommended": "accept",
+   "corrected_amount": null,
+   "corrected_basis": null,
+   "confidence": 100,
+   "reasoning": "The source states \"Valued at approximately USD 20 million, the investment is expected to create more than 200 direct jobs\". This indicates a company_raise."
   }
  },
  "row": {
@@ -47,19 +56,15 @@
   "hq_country": null,
   "published_at": "2026-12-11 13:26:32"
  },
- "cost_usd": 0.016203,
+ "cost_usd": 0.016296,
  "cost_by_referee": {
-  "anthropic/claude-sonnet-4.5": 0.009870000000000004,
-  "openai/gpt-4o": 0.006332500000000005
+  "anthropic/claude-sonnet-4.5": 0.009816000000000005,
+  "openai/gpt-4o": 0.006214999999999998,
+  "google/gemini-2.5-flash-lite": 0.0002646000000000037
  },
  "evidence_url": "https://clubofmozambique.com/news/mozambique-usd-20-million-electrical-materials-factory-to-be-built-at-beluluane-industrial-park/",
  "evidence_chars": 4933,
- "action": "edit",
- "correction": {
-  "corrected_basis": "project_finance"
- },
- "note": "two-model adjudication of amount/07597abdc36d1cc2bc8bdb13cda86e4b, both referees say edit. corrected_amount=None corrected_basis=project_finance. anthropic/claude-sonnet-4.5: The source states the facility is \"Valued at approximately USD 20 million\" - this is the valuation of the manufacturing facility/project itself, not a venture capital raise. The text describes a groundbreaking ceremony f; openai/gpt-4o: The source text states 'Valued at approximately USD 20 million, the investment is expected to create more than 200 direct jobs,' indicating the amount is an investment for a project, not a company raise. The basis should",
- "who": "two-model adjudication (anthropic/claude-sonnet-4.5 + openai/gpt-4o)",
- "ledger_rows_changed": 0,
- "written_at": "2026-12-27T19:46:28+00:00"
+ "action": "keep",
+ "correction": null,
+ "written_at": "2026-12-27T19:58:34+00:00"
 }

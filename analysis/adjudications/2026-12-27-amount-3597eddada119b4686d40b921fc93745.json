@@ -1,7 +1,7 @@
 {
  "key": "amount/3597eddada119b4686d40b921fc93745",
  "label": "Lemlist $270,000,000",
- "status": "agree-dry-run",
+ "status": "applied",
  "referees": [
   "anthropic/claude-sonnet-4.5",
   "openai/gpt-4o"
@@ -18,12 +18,12 @@
   },
   "openai/gpt-4o": {
    "amount_stated_for_this_event": false,
-   "money_basis": "company_raise",
+   "money_basis": null,
    "recommended": "reject",
    "corrected_amount": null,
    "corrected_basis": null,
    "confidence": 100,
-   "reasoning": "The source states 'Lemlist atteint 270 millions de dollars sans levée de fonds' and describes a secondary transaction, not a company raise. No new capital arrived at Lemlist from private investors or venture lenders."
+   "reasoning": "The source states 'Lemlist atteint 270 millions de dollars sans levée de fonds', indicating no fundraising occurred. The $270 million refers to valuation, not a raise. The operation described is a secondary transaction, not a company raise."
   },
   "google/gemini-2.5-flash-lite": {
    "amount_stated_for_this_event": true,
@@ -32,7 +32,7 @@
    "corrected_amount": null,
    "corrected_basis": null,
    "confidence": 100,
-   "reasoning": "The source explicitly states \"sans levée de fonds primaire\" and \"le mécanisme retenu ici repose intégralement sur le marché secondaire\" and \"sans injecter de capital dilutif dans la trésorerie opérationnelle\", indicating this was not a company_raise."
+   "reasoning": "The source text explicitly states \"sans levée de fonds primaire\" and \"sans aucun tour de capital-risque traditionnel\", indicating that the $270 million valuation is not a company raise. The transaction described is a \"cession secondaire\" (secondary sale) of $90 million, which is not a company_raise basis. Therefore, the amount is not a raise according to rule 1 and 2."
   }
  },
  "row": {
@@ -56,19 +56,19 @@
   "hq_country": "FR",
   "published_at": "2026-12-14 00:41:21"
  },
- "cost_usd": 0.023501,
+ "cost_usd": 0.023536,
  "cost_by_referee": {
-  "anthropic/claude-sonnet-4.5": 0.014603999999999999,
-  "openai/gpt-4o": 0.008522500000000002,
-  "google/gemini-2.5-flash-lite": 0.0003746000000000027
+  "anthropic/claude-sonnet-4.5": 0.014595000000000004,
+  "openai/gpt-4o": 0.008554999999999993,
+  "google/gemini-2.5-flash-lite": 0.0003863000000000061
  },
  "evidence_url": "https://web.archive.org/web/20261212221948/https://www.linformatique.org/lemlist-valorisation-270-millions-dollars-sans-levee-fonds/",
  "evidence_chars": 9326,
  "action": "reject",
  "correction": null,
  "live_row_needs_retraction": true,
- "note": "three-model adjudication of amount/3597eddada119b4686d40b921fc93745, two of three referees say reject. anthropic/claude-sonnet-4.5: The source clearly states this is NOT a fundraising: \"Lemlist atteint 270 millions de dollars sans levée de fonds\" and \"une opération secondaire de 90 millions de dollars\" where \"Contrairement à une levée de fonds classi; openai/gpt-4o: The source states 'Lemlist atteint 270 millions de dollars sans levée de fonds' and describes a secondary transaction, not a company raise. No new capital arrived at Lemlist from private investors or venture lenders.; google/gemini-2.5-flash-lite: The source explicitly states \"sans levée de fonds primaire\" and \"le mécanisme retenu ici repose intégralement sur le marché secondaire\" and \"sans injecter de capital dilutif dans la trésorerie opérationnelle\", indicating",
+ "note": "three-model adjudication of amount/3597eddada119b4686d40b921fc93745, two of three referees say reject. anthropic/claude-sonnet-4.5: The source clearly states this is NOT a fundraising: \"Lemlist atteint 270 millions de dollars sans levée de fonds\" and \"une opération secondaire de 90 millions de dollars\" where \"Contrairement à une levée de fonds classi; openai/gpt-4o: The source states 'Lemlist atteint 270 millions de dollars sans levée de fonds', indicating no fundraising occurred. The $270 million refers to valuation, not a raise. The operation described is a secondary transaction, ; google/gemini-2.5-flash-lite: The source text explicitly states \"sans levée de fonds primaire\" and \"sans aucun tour de capital-risque traditionnel\", indicating that the $270 million valuation is not a company raise. The transaction described is a \"ce",
  "who": "three-model adjudication (anthropic/claude-sonnet-4.5 + openai/gpt-4o + google/gemini-2.5-flash-lite), two of three",
- "ledger_rows_changed": 0,
- "written_at": "2026-12-27T19:46:22+00:00"
+ "ledger_rows_changed": 1,
+ "written_at": "2026-12-27T19:58:28+00:00"
 }
