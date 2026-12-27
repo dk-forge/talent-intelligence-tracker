@@ -1,7 +1,7 @@
 {
  "key": "amount/0bbe91520c8a80ea3b41eed33b5eb5c5",
  "label": "Cleveland-Cliffs $4,000,000,000",
- "status": "agree-dry-run",
+ "status": "applied",
  "referees": [
   "anthropic/claude-sonnet-4.5",
   "openai/gpt-4o"
@@ -9,21 +9,30 @@
  "verdicts": {
   "anthropic/claude-sonnet-4.5": {
    "amount_stated_for_this_event": true,
-   "money_basis": "project_finance",
+   "money_basis": "outbound_investment",
    "recommended": "edit",
    "corrected_amount": 4000000000,
-   "corrected_basis": "project_finance",
+   "corrected_basis": "outbound_investment",
    "confidence": 95,
-   "reasoning": "The source states \"a commitment to invest $4 billion across its union-represented facilities\" as part of a labor agreement. This is Cleveland-Cliffs committing to invest in its own facilities, not raising capital from external investors. This is capital expenditure/facility investment, which falls under project_finance (investment in assets/projects), not company_raise. The $4B is not new capital arriving from private investors or venture lenders."
+   "reasoning": "The source states Cleveland-Cliffs 'includes plans for a $4 billion investment in facilities.' This is capital expenditure by the company INTO its own facilities, not capital RAISED from external investors. Per the rules, 'outbound_investment: THIS employer is the one paying.' This is Cleveland-Cliffs spending/investing its own money in facility improvements, not receiving venture capital or other external funding. The basis should be outbound_investment, not company_raise."
   },
   "openai/gpt-4o": {
    "amount_stated_for_this_event": false,
-   "money_basis": "project_finance",
-   "recommended": "edit",
+   "money_basis": null,
+   "recommended": "reject",
    "corrected_amount": null,
-   "corrected_basis": "project_finance",
-   "confidence": 95,
-   "reasoning": "The source states 'a commitment to invest $4 billion across its union-represented facilities,' which indicates a planned investment rather than new capital raised from private investors or venture lenders. This aligns with 'project_finance' rather than 'company_raise.'"
+   "corrected_basis": null,
+   "confidence": 90,
+   "reasoning": "The source text states 'plans for a $4 billion investment in facilities,' which indicates a planned investment, not a completed company raise. The money basis 'company_raise' is incorrect as the text does not confirm new capital that arrived at the company from private investors or venture lenders."
+  },
+  "google/gemini-2.5-flash-lite": {
+   "amount_stated_for_this_event": true,
+   "money_basis": null,
+   "recommended": "reject",
+   "corrected_amount": null,
+   "corrected_basis": null,
+   "confidence": 90,
+   "reasoning": "The source text states \"plans for a $4 billion investment in facilities\" and \"committed $4B to facility investments\". This is not new capital that arrived at the employer from private investors or venture lenders, nor is it an equity round, venture debt, or convertible note. It is an investment in facilities as part of a contract ratification."
   }
  },
  "row": {
@@ -47,19 +56,19 @@
   "hq_country": null,
   "published_at": "2026-12-24 01:53:03"
  },
- "cost_usd": 0.02041,
+ "cost_usd": 0.011813,
  "cost_by_referee": {
-  "anthropic/claude-sonnet-4.5": 0.012342,
-  "openai/gpt-4o": 0.0080675
+  "anthropic/claude-sonnet-4.5": 0.00729,
+  "openai/gpt-4o": 0.0043225,
+  "google/gemini-2.5-flash-lite": 0.00020090000000000038
  },
- "evidence_url": "https://web.archive.org/web/20261224090454/https://www.manufacturingdive.com/news/united-steelworkers-cleveland-cliffs-ratify-4-year-labor-agreement/886742/",
- "evidence_chars": 8594,
- "action": "edit",
- "correction": {
-  "corrected_basis": "project_finance"
- },
- "note": "two-model adjudication of amount/0bbe91520c8a80ea3b41eed33b5eb5c5, both referees say edit. corrected_amount=None corrected_basis=project_finance. anthropic/claude-sonnet-4.5: The source states \"a commitment to invest $4 billion across its union-represented facilities\" as part of a labor agreement. This is Cleveland-Cliffs committing to invest in its own facilities, not raising capital from ex; openai/gpt-4o: The source states 'a commitment to invest $4 billion across its union-represented facilities,' which indicates a planned investment rather than new capital raised from private investors or venture lenders. This aligns wi",
- "who": "two-model adjudication (anthropic/claude-sonnet-4.5 + openai/gpt-4o)",
- "ledger_rows_changed": 0,
- "written_at": "2026-12-27T19:46:07+00:00"
+ "evidence_url": "stored-row-text",
+ "evidence_chars": 952,
+ "action": "reject",
+ "correction": null,
+ "live_row_needs_retraction": true,
+ "note": "three-model adjudication of amount/0bbe91520c8a80ea3b41eed33b5eb5c5, two of three referees say reject. anthropic/claude-sonnet-4.5: The source states Cleveland-Cliffs 'includes plans for a $4 billion investment in facilities.' This is capital expenditure by the company INTO its own facilities, not capital RAISED from external investors. Per the rules; openai/gpt-4o: The source text states 'plans for a $4 billion investment in facilities,' which indicates a planned investment, not a completed company raise. The money basis 'company_raise' is incorrect as the text does not confirm new; google/gemini-2.5-flash-lite: The source text states \"plans for a $4 billion investment in facilities\" and \"committed $4B to facility investments\". This is not new capital that arrived at the employer from private investors or venture lenders, nor is",
+ "who": "three-model adjudication (anthropic/claude-sonnet-4.5 + openai/gpt-4o + google/gemini-2.5-flash-lite), two of three",
+ "ledger_rows_changed": 1,
+ "written_at": "2026-12-27T19:58:15+00:00"
 }

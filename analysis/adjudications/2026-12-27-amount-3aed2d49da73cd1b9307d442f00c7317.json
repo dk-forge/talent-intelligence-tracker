@@ -1,7 +1,7 @@
 {
  "key": "amount/3aed2d49da73cd1b9307d442f00c7317",
  "label": "Acelen Renováveis $3,000,000,000",
- "status": "agree-dry-run",
+ "status": "applied",
  "referees": [
   "anthropic/claude-sonnet-4.5",
   "openai/gpt-4o"
@@ -13,8 +13,8 @@
    "recommended": "edit",
    "corrected_amount": 3000000000,
    "corrected_basis": "project_finance",
-   "confidence": 92,
-   "reasoning": "The source states \"Com investimentos previstos superiores a US$ 3 bilhões, a iniciativa inclui uma biorrefinaria\" (With investments forecast exceeding US$ 3 billion, the initiative includes a biorefinery). This is a project investment figure for building industrial infrastructure, not venture capital raised. The text describes financing led by IFC and HSBC for the project. This is project_finance (loan/facility for an asset/project), not company_raise (equity/venture capital)."
+   "confidence": 90,
+   "reasoning": "The source states 'Com investimentos previstos superiores a US$ 3 bilhões, a iniciativa inclui uma biorrefinaria' (With investments forecast exceeding US$ 3 billion, the initiative includes a biorefinery). This is a project investment figure for building industrial infrastructure, not venture capital raised. The text also mentions 'US$ 1,5 bilhão já está assegurado' via IFC and HSBC financing, confirming this is project finance/bank facility, not a company_raise from private investors."
   },
   "openai/gpt-4o": {
    "amount_stated_for_this_event": false,
@@ -23,7 +23,7 @@
    "corrected_amount": null,
    "corrected_basis": "project_finance",
    "confidence": 95,
-   "reasoning": "The source text states 'Com investimentos previstos superiores a US$ 3 bilhões,' indicating the amount is for a project, not a company raise. The basis should be 'project_finance' as it refers to financing for a specific project, not new capital arriving at the company from private investors."
+   "reasoning": "The source text states 'Com investimentos previstos superiores a US$ 3 bilhões, a iniciativa inclui uma biorrefinaria...' indicating the amount is for a project, not a company raise. The basis should be 'project_finance' as it refers to funding for a specific project, not new capital raised by the company."
   }
  },
  "row": {
@@ -47,10 +47,10 @@
   "hq_country": null,
   "published_at": "2026-12-11 12:35:26"
  },
- "cost_usd": 0.028473,
+ "cost_usd": 0.028661,
  "cost_by_referee": {
-  "anthropic/claude-sonnet-4.5": 0.01791,
-  "openai/gpt-4o": 0.010562500000000002
+  "anthropic/claude-sonnet-4.5": 0.018035999999999996,
+  "openai/gpt-4o": 0.010625000000000002
  },
  "evidence_url": "https://cenarioenergia.com.br/2026/12/10/acelen-renovaveis-nomeia-novo-ceo-para-liderar-projeto-de-us-3-bilhoes-em-saf-e-hvo/",
  "evidence_chars": 12000,
@@ -58,8 +58,8 @@
  "correction": {
   "corrected_basis": "project_finance"
  },
- "note": "two-model adjudication of amount/3aed2d49da73cd1b9307d442f00c7317, both referees say edit. corrected_amount=None corrected_basis=project_finance. anthropic/claude-sonnet-4.5: The source states \"Com investimentos previstos superiores a US$ 3 bilhões, a iniciativa inclui uma biorrefinaria\" (With investments forecast exceeding US$ 3 billion, the initiative includes a biorefinery). This is a proj; openai/gpt-4o: The source text states 'Com investimentos previstos superiores a US$ 3 bilhões,' indicating the amount is for a project, not a company raise. The basis should be 'project_finance' as it refers to financing for a specific",
+ "note": "two-model adjudication of amount/3aed2d49da73cd1b9307d442f00c7317, both referees say edit. corrected_amount=None corrected_basis=project_finance. anthropic/claude-sonnet-4.5: The source states 'Com investimentos previstos superiores a US$ 3 bilhões, a iniciativa inclui uma biorrefinaria' (With investments forecast exceeding US$ 3 billion, the initiative includes a biorefinery). This is a proj; openai/gpt-4o: The source text states 'Com investimentos previstos superiores a US$ 3 bilhões, a iniciativa inclui uma biorrefinaria...' indicating the amount is for a project, not a company raise. The basis should be 'project_finance'",
  "who": "two-model adjudication (anthropic/claude-sonnet-4.5 + openai/gpt-4o)",
- "ledger_rows_changed": 0,
- "written_at": "2026-12-27T19:46:16+00:00"
+ "ledger_rows_changed": 1,
+ "written_at": "2026-12-27T19:58:22+00:00"
 }

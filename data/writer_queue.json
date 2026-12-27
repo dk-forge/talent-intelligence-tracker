@@ -1,6 +1,6 @@
 {
-  "last_dispatch": "2026-12-27T19:45:15Z",
-  "last_tick": "2026-12-27T19:45:15Z",
+  "last_dispatch": "2026-12-27T20:01:47Z",
+  "last_tick": "2026-12-27T20:01:47Z",
   "orphans": [
     {
       "created_at": "2026-07-29T06:56:09Z",
@@ -247,46 +247,36 @@
     }
   ],
   "red_marks": {
-    "ticket:20261223T081111Z-adjudicate-rows": "2026-12-27T09:00:54Z"
+    "ticket:20261223T081111Z-adjudicate-rows": "2026-12-27T09:00:54Z",
+    "ticket:20261227T195709Z-adjudicate-rows": "2026-12-27T19:59:38Z"
   },
   "tickets": [
     {
       "attempts": 0,
-      "dispatched_at": "2026-12-17T16:33:26Z",
+      "dispatched_at": "2026-12-27T20:01:47Z",
       "history": [
         {
-          "at": "2026-12-17T16:24:58Z",
-          "detail": "scheduled link hygiene (20 */8 * * *)",
+          "at": "2026-12-27T20:01:42Z",
+          "detail": "carry the Acelen money_basis ruling to the site (todo#3477)",
           "event": "queued"
         },
         {
-          "at": "2026-12-17T16:33:26Z",
+          "at": "2026-12-27T20:01:47Z",
           "detail": "",
           "event": "dispatched"
-        },
-        {
-          "at": "2026-12-17T16:48:10Z",
-          "detail": "run 50102411068",
-          "event": "bound"
-        },
-        {
-          "at": "2026-12-17T17:02:18Z",
-          "detail": "run 50102411068",
-          "event": "landed"
         }
       ],
-      "id": "20261217T162458Z-archive-sources",
+      "id": "20261227T200142Z-enrich",
       "inputs": {
         "dry_run": "false"
       },
-      "landed_at": "2026-12-17T17:02:18Z",
       "priority": 0,
-      "reason": "scheduled link hygiene (20 */8 * * *)",
-      "requested_at": "2026-12-17T16:24:58Z",
+      "reason": "carry the Acelen money_basis ruling to the site (todo#3477)",
+      "requested_at": "2026-12-27T20:01:42Z",
       "requested_by": "dakotta-labs",
-      "run_id": "50102411068",
-      "state": "landed",
-      "workflow": "archive-sources.yml"
+      "run_id": null,
+      "state": "dispatched",
+      "workflow": "enrich.yml"
     },
     {
       "attempts": 0,
@@ -2538,6 +2528,45 @@
       "requested_by": "dakotta-labs",
       "run_id": "52161809366",
       "state": "landed",
+      "workflow": "adjudicate-rows.yml"
+    },
+    {
+      "attempts": 0,
+      "dispatched_at": "2026-12-27T19:57:15Z",
+      "history": [
+        {
+          "at": "2026-12-27T19:57:09Z",
+          "detail": "money figure contradictions todo#3477",
+          "event": "queued"
+        },
+        {
+          "at": "2026-12-27T19:57:15Z",
+          "detail": "",
+          "event": "dispatched"
+        },
+        {
+          "at": "2026-12-27T19:59:38Z",
+          "detail": "run 52163212714",
+          "event": "bound"
+        },
+        {
+          "at": "2026-12-27T19:59:38Z",
+          "detail": "conclusion failure",
+          "event": "failed"
+        }
+      ],
+      "id": "20261227T195709Z-adjudicate-rows",
+      "inputs": {
+        "dry_run": "false",
+        "reason": "money figure contradictions (todo#3477)",
+        "rows": "0bbe91520c8a80ea3b41eed33b5eb5c5,3aed2d49da73cd1b9307d442f00c7317,3597eddada119b4686d40b921fc93745,07597abdc36d1cc2bc8bdb13cda86e4b"
+      },
+      "priority": 0,
+      "reason": "money figure contradictions todo#3477",
+      "requested_at": "2026-12-27T19:57:09Z",
+      "requested_by": "dakotta-labs",
+      "run_id": "52163212714",
+      "state": "failed",
       "workflow": "adjudicate-rows.yml"
     }
   ],
