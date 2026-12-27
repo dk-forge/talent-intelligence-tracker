@@ -20,6 +20,11 @@
       "last": 1798299254,
       "subject": "CI RED: drain-writers: RuntimeError: gh run list -L 200 --json databaseId,workflowName,status,conclusion,createdAt,updatedAt,event failed: failed to get runs: HTTP 403: API rate li"
     },
+    "drain-writers:main:2302a8e431e9acc4": {
+      "first": 1798349666,
+      "last": 1798349666,
+      "subject": "CI RED: drain-writers: RuntimeError: gh run list -L 200 --json databaseId,workflowName,status,conclusion,createdAt,updatedAt,event failed: failed to get runs: HTTP 403: API rate li"
+    },
     "drain-writers:main:2e81661ce7c364f0": {
       "first": 1797846715,
       "last": 1797846715,
@@ -121,6 +126,6 @@
       "subject": "Spend is at the monthly allowance"
     }
   },
-  "updated_at": "2026-12-27T01:36:10+00:00",
+  "updated_at": "2026-12-27T05:34:26+00:00",
   "version": 1
 }
