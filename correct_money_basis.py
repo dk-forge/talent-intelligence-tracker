@@ -186,6 +186,11 @@ def rows_with_a_figure(conn) -> list[dict]:
     for row in rows:
         figure = (row["funding_amount"], row["funding_amount_usd"], row["money_basis"])
         row["ruled_basis"] = ruled.get(row["signal_id"]) == figure
+    decided = adjudicated_bases()
+    for row in rows:
+        usd, basis = decided.get(row["signal_id"], (None, None))
+        if basis and usd == row["funding_amount_usd"]:
+            row["adjudicated_basis"] = basis
     return rows
 
 
@@ -198,7 +203,12 @@ def verdict(row: dict) -> str:
     this pass MORE conservative: a tell that appears solely in the body of an
     article is a tell this pass cannot see, so it leaves the row summable. It
     never invents an exclusion the write path would not have made.
+
+    A referee exclusion recorded for this figure wins: the referees read the
+    source, and this pass reads two lines of it.
     """
+    if row.get("adjudicated_basis"):
+        return row["adjudicated_basis"]
     return money_raised.basis(
         row.get("deal_type"), row.get("company"),
         row.get("headline"), row.get("summary"))
@@ -339,6 +349,34 @@ def accepted_amounts(spec_dir: Path | None = None) -> dict[str, int]:
                 and len(verdicts) >= 2 and all(v.get("recommended") == "accept" for v in verdicts)
                 and usd):
             out[signal_id] = int(usd)
+    return out
+
+
+def adjudicated_bases(spec_dir: Path | None = None) -> dict[str, tuple[int, str]]:
+    """{signal_id: (usd, basis)} for every applied ruling that EXCLUDES a figure.
+
+    Read from the specs rather than from `money_basis`, because the column is
+    what this pass overwrites. On 2026-11-29 two referees ruled Perha's $112.5M
+    an acquisition; the column later read `company_raise` again (a "Series A"
+    beside an `acquired` label), and the row was back in the published total
+    with a closed finding that no referee could reopen. A later applied ruling
+    on the same signal supersedes an earlier one.
+    """
+    out: dict[str, tuple[int, str]] = {}
+    for path in sorted((spec_dir or ADJUDICATION_DIR).glob("*-amount-*.json")):
+        try:
+            spec = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        check, _, signal_id = str(spec.get("key") or "").partition("/")
+        if check != "amount" or spec.get("status") not in ("applied", "owner-ruled"):
+            continue
+        out.pop(signal_id, None)
+        correction = spec.get("correction") or {}
+        basis = correction.get("corrected_basis")
+        usd = correction.get("corrected_amount") or (spec.get("row") or {}).get("funding_amount_usd")
+        if spec.get("action") == "edit" and basis in money_raised.EXCLUDING_DEAL_TYPES and usd:
+            out[signal_id] = (int(usd), basis)
     return out
 
 
