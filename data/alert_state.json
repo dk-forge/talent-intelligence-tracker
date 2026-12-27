@@ -1,5 +1,10 @@
 {
   "open": {
+    "adjudicate-rows:main:7f8ec31963bd0908": {
+      "first": 1798401579,
+      "last": 1798401579,
+      "subject": "CI RED: adjudicate-rows: analysis/adjudications/ and list it for the owner."
+    },
     "backfill-gdelt-2026:main:50bce181f01d6d18": {
       "first": 1788722284,
       "last": 1788722284,
@@ -136,6 +141,6 @@
       "subject": "Spend is at the monthly allowance"
     }
   },
-  "updated_at": "2026-12-27T15:34:32+00:00",
+  "updated_at": "2026-12-27T19:59:46+00:00",
   "version": 1
 }
