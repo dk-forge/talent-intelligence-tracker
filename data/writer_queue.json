@@ -252,73 +252,6 @@
   "tickets": [
     {
       "attempts": 0,
-      "dispatched_at": "2026-12-27T19:45:15Z",
-      "history": [
-        {
-          "at": "2026-12-27T19:45:11Z",
-          "detail": "money figure contradictions dry run todo#3477",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-27T19:45:15Z",
-          "detail": "",
-          "event": "dispatched"
-        }
-      ],
-      "id": "20261227T194511Z-adjudicate-rows",
-      "inputs": {
-        "dry_run": "true",
-        "reason": "money figure contradictions, dry run (todo#3477)",
-        "rows": "0bbe91520c8a80ea3b41eed33b5eb5c5,3aed2d49da73cd1b9307d442f00c7317,3597eddada119b4686d40b921fc93745,07597abdc36d1cc2bc8bdb13cda86e4b"
-      },
-      "priority": 0,
-      "reason": "money figure contradictions dry run todo#3477",
-      "requested_at": "2026-12-27T19:45:11Z",
-      "requested_by": "dakotta-labs",
-      "run_id": null,
-      "state": "dispatched",
-      "workflow": "adjudicate-rows.yml"
-    },
-    {
-      "attempts": 0,
-      "dispatched_at": "2026-12-17T09:47:37Z",
-      "history": [
-        {
-          "at": "2026-12-17T09:42:31Z",
-          "detail": "scheduled link hygiene (40 9 * * *)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-17T09:47:37Z",
-          "detail": "",
-          "event": "dispatched"
-        },
-        {
-          "at": "2026-12-17T09:51:42Z",
-          "detail": "run 50024268986",
-          "event": "bound"
-        },
-        {
-          "at": "2026-12-17T09:51:42Z",
-          "detail": "run 50024268986",
-          "event": "landed"
-        }
-      ],
-      "id": "20261217T094231Z-enrich",
-      "inputs": {
-        "dry_run": "false"
-      },
-      "landed_at": "2026-12-17T09:51:42Z",
-      "priority": 0,
-      "reason": "scheduled link hygiene (40 9 * * *)",
-      "requested_at": "2026-12-17T09:42:31Z",
-      "requested_by": "dakotta-labs",
-      "run_id": "50024268986",
-      "state": "landed",
-      "workflow": "enrich.yml"
-    },
-    {
-      "attempts": 0,
       "dispatched_at": "2026-12-17T16:33:26Z",
       "history": [
         {
@@ -2566,6 +2499,46 @@
       "run_id": "52138315914",
       "state": "landed",
       "workflow": "archive-sources.yml"
+    },
+    {
+      "attempts": 0,
+      "dispatched_at": "2026-12-27T19:45:15Z",
+      "history": [
+        {
+          "at": "2026-12-27T19:45:11Z",
+          "detail": "money figure contradictions dry run todo#3477",
+          "event": "queued"
+        },
+        {
+          "at": "2026-12-27T19:45:15Z",
+          "detail": "",
+          "event": "dispatched"
+        },
+        {
+          "at": "2026-12-27T19:47:34Z",
+          "detail": "run 52161809366",
+          "event": "bound"
+        },
+        {
+          "at": "2026-12-27T19:47:34Z",
+          "detail": "run 52161809366",
+          "event": "landed"
+        }
+      ],
+      "id": "20261227T194511Z-adjudicate-rows",
+      "inputs": {
+        "dry_run": "true",
+        "reason": "money figure contradictions, dry run (todo#3477)",
+        "rows": "0bbe91520c8a80ea3b41eed33b5eb5c5,3aed2d49da73cd1b9307d442f00c7317,3597eddada119b4686d40b921fc93745,07597abdc36d1cc2bc8bdb13cda86e4b"
+      },
+      "landed_at": "2026-12-27T19:47:34Z",
+      "priority": 0,
+      "reason": "money figure contradictions dry run todo#3477",
+      "requested_at": "2026-12-27T19:45:11Z",
+      "requested_by": "dakotta-labs",
+      "run_id": "52161809366",
+      "state": "landed",
+      "workflow": "adjudicate-rows.yml"
     }
   ],
   "version": 1
