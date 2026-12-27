@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.64",
+   "date": "2026-12-27",
+   "tag": "Change",
+   "text": "On phones, small text on the tracker page is now at least 14 pixels, so it is easier to read."
+  },
+  {
    "version": "1.122.63",
    "date": "2026-12-25",
    "tag": "Fix",
