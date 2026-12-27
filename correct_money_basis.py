@@ -186,7 +186,10 @@ def rows_with_a_figure(conn) -> list[dict]:
     for row in rows:
         figure = (row["funding_amount"], row["funding_amount_usd"], row["money_basis"])
         row["ruled_basis"] = ruled.get(row["signal_id"]) == figure
-    decided = adjudicated_bases()
+    notes = [r[0] for r in conn.execute(
+        "SELECT notes FROM signals WHERE substr(notes, 1, ?) = ?",
+        (len(ADJUDICATED_PREFIX), ADJUDICATED_PREFIX))]
+    decided = adjudicated_bases(applied_notes=notes)
     for row in rows:
         usd, basis = decided.get(row["signal_id"], (None, None))
         if basis and usd == row["funding_amount_usd"]:
@@ -352,7 +355,8 @@ def accepted_amounts(spec_dir: Path | None = None) -> dict[str, int]:
     return out
 
 
-def adjudicated_bases(spec_dir: Path | None = None) -> dict[str, tuple[int, str]]:
+def adjudicated_bases(spec_dir: Path | None = None,
+                      applied_notes: list[str] = ()) -> dict[str, tuple[int, str]]:
     """{signal_id: (usd, basis)} for every applied ruling that EXCLUDES a figure.
 
     Read from the specs rather than from `money_basis`, because the column is
@@ -361,6 +365,9 @@ def adjudicated_bases(spec_dir: Path | None = None) -> dict[str, tuple[int, str]
     beside an `acquired` label), and the row was back in the published total
     with a closed finding that no referee could reopen. A later applied ruling
     on the same signal supersedes an earlier one.
+
+    `apply_from_spec` leaves a dry run's spec saying "agree-dry-run", so such a
+    spec counts only when a revision note carries its ruling.
     """
     out: dict[str, tuple[int, str]] = {}
     for path in sorted((spec_dir or ADJUDICATION_DIR).glob("*-amount-*.json")):
@@ -369,7 +376,11 @@ def adjudicated_bases(spec_dir: Path | None = None) -> dict[str, tuple[int, str]
         except (OSError, ValueError):
             continue
         check, _, signal_id = str(spec.get("key") or "").partition("/")
-        if check != "amount" or spec.get("status") not in ("applied", "owner-ruled"):
+        status, note = spec.get("status"), str(spec.get("note") or "")[:400]
+        applied = status in ("applied", "owner-ruled") or (
+            status == "agree-dry-run" and note
+            and any(n.endswith(f": {note}") for n in applied_notes))
+        if check != "amount" or not applied:
             continue
         out.pop(signal_id, None)
         correction = spec.get("correction") or {}

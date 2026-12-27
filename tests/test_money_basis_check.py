@@ -608,10 +608,10 @@ def test_referee_batch_matches_the_twenty_largest_displayed_figures(conn):
     assert f'"rows":"{expected}"' in command
 
 
-def _ruling(directory, name, action, correction, status="applied", usd=70_000_000):
+def _ruling(directory, name, action, correction, status="applied", usd=70_000_000, note="ruled"):
     directory.mkdir(exist_ok=True)
     (directory / f"{name}-amount-s1.json").write_text(json.dumps({
-        "key": "amount/s1", "status": status, "action": action,
+        "key": "amount/s1", "status": status, "action": action, "note": note,
         "correction": correction, "row": {"funding_amount_usd": usd}}))
 
 
@@ -624,6 +624,16 @@ def test_a_referee_exclusion_survives_the_column_being_overwritten(conn, tmp_pat
     verdict, lines = cmb.check(conn, offline=True)
     assert verdict == cmb.FAIL
     assert "FAIL  stale verdict: 1 published row" in "\n".join(lines)
+
+
+def test_a_dry_run_ruling_applied_later_from_its_spec_still_excludes(conn, tmp_path, monkeypatch):
+    # apply_from_spec writes the revision and leaves the spec "agree-dry-run".
+    monkeypatch.setattr(cmb, "ADJUDICATION_DIR", tmp_path / "adj")
+    note = "two-model adjudication of amount/s1, both referees say edit"
+    _row(conn, notes=f"{cmb.ADJUDICATED_PREFIX} two referees: {note}")
+    _ruling(tmp_path / "adj", "2026-11-29", "edit", {"corrected_basis": "acquisition"},
+            status="agree-dry-run", note=note)
+    assert [v for _, v in cmb.changes(cmb.rows_with_a_figure(conn), force=True)] == ["acquisition"]
 
 
 @pytest.mark.parametrize("later,status,usd", [
