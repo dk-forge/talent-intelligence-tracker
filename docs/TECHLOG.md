@@ -1,3 +1,30 @@
+## 2026-12-27 - Weekly benchmark: landmarks 14/20 (last recorded 14/20), 7-night ingest health (docs only)
+
+**What.** `check_landmarks.py`: 14 of 20 held, the same 6 standing gaps (Databricks, Anysphere x2, Helsing, Reflection AI, Anduril), 0 regressions. Recall gold sets (measured 2026-12-21): world 93/152, US 32/52, Europe 30/50; all three are due for a new reference set (window closed 51 days ago). No ranking is claimed.
+
+| Date | Landmarks held | Prior | Top gap |
+|---|---|---|---|
+| 2026-12-27 | 14/20 | 14/20 (2026-11-29) | 6 standing gaps, 0 regressions |
+
+Six daily collectors (gdelt, google_news, national_press, sec_edgar, sec_form_d, ats_boards), from `source_health`, UTC days:
+
+| Night | Found | Stored | Cost USD | Degraded |
+|---|---|---|---|---|
+| 12-21 | 26,361 | 275 | 0.449 | none |
+| 12-22 | 25,111 | 402 | 0.544 | gdelt |
+| 12-23 | 4,496 | 271 | 0.388 | gdelt |
+| 12-24 | 25,445 | 433 | 0.579 | gdelt |
+| 12-25 | 26,457 | 295 | 0.602 | gdelt |
+| 12-26 | 24,964 | 164 | 0.244 | none |
+| 12-27 | 24,675 | 153 | 0.272 | gdelt |
+
+Spend: $10.94 of $16.00 for December, projected $12.57 (committed ledger, a floor). OpenRouter `limit_remaining` not read (no key here).
+
+**Red, not fixed here.** `money-basis-check.yml` has failed on each scheduled run 12-22 to 12-27: 5 published rows ($7.40bn) summed as raises that their text attributes to something else (project cost, acquisition price, committed revenue). The documented path is `adjudicate-rows.yml`, queued; its 12-23 ticket failed.
+
+**Guard:** none (a measurement)
+**Class:** novel (a measurement; no defect fixed)
+
 ## 2026-12-02 - November scheduled tests and money-basis checks recovered
 
 - **Tests, 27 November.** [Scheduled run 45924576643](https://github.com/dk-forge/talent-intelligence-tracker/actions/runs/45924576643) failed only the real Chrome launch test. The browser stayed up for 30 seconds without writing its `DevToolsActivePort` file, so the test had no debug target. The logs establish the timeout and missing file. The next [scheduled run 45930396901](https://github.com/dk-forge/talent-intelligence-tracker/actions/runs/45930396901) passed. The separate 1 December failure in [run 46763503008](https://github.com/dk-forge/talent-intelligence-tracker/actions/runs/46763503008) was the gate-classifier smoke test, where all 431 sampled leads routed to UNCERTAIN. [Scheduled run 46773217323](https://github.com/dk-forge/talent-intelligence-tracker/actions/runs/46773217323) passed at `b8499b7d`.
