@@ -202,3 +202,9 @@ def test_signup_status_route_is_keyed_not_public():
               / 'includes' / 'signup-status.php').read_text()
     assert "'permission_callback' => function_exists('tit_api_permission') ? 'tit_api_permission' : '__return_false'" in source
     assert '__return_true' not in source
+
+
+def test_signup_status_is_unknown_not_zero_when_the_query_fails():
+    result = run('status', 'broken')
+    assert result['status'] == 503
+    assert result['data'] == {'code': 'unreadable'}

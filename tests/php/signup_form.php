@@ -87,6 +87,7 @@ class SignupRequest {
 }
 class SignupDB {
     public $prefix = 'wp_';
+    public $last_error = '';
     private $db;
     public function __construct() {
         $this->db = new SQLite3(':memory:');
@@ -103,7 +104,9 @@ class SignupDB {
     }
     public function get_var($sql) { return $this->db->querySingle($sql); }
     public function get_results($sql, $format) {
-        $result = $this->db->query($sql);
+        $this->last_error = '';
+        $result = @$this->db->query($sql);
+        if ($result === false) { $this->last_error = $this->db->lastErrorMsg(); return array(); }
         $rows = array();
         while ($row = $result->fetchArray(SQLITE3_ASSOC)) $rows[] = $row;
         return $rows;
@@ -243,6 +246,7 @@ if ($case === 'status') {
         $wpdb->query("INSERT INTO wp_tit_signup_pending (request_id, email, form_version, placement, consent, preferences, created_gmt, status)
             VALUES ('id$i', 'secret$i@example.test', 'v', 'p', '{}', '{}', '" . gmdate('Y-m-d H:i:s', time() - $age) . "', '$status')");
     }
+    if ($argv[2] ?? '' === 'broken') $wpdb->query('DROP TABLE wp_tit_signup_pending');
     $response = $GLOBALS['routes']['/signup-status']();
     echo json_encode(array('status' => $response->status, 'data' => $response->data, 'json' => json_encode($response->data)));
     exit;

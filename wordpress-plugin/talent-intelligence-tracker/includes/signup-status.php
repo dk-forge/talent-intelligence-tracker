@@ -24,7 +24,9 @@ function tit_signup_status_counts() {
         gmdate('Y-m-d H:i:s', $now - 15 * MINUTE_IN_SECONDS),
         gmdate('Y-m-d H:i:s', $now - DAY_IN_SECONDS),
         gmdate('Y-m-d H:i:s', $now - 7 * DAY_IN_SECONDS)), ARRAY_A);
-    if (!is_array($rows)) return null;
+    // wpdb::get_results() answers an empty array on a database error, which would read as
+    // "nothing pending". Say UNKNOWN (null) instead; the route turns it into a 503.
+    if (!is_array($rows) || !empty($wpdb->last_error)) return null;
     $by_status = array();
     foreach ($rows as $row) $by_status[(string) $row['status']][(string) $row['bucket']] = (int) $row['n'];
     $pending = $by_status['pending'] ?? array();
