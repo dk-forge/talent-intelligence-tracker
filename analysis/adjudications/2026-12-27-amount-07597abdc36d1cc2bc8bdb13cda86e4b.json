@@ -1,0 +1,65 @@
+{
+ "key": "amount/07597abdc36d1cc2bc8bdb13cda86e4b",
+ "label": "Holambique Energia, Lda. $20,000,000",
+ "status": "agree-dry-run",
+ "referees": [
+  "anthropic/claude-sonnet-4.5",
+  "openai/gpt-4o"
+ ],
+ "verdicts": {
+  "anthropic/claude-sonnet-4.5": {
+   "amount_stated_for_this_event": true,
+   "money_basis": "project_finance",
+   "recommended": "edit",
+   "corrected_amount": 20000000,
+   "corrected_basis": "project_finance",
+   "confidence": 85,
+   "reasoning": "The source states the facility is \"Valued at approximately USD 20 million\" - this is the valuation of the manufacturing facility/project itself, not a venture capital raise. The text describes a groundbreaking ceremony for building a factory, which is capital investment in a physical asset/project. Per the rules, \"project_finance: a loan or bank facility advanced against an asset or a project.\" This is infrastructure/project investment, not company_raise."
+  },
+  "openai/gpt-4o": {
+   "amount_stated_for_this_event": false,
+   "money_basis": "project_finance",
+   "recommended": "edit",
+   "corrected_amount": null,
+   "corrected_basis": "project_finance",
+   "confidence": 95,
+   "reasoning": "The source text states 'Valued at approximately USD 20 million, the investment is expected to create more than 200 direct jobs,' indicating the amount is an investment for a project, not a company raise. The basis should be 'project_finance' as it refers to building a facility, not new capital arriving at the company."
+  }
+ },
+ "row": {
+  "company": "Holambique Energia, Lda.",
+  "headline": "Mozambique: USD 20 million electrical materials factory to be built at Beluluane Industrial Park",
+  "summary": "Holambique Energia, Lda. and Kintech International are building a new electrical materials manufacturing facility at Beluluane Industrial Park, valued at approximately USD 20 million. The investment is expected to create over 200 direct jobs, with 94% of the workforce being Mozambican.",
+  "funding_amount": "USD 20 million",
+  "funding_amount_usd": 20000000,
+  "funding_stage": "other",
+  "deal_type": null,
+  "money_basis": "company_raise",
+  "source_url": "https://clubofmozambique.com/news/mozambique-usd-20-million-electrical-materials-factory-to-be-built-at-beluluane-industrial-park/",
+  "source_name": "Club of Mozambique",
+  "published_date": "2026-12-11",
+  "collector": "national_press",
+  "city": null,
+  "region": null,
+  "state": null,
+  "country": "MZ",
+  "hq_city": null,
+  "hq_country": null,
+  "published_at": "2026-12-11 13:26:32"
+ },
+ "cost_usd": 0.016203,
+ "cost_by_referee": {
+  "anthropic/claude-sonnet-4.5": 0.009870000000000004,
+  "openai/gpt-4o": 0.006332500000000005
+ },
+ "evidence_url": "https://clubofmozambique.com/news/mozambique-usd-20-million-electrical-materials-factory-to-be-built-at-beluluane-industrial-park/",
+ "evidence_chars": 4933,
+ "action": "edit",
+ "correction": {
+  "corrected_basis": "project_finance"
+ },
+ "note": "two-model adjudication of amount/07597abdc36d1cc2bc8bdb13cda86e4b, both referees say edit. corrected_amount=None corrected_basis=project_finance. anthropic/claude-sonnet-4.5: The source states the facility is \"Valued at approximately USD 20 million\" - this is the valuation of the manufacturing facility/project itself, not a venture capital raise. The text describes a groundbreaking ceremony f; openai/gpt-4o: The source text states 'Valued at approximately USD 20 million, the investment is expected to create more than 200 direct jobs,' indicating the amount is an investment for a project, not a company raise. The basis should",
+ "who": "two-model adjudication (anthropic/claude-sonnet-4.5 + openai/gpt-4o)",
+ "ledger_rows_changed": 0,
+ "written_at": "2026-12-27T19:46:28+00:00"
+}

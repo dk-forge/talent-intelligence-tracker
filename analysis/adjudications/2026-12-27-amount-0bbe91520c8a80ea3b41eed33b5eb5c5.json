@@ -1,0 +1,65 @@
+{
+ "key": "amount/0bbe91520c8a80ea3b41eed33b5eb5c5",
+ "label": "Cleveland-Cliffs $4,000,000,000",
+ "status": "agree-dry-run",
+ "referees": [
+  "anthropic/claude-sonnet-4.5",
+  "openai/gpt-4o"
+ ],
+ "verdicts": {
+  "anthropic/claude-sonnet-4.5": {
+   "amount_stated_for_this_event": true,
+   "money_basis": "project_finance",
+   "recommended": "edit",
+   "corrected_amount": 4000000000,
+   "corrected_basis": "project_finance",
+   "confidence": 95,
+   "reasoning": "The source states \"a commitment to invest $4 billion across its union-represented facilities\" as part of a labor agreement. This is Cleveland-Cliffs committing to invest in its own facilities, not raising capital from external investors. This is capital expenditure/facility investment, which falls under project_finance (investment in assets/projects), not company_raise. The $4B is not new capital arriving from private investors or venture lenders."
+  },
+  "openai/gpt-4o": {
+   "amount_stated_for_this_event": false,
+   "money_basis": "project_finance",
+   "recommended": "edit",
+   "corrected_amount": null,
+   "corrected_basis": "project_finance",
+   "confidence": 95,
+   "reasoning": "The source states 'a commitment to invest $4 billion across its union-represented facilities,' which indicates a planned investment rather than new capital raised from private investors or venture lenders. This aligns with 'project_finance' rather than 'company_raise.'"
+  }
+ },
+ "row": {
+  "company": "Cleveland-Cliffs",
+  "headline": "USW, Cleveland-Cliffs ratify contract with $4B facility investment plans",
+  "summary": "USW and Cleveland-Cliffs have ratified a four-year contract that includes plans for a $4 billion investment in facilities. The agreement also guarantees wage increases, pension improvements, and affordable healthcare through August 2030.",
+  "funding_amount": "$4B",
+  "funding_amount_usd": 4000000000,
+  "funding_stage": "other",
+  "deal_type": null,
+  "money_basis": "company_raise",
+  "source_url": "https://www.manufacturingdive.com/news/united-steelworkers-cleveland-cliffs-ratify-4-year-labor-agreement/886742/",
+  "source_name": "Manufacturing Dive",
+  "published_date": "2026-12-23",
+  "collector": "national_press",
+  "city": null,
+  "region": "North America",
+  "state": null,
+  "country": "US",
+  "hq_city": null,
+  "hq_country": null,
+  "published_at": "2026-12-24 01:53:03"
+ },
+ "cost_usd": 0.02041,
+ "cost_by_referee": {
+  "anthropic/claude-sonnet-4.5": 0.012342,
+  "openai/gpt-4o": 0.0080675
+ },
+ "evidence_url": "https://web.archive.org/web/20261224090454/https://www.manufacturingdive.com/news/united-steelworkers-cleveland-cliffs-ratify-4-year-labor-agreement/886742/",
+ "evidence_chars": 8594,
+ "action": "edit",
+ "correction": {
+  "corrected_basis": "project_finance"
+ },
+ "note": "two-model adjudication of amount/0bbe91520c8a80ea3b41eed33b5eb5c5, both referees say edit. corrected_amount=None corrected_basis=project_finance. anthropic/claude-sonnet-4.5: The source states \"a commitment to invest $4 billion across its union-represented facilities\" as part of a labor agreement. This is Cleveland-Cliffs committing to invest in its own facilities, not raising capital from ex; openai/gpt-4o: The source states 'a commitment to invest $4 billion across its union-represented facilities,' which indicates a planned investment rather than new capital raised from private investors or venture lenders. This aligns wi",
+ "who": "two-model adjudication (anthropic/claude-sonnet-4.5 + openai/gpt-4o)",
+ "ledger_rows_changed": 0,
+ "written_at": "2026-12-27T19:46:07+00:00"
+}
