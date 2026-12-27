@@ -609,10 +609,11 @@ def test_referee_batch_matches_the_twenty_largest_displayed_figures(conn):
 
 
 def _ruling(directory, name, action, correction, status="applied", usd=70_000_000, note="ruled"):
+    # usd=None writes no "row", the shape of an owner ruling spec.
     directory.mkdir(exist_ok=True)
     (directory / f"{name}-amount-s1.json").write_text(json.dumps({
         "key": "amount/s1", "status": status, "action": action, "note": note,
-        "correction": correction, "row": {"funding_amount_usd": usd}}))
+        "correction": correction, **({"row": {"funding_amount_usd": usd}} if usd else {})}))
 
 
 def test_a_referee_exclusion_survives_the_column_being_overwritten(conn, tmp_path, monkeypatch):
@@ -666,6 +667,15 @@ def test_a_replay_note_is_proof_only_for_its_own_signal_and_figure(
     _ruling(tmp_path / "adj", "2026-11-29", "edit", _EXCLUDE, status=status)
     row = [r for r in cmb.rows_with_a_figure(conn) if r["signal_id"] == "s1"]
     assert bool(cmb.changes(row, force=True)) is excluded
+
+
+@pytest.mark.parametrize("applied", [True, False])
+def test_an_owner_spec_with_no_figure_takes_it_from_the_revision_it_wrote(
+        conn, tmp_path, monkeypatch, applied):
+    monkeypatch.setattr(cmb, "ADJUDICATION_DIR", tmp_path / "adj")
+    _row(conn, notes=f"{cmb.ADJUDICATED_PREFIX} owner: ruled" if applied else None)
+    _ruling(tmp_path / "adj", "2026-10-19", "edit", _EXCLUDE, status="owner-ruled", usd=None)
+    assert bool(cmb.changes(cmb.rows_with_a_figure(conn), force=True)) is applied
 
 
 @pytest.mark.parametrize("later,status,usd", [

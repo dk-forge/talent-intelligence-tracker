@@ -386,9 +386,14 @@ def adjudicated_bases(spec_dir: Path | None = None,
         usd = correction.get("corrected_amount") or (spec.get("row") or {}).get("funding_amount_usd")
         status = spec.get("status")
         note = str(spec.get("note") or spec.get("ruling") or "")[:400]
-        proven = bool(note) and any(
-            sid == signal_id and figure == usd and text.endswith(f": {note}")
-            for sid, figure, text in replayed)
+        # An owner spec may state no figure: it is then the one on the revision
+        # the ruling wrote.
+        figures = [figure for sid, figure, text in replayed
+                   if note and sid == signal_id and text.endswith(f": {note}")
+                   and usd in (None, figure)]
+        proven = bool(figures)
+        if usd is None and figures:
+            usd = figures[-1]
         if not (status == "applied" or (status in ("agree-dry-run", "owner-ruled") and proven)):
             continue
         out.pop(signal_id, None)
