@@ -608,6 +608,39 @@ def test_referee_batch_matches_the_twenty_largest_displayed_figures(conn):
     assert f'"rows":"{expected}"' in command
 
 
+def _ruling(directory, correction, status="applied", action="edit", usd=70_000_000):
+    directory.mkdir(exist_ok=True)
+    (directory / "2026-11-29-amount-h1.json").write_text(json.dumps({
+        "key": "amount/h1", "status": status, "action": action,
+        "correction": correction, "row": {"funding_amount_usd": usd}}))
+
+
+def test_an_applied_referee_exclusion_survives_the_column_being_overwritten(conn, tmp_path, monkeypatch):
+    # Perha: ruled an acquisition, then re-judged to company_raise and summed.
+    # The spec's subject is the content_hash, which is not always the signal_id.
+    monkeypatch.setattr(cmb, "ADJUDICATION_DIR", tmp_path / "adj")
+    _row(conn)
+    _ruling(tmp_path / "adj", {"corrected_basis": "acquisition"})
+    assert [v for _, v in cmb.changes(cmb.rows_with_a_figure(conn), force=True)] == ["acquisition"]
+    verdict, lines = cmb.check(conn, offline=True)
+    assert verdict == cmb.FAIL
+    assert "FAIL  stale verdict: 1 published row" in "\n".join(lines)
+
+
+@pytest.mark.parametrize("over", [
+    {"status": "agree-dry-run"},      # never shown to have run
+    {"status": "owner-ruled"},        # may never have been queued
+    {"status": "disagree"},
+    {"action": "reject"},
+    {"usd": 1_000_000},               # ruled on a different figure
+])
+def test_only_an_applied_ruling_on_this_figure_excludes(conn, tmp_path, monkeypatch, over):
+    monkeypatch.setattr(cmb, "ADJUDICATION_DIR", tmp_path / "adj")
+    _row(conn)
+    _ruling(tmp_path / "adj", {"corrected_basis": "acquisition"}, **over)
+    assert cmb.changes(cmb.rows_with_a_figure(conn)) == []
+
+
 @pytest.mark.parametrize("force", [False, True])
 def test_rejudging_cannot_promote_an_adjudicated_exclusion(conn, force):
     # The short text suggests a raise but the source identified a different recipient.
