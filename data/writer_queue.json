@@ -253,71 +253,6 @@
   "tickets": [
     {
       "attempts": 0,
-      "dispatched_at": "2026-12-27T21:22:04Z",
-      "history": [
-        {
-          "at": "2026-12-27T21:22:00Z",
-          "detail": "Perha ruling after #527 (todo#3477)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-27T21:22:04Z",
-          "detail": "",
-          "event": "dispatched"
-        }
-      ],
-      "id": "20261227T212200Z-correct-money-basis",
-      "inputs": {
-        "dry_run": "false"
-      },
-      "priority": 0,
-      "reason": "Perha ruling after #527 (todo#3477)",
-      "requested_at": "2026-12-27T21:22:00Z",
-      "requested_by": "dakotta-labs",
-      "run_id": null,
-      "state": "dispatched",
-      "workflow": "correct-money-basis.yml"
-    },
-    {
-      "attempts": 0,
-      "dispatched_at": "2026-12-18T05:47:44Z",
-      "history": [
-        {
-          "at": "2026-12-18T05:32:35Z",
-          "detail": "scheduled link hygiene (30 5 * * *)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-18T05:47:44Z",
-          "detail": "",
-          "event": "dispatched"
-        },
-        {
-          "at": "2026-12-18T05:55:36Z",
-          "detail": "run 50234945717",
-          "event": "bound"
-        },
-        {
-          "at": "2026-12-18T05:55:36Z",
-          "detail": "run 50234945717",
-          "event": "landed"
-        }
-      ],
-      "id": "20261218T053235Z-link-check",
-      "inputs": {
-        "dry_run": "false"
-      },
-      "landed_at": "2026-12-18T05:55:36Z",
-      "priority": 0,
-      "reason": "scheduled link hygiene (30 5 * * *)",
-      "requested_at": "2026-12-18T05:32:35Z",
-      "requested_by": "dakotta-labs",
-      "run_id": "50234945717",
-      "state": "landed",
-      "workflow": "link-check.yml"
-    },
-    {
-      "attempts": 0,
       "dispatched_at": "2026-12-18T06:22:47Z",
       "history": [
         {
@@ -2564,6 +2499,44 @@
       "requested_at": "2026-12-27T21:17:14Z",
       "requested_by": "dakotta-labs",
       "run_id": "52172832058",
+      "state": "landed",
+      "workflow": "correct-money-basis.yml"
+    },
+    {
+      "attempts": 0,
+      "dispatched_at": "2026-12-27T21:22:04Z",
+      "history": [
+        {
+          "at": "2026-12-27T21:22:00Z",
+          "detail": "Perha ruling after #527 (todo#3477)",
+          "event": "queued"
+        },
+        {
+          "at": "2026-12-27T21:22:04Z",
+          "detail": "",
+          "event": "dispatched"
+        },
+        {
+          "at": "2026-12-27T21:25:52Z",
+          "detail": "run 52173415983",
+          "event": "bound"
+        },
+        {
+          "at": "2026-12-27T21:25:52Z",
+          "detail": "run 52173415983",
+          "event": "landed"
+        }
+      ],
+      "id": "20261227T212200Z-correct-money-basis",
+      "inputs": {
+        "dry_run": "false"
+      },
+      "landed_at": "2026-12-27T21:25:52Z",
+      "priority": 0,
+      "reason": "Perha ruling after #527 (todo#3477)",
+      "requested_at": "2026-12-27T21:22:00Z",
+      "requested_by": "dakotta-labs",
+      "run_id": "52173415983",
       "state": "landed",
       "workflow": "correct-money-basis.yml"
     }
