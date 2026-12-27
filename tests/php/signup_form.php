@@ -87,6 +87,7 @@ class SignupRequest {
 }
 class SignupDB {
     public $prefix = 'wp_';
+    public $last_error = '';
     private $db;
     public function __construct() {
         $this->db = new SQLite3(':memory:');
@@ -103,7 +104,9 @@ class SignupDB {
     }
     public function get_var($sql) { return $this->db->querySingle($sql); }
     public function get_results($sql, $format) {
-        $result = $this->db->query($sql);
+        $this->last_error = '';
+        $result = @$this->db->query($sql);
+        if ($result === false) { $this->last_error = $this->db->lastErrorMsg(); return array(); }
         $rows = array();
         while ($row = $result->fetchArray(SQLITE3_ASSOC)) $rows[] = $row;
         return $rows;
@@ -132,6 +135,7 @@ require TIT_PATH . 'includes/locations.php';
 require TIT_PATH . 'includes/signup.php';
 require TIT_PATH . 'includes/signup-sync.php';
 require TIT_PATH . 'includes/signup-branded.php';
+require TIT_PATH . 'includes/signup-status.php';
 $mails = array();
 $alt_prefs = array();
 function alt_subscribers_table() { return 'alt_subs'; }
@@ -232,6 +236,20 @@ if (in_array($case, array('branded', 'branded_stuck'), true)) {
     } else {
         function alt_digest_signup($email, array $prefs) { return false; }
     }
+}
+if ($case === 'status') {
+    global $wpdb;
+    foreach ($GLOBALS['rest_hooks'] as $hook) $hook();
+    $ages = array(array('pending', 60), array('pending', 3600), array('pending', 3 * 86400),
+        array('pending', 9 * 86400), array('pending', 20 * 86400), array('branded', 30 * 86400), array('synced', 10));
+    foreach ($ages as $i => [$status, $age]) {
+        $wpdb->query("INSERT INTO wp_tit_signup_pending (request_id, email, form_version, placement, consent, preferences, created_gmt, status)
+            VALUES ('id$i', 'secret$i@example.test', 'v', 'p', '{}', '{}', '" . gmdate('Y-m-d H:i:s', time() - $age) . "', '$status')");
+    }
+    if ($argv[2] ?? '' === 'broken') $wpdb->query('DROP TABLE wp_tit_signup_pending');
+    $response = $GLOBALS['routes']['/signup-status']();
+    echo json_encode(array('status' => $response->status, 'data' => $response->data, 'json' => json_encode($response->data)));
+    exit;
 }
 $request = new SignupRequest($payload);
 $response = tit_signup_submit($request);

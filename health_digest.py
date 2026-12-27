@@ -115,6 +115,48 @@ PIPELINE_STOPPED_HOURS = 36
 
 
 # --------------------------------------------------------------------------
+# Sign-ups saved without a confirmation mail
+# --------------------------------------------------------------------------
+
+def read_signup_status(site: str, key: str, timeout: int = 40) -> dict | None:
+    """Counts-only status of the sign-up requests table (keyed, never public).
+
+    None means "could not read", which is UNKNOWN and never a pass: the caller
+    prints it and does not alert on it, so a down site cannot read as healthy.
+    The sign-up watch retries and alerts only rows under 7 days old, so a
+    request pending longer than that was invisible until this read.
+    """
+    if not site or not key:
+        return None
+    try:
+        import requests
+        resp = requests.get(
+            f"{site.rstrip('/')}/wp-json/talent/v1/signup-status",
+            headers={"User-Agent": USER_AGENT, "X-Talent-API-Key": key},
+            timeout=timeout,
+        )
+        resp.raise_for_status()
+        payload = resp.json()
+    except Exception:
+        return None
+    if not isinstance(payload, dict) or "pending_over_7d" not in payload:
+        return None
+    return payload
+
+
+def signup_alert_line(status: dict | None) -> str | None:
+    """One line for the alert when sign-ups are stuck, else None."""
+    if not status:
+        return None
+    old = int(status.get("pending_over_7d") or 0)
+    if old <= 0:
+        return None
+    return ("%d sign-up request(s) have been pending for over 7 days with no "
+            "confirmation mail handed off. The automatic retry no longer covers "
+            "them. Counts only; no addresses are read." % old)
+
+
+# --------------------------------------------------------------------------
 # Reading the ledger
 # --------------------------------------------------------------------------
 
@@ -928,6 +970,8 @@ def main(argv=None) -> int:
     link_health = read_link_health()
     archive_stalled = archiving_stalled(link_health, now)
     landmarks = read_landmarks()
+    signup_status = None if args.local else read_signup_status(site, key)
+    signup_line = signup_alert_line(signup_status)
 
     print("HEALTH DIGEST  (%s)" % source_label)
     print("  %d ok, %d degraded, %d stale, %d without a timestamp"
@@ -967,6 +1011,15 @@ def main(argv=None) -> int:
         print("  ::warning:: ARCHIVING STALLED: work outstanding and no snapshot "
               "recorded in %d days" % ARCHIVE_STALL_DAYS)
 
+    if signup_status:
+        print("  sign-ups pending: %d stuck, %d over 7 days"
+              % (int(signup_status.get("pending_stuck") or 0),
+                 int(signup_status.get("pending_over_7d") or 0)))
+    elif not args.local:
+        print("  sign-up status: UNKNOWN (not read; not a pass)")
+    if signup_line:
+        print("  ::warning:: " + signup_line)
+
     if landmarks:
         print("  " + landmarks["one_line"] + "  (checked %s)"
               % landmarks.get("checked_on"))
@@ -989,6 +1042,8 @@ def main(argv=None) -> int:
         # deliberately not here: they are a backlog, and a weekly email about a
         # backlog that only backfilling can move is an email that gets filtered.
         or bool(landmarks and landmarks["regressions"])
+        # Sign-ups the retry no longer covers (older than 7 days).
+        or bool(signup_line)
     )
 
     if not needs_human and not args.send_test:
@@ -998,6 +1053,8 @@ def main(argv=None) -> int:
     subject, body = build_email(buckets, stopped, newest, spend, source_label,
                                 guardrail_rows, link_health, archive_stalled,
                                 landmarks)
+    if signup_line:
+        body = body + "\n\nSign-ups: " + signup_line + "\n"
     if args.send_test and not needs_human:
         subject = "Test alert: everything is healthy"
         body = ("This is a test of the alert path, sent on request.\n\n"
