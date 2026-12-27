@@ -186,10 +186,11 @@ def rows_with_a_figure(conn) -> list[dict]:
     for row in rows:
         figure = (row["funding_amount"], row["funding_amount_usd"], row["money_basis"])
         row["ruled_basis"] = ruled.get(row["signal_id"]) == figure
-    notes = [r[0] for r in conn.execute(
-        "SELECT notes FROM signals WHERE substr(notes, 1, ?) = ?",
-        (len(ADJUDICATED_PREFIX), ADJUDICATED_PREFIX))]
-    decided = adjudicated_bases(applied_notes=notes)
+    replayed = conn.execute(
+        "SELECT signal_id, funding_amount_usd, notes FROM signals "
+        "WHERE substr(notes, 1, ?) = ?",
+        (len(ADJUDICATED_PREFIX), ADJUDICATED_PREFIX)).fetchall()
+    decided = adjudicated_bases(replayed=[tuple(r) for r in replayed])
     for row in rows:
         usd, basis = decided.get(row["signal_id"], (None, None))
         if basis and usd == row["funding_amount_usd"]:
@@ -356,7 +357,7 @@ def accepted_amounts(spec_dir: Path | None = None) -> dict[str, int]:
 
 
 def adjudicated_bases(spec_dir: Path | None = None,
-                      applied_notes: list[str] = ()) -> dict[str, tuple[int, str]]:
+                      replayed: list[tuple] = ()) -> dict[str, tuple[int, str]]:
     """{signal_id: (usd, basis)} for every applied ruling that EXCLUDES a figure.
 
     Read from the specs rather than from `money_basis`, because the column is
@@ -366,8 +367,10 @@ def adjudicated_bases(spec_dir: Path | None = None,
     with a closed finding that no referee could reopen. A later applied ruling
     on the same signal supersedes an earlier one.
 
-    `apply_from_spec` leaves a dry run's spec saying "agree-dry-run", so such a
-    spec counts only when a revision note carries its ruling.
+    Only a ruling that demonstrably ran counts. The adjudicator writes
+    "applied" itself. `apply_from_spec` leaves a spec "agree-dry-run" or
+    "owner-ruled" whether or not it was ever queued, so those need a revision of
+    the same signal, at the same figure, whose note carries the ruling.
     """
     out: dict[str, tuple[int, str]] = {}
     for path in sorted((spec_dir or ADJUDICATION_DIR).glob("*-amount-*.json")):
@@ -376,16 +379,19 @@ def adjudicated_bases(spec_dir: Path | None = None,
         except (OSError, ValueError):
             continue
         check, _, signal_id = str(spec.get("key") or "").partition("/")
-        status, note = spec.get("status"), str(spec.get("note") or "")[:400]
-        applied = status in ("applied", "owner-ruled") or (
-            status == "agree-dry-run" and note
-            and any(n.endswith(f": {note}") for n in applied_notes))
-        if check != "amount" or not applied:
+        if check != "amount":
             continue
-        out.pop(signal_id, None)
         correction = spec.get("correction") or {}
         basis = correction.get("corrected_basis")
         usd = correction.get("corrected_amount") or (spec.get("row") or {}).get("funding_amount_usd")
+        status = spec.get("status")
+        note = str(spec.get("note") or spec.get("ruling") or "")[:400]
+        proven = bool(note) and any(
+            sid == signal_id and figure == usd and text.endswith(f": {note}")
+            for sid, figure, text in replayed)
+        if not (status == "applied" or (status in ("agree-dry-run", "owner-ruled") and proven)):
+            continue
+        out.pop(signal_id, None)
         if spec.get("action") == "edit" and basis in money_raised.EXCLUDING_DEAL_TYPES and usd:
             out[signal_id] = (int(usd), basis)
     return out

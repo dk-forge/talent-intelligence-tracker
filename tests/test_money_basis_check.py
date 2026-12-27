@@ -636,6 +636,38 @@ def test_a_dry_run_ruling_applied_later_from_its_spec_still_excludes(conn, tmp_p
     assert [v for _, v in cmb.changes(cmb.rows_with_a_figure(conn), force=True)] == ["acquisition"]
 
 
+_EXCLUDE = {"corrected_basis": "acquisition"}
+
+
+@pytest.mark.parametrize("later", [("accept", None), ("edit", {"corrected_basis": "company_raise"})])
+def test_an_unapplied_owner_spec_neither_excludes_nor_supersedes(conn, tmp_path, monkeypatch, later):
+    monkeypatch.setattr(cmb, "ADJUDICATION_DIR", tmp_path / "adj")
+    _row(conn)
+    _ruling(tmp_path / "adj", "2026-11-28", "edit", _EXCLUDE, status="owner-ruled")
+    assert cmb.changes(cmb.rows_with_a_figure(conn)) == []
+    _ruling(tmp_path / "adj", "2026-11-29", "edit", _EXCLUDE)
+    _ruling(tmp_path / "adj", "2026-12-01", *later, status="owner-ruled")
+    assert [v for _, v in cmb.changes(cmb.rows_with_a_figure(conn), force=True)] == ["acquisition"]
+
+
+@pytest.mark.parametrize("status", ["agree-dry-run", "owner-ruled"])
+@pytest.mark.parametrize("signal_id,usd,excluded", [
+    ("s1", 70_000_000, True),
+    ("s2", 70_000_000, False),    # the note is on another signal
+    ("s1", 1_000_000, False),     # the note is on another figure
+])
+def test_a_replay_note_is_proof_only_for_its_own_signal_and_figure(
+        conn, tmp_path, monkeypatch, status, signal_id, usd, excluded):
+    monkeypatch.setattr(cmb, "ADJUDICATION_DIR", tmp_path / "adj")
+    note = f"{cmb.ADJUDICATED_PREFIX} owner: ruled"
+    _row(conn)
+    _row(conn, signal_id=signal_id, revision=2, is_current=0, content_hash="h2",
+         funding_amount_usd=usd, notes=note)
+    _ruling(tmp_path / "adj", "2026-11-29", "edit", _EXCLUDE, status=status)
+    row = [r for r in cmb.rows_with_a_figure(conn) if r["signal_id"] == "s1"]
+    assert bool(cmb.changes(row, force=True)) is excluded
+
+
 @pytest.mark.parametrize("later,status,usd", [
     (("accept", None), "applied", 70_000_000),   # superseded by a later ruling
     (None, "agree-dry-run", 70_000_000),          # never applied
