@@ -183,3 +183,22 @@ def test_a_successful_retry_mails_the_owner_as_proof():
     assert "now have their confirmation mail" in src
     assert src.index("now have their confirmation mail") < src.index("saved but no confirmation sent")
     assert "$retry['sent'] > 0" in src
+
+
+def test_signup_status_counts_pending_by_age_and_leaks_no_address():
+    result = run('status')
+    assert result['status'] == 200
+    data = result['data']
+    assert data['by_status']['pending'] == {'under_15m': 1, 'to_24h': 1, 'to_7d': 1, 'over_7d': 2}
+    assert data['by_status']['branded'] == {'over_7d': 1}
+    assert data['by_status']['synced'] == {'under_15m': 1}
+    assert data['pending_over_7d'] == 2
+    assert data['pending_stuck'] == 4
+    assert 'example.test' not in result['json'] and 'secret' not in result['json']
+
+
+def test_signup_status_route_is_keyed_not_public():
+    source = (Path(__file__).parent.parent / 'wordpress-plugin' / 'talent-intelligence-tracker'
+              / 'includes' / 'signup-status.php').read_text()
+    assert "'permission_callback' => function_exists('tit_api_permission') ? 'tit_api_permission' : '__return_false'" in source
+    assert '__return_true' not in source

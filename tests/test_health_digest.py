@@ -587,3 +587,18 @@ class TestDelivery(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_signup_alert_line_only_for_requests_pending_over_seven_days():
+    import health_digest as hd
+    assert hd.signup_alert_line(None) is None  # unreadable is UNKNOWN, never an alert
+    assert hd.signup_alert_line({"pending_over_7d": 0, "pending_stuck": 3}) is None
+    line = hd.signup_alert_line({"pending_over_7d": 2, "pending_stuck": 2})
+    assert "2 sign-up request(s)" in line and "over 7 days" in line
+
+
+def test_read_signup_status_needs_site_and_key_and_never_raises():
+    import health_digest as hd
+    assert hd.read_signup_status("", "k") is None
+    assert hd.read_signup_status("https://example.invalid", "") is None
+    assert hd.read_signup_status("http://127.0.0.1:9", "k", timeout=1) is None
