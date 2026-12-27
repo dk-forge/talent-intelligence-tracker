@@ -608,87 +608,36 @@ def test_referee_batch_matches_the_twenty_largest_displayed_figures(conn):
     assert f'"rows":"{expected}"' in command
 
 
-def _ruling(directory, name, action, correction, status="applied", usd=70_000_000, note="ruled"):
-    # usd=None writes no "row", the shape of an owner ruling spec.
+def _ruling(directory, correction, status="applied", action="edit", usd=70_000_000):
     directory.mkdir(exist_ok=True)
-    (directory / f"{name}-amount-s1.json").write_text(json.dumps({
-        "key": "amount/s1", "status": status, "action": action, "note": note,
-        "correction": correction, **({"row": {"funding_amount_usd": usd}} if usd else {})}))
+    (directory / "2026-11-29-amount-h1.json").write_text(json.dumps({
+        "key": "amount/h1", "status": status, "action": action,
+        "correction": correction, "row": {"funding_amount_usd": usd}}))
 
 
-def test_a_referee_exclusion_survives_the_column_being_overwritten(conn, tmp_path, monkeypatch):
+def test_an_applied_referee_exclusion_survives_the_column_being_overwritten(conn, tmp_path, monkeypatch):
     # Perha: ruled an acquisition, then re-judged to company_raise and summed.
+    # The spec's subject is the content_hash, which is not always the signal_id.
     monkeypatch.setattr(cmb, "ADJUDICATION_DIR", tmp_path / "adj")
     _row(conn)
-    _ruling(tmp_path / "adj", "2026-11-29", "edit", {"corrected_basis": "acquisition"})
+    _ruling(tmp_path / "adj", {"corrected_basis": "acquisition"})
     assert [v for _, v in cmb.changes(cmb.rows_with_a_figure(conn), force=True)] == ["acquisition"]
     verdict, lines = cmb.check(conn, offline=True)
     assert verdict == cmb.FAIL
     assert "FAIL  stale verdict: 1 published row" in "\n".join(lines)
 
 
-def test_a_dry_run_ruling_applied_later_from_its_spec_still_excludes(conn, tmp_path, monkeypatch):
-    # apply_from_spec writes the revision and leaves the spec "agree-dry-run".
-    monkeypatch.setattr(cmb, "ADJUDICATION_DIR", tmp_path / "adj")
-    note = "two-model adjudication of amount/s1, both referees say edit"
-    _row(conn, notes=f"{cmb.ADJUDICATED_PREFIX} two referees: {note}")
-    _ruling(tmp_path / "adj", "2026-11-29", "edit", {"corrected_basis": "acquisition"},
-            status="agree-dry-run", note=note)
-    assert [v for _, v in cmb.changes(cmb.rows_with_a_figure(conn), force=True)] == ["acquisition"]
-
-
-_EXCLUDE = {"corrected_basis": "acquisition"}
-
-
-@pytest.mark.parametrize("later", [("accept", None), ("edit", {"corrected_basis": "company_raise"})])
-def test_an_unapplied_owner_spec_neither_excludes_nor_supersedes(conn, tmp_path, monkeypatch, later):
-    monkeypatch.setattr(cmb, "ADJUDICATION_DIR", tmp_path / "adj")
-    _row(conn)
-    _ruling(tmp_path / "adj", "2026-11-28", "edit", _EXCLUDE, status="owner-ruled")
-    assert cmb.changes(cmb.rows_with_a_figure(conn)) == []
-    _ruling(tmp_path / "adj", "2026-11-29", "edit", _EXCLUDE)
-    _ruling(tmp_path / "adj", "2026-12-01", *later, status="owner-ruled")
-    assert [v for _, v in cmb.changes(cmb.rows_with_a_figure(conn), force=True)] == ["acquisition"]
-
-
-@pytest.mark.parametrize("status", ["agree-dry-run", "owner-ruled"])
-@pytest.mark.parametrize("signal_id,usd,excluded", [
-    ("s1", 70_000_000, True),
-    ("s2", 70_000_000, False),    # the note is on another signal
-    ("s1", 1_000_000, False),     # the note is on another figure
+@pytest.mark.parametrize("over", [
+    {"status": "agree-dry-run"},      # never shown to have run
+    {"status": "owner-ruled"},        # may never have been queued
+    {"status": "disagree"},
+    {"action": "reject"},
+    {"usd": 1_000_000},               # ruled on a different figure
 ])
-def test_a_replay_note_is_proof_only_for_its_own_signal_and_figure(
-        conn, tmp_path, monkeypatch, status, signal_id, usd, excluded):
-    monkeypatch.setattr(cmb, "ADJUDICATION_DIR", tmp_path / "adj")
-    note = f"{cmb.ADJUDICATED_PREFIX} owner: ruled"
-    _row(conn)
-    _row(conn, signal_id=signal_id, revision=2, is_current=0, content_hash="h2",
-         funding_amount_usd=usd, notes=note)
-    _ruling(tmp_path / "adj", "2026-11-29", "edit", _EXCLUDE, status=status)
-    row = [r for r in cmb.rows_with_a_figure(conn) if r["signal_id"] == "s1"]
-    assert bool(cmb.changes(row, force=True)) is excluded
-
-
-@pytest.mark.parametrize("applied", [True, False])
-def test_an_owner_spec_with_no_figure_takes_it_from_the_revision_it_wrote(
-        conn, tmp_path, monkeypatch, applied):
-    monkeypatch.setattr(cmb, "ADJUDICATION_DIR", tmp_path / "adj")
-    _row(conn, notes=f"{cmb.ADJUDICATED_PREFIX} owner: ruled" if applied else None)
-    _ruling(tmp_path / "adj", "2026-10-19", "edit", _EXCLUDE, status="owner-ruled", usd=None)
-    assert bool(cmb.changes(cmb.rows_with_a_figure(conn), force=True)) is applied
-
-
-@pytest.mark.parametrize("later,status,usd", [
-    (("accept", None), "applied", 70_000_000),   # superseded by a later ruling
-    (None, "agree-dry-run", 70_000_000),          # never applied
-    (None, "applied", 1_000_000),                 # ruled on a different figure
-])
-def test_only_a_current_applied_ruling_on_this_figure_excludes(conn, tmp_path, monkeypatch, later, status, usd):
+def test_only_an_applied_ruling_on_this_figure_excludes(conn, tmp_path, monkeypatch, over):
     monkeypatch.setattr(cmb, "ADJUDICATION_DIR", tmp_path / "adj")
     _row(conn)
-    _ruling(tmp_path / "adj", "2026-11-29", "edit", {"corrected_basis": "acquisition"}, status, usd)
-    if later:
-        _ruling(tmp_path / "adj", "2026-12-01", *later)
+    _ruling(tmp_path / "adj", {"corrected_basis": "acquisition"}, **over)
     assert cmb.changes(cmb.rows_with_a_figure(conn)) == []
 
 
