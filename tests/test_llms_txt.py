@@ -85,7 +85,13 @@ def test_hub_key_numbers_block_is_empty_without_a_corpus():
 
 def test_hub_renders_the_block_under_the_dashboard():
     sc = (PLUGIN / "includes" / "shortcodes.php").read_text()
-    assert "$html .= tit_key_numbers_html(tit_dashboard_facts(tit_table_name()));" in sc
+    # Straight under the hero, not appended after the whole dashboard.
+    assert "tit_key_numbers_html(tit_dashboard_facts(tit_table_name()))" in sc
+    assert "$html .= tit_key_numbers_html" not in sc
+    assert sc.count("<!--tit-key-numbers-slot-->") == 2  # the slot, and the one replace
+    links = sc.index('<p class="tit-hero-links">')
+    slot = sc.index("\n        <!--tit-key-numbers-slot-->")
+    assert links < slot < links + 3000  # right under the hero links, before the filters
 
 
 @needs_php

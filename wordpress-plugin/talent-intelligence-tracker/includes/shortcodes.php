@@ -126,9 +126,16 @@ function tit_dashboard_shortcode() {
     if ($html !== '' && function_exists('tit_atr_cta_line_html')) $html = tit_atr_cta_line_html('tracker_home') . $html;
     // "Key numbers (updated <date>)" under the dashboard (todo#1881 item 10):
     // from the same facts bundle the hero reads.
-    if ($html !== '' && function_exists('tit_key_numbers_html') && function_exists('tit_dashboard_facts')
-        && function_exists('tit_table_name')) {
-        $html .= tit_key_numbers_html(tit_dashboard_facts(tit_table_name()));
+    // Placed at the slot straight under the hero (it was the last thing on the
+    // page); when the slot or the facts are missing the block is simply absent.
+    if ($html !== '') {
+        $key_numbers = (function_exists('tit_key_numbers_html') && function_exists('tit_dashboard_facts')
+            && function_exists('tit_table_name'))
+            ? tit_key_numbers_html(tit_dashboard_facts(tit_table_name())) : '';
+        // Inside #tit-dashboard, which is already a .tit-wrap: a second .tit-wrap would apply
+        // the phone full-bleed width rule twice, so the block drops its own wrapper class here.
+        $key_numbers = str_replace('class="tit-wrap tit-key-numbers"', 'class="tit-key-numbers"', $key_numbers);
+        $html = str_replace('<!--tit-key-numbers-slot-->', $key_numbers, $html);
     }
     if ($html !== '' && function_exists('tit_hub_geography_links_html')) {
         $html .= tit_hub_geography_links_html();
@@ -958,6 +965,10 @@ function tit_dashboard_html() {
           · <a href="<?php echo esc_url(home_url('/talent-intelligence-tracker/places/')); ?>">Browse places, industries and company profiles</a>
           · <a href="/blog/ai-layoff-tracker/">Layoffs are tracked separately</a>
         </p>
+        <?php /* The dated "Key numbers" block is placed here, straight under the hero,
+                 by tit_dashboard_shortcode(). It used to follow the whole dashboard,
+                 about 378 KB into a 435 KB page, so the page's own answer came last. */ ?>
+        <!--tit-key-numbers-slot-->
 
         <?php
         /*
