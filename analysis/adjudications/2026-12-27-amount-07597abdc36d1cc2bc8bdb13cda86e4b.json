@@ -1,7 +1,7 @@
 {
  "key": "amount/07597abdc36d1cc2bc8bdb13cda86e4b",
  "label": "Holambique Energia, Lda. $20,000,000",
- "status": "disagree",
+ "status": "owner-ruled",
  "referees": [
   "anthropic/claude-sonnet-4.5",
   "openai/gpt-4o"
@@ -64,7 +64,13 @@
  },
  "evidence_url": "https://clubofmozambique.com/news/mozambique-usd-20-million-electrical-materials-factory-to-be-built-at-beluluane-industrial-park/",
  "evidence_chars": 4933,
- "action": "keep",
- "correction": null,
- "written_at": "2026-12-27T19:58:34+00:00"
+ "action": "edit",
+ "correction": {
+  "corrected_basis": "project_finance"
+ },
+ "written_at": "2026-12-28T04:30:00+00:00",
+ "ruled_by": "owner, 2026-12-28 (decision card, answer \"Ok i agree with you\" at 04:24Z)",
+ "ruling": "Holambique's USD 20 million is the estimated value of the factory being built at Beluluane Industrial Park (MozParks, 11 Dec 2026), not money the company received. project_finance is the existing non-summed basis for an investment in a specific asset. Row stays published as a planned project signal, figure kept, excluded from money raised.",
+ "note": "owner ruling 2026-12-28: excluded from money raised. Holambique's USD 20 million is the estimated value of the factory being built at Beluluane Industrial Park (MozParks, 11 Dec 2026), not money the company received. project_finance is the existing non-summed basis for an investment in a specific asset. Row stays published as a planned project signal, figure kept, excluded from money raised.",
+ "open_finding": true
 }
