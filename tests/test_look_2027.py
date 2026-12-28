@@ -107,8 +107,10 @@ def test_cards_are_built_from_the_given_facts_and_left_out_when_unreadable(tmp_p
 def test_round_two_one_left_edge_one_black_button_numbers_once():
     assert "main.wp-block-group { margin-top: 24px !important; }" in CSS
     assert re.search(r"h1\.wp-block-post-title,[^{]*\{[^}]*max-width: 1180px !important", CSS)
-    assert ".tit-fresh-stats .tit-fstat:not(.tit-fstat-money) { display: none; }" in CSS
-    assert ".tit-cta-search" in CSS and "background: var(--tit-fg)" in CSS
+    assert ".tit-fresh-stats:not(.tit-fresh-filtered) .tit-fstat:not(.tit-fstat-money) { display: none; }" in CSS
+    assert ".tit-cta-search" in CSS and "background: #1d1a16" in CSS
+    assert 'html:not([data-theme="dark"]) body.tit-look-2027 .tit-wrap .tit-cta-search' in CSS
+    assert "tit-fresh-filtered" in (PLUGIN / "assets" / "dashboard.js").read_text()
 
 
 def test_round_two_phone_uses_two_by_two_cards_on_one_edge():

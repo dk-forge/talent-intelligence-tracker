@@ -110,15 +110,20 @@ body.tit-look-2027 .entry-content > .tit-page-intro { max-width: min(1180px, 62e
 body.tit-look-2027 .entry-content > .tit-look-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 /* the Live box repeats three of the four cards; keep its own figure (money raised) */
-body.tit-look-2027 .tit-fresh-stats .tit-fstat:not(.tit-fstat-money) { display: none; }
+body.tit-look-2027 .tit-fresh-stats:not(.tit-fresh-filtered) .tit-fstat:not(.tit-fstat-money) { display: none; }
 
-/* one black main button */
-body.tit-look-2027 .tit-wrap .tit-cta-search,
-body.tit-look-2027 .tit-wrap .tit-cta-search:hover {
-  background: var(--tit-fg); border-color: var(--tit-fg); color: var(--tit-bg, #fff);
+/* one black main button (light only: dark keeps its own filled colours) */
+@media (prefers-color-scheme: light) {
+  html:not([data-theme="dark"]) body.tit-look-2027 .tit-wrap .tit-cta-search,
+  html:not([data-theme="dark"]) body.tit-look-2027 .tit-wrap .tit-cta-search:hover,
+  html:not([data-theme="dark"]) body.tit-look-2027 .tit-wrap .tit-theme-b[aria-pressed="true"] {
+    background: #1d1a16; border-color: #1d1a16; color: #FBF7F0;
+  }
 }
-body.tit-look-2027 .tit-wrap .tit-theme-b[aria-pressed="true"] {
-  background: var(--tit-fg); color: var(--tit-bg, #fff); border-color: var(--tit-fg);
+html[data-theme="light"] body.tit-look-2027 .tit-wrap .tit-cta-search,
+html[data-theme="light"] body.tit-look-2027 .tit-wrap .tit-cta-search:hover,
+html[data-theme="light"] body.tit-look-2027 .tit-wrap .tit-theme-b[aria-pressed="true"] {
+  background: #1d1a16; border-color: #1d1a16; color: #FBF7F0;
 }
 
 @media (max-width: 782px) {
