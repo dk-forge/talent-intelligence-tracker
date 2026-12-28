@@ -254,73 +254,6 @@
   "tickets": [
     {
       "attempts": 0,
-      "dispatched_at": "2026-12-28T04:40:44Z",
-      "history": [
-        {
-          "at": "2026-12-28T04:40:41Z",
-          "detail": "Holambique owner ruling dry run",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-28T04:40:44Z",
-          "detail": "",
-          "event": "dispatched"
-        }
-      ],
-      "id": "20261228T044041Z-adjudicate-rows",
-      "inputs": {
-        "dry_run": "true",
-        "from_spec": "analysis/adjudications/2026-12-27-amount-07597abdc36d1cc2bc8bdb13cda86e4b.json",
-        "reason": "Dk ruling 28 Dec 04:24Z: Holambique USD 20M is not money raised (TIT 180)"
-      },
-      "priority": 0,
-      "reason": "Holambique owner ruling dry run",
-      "requested_at": "2026-12-28T04:40:41Z",
-      "requested_by": "dakotta-labs",
-      "run_id": null,
-      "state": "dispatched",
-      "workflow": "adjudicate-rows.yml"
-    },
-    {
-      "attempts": 0,
-      "dispatched_at": "2026-12-18T08:33:22Z",
-      "history": [
-        {
-          "at": "2026-12-18T08:26:24Z",
-          "detail": "scheduled link hygiene (20 */8 * * *)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-18T08:33:22Z",
-          "detail": "",
-          "event": "dispatched"
-        },
-        {
-          "at": "2026-12-18T08:48:10Z",
-          "detail": "run 50257864078",
-          "event": "bound"
-        },
-        {
-          "at": "2026-12-18T09:00:43Z",
-          "detail": "run 50257864078",
-          "event": "landed"
-        }
-      ],
-      "id": "20261218T082624Z-archive-sources",
-      "inputs": {
-        "dry_run": "false"
-      },
-      "landed_at": "2026-12-18T09:00:43Z",
-      "priority": 0,
-      "reason": "scheduled link hygiene (20 */8 * * *)",
-      "requested_at": "2026-12-18T08:26:24Z",
-      "requested_by": "dakotta-labs",
-      "run_id": "50257864078",
-      "state": "landed",
-      "workflow": "archive-sources.yml"
-    },
-    {
-      "attempts": 0,
       "dispatched_at": "2026-12-18T09:48:05Z",
       "history": [
         {
@@ -2566,6 +2499,46 @@
       "run_id": "52198519064",
       "state": "failed",
       "workflow": "archive-sources.yml"
+    },
+    {
+      "attempts": 0,
+      "dispatched_at": "2026-12-28T04:40:44Z",
+      "history": [
+        {
+          "at": "2026-12-28T04:40:41Z",
+          "detail": "Holambique owner ruling dry run",
+          "event": "queued"
+        },
+        {
+          "at": "2026-12-28T04:40:44Z",
+          "detail": "",
+          "event": "dispatched"
+        },
+        {
+          "at": "2026-12-28T04:42:49Z",
+          "detail": "run 52225913281",
+          "event": "bound"
+        },
+        {
+          "at": "2026-12-28T04:42:49Z",
+          "detail": "run 52225913281",
+          "event": "landed"
+        }
+      ],
+      "id": "20261228T044041Z-adjudicate-rows",
+      "inputs": {
+        "dry_run": "true",
+        "from_spec": "analysis/adjudications/2026-12-27-amount-07597abdc36d1cc2bc8bdb13cda86e4b.json",
+        "reason": "Dk ruling 28 Dec 04:24Z: Holambique USD 20M is not money raised (TIT 180)"
+      },
+      "landed_at": "2026-12-28T04:42:49Z",
+      "priority": 0,
+      "reason": "Holambique owner ruling dry run",
+      "requested_at": "2026-12-28T04:40:41Z",
+      "requested_by": "dakotta-labs",
+      "run_id": "52225913281",
+      "state": "landed",
+      "workflow": "adjudicate-rows.yml"
     }
   ],
   "version": 1
