@@ -286,9 +286,11 @@ def _fetch_once(url: str, timeout: int) -> tuple[int, str]:
         return 0, f"{type(e).__name__}"
 
 
-def crawl(base, max_pages: int, max_links: int, delay: float, get=fetch, scope=()):
+def crawl(base, max_pages: int, max_links: int, delay: float, get=fetch, scope=(), exempt_out=None):
     """BFS over the tracker's pages from one start URL or several (the home and
-    each sibling route family). Returns (pages, bad_pages, bad_links, truncated)."""
+    each sibling route family). Returns (pages, bad_pages, bad_links, truncated).
+    Links skipped on purpose (CHALLENGED_BY_DESIGN) are appended to `exempt_out`
+    as (url, linked_from), so the report can name them instead of hiding them."""
     starts = [base] if isinstance(base, str) else list(base)
     queue, seen, pages = list(starts), set(starts), {}
     prefixes = tuple(starts) + tuple(scope)  # scope: route families with no index page of their own
@@ -318,7 +320,11 @@ def crawl(base, max_pages: int, max_links: int, delay: float, get=fetch, scope=(
                 linked_from.setdefault(u, url)
         time.sleep(delay)
     for u, src in list(linked_from.items())[:max_links]:
-        if u in link_status or is_challenged_by_design(u):
+        if u in link_status:
+            continue
+        if is_challenged_by_design(u):
+            if exempt_out is not None:
+                exempt_out.append((u, src))
             continue
         link_status[u], _ = get(u)
         time.sleep(delay)
@@ -329,23 +335,29 @@ def crawl(base, max_pages: int, max_links: int, delay: float, get=fetch, scope=(
     return pages, bad_pages, bad_links, truncated
 
 
-def browser_checks(urls: list[str], settle: float = 2.0, retry_pause: float = 20.0):
+def browser_checks(urls: list[str], settle: float = 2.0, retry_pause: float = 20.0,
+                   retry_budget: float = 300.0):
     """(cta_missing, unsourced, numbers_total, blocked[(url, width)]). Raises CDPUnavailable.
     A page the host would not show us (challenge, rate limit) is asked for once more after a
-    pause; if it is still not the real page it is `blocked` (UNKNOWN), not judged."""
+    pause; if it is still not the real page it is `blocked` (UNKNOWN), not judged. The pauses
+    share one budget (`retry_budget` seconds in total): once spent, a blocked page is recorded
+    `blocked` at once, so a host that blocks everything cannot run the job past its timeout."""
     import cdp  # same directory; stdlib-only CDP client
     cta_missing: list[tuple[str, int]] = []
     blocked: list[tuple[str, int]] = []
     unsourced: dict[str, list[str]] = {}
     total = 0
+    waited = 0.0
     with cdp.Browser(width=DESKTOP, height=900) as b:
         for url in urls:
             for width in (DESKTOP, PHONE):
                 b.resize(width, 900 if width == DESKTOP else 844)
                 b.navigate(url, settle=settle)
                 if b.eval_js(BLOCKED_JS):
-                    time.sleep(retry_pause)
-                    b.navigate(url, settle=settle)
+                    if waited + retry_pause <= retry_budget:
+                        waited += retry_pause
+                        time.sleep(retry_pause)
+                        b.navigate(url, settle=settle)
                     if b.eval_js(BLOCKED_JS):
                         blocked.append((url, width))
                         continue
@@ -397,17 +409,25 @@ def markdown(r: dict) -> str:
     lines = [f"## Finish line: Trackers 100% ({r['name']}): **{status}**", "",
              f"Checked {r['checked_at']} | {r['pages_checked']} pages crawled, "
              f"{r['browser_pages']} rendered at {PHONE}px and {DESKTOP}px, {r['numbers_total']} numbers looked at.", ""]
-    rows = [("Every public page returns 200", not r["bad_pages"] and not r["truncated"]),
-            ("No broken internal links", not r["bad_links"] and not r.get("unverified_links")),
-            ("Every number has a source link", not r.get("browser_error") and not r["unsourced"]),
-            ("UTM sign-up CTA at phone and desktop", not r.get("browser_error") and not r["cta_missing"] and not r.get("blocked")),
-            (f"Data refreshed within {FRESH_DAYS} days", r["data_date"] is not None and r["data_age_days"] <= FRESH_DAYS)]
-    lines += ["| Check | Result |", "|---|---|"] + [f"| {n} | {'PASS' if ok else 'FAIL'} |" for n, ok in rows]
+    blocked = bool(r.get("blocked"))
+    errored = bool(r.get("browser_error"))
+
+    def tri(fail: bool, unknown: bool) -> str:
+        return "FAIL" if fail else ("UNKNOWN" if unknown else "PASS")
+
+    rows = [("Every public page returns 200", tri(bool(r["bad_pages"]) or r["truncated"], False)),
+            ("No broken internal links", tri(bool(r["bad_links"]), bool(r.get("unverified_links")))),
+            ("Every number has a source link", tri(bool(r["unsourced"]), blocked or errored)),
+            ("UTM sign-up CTA at phone and desktop", tri(bool(r["cta_missing"]), blocked or errored)),
+            (f"Data refreshed within {FRESH_DAYS} days",
+             tri(r["data_date"] is not None and r["data_age_days"] > FRESH_DAYS, r["data_date"] is None))]
+    lines += ["| Check | Result |", "|---|---|"] + [f"| {n} | {res} |" for n, res in rows]
     if r["reasons"]:
         lines += ["", "**Why it failed**", ""] + [f"- {w}" for w in r["reasons"]]
     for title, items in (("Pages not 200", [f"{u} ({s})" for u, s in r["bad_pages"]]),
                          ("Broken internal links", [f"{u} ({s}) on {src}" for u, s, src in r["bad_links"]]),
                          ("Links the host would not let us check (UNKNOWN)", [f"{u} ({s}) on {src}" for u, s, src in r.get("unverified_links", [])]),
+                         ("Links skipped on purpose, behind the owner's human check (EXEMPT, not judged)", [f"{u} on {src}" for u, src in r.get("exempt_links", [])]),
                          ("Pages not shown to the browser (UNKNOWN)", [f"{u} at {w}px" for u, w in r.get("blocked", [])]),
                          ("CTA missing", [f"{u} at {w}px" for u, w in r["cta_missing"]]),
                          ("Numbers without a source link", [f"{u}: \"{t}\"" for u, ts in r["unsourced"].items() for t in ts[:3]])):
@@ -435,14 +455,16 @@ def main(argv=None) -> int:
     ap.add_argument("--summary")
     a = ap.parse_args(argv)
     today = dt.datetime.now(dt.timezone.utc).date()
-    pages, bad_pages, bad_links, truncated = crawl([a.base] + a.also, a.max_pages, a.max_links, a.delay, scope=a.scope)
+    exempt_links: list = []
+    pages, bad_pages, bad_links, truncated = crawl([a.base] + a.also, a.max_pages, a.max_links, a.delay,
+                                                   scope=a.scope, exempt_out=exempt_links)
     bad_links, unverified_links = split_unverified(bad_links)
     d = data_date(fetch_json(a.fresh_url), a.fresh_key, today)
     # Hubs (short paths) first, then a spread of the long tail (company/place pages).
     ok_pages = sorted((u for u in pages if u not in dict(bad_pages)), key=lambda u: (u.count("/"), u))
     sample = ok_pages[: a.browser_pages]
     r = {"name": a.name, "base": a.base, "checked_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
-         "pages_checked": len(pages), "bad_pages": bad_pages, "bad_links": bad_links, "unverified_links": unverified_links, "blocked": [], "truncated": truncated,
+         "pages_checked": len(pages), "bad_pages": bad_pages, "bad_links": bad_links, "unverified_links": unverified_links, "exempt_links": exempt_links, "blocked": [], "truncated": truncated,
          "max_pages": a.max_pages, "max_links": a.max_links,
          "data_date": d.isoformat() if d else None, "data_age_days": (today - d).days if d else None,
          "cta_missing": [], "unsourced": {}, "numbers_total": 0, "browser_pages": len(sample),

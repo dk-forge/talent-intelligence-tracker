@@ -233,3 +233,67 @@ def test_pages_the_browser_was_not_shown_are_unknown_and_not_called_cta_defects(
     why = " | ".join(fl.verdict(_result(blocked=[(BASE, 390)])))
     assert "not shown to the browser" in why and "UNKNOWN" in why
     assert "CTA not visible" not in why
+
+
+def _md(**over):
+    r = _result(checked_at="t", pages_checked=1, browser_pages=1, numbers_total=1, pages_ok=1,
+                unverified_links=[], blocked=[], exempt_links=[], reasons=["x"])
+    r.update(over)
+    return fl.markdown(r)
+
+
+def test_numbers_and_cta_rows_read_unknown_not_pass_when_pages_were_blocked():
+    md = _md(blocked=[(BASE, 390)])
+    assert "| Every number has a source link | UNKNOWN |" in md
+    assert "| UTM sign-up CTA at phone and desktop | UNKNOWN |" in md
+    assert "| Every number has a source link | PASS |" not in md
+
+
+def test_real_unsourced_numbers_and_missing_ctas_still_fail_even_with_blocked_pages():
+    md = _md(blocked=[(BASE, 390)], unsourced={BASE: ["55,047 updates"]}, cta_missing=[(BASE, 390)])
+    assert "| Every number has a source link | FAIL |" in md
+    assert "| UTM sign-up CTA at phone and desktop | FAIL |" in md
+
+
+def test_a_clean_run_still_reads_pass():
+    md = _md(reasons=[])
+    assert "| Every number has a source link | PASS |" in md and "| No broken internal links | PASS |" in md
+
+
+def test_the_jobs_route_is_reported_as_exempt_with_where_it_was_linked():
+    exempt = []
+    site = {BASE: (200, '<a href="https://asktherecruiter.com/jobs">j</a>')}
+    fl.crawl(BASE, 10, 10, 0, get=lambda u: site[u], exempt_out=exempt)
+    assert exempt == [("https://asktherecruiter.com/jobs", BASE)]
+    md = _md(exempt_links=exempt)
+    assert "EXEMPT, not judged" in md and "https://asktherecruiter.com/jobs on " + BASE in md
+
+
+def test_a_real_404_link_still_fails():
+    site = {BASE: (200, '<a href="https://asktherecruiter.com/gone">g</a>'), "https://asktherecruiter.com/gone": (404, "")}
+    _p, _bp, bad, _t = fl.crawl(BASE, 10, 10, 0, get=lambda u: site[u])
+    broken, unverified = fl.split_unverified(bad)
+    assert [s for _, s, _ in broken] == [404] and unverified == []
+
+
+def test_retries_share_one_time_budget():
+    waits = []
+
+    class B:
+        def __init__(self, *a, **k): pass
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def resize(self, *a): pass
+        def navigate(self, *a, **k): pass
+        def eval_js(self, js): return True if js == fl.BLOCKED_JS else None
+
+    import cdp  # the real module: only its Browser is swapped, never the module itself
+    orig_sleep, orig_browser = fl.time.sleep, cdp.Browser
+    cdp.Browser = B
+    fl.time.sleep = waits.append
+    try:
+        _c, _u, _t, blocked = fl.browser_checks([BASE + str(i) for i in range(50)], retry_pause=20.0, retry_budget=60.0)
+    finally:
+        fl.time.sleep, cdp.Browser = orig_sleep, orig_browser
+    assert len(waits) == 3 and sum(waits) <= 60.0
+    assert len(blocked) == 100  # every pair is still recorded UNKNOWN, none dropped
