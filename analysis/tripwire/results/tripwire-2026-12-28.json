@@ -1,0 +1,492 @@
+{
+ "ran_at": "2026-12-28T08:15:55+01:00",
+ "ran_on": "2026-12-28",
+ "plan": {
+  "cycle": 724,
+  "planned_on": "2026-12-28",
+  "lookback_days": 45,
+  "basis": "recall measured 2026-12-21 against gold set 2026-10-v1",
+  "countries": [
+   {
+    "iso2": "RW",
+    "name": "Rwanda",
+    "tier": "zero",
+    "measured": {
+     "total": 1,
+     "held": 0,
+     "held_pct": 0.0
+    }
+   },
+   {
+    "iso2": "SN",
+    "name": "Senegal",
+    "tier": "zero",
+    "measured": {
+     "total": 1,
+     "held": 0,
+     "held_pct": 0.0
+    }
+   },
+   {
+    "iso2": "VN",
+    "name": "Vietnam",
+    "tier": "zero",
+    "measured": {
+     "total": 1,
+     "held": 0,
+     "held_pct": 0.0
+    }
+   },
+   {
+    "iso2": "IN",
+    "name": "India",
+    "tier": "covered",
+    "measured": {
+     "total": 6,
+     "held": 3,
+     "held_pct": 50.0
+    }
+   }
+  ],
+  "industries": [],
+  "industry_sweep_reason": "the full sweep already ran this month",
+  "query_count": 4,
+  "estimated_usd": 0.08,
+  "leads_per_query": 8
+ },
+ "queries_asked": [
+  {
+   "dimension": "country",
+   "key": "RW",
+   "tier": "zero",
+   "measured": {
+    "total": 1,
+    "held": 0,
+    "held_pct": 0.0
+   }
+  },
+  {
+   "dimension": "country",
+   "key": "SN",
+   "tier": "zero",
+   "measured": {
+    "total": 1,
+    "held": 0,
+    "held_pct": 0.0
+   }
+  },
+  {
+   "dimension": "country",
+   "key": "VN",
+   "tier": "zero",
+   "measured": {
+    "total": 1,
+    "held": 0,
+    "held_pct": 0.0
+   }
+  },
+  {
+   "dimension": "country",
+   "key": "IN",
+   "tier": "covered",
+   "measured": {
+    "total": 6,
+    "held": 3,
+    "held_pct": 50.0
+   }
+  }
+ ],
+ "counts": {
+  "leads": 14,
+  "held": 8,
+  "missing": 6,
+  "unusable": 0,
+  "usable": 14
+ },
+ "by_country": {
+  "IN": {
+   "leads": 5,
+   "held": 3,
+   "missing": 2,
+   "unusable": 0
+  },
+  "RW": {
+   "leads": 3,
+   "held": 1,
+   "missing": 2,
+   "unusable": 0
+  },
+  "SN": {
+   "leads": 3,
+   "held": 1,
+   "missing": 2,
+   "unusable": 0
+  },
+  "VN": {
+   "leads": 3,
+   "held": 3,
+   "missing": 0,
+   "unusable": 0
+  }
+ },
+ "by_industry": {},
+ "cost": {
+  "run_usd": 0.0228,
+  "queries": 4,
+  "usd_per_query": 0.0057,
+  "usd_per_lead": 0.0016,
+  "usd_per_candidate_miss": 0.0038,
+  "lifetime_usd": 1.2637,
+  "confirmed_misses_lifetime": 0,
+  "usd_per_confirmed_miss": null,
+  "confirmed_miss_note": "a confirmed miss is a stored record the chase found from a lead \u2014 not a lead, and never the model's own claim"
+ },
+ "diagnostics": [
+  {
+   "query": "country:RW",
+   "leads": 5,
+   "usd": 0.00574,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 333,
+   "completion_tokens": 404,
+   "finish_reason": "stop"
+  },
+  {
+   "query": "country:SN",
+   "leads": 3,
+   "usd": 0.00562,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 334,
+   "completion_tokens": 284,
+   "finish_reason": "stop"
+  },
+  {
+   "query": "country:VN",
+   "leads": 3,
+   "usd": 0.00557,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 333,
+   "completion_tokens": 240,
+   "finish_reason": "stop"
+  },
+  {
+   "query": "country:IN",
+   "leads": 6,
+   "usd": 0.00586,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 333,
+   "completion_tokens": 529,
+   "finish_reason": "stop"
+  }
+ ],
+ "leads": [
+  {
+   "dimension": "country",
+   "dimension_key": "RW",
+   "dimension_tier": "zero",
+   "claimed_company": "Trinity Metals",
+   "claimed_country": "RW",
+   "claimed_city": "Kigali",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-13",
+   "claimed_amount": "$30m",
+   "claimed_stage": "",
+   "claimed_outlet": "BigAfricaNews",
+   "claimed_url": "https://www.bigafricanews.com/article/trinity-metals-secures-30m-from-jx-advanced-metals-at-rwanda-mining-week",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "RW",
+   "dimension_tier": "zero",
+   "claimed_company": "Irembo",
+   "claimed_country": "RW",
+   "claimed_city": "Kigali",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-28",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "TechReviewAfrica",
+   "claimed_url": "https://mail.techreviewafrica.com/news/8080/irembo-appoints-noella-dushime-as-ceo-and-ngabe-rutagarama-as-cto",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "RW",
+   "dimension_tier": "zero",
+   "claimed_company": "Access to Finance Rwanda",
+   "claimed_country": "RW",
+   "claimed_city": "Kigali",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-08-04",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Fundz",
+   "claimed_url": "https://app.fundz.net/executives/access-to-finance-rwanda-hired-3266",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "b3119e88b3ad1833064ab52cd4f42c41",
+    "company": "ACCESS CO., LTD.",
+    "pillar": "leadership_change",
+    "country": "JP",
+    "published_date": "2026-08-26",
+    "source_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YYVA.pdf"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "SN",
+   "dimension_tier": "zero",
+   "claimed_company": "SORAM Afrique",
+   "claimed_country": "SN",
+   "claimed_city": "Dakar",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-27",
+   "claimed_amount": "$1.36 million",
+   "claimed_stage": "",
+   "claimed_outlet": "Tech In Africa",
+   "claimed_url": "https://www.techinafrica.com/saviu-ventures-makes-first-climate-tech-bet-with-1-36-million-round-in-senegals-soram-afrique/",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "SN",
+   "dimension_tier": "zero",
+   "claimed_company": "Yas",
+   "claimed_country": "SN",
+   "claimed_city": "Dakar",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-24",
+   "claimed_amount": "\u20ac50 million",
+   "claimed_stage": "",
+   "claimed_outlet": "Billionaires.Africa",
+   "claimed_url": "https://www.billionaires.africa/2026/12/24/malagasy-tycoon-hassanein-hiridjees-yas-raises-eur50-million-for-senegal-and-kenya-networks-meta/",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "b25af3d9fc3aa43ebfc7597ff084163c",
+    "company": "Yas",
+    "pillar": "company_development",
+    "country": "SN",
+    "published_date": "2026-12-21",
+    "source_url": "https://www.financialafrik.com/2026/12/21/la-berd-leve-50-millions-deuros-pour-le-haut-debit-de-yas-au-senegal-et-au-kenya/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "SN",
+   "dimension_tier": "zero",
+   "claimed_company": "Thor Explorations Ltd",
+   "claimed_country": "SN",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-03",
+   "claimed_amount": "$179 million",
+   "claimed_stage": "",
+   "claimed_outlet": "[dp-c8cff1]",
+   "claimed_url": "https://[dp-c8cff1].co/news/178631-thor-greenlights-300m-senegal-gold-mine-with-179m-norinco-financing/",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "VN",
+   "dimension_tier": "zero",
+   "claimed_company": "AI Hay",
+   "claimed_country": "VN",
+   "claimed_city": "Ho Chi Minh City",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-07",
+   "claimed_amount": "$8M",
+   "claimed_stage": "",
+   "claimed_outlet": "VnExpress International",
+   "claimed_url": "https://e.vnexpress.net/news/tech/vietnam-innovation/vietnam-startup-ai-hay-raises-over-26m-in-total-funding-5153389.html",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "5396889ce2ce8936c06441d1f46d2265",
+    "company": "AI",
+    "pillar": "company_development",
+    "country": null,
+    "published_date": "2026-11-13",
+    "source_url": "https://www.wsj.com/pro/venture-capital/this-startup-raised-1-billion-to-build-ai-faster-and-with-fewer-humans-f7f07a59"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "VN",
+   "dimension_tier": "zero",
+   "claimed_company": "AVES",
+   "claimed_country": "VN",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-08",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "VIR",
+   "claimed_url": "https://vir.com.vn/aves-secures-investment-from-thinkzone-ventures-and-bk-fund-166818.html",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "ac57ae7e1ea9e3993c6f137316fda659",
+    "company": "AVES",
+    "pillar": "company_development",
+    "country": "VN",
+    "published_date": "2026-12-05",
+    "source_url": "https://www.vietnam.vn/sv/aves-cua-cuu-ceo-green-sm-nhan-von-tu-hai-quy-dau-tu"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "VN",
+   "dimension_tier": "zero",
+   "claimed_company": "Vucar",
+   "claimed_country": "VN",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-11-22",
+   "claimed_amount": "",
+   "claimed_stage": "pre-series A",
+   "claimed_outlet": "nstartup",
+   "claimed_url": "https://nstartup.me/news/d4963716-55f0-49df-8edb-e98566e86199",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "1a381fbc260e4e957076cd3d4300f868",
+    "company": "Vucar",
+    "pillar": "company_development",
+    "country": "VN",
+    "published_date": "2026-11-16",
+    "source_url": "https://e27.co/vucar-raises-pre-series-a-to-bring-ai-priced-auctions-to-vietnams-used-car-trade-20261116/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "IN",
+   "dimension_tier": "covered",
+   "claimed_company": "Conscious Chemist",
+   "claimed_country": "IN",
+   "claimed_city": "",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-26",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Entrackr",
+   "claimed_url": "https://entrackr.com/report/weekly-funding-report-weekly-funding-report/funding-and-acquisitions-in-indian-startups-this-week-dec-21-dec-26-12949767",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "IN",
+   "dimension_tier": "covered",
+   "claimed_company": "Bharat Biotech",
+   "claimed_country": "IN",
+   "claimed_city": "Hyderabad",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-26",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Entrackr",
+   "claimed_url": "https://entrackr.com/report/weekly-funding-report-weekly-funding-report/funding-and-acquisitions-in-indian-startups-this-week-dec-21-dec-26-12949767",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "7b84862e08ca4855f948c8413109478f",
+    "company": "Bharat Biotech",
+    "pillar": "leadership_change",
+    "country": null,
+    "published_date": "2026-12-23",
+    "source_url": "https://www.newsbytesapp.com/news/business/bharat-biotech-names-new-ceo-cfo-and-director-appointments/tldr"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "IN",
+   "dimension_tier": "covered",
+   "claimed_company": "Scimplify",
+   "claimed_country": "IN",
+   "claimed_city": "",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-26",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Entrackr",
+   "claimed_url": "https://entrackr.com/report/weekly-funding-report-weekly-funding-report/funding-and-acquisitions-in-indian-startups-this-week-dec-21-dec-26-12949767",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "IN",
+   "dimension_tier": "covered",
+   "claimed_company": "Yu Foods",
+   "claimed_country": "IN",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-21",
+   "claimed_amount": "$7 million",
+   "claimed_stage": "",
+   "claimed_outlet": "Fundz",
+   "claimed_url": "https://app.fundz.net/fundings/yu-foods-funding-round-a31506",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "85bd359f083bd5e249452596b3759708",
+    "company": "Yu Foods",
+    "pillar": "company_development",
+    "country": null,
+    "published_date": "2026-12-21",
+    "source_url": "https://inc42.com/buzz/yu-foods-raises-7-mn-from-capitar-ventures/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "IN",
+   "dimension_tier": "covered",
+   "claimed_company": "Premji Invest",
+   "claimed_country": "IN",
+   "claimed_city": "Bengaluru",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-08",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "India Today",
+   "claimed_url": "https://www.indiatoday.in/business/story/tk-kurien-step-down-after-one-decade-premji-invest-new-ceo-ravi-kiran-vadapally-take-over-3056628-2026-12-08",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "13e8018e9802ac7bae2936657b309b8f",
+    "company": "Premji Invest",
+    "pillar": "leadership_change",
+    "country": "IN",
+    "published_date": "2026-12-08",
+    "source_url": "https://yourstory.com/2026/12/t-k-kurien-to-step-down-as-ceo-of-premji-invest-cfo-to-take-over-role"
+   },
+   "why": "we already hold this employer inside the date window"
+  }
+ ]
+}
