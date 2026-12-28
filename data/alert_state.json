@@ -1,10 +1,5 @@
 {
   "open": {
-    "adjudicate-rows:main:7f8ec31963bd0908": {
-      "first": 1798401579,
-      "last": 1798401579,
-      "subject": "CI RED: adjudicate-rows: analysis/adjudications/ and list it for the owner."
-    },
     "archive-sources:main:d6abb56340b91af5": {
       "first": 1798421061,
       "last": 1798421061,
@@ -151,6 +146,6 @@
       "subject": "Spend is at the monthly allowance"
     }
   },
-  "updated_at": "2026-12-28T01:24:23+00:00",
+  "updated_at": "2026-12-28T04:42:32+00:00",
   "version": 1
 }
