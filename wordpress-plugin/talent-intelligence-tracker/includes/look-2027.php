@@ -72,6 +72,14 @@ function tit_look_2027_add_tiles($content) {
     if (!function_exists('tit_page_faq_facts')) return $content;
     $tiles = tit_look_2027_tiles_html(tit_page_faq_facts());
     if ($tiles === '') return $content;
-    return preg_replace('#(<p class="tit-page-intro">.*?</p>)#s', '$1' . $tiles, $content, 1);
+    return preg_replace_callback('#<p class="tit-page-intro">(.*?)</p>#s', function ($m) use ($tiles) {
+        return '<p class="tit-page-intro">' . tit_look_2027_first_sentence($m[1]) . '</p>' . $tiles;
+    }, $content, 1);
+}
+
+/** Pure: the text up to the end of its first sentence. The cards under it carry the numbers
+ *  the other sentences repeated, and the FAQ further down still states the year's total. */
+function tit_look_2027_first_sentence($text) {
+    return preg_match('/^.*?[.!?](?=\s|$)/s', $text, $m) ? $m[0] : $text;
 }
 add_filter('the_content', 'tit_look_2027_add_tiles', 20);

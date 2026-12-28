@@ -136,3 +136,30 @@ html[data-theme="light"] body.tit-look-2027 .tit-wrap .tit-theme-b[aria-pressed=
 @media (min-width: 783px) and (max-width: 1100px) {
   body.tit-look-2027 .entry-content > .tit-look-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ROUND 3 (28 Dec). The Live box's money figure keeps its label under the number on a phone;
+   "How this is built" and "Email digest" are plain links beside the one black button;
+   the phone Filters / Updates bar is black. */
+body.tit-look-2027 .tit-wrap .tit-fine-money { flex-direction: column; align-items: flex-start; justify-content: center; }
+body.tit-look-2027 .tit-wrap .tit-cta-how,
+body.tit-look-2027 .tit-wrap .tit-cta-digest,
+body.tit-look-2027 .tit-wrap .tit-cta-how:hover,
+body.tit-look-2027 .tit-wrap .tit-cta-digest:hover {
+  background: none; border-color: transparent; box-shadow: none; text-decoration: underline;
+  text-underline-offset: 3px; font-weight: 600; padding-left: 8px; padding-right: 8px;
+}
+body.tit-look-2027 .tit-wrap .tit-cta-tag { display: none; }
+@media (prefers-color-scheme: light) {
+  html:not([data-theme="dark"]) body.tit-look-2027 .tit-wrap .tit-jump-btn,
+  html:not([data-theme="dark"]) body.tit-look-2027 .tit-wrap .tit-jump-btn:first-child {
+    background: #1d1a16; border-color: #1d1a16; color: #FBF7F0;
+  }
+  html:not([data-theme="dark"]) body.tit-look-2027 .tit-wrap .tit-jump-n { background: #FBF7F0; color: #1d1a16; }
+}
+html[data-theme="light"] body.tit-look-2027 .tit-wrap .tit-jump-btn,
+html[data-theme="light"] body.tit-look-2027 .tit-wrap .tit-jump-btn:first-child {
+  background: #1d1a16; border-color: #1d1a16; color: #FBF7F0;
+}
+html[data-theme="light"] body.tit-look-2027 .tit-wrap .tit-jump-n { background: #FBF7F0; color: #1d1a16; }
+/* the site header's theme button already sets the theme, so the page's own switch goes */
+body.tit-look-2027 .tit-wrap .tit-theme-row { display: none; }

@@ -124,3 +124,24 @@ def test_round_two_hides_no_source_or_method_text():
     # only the repeated stat pairs go; the money figure, the byline and every link stay
     assert "tit-fstat-money" in CSS
     assert not re.search(r"tit-(ribbon|byline|trust|fine)[^{]*\{[^}]*display:\s*none", CSS)
+
+
+def test_round_three_drops_the_page_theme_switch_and_keeps_plain_links():
+    assert ".tit-theme-row { display: none; }" in CSS
+    assert re.search(r"\.tit-cta-how,[^{]*\.tit-cta-digest[^{]*\{[^}]*text-decoration: underline", CSS)
+    assert "flex-direction: column" in CSS
+
+
+def test_round_three_phone_bar_waits_for_the_updates_list():
+    js = (PLUGIN / "assets" / "dashboard.js").read_text()
+    assert "tit-look-2027" in js and "root.querySelector('.tit-detail')" in js
+
+
+@pytest.mark.skipif(shutil.which("php") is None, reason="php not installed")
+def test_round_three_intro_keeps_only_its_first_sentence():
+    out = subprocess.run(["php", "-r", "define('ABSPATH', '/'); function add_filter(){} function add_action(){} require $argv[1];"
+                          " echo tit_look_2027_first_sentence($argv[2]);",
+                          str(PLUGIN / "includes" / "look-2027.php"),
+                          "This tracker follows hiring: new roles, funding. So far in 2026, it holds 46,424 updates. 21,195 are primary."],
+                         capture_output=True, text=True)
+    assert out.stdout == "This tracker follows hiring: new roles, funding."
