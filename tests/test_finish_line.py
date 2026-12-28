@@ -198,3 +198,38 @@ def test_429_is_retried_but_a_lasting_429_is_still_reported(monkeypatch=None):
     finally:
         fl._fetch_once, fl.time.sleep = orig_once, orig_sleep
         fl._PAUSE_BUDGET = 1800
+
+
+def test_a_403_or_429_on_a_link_is_unknown_not_broken():
+    links = [("https://asktherecruiter.com/x", 404, BASE), ("https://asktherecruiter.com/y", 429, BASE),
+             ("https://asktherecruiter.com/z", 403, BASE)]
+    broken, unverified = fl.split_unverified(links)
+    assert [u for u, *_ in broken] == ["https://asktherecruiter.com/x"]
+    assert [s for _, s, _ in unverified] == [429, 403]
+
+
+def test_unverified_links_are_still_never_a_pass():
+    why = " | ".join(fl.verdict(_result(unverified_links=[("https://asktherecruiter.com/y", 429, BASE)])))
+    assert "could not be checked" in why and "UNKNOWN" in why
+    assert "broken internal link" not in why
+
+
+def test_the_cloudflare_challenged_jobs_route_is_not_fetched():
+    fetched = []
+    site = {BASE: (200, '<a href="https://asktherecruiter.com/jobs">j</a><a href="https://asktherecruiter.com/pricing">p</a>'),
+            "https://asktherecruiter.com/pricing": (200, "")}
+
+    def get(u):
+        fetched.append(u)
+        return site[u]
+    fl.crawl(BASE, 10, 10, 0, get=get)
+    assert "https://asktherecruiter.com/jobs" not in fetched
+    assert "https://asktherecruiter.com/pricing" in fetched
+    assert fl.is_challenged_by_design("https://asktherecruiter.com/jobs/")
+    assert not fl.is_challenged_by_design("https://asktherecruiter.com/jobs/some-company")
+
+
+def test_pages_the_browser_was_not_shown_are_unknown_and_not_called_cta_defects():
+    why = " | ".join(fl.verdict(_result(blocked=[(BASE, 390)])))
+    assert "not shown to the browser" in why and "UNKNOWN" in why
+    assert "CTA not visible" not in why
