@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.70",
+   "date": "2026-12-28",
+   "tag": "Change",
+   "text": "The tracker page is calmer: the title, introduction and four number cards share one left edge, there is no empty band above the breadcrumb, the numbers in the Live box that repeated the cards are gone, and the main button is black. On a phone the cards sit two by two at full width."
+  },
+  {
    "version": "1.122.69",
    "date": "2026-12-28",
    "tag": "Change",

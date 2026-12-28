@@ -92,3 +92,42 @@ body.tit-look-2027 .tit-look-n {
   font-size: clamp(22px, 13cqw, 56px); color: var(--tit-fg); font-variant-numeric: tabular-nums;
 }
 body.tit-look-2027 .tit-look-l { display: block; margin-top: 6px; font-size: 16px; font-weight: 600; color: var(--tit-mut); }
+
+/* ROUND 2 (28 Dec, Dk: "too busy", "squeezed in a narrow column"). One left edge for the
+   title, the introduction, the four cards and the dashboard; no empty band above the
+   breadcrumb; the numbers show once; one black main button. */
+body.tit-look-2027 main.wp-block-group { margin-top: 24px !important; }
+body.tit-look-2027 main.wp-block-group > .wp-block-group.alignfull { padding-top: 34px !important; }
+body.tit-look-2027 h1.wp-block-post-title,
+body.tit-look-2027 .entry-content > .tit-look-stats,
+body.tit-look-2027 .entry-content > .tit-atr-cta {
+  max-width: 1180px !important; margin-left: auto !important; margin-right: auto !important; text-align: left;
+}
+body.tit-look-2027 .entry-content > .tit-page-intro {
+  max-width: 1180px !important; margin-left: auto !important; margin-right: auto !important; text-align: left;
+}
+body.tit-look-2027 .entry-content > .tit-page-intro { max-width: min(1180px, 62em) !important; margin-left: 0 !important; }
+body.tit-look-2027 .entry-content > .tit-look-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* the Live box repeats three of the four cards; keep its own figure (money raised) */
+body.tit-look-2027 .tit-fresh-stats .tit-fstat:not(.tit-fstat-money) { display: none; }
+
+/* one black main button */
+body.tit-look-2027 .tit-wrap .tit-cta-search,
+body.tit-look-2027 .tit-wrap .tit-cta-search:hover {
+  background: var(--tit-fg); border-color: var(--tit-fg); color: var(--tit-bg, #fff);
+}
+body.tit-look-2027 .tit-wrap .tit-theme-b[aria-pressed="true"] {
+  background: var(--tit-fg); color: var(--tit-bg, #fff); border-color: var(--tit-fg);
+}
+
+@media (max-width: 782px) {
+  /* the theme gives three nested paddings; the title and the text use the same single edge */
+  body.tit-look-2027 main.wp-block-group > .wp-block-group.alignfull { padding-left: 0; padding-right: 0; }
+  body.tit-look-2027 .entry-content.has-global-padding { padding-left: 0; padding-right: 0; }
+  body.tit-look-2027 .entry-content > .tit-look-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.tit-look-2027 .tit-look-stat { padding: 14px 14px 12px; }
+}
+@media (min-width: 783px) and (max-width: 1100px) {
+  body.tit-look-2027 .entry-content > .tit-look-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
