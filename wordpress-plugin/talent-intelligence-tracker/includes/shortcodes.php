@@ -135,7 +135,11 @@ function tit_dashboard_shortcode() {
         // Inside #tit-dashboard, which is already a .tit-wrap: a second .tit-wrap would apply
         // the phone full-bleed width rule twice, so the block drops its own wrapper class here.
         $key_numbers = str_replace('class="tit-wrap tit-key-numbers"', 'class="tit-key-numbers"', $key_numbers);
-        $html = str_replace('<!--tit-key-numbers-slot-->', $key_numbers, $html);
+        // "Want to know when Ask The Recruiter opens?": one email, one tick, posted to the app
+        // waitlist. Built by the layoff tracker plugin so both trackers share one block and one
+        // store; absent (not broken) when that plugin is not loaded.
+        $launch = function_exists('alt_launch_notify_block') ? alt_launch_notify_block('talent') : '';
+        $html = str_replace('<!--tit-key-numbers-slot-->', $key_numbers . $launch, $html);
     }
     if ($html !== '' && function_exists('tit_hub_geography_links_html')) {
         $html .= tit_hub_geography_links_html();
