@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.66",
+   "date": "2026-12-28",
+   "tag": "Change",
+   "text": "The dated key numbers now sit right under the headline on the tracker page instead of at the very bottom."
+  },
+  {
    "version": "1.122.65",
    "date": "2026-12-27",
    "tag": "Change",
