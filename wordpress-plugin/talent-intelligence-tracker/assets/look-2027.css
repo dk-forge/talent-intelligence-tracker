@@ -163,3 +163,9 @@ html[data-theme="light"] body.tit-look-2027 .tit-wrap .tit-jump-btn:first-child 
 html[data-theme="light"] body.tit-look-2027 .tit-wrap .tit-jump-n { background: #FBF7F0; color: #1d1a16; }
 /* the site header's theme button already sets the theme, so the page's own switch goes */
 body.tit-look-2027 .tit-wrap .tit-theme-row { display: none; }
+
+/* phone bar sits at the left so the round Feedback button on the right never covers it */
+@media (max-width: 700px) {
+  body.tit-look-2027 .tit-jump { left: 12px; transform: none; }
+  body.tit-look-2027 .tit-jump.is-parked { transform: translateY(calc(100% + 24px)); }
+}

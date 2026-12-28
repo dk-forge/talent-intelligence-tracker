@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.73",
+   "date": "2026-12-28",
+   "tag": "Fix",
+   "text": "The methodology page now promises a source link for every published update, not for every number, because totals are counted from updates. On a phone the Filters and Updates buttons sit at the left so the Feedback button no longer covers them."
+  },
+  {
    "version": "1.122.72",
    "date": "2026-12-28",
    "tag": "Fix",

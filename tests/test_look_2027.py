@@ -150,3 +150,13 @@ def test_round_three_intro_keeps_only_its_first_sentence():
 def test_page_theme_switch_is_not_built_in_the_new_look():
     js = (PLUGIN / "assets" / "dashboard.js").read_text()
     assert re.search(r"if \(!document\.body\.classList\.contains\('tit-look-2027'\)\) host\.insertBefore\(row", js)
+
+
+def test_phone_bar_sits_left_clear_of_the_feedback_button():
+    assert re.search(r"body\.tit-look-2027 \.tit-jump \{ left: 12px; transform: none; \}", CSS)
+
+
+def test_methodology_promises_a_link_per_update_not_per_number():
+    text = (PLUGIN / "includes" / "methodology.php").read_text()
+    assert "Every published update links to a document" in text
+    assert "Every published number traces back" not in text
