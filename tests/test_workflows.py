@@ -6,6 +6,7 @@ there are no logs and no annotations — just a red X with no explanation.
 Catching it here costs nothing.
 """
 
+import re
 from pathlib import Path
 
 import pytest
@@ -26,6 +27,24 @@ def test_workflow_parses(path):
     # `on:` is YAML's boolean True, which is why it is looked up as True here.
     assert parsed.get("on") or parsed.get(True), f"{path.name} has no trigger"
     assert parsed.get("jobs"), f"{path.name} defines no jobs"
+
+
+@pytest.mark.parametrize("path", WORKFLOWS, ids=lambda p: p.name)
+def test_third_party_actions_are_pinned_to_a_commit(path):
+    """A tag or branch can be moved to different code; a commit id cannot.
+
+    The deploy job holds the FTP login, so whoever can move a third-party
+    action's tag could run code next to it. GitHub's own actions are exempt.
+    """
+    for job_name, job in yaml.safe_load(path.read_text())["jobs"].items():
+        for step in [job, *job.get("steps", [])]:
+            uses = step.get("uses", "")
+            if not uses or uses.startswith(("./", "actions/", "github/")):
+                continue
+            ref = uses.rpartition("@")[2]
+            assert re.fullmatch(r"[0-9a-f]{40}", ref), (
+                f"{path.name}:{job_name} uses {uses}; pin it to a full commit id"
+            )
 
 
 @pytest.mark.parametrize("path", WORKFLOWS, ids=lambda p: p.name)
