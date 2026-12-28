@@ -212,7 +212,7 @@ const TIT_METHODOLOGY_HEADING = 'Methodology';
 
 function tit_methodology_intro() {
     return 'We wrote this for journalists and researchers who need to check a figure before they cite it. '
-        . 'Every published number traces back to a document, and that document is labelled for what it '
+        . 'Every published update links to a document, and that document is labelled for what it '
         . 'is: a filing, an employer statement, a news report, or our own reading of a job board.';
 }
 
