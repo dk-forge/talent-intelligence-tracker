@@ -254,76 +254,6 @@
   "tickets": [
     {
       "attempts": 0,
-      "dispatched_at": "2026-12-28T04:48:26Z",
-      "history": [
-        {
-          "at": "2026-12-28T04:48:22Z",
-          "detail": "Carry Holambique project_finance basis to the live row (TIT 180)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-28T04:48:26Z",
-          "detail": "",
-          "event": "dispatched"
-        },
-        {
-          "at": "2026-12-28T04:49:32Z",
-          "detail": "run 52226846635",
-          "event": "bound"
-        }
-      ],
-      "id": "20261228T044822Z-enrich",
-      "inputs": {
-        "dry_run": "false"
-      },
-      "priority": 0,
-      "reason": "Carry Holambique project_finance basis to the live row (TIT 180)",
-      "requested_at": "2026-12-28T04:48:22Z",
-      "requested_by": "dakotta-labs",
-      "run_id": "52226846635",
-      "state": "dispatched",
-      "workflow": "enrich.yml"
-    },
-    {
-      "attempts": 0,
-      "dispatched_at": "2026-12-18T16:33:00Z",
-      "history": [
-        {
-          "at": "2026-12-18T16:24:36Z",
-          "detail": "scheduled link hygiene (20 */8 * * *)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-18T16:33:00Z",
-          "detail": "",
-          "event": "dispatched"
-        },
-        {
-          "at": "2026-12-18T16:47:47Z",
-          "detail": "run 50339233280",
-          "event": "bound"
-        },
-        {
-          "at": "2026-12-18T17:00:19Z",
-          "detail": "run 50339233280",
-          "event": "landed"
-        }
-      ],
-      "id": "20261218T162436Z-archive-sources",
-      "inputs": {
-        "dry_run": "false"
-      },
-      "landed_at": "2026-12-18T17:00:19Z",
-      "priority": 0,
-      "reason": "scheduled link hygiene (20 */8 * * *)",
-      "requested_at": "2026-12-18T16:24:36Z",
-      "requested_by": "dakotta-labs",
-      "run_id": "50339233280",
-      "state": "landed",
-      "workflow": "archive-sources.yml"
-    },
-    {
-      "attempts": 0,
       "dispatched_at": "2026-12-19T00:40:22Z",
       "history": [
         {
@@ -2573,6 +2503,44 @@
       "run_id": "52226346526",
       "state": "landed",
       "workflow": "adjudicate-rows.yml"
+    },
+    {
+      "attempts": 0,
+      "dispatched_at": "2026-12-28T04:48:26Z",
+      "history": [
+        {
+          "at": "2026-12-28T04:48:22Z",
+          "detail": "Carry Holambique project_finance basis to the live row (TIT 180)",
+          "event": "queued"
+        },
+        {
+          "at": "2026-12-28T04:48:26Z",
+          "detail": "",
+          "event": "dispatched"
+        },
+        {
+          "at": "2026-12-28T04:49:32Z",
+          "detail": "run 52226846635",
+          "event": "bound"
+        },
+        {
+          "at": "2026-12-28T04:51:51Z",
+          "detail": "run 52226846635",
+          "event": "landed"
+        }
+      ],
+      "id": "20261228T044822Z-enrich",
+      "inputs": {
+        "dry_run": "false"
+      },
+      "landed_at": "2026-12-28T04:51:51Z",
+      "priority": 0,
+      "reason": "Carry Holambique project_finance basis to the live row (TIT 180)",
+      "requested_at": "2026-12-28T04:48:22Z",
+      "requested_by": "dakotta-labs",
+      "run_id": "52226846635",
+      "state": "landed",
+      "workflow": "enrich.yml"
     }
   ],
   "version": 1
