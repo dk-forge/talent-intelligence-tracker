@@ -1003,7 +1003,20 @@
     // this-year/all-time pairing through every repaint; it is null whenever
     // the view is date-narrowed and the pairing would lie.
     var fresh = document.getElementById('tit-fresh-stats');
-    if (fresh) fresh.innerHTML = freshStatsHtml(data, total, ytd);
+    if (fresh) {
+      fresh.innerHTML = freshStatsHtml(data, total, ytd);
+      // The 2027 look hides these pairs only while they repeat the number cards above the
+      // dashboard, which describe the unfiltered year. Any real filter makes them different.
+      var filtered = false;
+      if (lastAggParams && lastAggParams.forEach) {
+        lastAggParams.forEach(function (v, k) {
+          if (k === 'per_page' || k === 'page' || k === 'sort' || k === 'include') return;
+          if (k === 'detail' && v === 'notable') return;
+          if (v !== '') filtered = true;
+        });
+      }
+      fresh.classList.toggle('tit-fresh-filtered', filtered);
+    }
 
     // The Search button's own count is a promise about the table under it.
     var ctaN = document.getElementById('tit-cta-n');
