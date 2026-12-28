@@ -135,11 +135,6 @@
       "last": 1798354017,
       "subject": "STILL FAILING: CI RED: money-basis check: VERDICT: FAIL"
     },
-    "plugin-deploy-reconcile:main:f1c56f888a427efc": {
-      "first": 1798453693,
-      "last": 1798453693,
-      "subject": "CI SELF-TIMEOUT: Plugin deploy reconcile: the job cancelled ITSELF on timeout-minutes: it exceeded the maximum execution time of 5m0s"
-    },
     "sign-up-count-for-the-company-os-dashboard:main:3dcedc97fe0d06fb": {
       "first": 1797955385,
       "last": 1797955385,
@@ -151,6 +146,6 @@
       "subject": "Spend is at the monthly allowance"
     }
   },
-  "updated_at": "2026-12-28T10:28:14+00:00",
+  "updated_at": "2026-12-28T10:52:28+00:00",
   "version": 1
 }
