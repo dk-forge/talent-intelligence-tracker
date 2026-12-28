@@ -80,7 +80,10 @@
   }
 
   apply(read(), false);
-  host.insertBefore(row, host.firstChild);
+  // The 2027 look drops the page's own switch (the site header's theme button sets the theme),
+  // and it is left out of the markup, not just hidden, so the contrast audit does not flag a
+  // control that is present but not rendered. The saved choice above still applies.
+  if (!document.body.classList.contains('tit-look-2027')) host.insertBefore(row, host.firstChild);
 })();
 
 /* Filters talk to talent/v1/query. The table is already server-rendered, so

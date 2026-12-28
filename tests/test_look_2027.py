@@ -145,3 +145,8 @@ def test_round_three_intro_keeps_only_its_first_sentence():
                           "This tracker follows hiring: new roles, funding. So far in 2026, it holds 46,424 updates. 21,195 are primary."],
                          capture_output=True, text=True)
     assert out.stdout == "This tracker follows hiring: new roles, funding."
+
+
+def test_page_theme_switch_is_not_built_in_the_new_look():
+    js = (PLUGIN / "assets" / "dashboard.js").read_text()
+    assert re.search(r"if \(!document\.body\.classList\.contains\('tit-look-2027'\)\) host\.insertBefore\(row", js)
