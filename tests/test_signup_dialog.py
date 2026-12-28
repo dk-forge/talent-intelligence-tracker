@@ -327,7 +327,7 @@ def test_place_search_finds_cities_states_and_keeps_not_listed_last(signup_marku
 
 
 @pytest.mark.parametrize("width,height", [(1280, 900), (375, 812)])
-def test_profile_fields_are_required_for_every_consent_state(width, height):
+def test_profile_fields_are_optional_for_every_consent_state(width, height):
     with Browser(width=width, height=height) as page:
         fixture = Path(__file__).with_name("php") / "signup_form.php"
         legacy = json.loads(subprocess.check_output(["php", str(fixture), "placements"], text=True))["legacy"]
@@ -338,17 +338,17 @@ def test_profile_fields_are_required_for_every_consent_state(width, height):
             const required = () => [...form.querySelectorAll('[role=combobox]')].slice(0, 3).map(field => field.required);
             const flip = (box, on) => { box.checked = on; box.dispatchEvent(new Event('change', {bubbles: true})); };
         """)
-        assert page.eval_js("required().every(Boolean)")
+        assert page.eval_js("required().every(value => value === false)")
         page.eval_js("form.requestSubmit()")
         assert page.eval_js("!form.querySelector('.tit-signup-error').hidden")
         page.eval_js("flip(boxes.articles, true)")
-        assert page.eval_js("required().every(Boolean) && form.querySelector('.tit-signup-error').hidden")
+        assert page.eval_js("required().every(value => value === false) && form.querySelector('.tit-signup-error').hidden")
         page.eval_js("flip(boxes.layoff, true)")
-        assert page.eval_js("required().every(value => value === true)")
+        assert page.eval_js("required().every(value => value === false)")
         page.eval_js("flip(boxes.layoff, false); flip(boxes.talent, true)")
-        assert page.eval_js("required().every(value => value === true)")
+        assert page.eval_js("required().every(value => value === false)")
         page.eval_js("flip(boxes.talent, false)")
-        assert page.eval_js("required().every(Boolean)")
+        assert page.eval_js("required().every(value => value === false)")
         page.eval_js("form.scrollIntoView(); window.scrollBy(0, 560)")
         if screenshots := os.environ.get("SIGNUP_SCREENSHOTS"):
             image = page.call("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
