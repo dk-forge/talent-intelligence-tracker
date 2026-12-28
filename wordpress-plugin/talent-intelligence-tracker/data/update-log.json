@@ -2,7 +2,7 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
-   "version": "1.122.67",
+   "version": "1.122.68",
    "date": "2026-12-28",
    "tag": "Change",
    "text": "A short sign-up box, \"Want to know when Ask The Recruiter opens?\", sits under the key numbers: one email and one tick, sent to the Ask The Recruiter waitlist."
