@@ -2844,7 +2844,17 @@
   // line at the foot is never trapped. Without IntersectionObserver the bar
   // simply shows, as it did before.
   var hero = root.querySelector('.tit-hero');
-  if (hero && 'IntersectionObserver' in window) {
+  var updatesList = root.querySelector('.tit-detail');
+  if (updatesList && document.body.classList.contains('tit-look-2027') && 'IntersectionObserver' in window) {
+    // 2027 look: the bar only shows once the reader has reached the updates list (it used to
+    // cover the text under the cards on a phone), and stays once they have gone past it.
+    jumpBar.classList.add('is-parked');
+    new IntersectionObserver(function (entries) {
+      var last = entries[entries.length - 1];
+      var notReached = !!last && !last.isIntersecting && last.boundingClientRect.top > 0;
+      jumpBar.classList.toggle('is-parked', notReached);
+    }, { threshold: 0 }).observe(updatesList);
+  } else if (hero && 'IntersectionObserver' in window) {
     jumpBar.classList.add('is-parked');
     new IntersectionObserver(function (entries) {
       var last = entries[entries.length - 1];

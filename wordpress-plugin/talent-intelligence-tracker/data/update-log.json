@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.71",
+   "date": "2026-12-28",
+   "tag": "Change",
+   "text": "The tracker page is quieter again: the introduction is one sentence (the cards carry the numbers), the page's own light and dark switch is gone because the button in the site header already sets the theme, \"How this is built\" and \"Email digest\" are plain links, and the Filters and Updates buttons on a phone are black and only appear once you reach the updates list."
+  },
+  {
    "version": "1.122.70",
    "date": "2026-12-28",
    "tag": "Change",
