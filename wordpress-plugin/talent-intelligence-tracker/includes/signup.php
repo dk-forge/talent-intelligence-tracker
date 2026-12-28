@@ -49,8 +49,8 @@ function tit_signup_picker($id, $label, $kind, $options, $hint = '') {
                 <span class="tit-signup-flag" aria-hidden="true" hidden></span>
                 <span class="tit-signup-pin" aria-hidden="true" hidden></span>
             <?php endif; ?>
-            <select id="<?php echo esc_attr($id); ?>" <?php if ($hint === '') echo 'required'; ?>>
-                <option value=""><?php echo esc_html($hint ?: 'Choose an option'); ?></option>
+            <select id="<?php echo esc_attr($id); ?>">
+                <option value=""><?php echo esc_html($hint ?: 'Skip for now'); ?></option>
                 <?php foreach ($options as $key => $option) : ?>
                     <?php if ($key === 'other' || $kind === 'places') continue; ?>
                     <?php if (false) : ?>
@@ -93,9 +93,13 @@ function tit_signup_form($placement = 'shortcode') {
         <form data-endpoint="<?php echo esc_url(rest_url('talent/v1/signup')); ?>"
             data-version="<?php echo esc_attr(TIT_SIGNUP_FORM_VERSION); ?>"
             data-locations="<?php echo esc_url(TIT_URL . 'assets/locations.v1.json?v=' . TIT_VERSION); ?>" hidden>
-            <?php tit_signup_picker($id . '-place', 'Where are you based?', 'places', $options['places']); ?>
-            <?php tit_signup_picker($id . '-industry', 'Industry', 'industry', $options['industry']); ?>
-            <?php tit_signup_picker($id . '-role', 'Role', 'role', $options['role']); ?>
+            <label for="<?php echo esc_attr($id); ?>-email">Email</label>
+            <input type="email" id="<?php echo esc_attr($id); ?>-email" name="email" autocomplete="email" maxlength="190" required>
+            <fieldset class="tit-signup-local">
+                <legend>Make it local <span>(optional)</span></legend>
+                <?php tit_signup_picker($id . '-place', 'Where are you based?', 'places', $options['places']); ?>
+                <?php tit_signup_picker($id . '-industry', 'Industry', 'industry', $options['industry']); ?>
+                <?php tit_signup_picker($id . '-role', 'Role', 'role', $options['role']); ?>
             <fieldset class="tit-signup-other">
                 <legend>Other places you watch <span>(optional)</span></legend>
                 <ul class="tit-signup-chips" aria-label="Selected other places"></ul>
@@ -105,8 +109,7 @@ function tit_signup_form($placement = 'shortcode') {
                 </div>
                 <button class="tit-signup-link" type="button" data-add-place aria-controls="<?php echo esc_attr($id); ?>-other-panel" aria-expanded="false">+ Add another</button>
             </fieldset>
-            <label for="<?php echo esc_attr($id); ?>-email">Email</label>
-            <input type="email" id="<?php echo esc_attr($id); ?>-email" name="email" autocomplete="email" maxlength="190" required>
+            </fieldset>
             <fieldset aria-describedby="<?php echo esc_attr($id); ?>-consent-error">
                 <legend>What would you like?</legend>
                 <?php foreach (TIT_SIGNUP_LISTS as $key => $list) : ?>
@@ -181,7 +184,8 @@ function tit_signup_footer($html, $block) {
     $replaced = preg_replace_callback(
         '~<p><a class="atr-ft-cta" href="[^"<>]*utm_campaign=newsletter(?:#alt-digest)?">Subscribe</a></p>~',
         function ($match) {
-            if (!empty($GLOBALS['tit_signup_tracker_placed']) || !empty($GLOBALS['tit_signup_routed_launcher'])) return '';
+            // One form per page: an article already ends with its own, so the footer copy would be a second full form.
+            if (is_singular('post') || !empty($GLOBALS['tit_signup_tracker_placed']) || !empty($GLOBALS['tit_signup_routed_launcher'])) return '';
             return tit_signup_form('footer') ?: $match[0];
         },
         $html,
@@ -344,7 +348,9 @@ function tit_signup_submit($request) {
     $feedback = array();
     $preferences = array('frequency' => 'weekly', 'other' => array());
     foreach (array('place', 'industry', 'role') as $field) {
-        $value = tit_signup_pick($body[$field] ?? null, $options, $field, $feedback);
+        $input = $body[$field] ?? null;
+        if (!is_array($input) || ($input['value'] ?? '') === '') continue;
+        $value = tit_signup_pick($input, $options, $field, $feedback);
         if ($value === null) return tit_signup_response('invalid', 400);
         $preferences[$field] = $value;
     }

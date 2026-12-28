@@ -138,7 +138,7 @@
             const custom = option.value === 'other';
             tellLabel.hidden = !custom;
             tell.disabled = !custom;
-            tell.required = custom && required;
+            tell.required = custom; // a "Not listed" choice always needs its text, even when the picker is optional
             if (!custom) tell.value = '';
             const flag = picker.querySelector('.tit-signup-select .tit-signup-flag');
             if (flag) flag.replaceWith(signupFlag(option.dataset.country));

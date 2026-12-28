@@ -34,7 +34,7 @@ function is_admin() { return false; }
 function is_feed() { return false; }
 function is_embed() { return false; }
 function doing_filter($filter) { return false; }
-function is_singular($type) { return $type === 'post'; }
+function is_singular($type) { return $type === 'post' && empty($GLOBALS['tit_test_not_post']); }
 function in_the_loop() { return true; }
 function is_main_query() { return true; }
 function tit_public_client_ip() { return '192.0.2.1'; }
@@ -154,11 +154,14 @@ if ($case === 'placements') {
     $footer_html = '<footer><p><a class="atr-ft-cta" href="https://example.test/blog/ai-layoff-tracker/'
         . '?utm_source=blog&#038;utm_medium=footer&#038;utm_campaign=newsletter#alt-digest">Subscribe</a></p></footer>';
     $footer_block = array('attrs' => array('slug' => 'footer'));
+    $on_post = tit_signup_footer($footer_html, $footer_block);
+    $GLOBALS['tit_test_not_post'] = true;
     $footer = tit_signup_footer($footer_html, $footer_block);
+    $GLOBALS['tit_test_not_post'] = false;
     $legacy = tit_signup_replace_shortcode(false, 'alt_digest_subscribe');
     $article = tit_signup_article('<p>Article</p>');
     $tracker = tit_signup_launcher('tracker');
-    echo json_encode(array('header' => $header, 'footer' => $footer, 'legacy' => $legacy, 'article' => $article,
+    echo json_encode(array('header' => $header, 'footer' => $footer, 'footer_on_post' => $on_post, 'legacy' => $legacy, 'article' => $article,
         'with_shortcode' => tit_signup_article($legacy), 'tracker' => $tracker,
         'tracker_footer' => tit_signup_footer($footer_html, $footer_block)));
     exit;

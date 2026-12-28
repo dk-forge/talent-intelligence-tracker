@@ -84,6 +84,7 @@ def test_known_placements_use_the_s1_form():
     assert 'data-placement="footer"' in result['footer']
     assert 'utm_campaign=newsletter' not in result['footer']
     assert result['tracker_footer'] == '<footer></footer>'
+    assert result['footer_on_post'] == '<footer></footer>'  # the article already ends with its own form
     assert 'data-placement="article"' in result['article']
     assert 'data-placement="legacy-shortcode"' in result['legacy']
     assert result['with_shortcode'] == result['legacy']
@@ -125,10 +126,18 @@ def test_sync_requires_a_fresh_confirmed_membership_on_the_same_list(case):
 
 @pytest.mark.parametrize('field', ['place', 'industry', 'role'])
 @pytest.mark.parametrize('lists', ['["articles"]', '["talent"]', '["layoff"]', '["articles","talent"]'])
-def test_signup_requires_each_profile_field(field, lists):
+def test_signup_saves_with_only_an_email_and_a_choice_of_emails(field, lists):
     result = run(field, lists, 'configured')
-    assert result['status'] == 400
-    assert result['rows'] == result['calls'] == []
+    assert result['status'] == 200
+    assert len(result['rows']) == 1
+    assert field not in json.loads(result['rows'][0]['preferences'])
+
+
+def test_the_email_box_comes_before_the_optional_profile_fields_and_none_is_required():
+    html = subprocess.check_output(['php', str(HARNESS), 'render'], text=True)
+    first = html.split('</section>')[0]
+    assert first.index('type="email"') < first.index('Where are you based?')
+    assert not re.search(r'<select[^>]*\brequired\b', first)
 
 
 def test_other_places_are_limited_by_request_size_instead_of_chip_count():
