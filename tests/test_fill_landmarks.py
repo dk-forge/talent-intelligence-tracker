@@ -335,7 +335,7 @@ def test_queued_specs_are_marked_with_their_ticket(tmp_path):
     assert fl.accepted_from_specs([ENTRY], spec_dir) == []
 
 
-def test_the_cli_refuses_to_run_without_a_key(monkeypatch, capsys):
+def test_the_cli_refuses_to_run_without_a_key(monkeypatch, capsys, scratch_db):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     assert fl.main([]) == 1
     assert "OPENROUTER_API_KEY" in capsys.readouterr().err

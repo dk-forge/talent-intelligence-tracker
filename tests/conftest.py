@@ -50,7 +50,10 @@ worse than one that always does.
    all of that, positive control included.
 """
 
+import hashlib
 import os
+import shutil
+from pathlib import Path
 
 import pytest
 
@@ -71,3 +74,59 @@ def _placement_budget_is_per_test():
     identity.reset_placement_budget()
     yield
     identity.reset_placement_budget()
+
+
+# The two databases are committed, so a test that writes one puts a changed
+# binary in whatever the next commit stages.
+_DATA = Path(__file__).resolve().parent.parent / "data"
+_COMMITTED_DBS = (_DATA / "talent_intel.db", _DATA / "talent_intel_cache.db")
+
+
+def _stat(path):
+    info = path.stat()
+    return info.st_mtime_ns, info.st_size
+
+
+def _digest(path):
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+# Taken at import, before any test has run. Bytes are re-read only when the
+# file's time or size moved, so the check costs two stats per test.
+_SEEN = {p: (_stat(p), _digest(p)) for p in _COMMITTED_DBS if p.exists()}
+
+
+@pytest.fixture(autouse=True)
+def _committed_databases_stay_byte_identical():
+    yield
+    changed = []
+    for path, (stat, digest) in _SEEN.items():
+        now = _stat(path)
+        if now == stat:
+            continue
+        fresh = _digest(path)
+        _SEEN[path] = (now, fresh)
+        if fresh != digest:
+            changed.append(path.name)
+    assert not changed, (
+        f"this test wrote the committed {', '.join(changed)}; "
+        "use the scratch_db fixture, then `git restore data/`"
+    )
+
+
+@pytest.fixture
+def scratch_db(tmp_path, monkeypatch):
+    """Point `schema.connect()` at a copy of the committed data.
+
+    A copy rather than an empty database, so a test that reads the real rows
+    still reads them. The frozen shards sit beside the database, so they come too.
+    """
+    from pipeline import schema
+
+    root = tmp_path / "data"
+    (root / "archive").mkdir(parents=True)
+    for source in (*_COMMITTED_DBS, *(_DATA / "archive").glob("*.db")):
+        shutil.copyfile(source, root / source.relative_to(_DATA))
+    monkeypatch.setattr(schema, "DB_PATH", root / "talent_intel.db")
+    return root / "talent_intel.db"
