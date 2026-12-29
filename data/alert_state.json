@@ -120,11 +120,6 @@
       "last": 1797836893,
       "subject": "STILL FAILING: CI RED: Finish line (weekly): Finish line not met; see the summary above."
     },
-    "host-watch:main:cc402bf6b6b30730": {
-      "first": 1798566667,
-      "last": 1798566667,
-      "subject": "CI SELF-TIMEOUT: host-watch: the job cancelled ITSELF on timeout-minutes: it exceeded the maximum execution time of 10m0s"
-    },
     "live-sign-up-submit-check:main:6b77cbd958364890": {
       "first": 1796932596,
       "last": 1796932596,
@@ -146,6 +141,6 @@
       "subject": "Spend is at the monthly allowance"
     }
   },
-  "updated_at": "2026-12-29T17:51:08+00:00",
+  "updated_at": "2026-12-29T17:52:10+00:00",
   "version": 1
 }
