@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.74",
+   "date": "2026-12-29",
+   "tag": "Fix",
+   "text": "After you confirm a sign-up made on the talent tracker, the link now brings you back to the talent tracker with a confirmation line, instead of opening the layoff tracker."
+  },
+  {
    "version": "1.122.73",
    "date": "2026-12-28",
    "tag": "Fix",
