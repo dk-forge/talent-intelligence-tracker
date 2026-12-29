@@ -842,6 +842,9 @@
   // the same figure differently from the one the server rendered.
   var MONEY_UNITS = ['K', 'M', 'B', 'T'];
 
+  // The server leaves the money cards out while the dollar totals are held back; the script follows it.
+  function moneyShown() { return !!document.getElementById('chart-money-country'); }
+
   function moneyShort(n) {
     n = Number(n) || 0;
     if (n <= 0) return '$0';
@@ -1315,7 +1318,7 @@
         (+data.companies === 1 ? 'employer' : 'employers') + '</span></span>';
     }
     var mt = data.money && data.money.total;
-    if (mt > 0) {
+    if (mt > 0 && moneyShown()) {
       // Same rule as the server: the dollar pair only pairs when this year
       // actually holds a stated sum, so a thin January never prints $0 over a
       // real all-time figure.
@@ -1352,6 +1355,7 @@
     });
     h += '</tr></thead><tbody>';
     m.rows.forEach(function (r) {
+      if (r.kind === 'money' && !moneyShown()) return;
       var money = r.kind === 'money';
       // Row max, so the heat tint is scaled inside the row, matching the PHP.
       var rowMax = 0;
@@ -1392,8 +1396,9 @@
     h += '</tbody></table></div>' +
       '<p class="tit-board-note">Each cell counts updates dated inside its ' +
       'window; tap a number to filter the page. Rows overlap, so columns do ' +
-      'not add up, and Total Raised sums <a href="#tit-usd-note">USD-stated ' +
-      'dollars only</a>.</p>';
+      'not add up' + (moneyShown()
+        ? ', and Total Raised sums <a href="#tit-usd-note">USD-stated dollars only</a>.'
+        : '.') + '</p>';
     return h;
   }
 

@@ -1178,7 +1178,7 @@ function tit_dashboard_html() {
                    read, and innerText on a subtree that is not rendered falls
                    back to textContent too. Asserted on the rendered page in
                    tests/test_reader_copy_says_entries.py. */ ?>
-          <p class="tit-board-def" id="tit-board-def">An entry is one update about one employer. Total Raised counts dollars, and every other row counts entries.</p>
+          <p class="tit-board-def" id="tit-board-def">An entry is one update about one employer.<?php echo tit_money_totals_public() ? ' Total Raised counts dollars, and every other row counts entries.' : ' Every row counts entries.'; ?></p>
         </div>
         <?php /* TOP ROUNDS: the ten largest company raises (money_basis =
                  company_raise, tit_money_where) in the selected period and
@@ -2211,6 +2211,7 @@ function tit_dashboard_html() {
         initial HTML.
       */
       ?>
+      <?php if (tit_money_totals_public()) : ?>
       <details class="tit-note-details tit-usd-note" id="tit-usd-note">
         <summary>About The Money Figures</summary>
         <p id="tit-usd-note-p"><?php
@@ -2269,6 +2270,7 @@ function tit_dashboard_html() {
         );
         ?>
       </div>
+      <?php endif; ?>
       </div><!-- /.tit-zone-insight -->
 
       <div class="tit-zone tit-zone-updates">
@@ -4041,6 +4043,16 @@ function tit_board_date_label() {
  * money section, and its title carries the exact figure plus the coverage
  * sentence, so the sum never travels without its caveat.
  */
+/**
+ * The dollar totals are held back from the public page until the rows behind them are cleaned
+ * (29 Dec 2026: the 2026 "Total Raised" read $1.07 trillion and counted one raise several times
+ * and a few revenue stories as raises). Define TIT_SHOW_MONEY_TOTALS as true to bring them back.
+ * Display only: the API and every row are untouched.
+ */
+function tit_money_totals_public() {
+    return defined('TIT_SHOW_MONEY_TOTALS') && TIT_SHOW_MONEY_TOTALS;
+}
+
 function tit_fresh_stats_html($total, $companies, array $money, $verified, $ytd = null) {
     /*
       TWO FIGURES PER STAT WHEN THE VIEW IS NOT DATE-NARROWED. The whole-record
@@ -4071,7 +4083,7 @@ function tit_fresh_stats_html($total, $companies, array $money, $verified, $ytd 
         $out .= '<span class="tit-fstat"><b>' . esc_html(number_format_i18n($companies)) . '</b>'
               . '<span>' . esc_html($companies == 1 ? 'employer' : 'employers') . '</span></span>';
     }
-    if (($money['total'] ?? 0) > 0) {
+    if (tit_money_totals_public() && ($money['total'] ?? 0) > 0) {
         // The dollar pair only pairs when this year actually holds a stated
         // sum: "$0 raised in 2026" over a real all-time figure would read as a
         // broken parser rather than a thin January.
@@ -4112,6 +4124,11 @@ function tit_fresh_stats_html($total, $companies, array $money, $verified, $ytd 
  * a muted 0, never blank — a real zero is information.
  */
 function tit_glance_matrix_html(array $m) {
+    if (!tit_money_totals_public()) {
+        $m['rows'] = array_values(array_filter((array) ($m['rows'] ?? array()), function ($r) {
+            return ($r['kind'] ?? 'count') !== 'money';
+        }));
+    }
     ob_start(); ?>
     <div class="tit-matrix-scroll">
       <table class="tit-matrix">
@@ -4202,8 +4219,10 @@ function tit_glance_matrix_html(array $m) {
     */
     ?>
     <p class="tit-board-note">Each cell counts updates dated inside its window;
-      tap a number to filter the page. Rows overlap, so columns do not add up,
-      and Total Raised sums <a href="#tit-usd-note">USD-stated dollars only</a>.</p>
+      tap a number to filter the page. Rows overlap, so columns do not add up<?php
+      echo tit_money_totals_public()
+          ? ', and Total Raised sums <a href="#tit-usd-note">USD-stated dollars only</a>.'
+          : '.'; ?></p>
     <?php
     return ob_get_clean();
 }
