@@ -128,6 +128,22 @@ def test_ten_rejected_or_twenty_deferred_is_not_read_as_zero():
     assert streaks2["ats_boards"] == 3
 
 
+def test_degraded_or_errored_diff_runs_are_never_quiet():
+    cases = {
+        "gate": ("ok", "0 dup, 0 rejected, 0 deferred, 6 gate-errored | GATE ERRORING: 6 of 6 candidates were never judged"),
+        "monthly": ("degraded", "DEGRADED: monthly allowance spent, 5 candidate(s) deferred unread; free collectors unaffected | 0 dup, 0 rejected, 0 deferred"),
+        "readthrough": ("ok", "0 dup, 0 rejected, 0 deferred | read-through m: 0 written, 7 deferred"),
+        "throttled": ("ok", "THROTTLED: 3 | 0 dup, 0 rejected, 0 deferred"),
+        "status": ("degraded", "0 dup, 0 rejected, 0 deferred"),
+    }
+    for label, (status, detail) in cases.items():
+        conn = _db([("ats_boards", status, 271, 0, detail, _ago(24 * k)) for k in (1, 2, 3)])
+        found = cs.zero_store_sources(conn, runs=3)
+        assert found["ats_boards"] == 3, label
+    healthy = _db([("ats_boards", "ok", 271, 0, "0 dup, 0 rejected, 0 deferred", _ago(24 * k)) for k in (1, 2, 3)])
+    assert "ats_boards" not in cs.zero_store_sources(healthy, runs=3)
+
+
 def test_issue_sync_opens_one_per_source_and_closes_on_recovery():
     calls = []
 

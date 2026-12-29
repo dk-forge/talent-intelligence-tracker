@@ -179,13 +179,26 @@ def _only_already_seen(found, detail) -> bool:
 DIFF_SOURCES = ("ats_boards",)
 
 
-def _read_but_quiet(name, found, detail) -> bool:
-    """A diff source that read boards and had nothing rejected or deferred is
-    quiet, not broken. Zero boards read is still an outage."""
+#: Markers run_collect writes into a health detail when a run was rationed,
+#: throttled, interrupted or its gate was erroring. Any one of them means the
+#: zero rows may be an outage, so the run is never quiet.
+_NOT_QUIET_MARKERS = ("DEGRADED", "GATE ERROR", "gate-errored", "THROTTLED", "DEADLINE",
+                      "FAILED", "deferred unread")
+
+
+def _read_but_quiet(name, found, detail, status="ok") -> bool:
+    """A diff source that read boards, finished healthy and had nothing rejected,
+    deferred or gate-errored is quiet, not broken. Zero boards read, a degraded
+    status, any rationing/throttling/gate marker, or any non-zero rejected or
+    deferred counter (including the read-through's own deferred count) keeps
+    it a candidate for the outage alarm."""
     import re
-    return (name in DIFF_SOURCES and (found or 0) > 0
-            and bool(re.search(r"(?<!\d)0 rejected", str(detail)))
-            and bool(re.search(r"(?<!\d)0 deferred", str(detail))))
+    text = str(detail or "")
+    counters = re.findall(r"(?<![\w.])(\d+) (?:rejected|deferred)", text)
+    return (name in DIFF_SOURCES and (found or 0) > 0 and status == "ok"
+            and not any(m in text for m in _NOT_QUIET_MARKERS)
+            and bool(re.search(r"(?<!\d)0 rejected", text)) and bool(re.search(r"(?<!\d)0 deferred", text))
+            and all(int(n) == 0 for n in counters))
 
 
 def zero_store_sources(conn, *, runs: int = ZERO_STORE_RUNS) -> dict[str, int]:
@@ -194,11 +207,11 @@ def zero_store_sources(conn, *, runs: int = ZERO_STORE_RUNS) -> dict[str, int]:
     out = {}
     for name in configured_sources():
         rows = conn.execute(
-            "SELECT items_stored, items_found, detail FROM source_health "
+            "SELECT items_stored, items_found, detail, status FROM source_health "
             "WHERE collector = ? ORDER BY run_at DESC LIMIT ?", (name, runs)).fetchall()
         if len(rows) >= runs and all(
                 not (r[0] or 0) and not _only_already_seen(r[1], r[2])
-                and not _read_but_quiet(name, r[1], r[2]) for r in rows):
+                and not _read_but_quiet(name, r[1], r[2], r[3]) for r in rows):
             out[name] = len(rows)
     return out
 
