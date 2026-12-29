@@ -1,28 +1,28 @@
 {
  "armed": true,
- "artifact_sha": "3db637359c120239",
+ "artifact_sha": "023d72a959367d1e",
  "drift": {
   "open": true,
   "since": "2026-09-08"
  },
- "labels": 194598,
- "reason": "replay 99.979% of 19172 stored rows kept over 144 days",
+ "labels": 206859,
+ "reason": "replay 99.981% of 21056 stored rows kept over 151 days",
  "replay": {
-  "candidates": 194598,
-  "confident_pct": 2.9,
-  "days": 144,
-  "kept": 19168,
-  "rate_pct": 99.979,
+  "candidates": 206859,
+  "confident_pct": 2.5,
+  "days": 151,
+  "kept": 21052,
+  "rate_pct": 99.981,
   "routed": {
-   "irrelevant": 4724,
-   "relevant": 937,
-   "uncertain": 188937
+   "irrelevant": 4415,
+   "relevant": 853,
+   "uncertain": 201591
   },
-  "stored": 19172,
+  "stored": 21056,
   "window": [
    "2026-08-01",
-   "2026-12-22"
+   "2026-12-29"
   ]
  },
- "trained_at": "2026-12-22T05:27:55Z"
+ "trained_at": "2026-12-29T05:36:47Z"
 }

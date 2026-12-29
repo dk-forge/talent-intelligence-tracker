@@ -1,0 +1,171 @@
+/* THE 2027 LOOK for the talent tracker hub, switched by option tit_look_2027 (default on).
+   Values come from the home-v5 drawing, the same as the layoff tracker. Light theme only:
+   dark keeps today's palette. Every figure on the page is the live one; none is typed here. */
+
+@media (prefers-color-scheme: light) {
+  html:not([data-theme="dark"]) body.tit-look-2027 {
+    --tit-ground: #FBF7F0;
+    --tit-surface: #ffffff;
+    --tit-fg: #1d1a16;
+    --tit-ink: #1d1a16;
+    --tit-mut: #3a342c;
+    --tit-faint: #5a5248;
+    --tit-line: #e8dfcf;
+    --tit-grid: #e8dfcf;
+    --look-butter: #FDF0C4;
+    --look-coral: #FDE3DD;
+    --look-sky: #DCEBFC;
+    --look-lilac: #ECE6FB;
+    --look-radius: 22px;
+    --look-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+}
+html[data-theme="light"] body.tit-look-2027 {
+  --tit-ground: #FBF7F0;
+  --tit-surface: #ffffff;
+  --tit-fg: #1d1a16;
+  --tit-ink: #1d1a16;
+  --tit-mut: #3a342c;
+  --tit-faint: #5a5248;
+  --tit-line: #e8dfcf;
+  --tit-grid: #e8dfcf;
+  --look-butter: #FDF0C4;
+  --look-coral: #FDE3DD;
+  --look-sky: #DCEBFC;
+  --look-lilac: #ECE6FB;
+  --look-radius: 22px;
+  --look-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body.tit-look-2027,
+body.tit-look-2027 .wp-site-blocks,
+body.tit-look-2027 main { background: var(--tit-ground); }
+body.tit-look-2027 { font-family: var(--look-sans); }
+body.tit-look-2027 .tit-wrap { font-family: var(--look-sans); font-size: 18px; line-height: 1.5; }
+/* the blog theme sets its page title serif with !important, so this needs it too */
+body.tit-look-2027 h1.wp-block-post-title {
+  font-family: var(--look-sans) !important;
+  font-weight: 800 !important;
+  font-size: clamp(36px, 4.6vw, 66px) !important;
+  letter-spacing: -0.02em;
+  line-height: 1.05 !important;
+  text-wrap: balance;
+}
+body.tit-look-2027 h2, body.tit-look-2027 h3 { text-wrap: balance; letter-spacing: -0.02em; font-weight: 800; }
+body.tit-look-2027 .tit-page-intro { font-size: 18px; line-height: 1.5; text-wrap: pretty; color: var(--tit-mut); }
+
+/* number cards: one tint each, large numbers, sized to their card so a long figure fits */
+body.tit-look-2027 .tit-stat {
+  border: 0;
+  border-radius: var(--look-radius, 12px);
+  padding: 18px 18px 16px;
+  text-align: left;
+  background: var(--look-lilac, var(--tit-surface));
+  container-type: inline-size;
+}
+body.tit-look-2027 .tit-stat:nth-child(2) { background: var(--look-sky, var(--tit-surface)); }
+body.tit-look-2027 .tit-stat:nth-child(3) { background: var(--look-butter, var(--tit-surface)); }
+body.tit-look-2027 .tit-stat:nth-child(4) { background: var(--look-coral, var(--tit-surface)); }
+body.tit-look-2027 .tit-stat:nth-child(n+5) { background: var(--tit-surface); border: 1px solid var(--tit-line); }
+body.tit-look-2027 .tit-wrap .tit-n {
+  /* about 13% of the card's own width, so a ten-character figure fits the narrowest card */
+  font-size: clamp(22px, 13cqw, 56px);
+  font-weight: 900;
+  color: var(--tit-fg);
+}
+body.tit-look-2027 .tit-wrap .tit-l { font-size: 16px; color: var(--tit-mut); font-weight: 600; }
+
+/* the four hub number cards (markup from includes/look-2027.php) */
+body.tit-look-2027 .tit-look-stats {
+  /* two across in the theme's narrow reading column, four across where there is room */
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin: 22px 0 26px;
+}
+body.tit-look-2027 .tit-look-stat {
+  border-radius: var(--look-radius, 12px); padding: 18px 18px 16px;
+  background: var(--look-lilac, var(--tit-surface)); container-type: inline-size;
+}
+body.tit-look-2027 .tit-look-stat:nth-child(2) { background: var(--look-sky, var(--tit-surface)); }
+body.tit-look-2027 .tit-look-stat:nth-child(3) { background: var(--look-butter, var(--tit-surface)); }
+body.tit-look-2027 .tit-look-stat:nth-child(4) { background: var(--look-coral, var(--tit-surface)); }
+body.tit-look-2027 .tit-look-n {
+  display: block; font-family: var(--look-sans); font-weight: 900; line-height: 1.1;
+  font-size: clamp(22px, 13cqw, 56px); color: var(--tit-fg); font-variant-numeric: tabular-nums;
+}
+body.tit-look-2027 .tit-look-l { display: block; margin-top: 6px; font-size: 16px; font-weight: 600; color: var(--tit-mut); }
+
+/* ROUND 2 (28 Dec, Dk: "too busy", "squeezed in a narrow column"). One left edge for the
+   title, the introduction, the four cards and the dashboard; no empty band above the
+   breadcrumb; the numbers show once; one black main button. */
+body.tit-look-2027 main.wp-block-group { margin-top: 24px !important; }
+body.tit-look-2027 main.wp-block-group > .wp-block-group.alignfull { padding-top: 34px !important; }
+body.tit-look-2027 h1.wp-block-post-title,
+body.tit-look-2027 .entry-content > .tit-look-stats,
+body.tit-look-2027 .entry-content > .tit-atr-cta {
+  max-width: 1180px !important; margin-left: auto !important; margin-right: auto !important; text-align: left;
+}
+body.tit-look-2027 .entry-content > .tit-page-intro {
+  max-width: 1180px !important; margin-left: auto !important; margin-right: auto !important; text-align: left;
+}
+body.tit-look-2027 .entry-content > .tit-page-intro { max-width: min(1180px, 62em) !important; margin-left: 0 !important; }
+body.tit-look-2027 .entry-content > .tit-look-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* the Live box repeats three of the four cards; keep its own figure (money raised) */
+body.tit-look-2027 .tit-fresh-stats:not(.tit-fresh-filtered) .tit-fstat:not(.tit-fstat-money) { display: none; }
+
+/* one black main button (light only: dark keeps its own filled colours) */
+@media (prefers-color-scheme: light) {
+  html:not([data-theme="dark"]) body.tit-look-2027 .tit-wrap .tit-cta-search,
+  html:not([data-theme="dark"]) body.tit-look-2027 .tit-wrap .tit-cta-search:hover,
+  html:not([data-theme="dark"]) body.tit-look-2027 .tit-wrap .tit-theme-b[aria-pressed="true"] {
+    background: #1d1a16; border-color: #1d1a16; color: #FBF7F0;
+  }
+}
+html[data-theme="light"] body.tit-look-2027 .tit-wrap .tit-cta-search,
+html[data-theme="light"] body.tit-look-2027 .tit-wrap .tit-cta-search:hover,
+html[data-theme="light"] body.tit-look-2027 .tit-wrap .tit-theme-b[aria-pressed="true"] {
+  background: #1d1a16; border-color: #1d1a16; color: #FBF7F0;
+}
+
+@media (max-width: 782px) {
+  /* the theme gives three nested paddings; the title and the text use the same single edge */
+  body.tit-look-2027 main.wp-block-group > .wp-block-group.alignfull { padding-left: 0; padding-right: 0; }
+  body.tit-look-2027 .entry-content.has-global-padding { padding-left: 0; padding-right: 0; }
+  body.tit-look-2027 .entry-content > .tit-look-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.tit-look-2027 .tit-look-stat { padding: 14px 14px 12px; }
+}
+@media (min-width: 783px) and (max-width: 1100px) {
+  body.tit-look-2027 .entry-content > .tit-look-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ROUND 3 (28 Dec). The Live box's money figure keeps its label under the number on a phone;
+   "How this is built" and "Email digest" are plain links beside the one black button;
+   the phone Filters / Updates bar is black. */
+body.tit-look-2027 .tit-wrap .tit-fine-money { flex-direction: column; align-items: flex-start; justify-content: center; }
+body.tit-look-2027 .tit-wrap .tit-cta-how,
+body.tit-look-2027 .tit-wrap .tit-cta-digest,
+body.tit-look-2027 .tit-wrap .tit-cta-how:hover,
+body.tit-look-2027 .tit-wrap .tit-cta-digest:hover {
+  background: none; border-color: transparent; box-shadow: none; text-decoration: underline;
+  text-underline-offset: 3px; font-weight: 600; padding-left: 8px; padding-right: 8px;
+}
+body.tit-look-2027 .tit-wrap .tit-cta-tag { display: none; }
+@media (prefers-color-scheme: light) {
+  html:not([data-theme="dark"]) body.tit-look-2027 .tit-wrap .tit-jump-btn,
+  html:not([data-theme="dark"]) body.tit-look-2027 .tit-wrap .tit-jump-btn:first-child {
+    background: #1d1a16; border-color: #1d1a16; color: #FBF7F0;
+  }
+  html:not([data-theme="dark"]) body.tit-look-2027 .tit-wrap .tit-jump-n { background: #FBF7F0; color: #1d1a16; }
+}
+html[data-theme="light"] body.tit-look-2027 .tit-wrap .tit-jump-btn,
+html[data-theme="light"] body.tit-look-2027 .tit-wrap .tit-jump-btn:first-child {
+  background: #1d1a16; border-color: #1d1a16; color: #FBF7F0;
+}
+html[data-theme="light"] body.tit-look-2027 .tit-wrap .tit-jump-n { background: #FBF7F0; color: #1d1a16; }
+/* the site header's theme button already sets the theme, so the page's own switch goes */
+body.tit-look-2027 .tit-wrap .tit-theme-row { display: none; }
+
+/* phone bar sits at the left so the round Feedback button on the right never covers it */
+@media (max-width: 700px) {
+  body.tit-look-2027 .tit-jump { left: 12px; transform: none; }
+  body.tit-look-2027 .tit-jump.is-parked { transform: translateY(calc(100% + 24px)); }
+}

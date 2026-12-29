@@ -2,10 +2,52 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
-   "version": "1.122.68",
-   "date": "2026-12-28",
+   "version": "1.122.76",
+   "date": "2026-12-29",
    "tag": "Change",
    "text": "A short sign-up box, \"Want to know when Ask The Recruiter opens?\", sits under the key numbers: one email and one tick, sent to the Ask The Recruiter waitlist."
+  },
+  {
+   "version": "1.122.75",
+   "date": "2026-12-29",
+   "tag": "Fix",
+   "text": "The dollar totals (Total Raised, the money cards and the raised figure in the page header) are hidden for now while we correct rounds that were counted more than once or were not funding at all. The individual updates and their own amounts are unchanged."
+  },
+  {
+   "version": "1.122.74",
+   "date": "2026-12-29",
+   "tag": "Fix",
+   "text": "After you confirm a sign-up made on the talent tracker, the link now brings you back to the talent tracker with a confirmation line, instead of opening the layoff tracker."
+  },
+  {
+   "version": "1.122.73",
+   "date": "2026-12-28",
+   "tag": "Fix",
+   "text": "The methodology page now promises a source link for every published update, not for every number, because totals are counted from updates. On a phone the Filters and Updates buttons sit at the left so the Feedback button no longer covers them."
+  },
+  {
+   "version": "1.122.72",
+   "date": "2026-12-28",
+   "tag": "Fix",
+   "text": "The tracker page's own light and dark switch is now left out of the page in the new look instead of being hidden, so the automatic accessibility check no longer reports a theme control that is present but not shown."
+  },
+  {
+   "version": "1.122.71",
+   "date": "2026-12-28",
+   "tag": "Change",
+   "text": "The tracker page is quieter again: the introduction is one sentence (the cards carry the numbers), the page's own light and dark switch is gone because the button in the site header already sets the theme, \"How this is built\" and \"Email digest\" are plain links, and the Filters and Updates buttons on a phone are black and only appear once you reach the updates list."
+  },
+  {
+   "version": "1.122.70",
+   "date": "2026-12-28",
+   "tag": "Change",
+   "text": "The tracker page is calmer: the title, introduction and four number cards share one left edge, there is no empty band above the breadcrumb, the numbers in the Live box that repeated the cards are gone, and the main button is black. On a phone the cards sit two by two at full width."
+  },
+  {
+   "version": "1.122.69",
+   "date": "2026-12-28",
+   "tag": "Change",
+   "text": "The tracker page now uses the new look: a cream page, a bolder title and four tinted number cards under the introduction. The figures are the same live ones."
   },
   {
    "version": "1.122.67",

@@ -1055,7 +1055,7 @@ function tit_place_stat_tiles($facts) {
         number_format_i18n($facts['sources']),
         $facts['sources'] === 1 ? 'source' : 'sources',
     );
-    if ($facts['funding']['usd'] > 0 && function_exists('tit_money_short')) {
+    if (tit_money_totals_public() && $facts['funding']['usd'] > 0 && function_exists('tit_money_short')) {
         $tiles[] = array(tit_money_short($facts['funding']['usd']), 'disclosed funding');
     } elseif ($facts['verified'] > 0) {
         $tiles[] = array(number_format_i18n($facts['verified']), 'from official filings');
@@ -1678,7 +1678,7 @@ function tit_place_head() {
         number_format_i18n($facts['employers']),
         $facts['employers'] === 1 ? 'employer' : 'employers'
     ));
-    if ($facts['funding']['usd'] > 0 && function_exists('tit_money_short')) {
+    if (tit_money_totals_public() && $facts['funding']['usd'] > 0 && function_exists('tit_money_short')) {
         $bits[] = tit_money_short($facts['funding']['usd']) . ' disclosed funding';
     }
     $kinds = tit_place_kinds();

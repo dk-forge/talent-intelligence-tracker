@@ -1269,6 +1269,78 @@
         "source_links": 28420
       },
       "verdict": "PASS"
+    },
+    {
+      "blob": "575230e4aeeec7cebb6071834a4d3a9856756583",
+      "bytes": 93257728,
+      "checked_at": "2026-12-28T10:11:23Z",
+      "checks": [
+        {
+          "check": "integrity",
+          "detail": "PRAGMA integrity_check: ok",
+          "status": "PASS"
+        },
+        {
+          "check": "core_tables",
+          "detail": "6 core table(s) present and populated",
+          "status": "PASS"
+        },
+        {
+          "check": "no_shrink",
+          "detail": "no table is smaller than it was on 2026-12-21T10:10:52Z",
+          "status": "PASS"
+        },
+        {
+          "check": "archive_disjoint",
+          "detail": "every archived row is in exactly one place",
+          "status": "PASS"
+        },
+        {
+          "check": "republishable",
+          "detail": "all 44 republished column(s) present",
+          "status": "PASS"
+        },
+        {
+          "check": "push_size",
+          "detail": "88.9 MiB of GitHub's 100 MiB per-file push limit, about 14 day(s) of headroom at 792 KB/day",
+          "status": "PASS"
+        }
+      ],
+      "commit": "6161225fd227b35f7801d27d85593a0b2cab16d7",
+      "files": {
+        "data/archive/signals-2026-11-16.db": {
+          "blob": "5d995628ea761e6062fdcf1d6b28b569307acc9b",
+          "bytes": 9732096,
+          "integrity": "ok"
+        },
+        "data/archive/signals-2026-12-18.db": {
+          "blob": "7151aef0092edf1d46c37c5fc2ecc3cb3a690c7c",
+          "bytes": 21258240,
+          "integrity": "ok"
+        },
+        "data/talent_intel.db": {
+          "blob": "575230e4aeeec7cebb6071834a4d3a9856756583",
+          "bytes": 76533760,
+          "integrity": "ok"
+        },
+        "data/talent_intel_cache.db": {
+          "blob": "651c1a880c32d27c9762c45a0b270a655baca8c3",
+          "bytes": 93257728,
+          "integrity": "ok"
+        }
+      },
+      "integrity": "ok",
+      "largest_file": "data/talent_intel_cache.db",
+      "tables": {
+        "employer_identity": 12102,
+        "funding_corroborations": 0,
+        "publish_guardrails": 123,
+        "seen_urls": 226269,
+        "signals": 62131,
+        "source_health": 1968,
+        "source_links": 30547
+      },
+      "verdict": "PASS"
     }
   ],
   "version": 1

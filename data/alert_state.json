@@ -1,10 +1,5 @@
 {
   "open": {
-    "archive-sources:main:d6abb56340b91af5": {
-      "first": 1798421061,
-      "last": 1798421061,
-      "subject": "CI RED: archive-sources: Do NOT answer this by widening RECHECK_PROMISE_DAYS. The number is the floor the pages already published; moving it edits the promise rather than keeping i"
-    },
     "backfill-gdelt-2026:main:50bce181f01d6d18": {
       "first": 1788722284,
       "last": 1788722284,
@@ -19,11 +14,6 @@
       "first": 1788728374,
       "last": 1788728374,
       "subject": "CI RED: backfill-gnews-2026: above, then: python backfill_slices.py status"
-    },
-    "collect:main:ff39486b701e7338": {
-      "first": 1798418227,
-      "last": 1798418227,
-      "subject": "CI RED: collect: [publish] sent=0 stored=0 duplicate=0 errors=0"
     },
     "drain-writers:main:03c41d597c4a1c5e": {
       "first": 1798299254,
@@ -54,6 +44,11 @@
       "first": 1798161983,
       "last": 1798161983,
       "subject": "CI RED: drain-writers: RuntimeError: gh run list -L 200 --json databaseId,workflowName,status,conclusion,createdAt,updatedAt,event failed: failed to get runs: HTTP 403: API rate li"
+    },
+    "drain-writers:main:3763cb547d28b11a": {
+      "first": 1798510684,
+      "last": 1798510684,
+      "subject": "CI RED: drain-writers: nothing unresolved matching '52198519064' \u2014 expected an orphan run id, a failed ticket id, or 'all'"
     },
     "drain-writers:main:4450790633503e45": {
       "first": 1798335369,
@@ -146,6 +141,6 @@
       "subject": "Spend is at the monthly allowance"
     }
   },
-  "updated_at": "2026-12-28T04:42:32+00:00",
+  "updated_at": "2026-12-29T05:05:28+00:00",
   "version": 1
 }

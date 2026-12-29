@@ -80,7 +80,10 @@
   }
 
   apply(read(), false);
-  host.insertBefore(row, host.firstChild);
+  // The 2027 look drops the page's own switch (the site header's theme button sets the theme),
+  // and it is left out of the markup, not just hidden, so the contrast audit does not flag a
+  // control that is present but not rendered. The saved choice above still applies.
+  if (!document.body.classList.contains('tit-look-2027')) host.insertBefore(row, host.firstChild);
 })();
 
 /* Filters talk to talent/v1/query. The table is already server-rendered, so
@@ -839,6 +842,9 @@
   // the same figure differently from the one the server rendered.
   var MONEY_UNITS = ['K', 'M', 'B', 'T'];
 
+  // The server leaves the money cards out while the dollar totals are held back; the script follows it.
+  function moneyShown() { return !!document.getElementById('chart-money-country'); }
+
   function moneyShort(n) {
     n = Number(n) || 0;
     if (n <= 0) return '$0';
@@ -1003,7 +1009,20 @@
     // this-year/all-time pairing through every repaint; it is null whenever
     // the view is date-narrowed and the pairing would lie.
     var fresh = document.getElementById('tit-fresh-stats');
-    if (fresh) fresh.innerHTML = freshStatsHtml(data, total, ytd);
+    if (fresh) {
+      fresh.innerHTML = freshStatsHtml(data, total, ytd);
+      // The 2027 look hides these pairs only while they repeat the number cards above the
+      // dashboard, which describe the unfiltered year. Any real filter makes them different.
+      var filtered = false;
+      if (lastAggParams && lastAggParams.forEach) {
+        lastAggParams.forEach(function (v, k) {
+          if (k === 'per_page' || k === 'page' || k === 'sort' || k === 'include') return;
+          if (k === 'detail' && v === 'notable') return;
+          if (v !== '') filtered = true;
+        });
+      }
+      fresh.classList.toggle('tit-fresh-filtered', filtered);
+    }
 
     // The Search button's own count is a promise about the table under it.
     var ctaN = document.getElementById('tit-cta-n');
@@ -1299,7 +1318,7 @@
         (+data.companies === 1 ? 'employer' : 'employers') + '</span></span>';
     }
     var mt = data.money && data.money.total;
-    if (mt > 0) {
+    if (mt > 0 && moneyShown()) {
       // Same rule as the server: the dollar pair only pairs when this year
       // actually holds a stated sum, so a thin January never prints $0 over a
       // real all-time figure.
@@ -1336,6 +1355,7 @@
     });
     h += '</tr></thead><tbody>';
     m.rows.forEach(function (r) {
+      if (r.kind === 'money' && !moneyShown()) return;
       var money = r.kind === 'money';
       // Row max, so the heat tint is scaled inside the row, matching the PHP.
       var rowMax = 0;
@@ -1376,8 +1396,9 @@
     h += '</tbody></table></div>' +
       '<p class="tit-board-note">Each cell counts updates dated inside its ' +
       'window; tap a number to filter the page. Rows overlap, so columns do ' +
-      'not add up, and Total Raised sums <a href="#tit-usd-note">USD-stated ' +
-      'dollars only</a>.</p>';
+      'not add up' + (moneyShown()
+        ? ', and Total Raised sums <a href="#tit-usd-note">USD-stated dollars only</a>.'
+        : '.') + '</p>';
     return h;
   }
 
@@ -2831,7 +2852,17 @@
   // line at the foot is never trapped. Without IntersectionObserver the bar
   // simply shows, as it did before.
   var hero = root.querySelector('.tit-hero');
-  if (hero && 'IntersectionObserver' in window) {
+  var updatesList = root.querySelector('.tit-detail');
+  if (updatesList && document.body.classList.contains('tit-look-2027') && 'IntersectionObserver' in window) {
+    // 2027 look: the bar only shows once the reader has reached the updates list (it used to
+    // cover the text under the cards on a phone), and stays once they have gone past it.
+    jumpBar.classList.add('is-parked');
+    new IntersectionObserver(function (entries) {
+      var last = entries[entries.length - 1];
+      var notReached = !!last && !last.isIntersecting && last.boundingClientRect.top > 0;
+      jumpBar.classList.toggle('is-parked', notReached);
+    }, { threshold: 0 }).observe(updatesList);
+  } else if (hero && 'IntersectionObserver' in window) {
     jumpBar.classList.add('is-parked');
     new IntersectionObserver(function (entries) {
       var last = entries[entries.length - 1];
@@ -4007,6 +4038,8 @@
   ];
   var GEO_SORTS = {};
   GEO_COLS.forEach(function (c) { GEO_SORTS[c[0]] = 1; });
+  // The dollar column follows the money cards: gone while the totals are held back.
+  function geoCols() { return GEO_COLS.filter(function (c) { return c[2] !== 'money' || moneyShown(); }); }
   var GEO_TOP = 25;
   var geoView = 'time', geoPeriod = 'ytd', geoSort = 'rounds', geoDir = 'desc';
   var geoAll = false, geoData = null, geoBase = null;
@@ -4151,7 +4184,7 @@
     var rows = geoSorted(geoData.rows);
     var shown = geoAll ? rows : rows.slice(0, GEO_TOP);
     var h = '<div class="tit-geo-scroll"><table class="tit-geo-table"><thead><tr>';
-    GEO_COLS.forEach(function (c) {
+    geoCols().forEach(function (c) {
       var on = c[0] === geoSort;
       var aria = on ? (geoDir === 'asc' ? 'ascending' : 'descending') : 'none';
       h += '<th scope="col" aria-sort="' + aria + '"><button type="button" class="tit-geo-sort" ' +
@@ -4166,7 +4199,7 @@
         esc(r.key) + '"' + (r.codes ? ' data-codes="' + esc(r.codes) + '"' : '') +
         ' title="Filter the page to ' + esc(geoPlaceLabel(r)) + '">' + esc(geoPlaceLabel(r)) +
         '</button>' + (sub ? '<span class="tit-geo-sub">' + esc(sub) + '</span>' : '') + '</th>';
-      GEO_COLS.slice(1).forEach(function (c) {
+      geoCols().slice(1).forEach(function (c) {
         var n = Number(r[c[0]]) || 0;
         h += '<td' + (c[2] === 'money' ? ' title="' + esc(moneyFull(n)) + '"' : '') + '>' +
           esc(c[2] === 'money' ? moneyShort(n) : nfmt(n)) + '</td>';
@@ -4179,8 +4212,8 @@
         '">' + (geoAll ? 'Show top ' + GEO_TOP : 'Show all ' + nfmt(rows.length)) + '</button>';
     }
     h += '<p class="tit-geo-note">' + esc(geoData.period) + ', under the filters above. ' +
-      'Tap a place to filter the page to it. $ Raised sums ' +
-      '<a href="#tit-usd-note">USD-stated company raises only</a>.</p>';
+      'Tap a place to filter the page to it.' + (moneyShown()
+        ? ' $ Raised sums <a href="#tit-usd-note">USD-stated company raises only</a>.' : '') + '</p>';
     geoBox.innerHTML = h;
   }
 

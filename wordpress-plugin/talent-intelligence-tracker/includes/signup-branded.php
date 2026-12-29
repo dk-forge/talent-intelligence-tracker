@@ -47,6 +47,8 @@ function tit_signup_branded_on_confirmed($alt_row_id) {
     [$table] = tit_signup_tables();
     $rows = $wpdb->get_results($wpdb->prepare("SELECT * FROM $table WHERE email = %s AND status = 'branded'
         ORDER BY created_gmt DESC", strtolower($email)), ARRAY_A);
+    // This reader signed up on the talent tracker: the confirmation page should be ours, not the layoff tracker's.
+    if ($rows) $GLOBALS['tit_signup_confirmed_here'] = true;
     foreach ((array) $rows as $i => $row) {
         // Newest request wins; older ones are closed without overwriting it.
         if ($i > 0) $wpdb->update($table, array('status' => 'requested'), array('request_id' => $row['request_id']));
@@ -54,6 +56,12 @@ function tit_signup_branded_on_confirmed($alt_row_id) {
     }
 }
 add_action('alt_digest_confirmed', 'tit_signup_branded_on_confirmed');
+
+/** Where the layoff tracker's confirm handler sends a reader who signed up here. */
+function tit_signup_branded_back_url($url) {
+    return empty($GLOBALS['tit_signup_confirmed_here']) ? $url : home_url('/talent-intelligence-tracker/');
+}
+add_filter('alt_digest_back_url', 'tit_signup_branded_back_url');
 
 /**
  * Alert when a sign-up is saved but never reaches Listmonk:
