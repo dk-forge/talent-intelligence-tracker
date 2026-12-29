@@ -1,6 +1,6 @@
 {
   "last_dispatch": "2026-12-29T02:25:32Z",
-  "last_tick": "2026-12-29T02:25:32Z",
+  "last_tick": "2026-12-29T02:46:47Z",
   "orphans": [
     {
       "created_at": "2026-07-29T06:56:09Z",
@@ -264,6 +264,11 @@
           "at": "2026-12-29T02:25:32Z",
           "detail": "",
           "event": "dispatched"
+        },
+        {
+          "at": "2026-12-29T02:46:47Z",
+          "detail": "run 52432958125",
+          "event": "bound"
         }
       ],
       "id": "20261229T022529Z-archive-sources",
@@ -274,7 +279,7 @@
       "reason": "out-of-cycle pass to clear the 7-day re-check backlog (1462 overdue), todo#4427",
       "requested_at": "2026-12-29T02:25:29Z",
       "requested_by": "dakotta-labs",
-      "run_id": null,
+      "run_id": "52432958125",
       "state": "dispatched",
       "workflow": "archive-sources.yml"
     },
