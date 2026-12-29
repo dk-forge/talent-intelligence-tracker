@@ -16,3 +16,10 @@ def test_the_talent_form_says_the_subscription_is_confirmed_when_sent_back():
     source = (PLUGIN / "signup.php").read_text()
     assert "'confirmed' => 'Your subscription is confirmed.'" in source
     assert "$count === 1 ? tit_signup_confirm_notice()" in source
+
+
+def test_the_tracker_launcher_shows_the_confirmation_notice():
+    from pathlib import Path
+    src = (Path(__file__).resolve().parents[1] / "wordpress-plugin/talent-intelligence-tracker/includes/signup.php").read_text()
+    launcher = src.split("function tit_signup_launcher")[1].split("add_action('init'")[0]
+    assert "tit_signup_confirm_notice()" in launcher

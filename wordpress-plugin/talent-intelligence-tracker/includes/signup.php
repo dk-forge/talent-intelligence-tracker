@@ -162,9 +162,11 @@ function tit_signup_launcher($placement) {
     );
     if ($placement !== 'tracker') $args['placement'] = $placement;
     $endpoint = esc_url(add_query_arg($args, $url));
+    // The confirmation link lands on the tracker page, which only shows this launcher, so the notice goes in its status line.
+    $notice = $placement === 'tracker' ? tit_signup_confirm_notice() : '';
     return '<div class="tit-signup-launch" id="' . $id . '" data-signup-view="' . $endpoint . '">'
         . '<button type="button" class="tit-signup-submit tit-cta">' . $label . '</button>'
-        . '<noscript>Enable JavaScript to sign up.</noscript><p role="status" aria-live="polite"></p></div>';
+        . '<noscript>Enable JavaScript to sign up.</noscript><p role="status" aria-live="polite">' . esc_html($notice) . '</p></div>';
 }
 
 add_action('init', function () {
