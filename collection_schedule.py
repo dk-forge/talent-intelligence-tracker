@@ -168,7 +168,7 @@ def _only_already_seen(found, detail) -> bool:
     m = re.search(r"(\d+) already seen", str(detail or ""))
     if not (found or 0) or not m or int(m.group(1)) < int(found):
         return False
-    return bool(re.search(r"(?<!\d)0 rejected", str(detail))) and bool(re.search(r"(?<!\d)0 deferred", str(detail)))
+    return "0 rejected" in str(detail) and "0 deferred" in str(detail)
 
 
 def zero_store_sources(conn, *, runs: int = ZERO_STORE_RUNS) -> dict[str, int]:
