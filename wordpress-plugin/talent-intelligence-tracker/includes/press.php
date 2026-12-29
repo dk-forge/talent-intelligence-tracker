@@ -316,7 +316,9 @@ function tit_press_render(array $f) {
         <div class="tit-stat"><span class="tit-n"><?php echo esc_html($n($all['n'])); ?></span><span class="tit-l">updates</span></div>
         <div class="tit-stat"><span class="tit-n"><?php echo esc_html($n($all['c'])); ?></span><span class="tit-l">employers</span></div>
         <div class="tit-stat"><span class="tit-n"><?php echo esc_html($n($all['countries'])); ?></span><span class="tit-l">countries</span></div>
+        <?php if (tit_money_totals_public()) : ?>
         <div class="tit-stat"><span class="tit-n"><?php echo esc_html($money($all['m'])); ?></span><span class="tit-l">raised, in US dollars</span></div>
+        <?php endif; ?>
       </div>
 
       <h2 id="press-numbers">Numbers You Can Use Right Now</h2>
@@ -334,7 +336,9 @@ function tit_press_render(array $f) {
               <th scope="col">Updates</th>
               <th scope="col">Employers</th>
               <th scope="col">From Official Filings</th>
+              <?php if (tit_money_totals_public()) : ?>
               <th scope="col">Raised</th>
+              <?php endif; ?>
               <th scope="col">Preset View</th>
             </tr>
           </thead>
@@ -345,7 +349,9 @@ function tit_press_render(array $f) {
                 <td data-label="Updates"><?php echo esc_html($n($w['n'])); ?></td>
                 <td data-label="Employers"><?php echo esc_html($n($w['c'])); ?></td>
                 <td data-label="From Official Filings"><?php echo esc_html($n($w['v'])); ?></td>
+              <?php if (tit_money_totals_public()) : ?>
                 <td data-label="Raised"><?php echo $w['m'] > 0 ? esc_html($money($w['m'])) : 'none stated'; ?></td>
+              <?php endif; ?>
                 <td data-label="Preset View"><a href="<?php echo esc_url(tit_press_link(array(
                       'since' => $w['since'], 'until' => $w['until']))); ?>">See the rows</a></td>
               </tr>
@@ -355,7 +361,9 @@ function tit_press_render(array $f) {
               <td data-label="Updates"><?php echo esc_html($n($all['n'])); ?></td>
               <td data-label="Employers"><?php echo esc_html($n($all['c'])); ?></td>
               <td data-label="From Official Filings"><?php echo esc_html($n($all['v'])); ?></td>
+              <?php if (tit_money_totals_public()) : ?>
               <td data-label="Raised"><?php echo esc_html($money($all['m'])); ?></td>
+              <?php endif; ?>
               <td data-label="Preset View"><a href="<?php echo esc_url(home_url('/talent-intelligence-tracker/')); ?>">See the rows</a></td>
             </tr>
           </tbody>
@@ -451,7 +459,9 @@ function tit_press_render(array $f) {
               <th scope="col">Updates</th>
               <th scope="col">Employers</th>
               <th scope="col">From Official Filings</th>
+              <?php if (tit_money_totals_public()) : ?>
               <th scope="col">Raised</th>
+              <?php endif; ?>
               <th scope="col">Preset View</th>
             </tr>
           </thead>
@@ -464,7 +474,9 @@ function tit_press_render(array $f) {
               <td data-label="Updates"><?php echo esc_html($n($m['n'])); ?></td>
               <td data-label="Employers"><?php echo esc_html($n($m['c'])); ?></td>
               <td data-label="From Official Filings"><?php echo esc_html($n($m['v'])); ?></td>
+              <?php if (tit_money_totals_public()) : ?>
               <td data-label="Raised"><?php echo (float) $m['money'] > 0 ? esc_html($money($m['money'])) : 'none stated'; ?></td>
+              <?php endif; ?>
               <td data-label="Preset View"><a href="<?php echo esc_url(tit_press_link(array(
                     'since' => $since, 'until' => $until))); ?>">See the rows</a></td>
             </tr>

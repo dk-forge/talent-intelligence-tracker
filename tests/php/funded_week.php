@@ -273,7 +273,7 @@ check(strpos($sql, "money_basis = 'company_raise'") !== false || strpos($sql, 'c
     'money asks for company_raise by name');
 
 $intro = tit_funded_week_intro($f);
-check($intro === 'From 12 to 18 October 2026, we recorded 3 company raises with a stated US dollar amount, by 3 employers in 2 countries, totalling ' . tit_money_short(102000000) . '. The largest was TEST FIXTURE Big at ' . tit_money_short(80000000) . '.',
+check($intro === 'From 12 to 18 October 2026, we recorded 3 company raises with a stated US dollar amount, by 3 employers in 2 countries. The largest was TEST FIXTURE Big at ' . tit_money_short(80000000) . '.',
     'intro is computed: ' . $intro);
 check(strpos($intro, '—') === false, 'no em-dash in reader copy');
 $empty = tit_funded_week_facts('wp_tit_signals', '2026-09-28');

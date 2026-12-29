@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.75",
+   "date": "2026-12-29",
+   "tag": "Fix",
+   "text": "The dollar totals (Total Raised, the money cards and the raised figure in the page header) are hidden for now while we correct rounds that were counted more than once or were not funding at all. The individual updates and their own amounts are unchanged."
+  },
+  {
    "version": "1.122.74",
    "date": "2026-12-29",
    "tag": "Fix",

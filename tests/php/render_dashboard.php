@@ -45,6 +45,9 @@
  */
 
 define('ABSPATH', __DIR__);
+// The dollar totals are hidden by default (tit_money_totals_public). This harness renders the enabled
+// state so the money surfaces stay covered; TIT_HARNESS_MONEY_HIDDEN=1 renders the default instead.
+if (!getenv('TIT_HARNESS_MONEY_HIDDEN')) define('TIT_SHOW_MONEY_TOTALS', true);
 // TIT_PATH, TIT_URL, TIT_VERSION and TIT_TABLE_SUFFIX are NOT defined here: the
 // plugin's own bootstrap defines them, and the version this harness runs against
 // has to be the version that ships, because it is part of the cache key.
@@ -1068,6 +1071,19 @@ if (($argv[1] ?? '') === 'revenue') {
    ------------------------------------------------------------------------ */
 
 $html = cold_render();
+
+if (getenv('TIT_HARNESS_MONEY_HIDDEN')) {
+    foreach (array('tit-fstat-money', 'id="tit-usd-note"', 'tit-charts-money', 'data-signal="money"', 'Total Raised', 'raised in ') as $needle) {
+        check(strpos($html, $needle) === false, "the hidden default leaves out: {$needle}");
+    }
+    check(strpos($html, 'id="tit-dashboard"') !== false, 'and the dashboard itself still renders');
+    if ($failures) {
+        fwrite(STDERR, "dashboard money hidden FAILED:\n  - " . implode("\n  - ", $failures) . "\n");
+        exit(1);
+    }
+    echo "dashboard money hidden ok\n";
+    exit(0);
+}
 
 /* --- the plumbing the whole page hangs off ------------------------------- */
 

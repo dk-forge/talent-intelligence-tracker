@@ -842,6 +842,9 @@
   // the same figure differently from the one the server rendered.
   var MONEY_UNITS = ['K', 'M', 'B', 'T'];
 
+  // The server leaves the money cards out while the dollar totals are held back; the script follows it.
+  function moneyShown() { return !!document.getElementById('chart-money-country'); }
+
   function moneyShort(n) {
     n = Number(n) || 0;
     if (n <= 0) return '$0';
@@ -1315,7 +1318,7 @@
         (+data.companies === 1 ? 'employer' : 'employers') + '</span></span>';
     }
     var mt = data.money && data.money.total;
-    if (mt > 0) {
+    if (mt > 0 && moneyShown()) {
       // Same rule as the server: the dollar pair only pairs when this year
       // actually holds a stated sum, so a thin January never prints $0 over a
       // real all-time figure.
@@ -1352,6 +1355,7 @@
     });
     h += '</tr></thead><tbody>';
     m.rows.forEach(function (r) {
+      if (r.kind === 'money' && !moneyShown()) return;
       var money = r.kind === 'money';
       // Row max, so the heat tint is scaled inside the row, matching the PHP.
       var rowMax = 0;
@@ -1392,8 +1396,9 @@
     h += '</tbody></table></div>' +
       '<p class="tit-board-note">Each cell counts updates dated inside its ' +
       'window; tap a number to filter the page. Rows overlap, so columns do ' +
-      'not add up, and Total Raised sums <a href="#tit-usd-note">USD-stated ' +
-      'dollars only</a>.</p>';
+      'not add up' + (moneyShown()
+        ? ', and Total Raised sums <a href="#tit-usd-note">USD-stated dollars only</a>.'
+        : '.') + '</p>';
     return h;
   }
 
@@ -4033,6 +4038,8 @@
   ];
   var GEO_SORTS = {};
   GEO_COLS.forEach(function (c) { GEO_SORTS[c[0]] = 1; });
+  // The dollar column follows the money cards: gone while the totals are held back.
+  function geoCols() { return GEO_COLS.filter(function (c) { return c[2] !== 'money' || moneyShown(); }); }
   var GEO_TOP = 25;
   var geoView = 'time', geoPeriod = 'ytd', geoSort = 'rounds', geoDir = 'desc';
   var geoAll = false, geoData = null, geoBase = null;
@@ -4177,7 +4184,7 @@
     var rows = geoSorted(geoData.rows);
     var shown = geoAll ? rows : rows.slice(0, GEO_TOP);
     var h = '<div class="tit-geo-scroll"><table class="tit-geo-table"><thead><tr>';
-    GEO_COLS.forEach(function (c) {
+    geoCols().forEach(function (c) {
       var on = c[0] === geoSort;
       var aria = on ? (geoDir === 'asc' ? 'ascending' : 'descending') : 'none';
       h += '<th scope="col" aria-sort="' + aria + '"><button type="button" class="tit-geo-sort" ' +
@@ -4192,7 +4199,7 @@
         esc(r.key) + '"' + (r.codes ? ' data-codes="' + esc(r.codes) + '"' : '') +
         ' title="Filter the page to ' + esc(geoPlaceLabel(r)) + '">' + esc(geoPlaceLabel(r)) +
         '</button>' + (sub ? '<span class="tit-geo-sub">' + esc(sub) + '</span>' : '') + '</th>';
-      GEO_COLS.slice(1).forEach(function (c) {
+      geoCols().slice(1).forEach(function (c) {
         var n = Number(r[c[0]]) || 0;
         h += '<td' + (c[2] === 'money' ? ' title="' + esc(moneyFull(n)) + '"' : '') + '>' +
           esc(c[2] === 'money' ? moneyShort(n) : nfmt(n)) + '</td>';
@@ -4205,8 +4212,8 @@
         '">' + (geoAll ? 'Show top ' + GEO_TOP : 'Show all ' + nfmt(rows.length)) + '</button>';
     }
     h += '<p class="tit-geo-note">' + esc(geoData.period) + ', under the filters above. ' +
-      'Tap a place to filter the page to it. $ Raised sums ' +
-      '<a href="#tit-usd-note">USD-stated company raises only</a>.</p>';
+      'Tap a place to filter the page to it.' + (moneyShown()
+        ? ' $ Raised sums <a href="#tit-usd-note">USD-stated company raises only</a>.' : '') + '</p>';
     geoBox.innerHTML = h;
   }
 

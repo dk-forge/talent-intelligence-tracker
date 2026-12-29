@@ -151,6 +151,7 @@ jobs:
         run: |
           php tests/php/jsonld_xss.php
           php tests/php/render_dashboard.php
+          TIT_HARNESS_MONEY_HIDDEN=1 php tests/php/render_dashboard.php
 
       # The market trend makes the dashboard's one market claim, and the claim
       # is only honest because of what it refuses to count: collectors not live
