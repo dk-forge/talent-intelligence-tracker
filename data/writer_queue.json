@@ -249,7 +249,6 @@
   "red_marks": {
     "ticket:20261223T081111Z-adjudicate-rows": "2026-12-28T09:03:37Z",
     "ticket:20261227T195709Z-adjudicate-rows": "2026-12-28T20:04:54Z",
-    "ticket:20261228T162550Z-archive-sources": "2026-12-28T17:01:24Z",
     "ticket:20261229T004951Z-archive-sources": "2026-12-29T01:33:40Z"
   },
   "tickets": [
@@ -2479,6 +2478,7 @@
       "workflow": "enrich.yml"
     },
     {
+      "acknowledged": "2026-12-29T02:22:19Z",
       "attempts": 0,
       "dispatched_at": "2026-12-28T16:33:14Z",
       "history": [
@@ -2501,6 +2501,11 @@
           "at": "2026-12-28T17:01:24Z",
           "detail": "conclusion failure",
           "event": "failed"
+        },
+        {
+          "at": "2026-12-29T02:22:19Z",
+          "detail": "archive pass saved snapshots; only the 7-day re-check promise step failed (backlog). Read, safe to resolve. todo#4427 (by dakotta-labs)",
+          "event": "acknowledged"
         }
       ],
       "id": "20261228T162550Z-archive-sources",
