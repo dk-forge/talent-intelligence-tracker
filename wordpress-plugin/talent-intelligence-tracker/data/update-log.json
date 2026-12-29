@@ -8,6 +8,12 @@
    "text": "The dollar totals (Total Raised, the money cards and the raised figure in the page header) are hidden for now while we correct rounds that were counted more than once or were not funding at all. The individual updates and their own amounts are unchanged."
   },
   {
+   "version": "1.122.74",
+   "date": "2026-12-29",
+   "tag": "Fix",
+   "text": "After you confirm a sign-up made on the talent tracker, the link now brings you back to the talent tracker with a confirmation line, instead of opening the layoff tracker."
+  },
+  {
    "version": "1.122.73",
    "date": "2026-12-28",
    "tag": "Fix",
