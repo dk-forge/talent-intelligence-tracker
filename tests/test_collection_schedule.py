@@ -104,6 +104,16 @@ def test_zero_store_ignores_runs_that_only_found_items_already_held():
     assert streaks.get("estonia_ariregister") == 3
 
 
+def test_ten_rejected_or_twenty_deferred_is_not_read_as_zero():
+    bad = "0 dup, 10 rejected, 0 deferred | every candidate rejected"
+    worse = "0 dup, 0 rejected, 20 deferred"
+    conn = _db([("ats_boards", "ok", 271, 0, bad, _ago(24 * k)) for k in (1, 2, 3)]
+               + [("sec_form_d", "ok", 3, 0, worse + ", 3 already seen", _ago(24 * k)) for k in (1, 2, 3)])
+    streaks = cs.zero_store_sources(conn, runs=3)
+    assert streaks.get("ats_boards") == 3
+    assert streaks.get("sec_form_d") == 3
+
+
 def test_issue_sync_opens_one_per_source_and_closes_on_recovery():
     calls = []
 
