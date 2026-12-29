@@ -70,7 +70,6 @@ on:
       - extraction-benchmark
       - link-check
       - place-unplaced
-      - rebuild-seen-urls
       - recall
       - retract
       - reverse-cityless-hq

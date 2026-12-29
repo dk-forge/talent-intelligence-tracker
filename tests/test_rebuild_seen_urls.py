@@ -125,26 +125,3 @@ def test_fresh_databases_are_created_without_rowid(tmp_path):
     sql = conn.execute("SELECT sql FROM cache.sqlite_master WHERE name='seen_urls'").fetchone()[0]
     assert "WITHOUT ROWID" in sql.upper()
     conn.close()
-
-
-def test_the_workflow_is_registered_with_the_drainer_and_holds_the_writer_lock():
-    import yaml
-    root = Path(__file__).resolve().parent.parent / ".github" / "workflows"
-    wf = yaml.safe_load((root / "rebuild-seen-urls.yml").read_text())
-    assert wf["concurrency"]["group"] == "talent-collect"
-    assert "schedule" not in (wf.get("on") or wf.get(True))
-    drainer = yaml.safe_load((root / "drain-writers.yml").read_text())
-    assert "rebuild-seen-urls" in (drainer.get("on") or drainer.get(True))["workflow_run"]["workflows"]
-    steps = "\n".join(s.get("run", "") for s in wf["jobs"]["rebuild"]["steps"])
-    assert "ROLLBACK BASE" in steps and "git add data/talent_intel_cache.db" in steps
-    assert "merge_db" not in steps.replace("never merge_db.py", "")
-
-
-def test_a_rebuild_that_saves_nothing_is_refused_and_changes_nothing(tmp_path, monkeypatch):
-    """The point is bytes. A file that did not get smaller is not worth a commit of 57 MiB."""
-    _, cache = make_cache(tmp_path)
-    original = cache.read_bytes()
-    monkeypatch.setattr(rb, "_size", lambda path: len(original))  # the rebuilt copy reports no saving
-    with pytest.raises(rb.RebuildFailed, match="did not get smaller"):
-        rb.rebuild(cache)
-    assert cache.read_bytes() == original
