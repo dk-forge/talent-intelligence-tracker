@@ -396,7 +396,7 @@ CREATE TABLE IF NOT EXISTS cache.seen_urls (
     first_seen  TEXT NOT NULL,
     collector   TEXT NOT NULL,
     outcome     TEXT NOT NULL   -- stored | rejected | duplicate
-);
+) WITHOUT ROWID;  -- the key is the table: an ordinary table stored every URL twice (rebuild_seen_urls.py)
 
 -- Link rot, per SOURCE URL rather than per row (link_check.py, archive_sources.py).
 --

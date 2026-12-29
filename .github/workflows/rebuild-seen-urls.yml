@@ -1,0 +1,72 @@
+name: rebuild-seen-urls
+
+# Rebuild `seen_urls` in data/talent_intel_cache.db as a WITHOUT ROWID table: same rows,
+# same key, the URL stored once instead of twice (90.1 MiB -> about 57 MiB). Why, how it
+# proves nothing was lost, and why it is not permanent: rebuild_seen_urls.py.
+#
+# NOTHING IS DELETED. The script rebuilds a copy, compares the row count, an ordered
+# sha256 of every row, EXCEPT in both directions, every other table's count and
+# integrity_check, and replaces the file only if all of that holds. Otherwise it exits
+# non-zero and the committed file is untouched.
+#
+# ROLLBACK. The commit to go back to is printed in the run log as "ROLLBACK BASE" and
+# written to the run summary. The change is invisible to code, so a rollback is only
+# ever needed if the file is damaged: restore data/talent_intel_cache.db from that commit
+# (`git show <sha>:data/talent_intel_cache.db`) and re-add the later rows with
+# restore_lost_rows.py / merge_db.py (docs/RECOVERY.md).
+#
+# No `schedule:` here and there must not be: it holds `talent-collect`. Queue it:
+#   gh workflow run drain-writers.yml -f enqueue=rebuild-seen-urls.yml \
+#     -f inputs_json='{"dry_run":"false"}' -f reason='todo#4437 push_size 90 MiB'
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Report the plan and write nothing'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: talent-collect
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: [self-hosted, linux, contabo]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --require-hashes -r $GITHUB_WORKSPACE/requirements.lock
+
+      - name: Plan (dry run)
+        if: ${{ inputs.dry_run == true }}
+        run: python rebuild_seen_urls.py --check
+
+      - name: Rebuild, verify and commit
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          set -o pipefail
+          git config user.name  'talent-intel-bot'
+          git config user.email 'bot@users.noreply.github.com'
+          BASE_SHA="$(git rev-parse HEAD)"
+          echo "ROLLBACK BASE: $BASE_SHA"
+          echo "ROLLBACK BASE: $BASE_SHA" >> "$GITHUB_STEP_SUMMARY"
+          python rebuild_seen_urls.py --apply
+          git add data/talent_intel_cache.db
+          if git diff --staged --quiet; then
+            echo "No data change."
+            exit 0
+          fi
+          git commit -m "data: rebuild seen_urls WITHOUT ROWID, same rows (todo#4437), base $BASE_SHA"
+          # Rebase, never merge_db.py: a row-merge would copy the old layout back in.
+          # A binary conflict stops here and the run goes red; re-queue it, it
+          # re-derives the rebuild from the current main.
+          git pull --rebase --autostash origin main
+          git push
