@@ -168,7 +168,7 @@ def _only_already_seen(found, detail) -> bool:
     m = re.search(r"(\d+) already seen", str(detail or ""))
     if not (found or 0) or not m or int(m.group(1)) < int(found):
         return False
-    return "0 rejected" in str(detail) and "0 deferred" in str(detail)
+    return bool(re.search(r"(?<!\d)0 rejected", str(detail))) and bool(re.search(r"(?<!\d)0 deferred", str(detail)))
 
 
 #: Sources whose output is a DIFF: they read many boards and emit a row only
@@ -182,8 +182,10 @@ DIFF_SOURCES = ("ats_boards",)
 def _read_but_quiet(name, found, detail) -> bool:
     """A diff source that read boards and had nothing rejected or deferred is
     quiet, not broken. Zero boards read is still an outage."""
+    import re
     return (name in DIFF_SOURCES and (found or 0) > 0
-            and "0 rejected" in str(detail) and "0 deferred" in str(detail))
+            and bool(re.search(r"(?<!\d)0 rejected", str(detail)))
+            and bool(re.search(r"(?<!\d)0 deferred", str(detail))))
 
 
 def zero_store_sources(conn, *, runs: int = ZERO_STORE_RUNS) -> dict[str, int]:
