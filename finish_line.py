@@ -183,7 +183,7 @@ def split_unverified(bad_links: list) -> tuple[list, list]:
     return broken, [x for x in bad_links if x[1] in PACED_STATUSES]
 
 
-def retry_unverified(unverified: list, get, pause: float = 60.0, spacing: float = 3.0, sleep=time.sleep):
+def retry_unverified(unverified: list, get, pause: float = 60.0, spacing: float = 3.0, sleep=time.sleep, bodies=None):
     """A second, SLOW pass over links the host paced (403/429): one request every
     `spacing` seconds after a `pause`, so the burst that triggered the limit is
     over. Returns (still_unverified, now_broken, now_ok). A link that answers 200
@@ -192,10 +192,13 @@ def retry_unverified(unverified: list, get, pause: float = 60.0, spacing: float 
         return [], [], []
     sleep(pause)
     still, broken, ok = [], [], []
+    bodies.clear() if bodies is not None else None
     for u, s, src in unverified:
-        status, _ = get(u)
+        status, body = get(u)
         if status == 200:
             ok.append((u, status, src))
+            if bodies is not None:
+                bodies[u] = body
         elif status in PACED_STATUSES:
             still.append((u, status, src))
         elif status >= 400 or status == 0:
@@ -482,8 +485,17 @@ def main(argv=None) -> int:
     pages, bad_pages, bad_links, truncated = crawl([a.base] + a.also, a.max_pages, a.max_links, a.delay,
                                                    scope=a.scope, exempt_out=exempt_links)
     bad_links, unverified_links = split_unverified(bad_links)
-    unverified_links, newly_broken, _recovered = retry_unverified(unverified_links, fetch)
+    bodies: dict = {}
+    unverified_links, newly_broken, recovered = retry_unverified(unverified_links, fetch, bodies=bodies)
     bad_links += newly_broken
+    # A crawled page that was paced and now answers 200 is no longer a bad page: it
+    # is kept (HTML included) so the browser checks cover it. Its own links were not
+    # followed by the crawl, so the run stays UNKNOWN on coverage (never a pass).
+    recovered_urls = {u for u, _s, _src in recovered}
+    for u in recovered_urls & set(dict(bad_pages)):
+        bad_pages = [(pu, st) for pu, st in bad_pages if pu != u]
+        pages[u] = bodies.get(u, "")
+        truncated = True
     d = data_date(fetch_json(a.fresh_url), a.fresh_key, today)
     # Hubs (short paths) first, then a spread of the long tail (company/place pages).
     ok_pages = sorted((u for u in pages if u not in dict(bad_pages)), key=lambda u: (u.count("/"), u))
