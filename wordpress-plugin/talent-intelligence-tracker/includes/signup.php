@@ -68,6 +68,17 @@ function tit_signup_picker($id, $label, $kind, $options, $hint = '') {
     <?php
 }
 
+/** The line shown after a confirmation link sends the reader back here (alt_dg is set by the layoff tracker's handler). */
+function tit_signup_confirm_notice() {
+    $messages = array(
+        'confirmed' => 'Your subscription is confirmed.',
+        'updated'   => 'Your updated choices are confirmed.',
+        'expired'   => 'That link has already been used, which usually means you are confirmed already.',
+    );
+    $code = isset($_GET['alt_dg']) ? sanitize_key(wp_unslash($_GET['alt_dg'])) : '';
+    return $messages[$code] ?? '';
+}
+
 function tit_signup_form($placement = 'shortcode') {
     if (!tit_signup_ready()) return '';
     $options = tit_signup_options();
@@ -85,6 +96,9 @@ function tit_signup_form($placement = 'shortcode') {
     ?>
     <section class="tit-signup" data-placement="<?php echo esc_attr($placement); ?>"
         <?php echo $name_attr; // phpcs:ignore WordPress.Security.EscapeOutput -- built from esc_attr() above ?>>
+        <?php $notice = $count === 1 ? tit_signup_confirm_notice() : ''; if ($notice !== '') : ?>
+        <p class="tit-signup-note" role="status"><?php echo esc_html($notice); ?></p>
+        <?php endif; ?>
         <div class="tit-signup-heading">
             <h2 id="<?php echo esc_attr($id); ?>-heading">Get hiring signals for where you work</h2>
             <p>Free. Choose the emails you want.</p>
