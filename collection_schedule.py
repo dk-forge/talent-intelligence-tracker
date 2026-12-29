@@ -168,7 +168,37 @@ def _only_already_seen(found, detail) -> bool:
     m = re.search(r"(\d+) already seen", str(detail or ""))
     if not (found or 0) or not m or int(m.group(1)) < int(found):
         return False
-    return "0 rejected" in str(detail) and "0 deferred" in str(detail)
+    return bool(re.search(r"(?<!\d)0 rejected", str(detail))) and bool(re.search(r"(?<!\d)0 deferred", str(detail)))
+
+
+#: Sources whose output is a DIFF: they read many boards and emit a row only
+#: when one moved materially, so "stored nothing" is a normal quiet week and
+#: the outage signal is "read nothing". Their health row already carries boards
+#: READ in `items_found` (collectors/ats_boards.py LAST_RUN). 2026-12-26..28:
+#: 271 boards read, 0 movements over the holidays, and #544 opened.
+DIFF_SOURCES = ("ats_boards",)
+
+
+#: Markers run_collect writes into a health detail when a run was rationed,
+#: throttled, interrupted or its gate was erroring. Any one of them means the
+#: zero rows may be an outage, so the run is never quiet.
+_NOT_QUIET_MARKERS = ("DEGRADED", "GATE ERROR", "gate-errored", "THROTTLED", "DEADLINE",
+                      "FAILED", "deferred unread")
+
+
+def _read_but_quiet(name, found, detail, status="ok") -> bool:
+    """A diff source that read boards, finished healthy and had nothing rejected,
+    deferred or gate-errored is quiet, not broken. Zero boards read, a degraded
+    status, any rationing/throttling/gate marker, or any non-zero rejected or
+    deferred counter (including the read-through's own deferred count) keeps
+    it a candidate for the outage alarm."""
+    import re
+    text = str(detail or "")
+    counters = re.findall(r"(?<![\w.])(\d+) (?:rejected|deferred)", text)
+    return (name in DIFF_SOURCES and (found or 0) > 0 and status == "ok"
+            and not any(m in text for m in _NOT_QUIET_MARKERS)
+            and bool(re.search(r"(?<!\d)0 rejected", text)) and bool(re.search(r"(?<!\d)0 deferred", text))
+            and all(int(n) == 0 for n in counters))
 
 
 def zero_store_sources(conn, *, runs: int = ZERO_STORE_RUNS) -> dict[str, int]:
@@ -177,10 +207,11 @@ def zero_store_sources(conn, *, runs: int = ZERO_STORE_RUNS) -> dict[str, int]:
     out = {}
     for name in configured_sources():
         rows = conn.execute(
-            "SELECT items_stored, items_found, detail FROM source_health "
+            "SELECT items_stored, items_found, detail, status FROM source_health "
             "WHERE collector = ? ORDER BY run_at DESC LIMIT ?", (name, runs)).fetchall()
         if len(rows) >= runs and all(
-                not (r[0] or 0) and not _only_already_seen(r[1], r[2]) for r in rows):
+                not (r[0] or 0) and not _only_already_seen(r[1], r[2])
+                and not _read_but_quiet(name, r[1], r[2], r[3]) for r in rows):
             out[name] = len(rows)
     return out
 
