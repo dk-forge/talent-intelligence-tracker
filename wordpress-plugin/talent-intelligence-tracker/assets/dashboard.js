@@ -4038,6 +4038,8 @@
   ];
   var GEO_SORTS = {};
   GEO_COLS.forEach(function (c) { GEO_SORTS[c[0]] = 1; });
+  // The dollar column follows the money cards: gone while the totals are held back.
+  function geoCols() { return GEO_COLS.filter(function (c) { return c[2] !== 'money' || moneyShown(); }); }
   var GEO_TOP = 25;
   var geoView = 'time', geoPeriod = 'ytd', geoSort = 'rounds', geoDir = 'desc';
   var geoAll = false, geoData = null, geoBase = null;
@@ -4182,7 +4184,7 @@
     var rows = geoSorted(geoData.rows);
     var shown = geoAll ? rows : rows.slice(0, GEO_TOP);
     var h = '<div class="tit-geo-scroll"><table class="tit-geo-table"><thead><tr>';
-    GEO_COLS.forEach(function (c) {
+    geoCols().forEach(function (c) {
       var on = c[0] === geoSort;
       var aria = on ? (geoDir === 'asc' ? 'ascending' : 'descending') : 'none';
       h += '<th scope="col" aria-sort="' + aria + '"><button type="button" class="tit-geo-sort" ' +
@@ -4197,7 +4199,7 @@
         esc(r.key) + '"' + (r.codes ? ' data-codes="' + esc(r.codes) + '"' : '') +
         ' title="Filter the page to ' + esc(geoPlaceLabel(r)) + '">' + esc(geoPlaceLabel(r)) +
         '</button>' + (sub ? '<span class="tit-geo-sub">' + esc(sub) + '</span>' : '') + '</th>';
-      GEO_COLS.slice(1).forEach(function (c) {
+      geoCols().slice(1).forEach(function (c) {
         var n = Number(r[c[0]]) || 0;
         h += '<td' + (c[2] === 'money' ? ' title="' + esc(moneyFull(n)) + '"' : '') + '>' +
           esc(c[2] === 'money' ? moneyShort(n) : nfmt(n)) + '</td>';
@@ -4210,8 +4212,8 @@
         '">' + (geoAll ? 'Show top ' + GEO_TOP : 'Show all ' + nfmt(rows.length)) + '</button>';
     }
     h += '<p class="tit-geo-note">' + esc(geoData.period) + ', under the filters above. ' +
-      'Tap a place to filter the page to it. $ Raised sums ' +
-      '<a href="#tit-usd-note">USD-stated company raises only</a>.</p>';
+      'Tap a place to filter the page to it.' + (moneyShown()
+        ? ' $ Raised sums <a href="#tit-usd-note">USD-stated company raises only</a>.' : '') + '</p>';
     geoBox.innerHTML = h;
   }
 
