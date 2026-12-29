@@ -164,7 +164,7 @@ function tit_funded_week_intro(array $f) {
     if ($f['countries'] > 0) {
         $s .= ' in ' . number_format_i18n($f['countries']) . ($f['countries'] === 1 ? ' country' : ' countries');
     }
-    $s .= ', totalling ' . $money($f['m']) . '.';
+    $s .= tit_money_totals_public() ? ', totalling ' . $money($f['m']) . '.' : '.';
     if (!empty($f['rows'][0]['company'])) {
         $s .= ' The largest was ' . $f['rows'][0]['company'] . ' at ' . $money($f['rows'][0]['amount']) . '.';
     }
