@@ -248,79 +248,10 @@
   ],
   "red_marks": {
     "ticket:20261223T081111Z-adjudicate-rows": "2026-12-28T09:03:37Z",
-    "ticket:20261227T195709Z-adjudicate-rows": "2026-12-28T20:04:54Z"
+    "ticket:20261227T195709Z-adjudicate-rows": "2026-12-28T20:04:54Z",
+    "ticket:20261229T022529Z-archive-sources": "2026-12-29T02:53:49Z"
   },
   "tickets": [
-    {
-      "attempts": 0,
-      "dispatched_at": "2026-12-29T02:25:32Z",
-      "history": [
-        {
-          "at": "2026-12-29T02:25:29Z",
-          "detail": "out-of-cycle pass to clear the 7-day re-check backlog (1462 overdue), todo#4427",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-29T02:25:32Z",
-          "detail": "",
-          "event": "dispatched"
-        },
-        {
-          "at": "2026-12-29T02:46:47Z",
-          "detail": "run 52432958125",
-          "event": "bound"
-        }
-      ],
-      "id": "20261229T022529Z-archive-sources",
-      "inputs": {
-        "dry_run": "false"
-      },
-      "priority": 0,
-      "reason": "out-of-cycle pass to clear the 7-day re-check backlog (1462 overdue), todo#4427",
-      "requested_at": "2026-12-29T02:25:29Z",
-      "requested_by": "dakotta-labs",
-      "run_id": "52432958125",
-      "state": "dispatched",
-      "workflow": "archive-sources.yml"
-    },
-    {
-      "attempts": 0,
-      "dispatched_at": "2026-12-20T05:33:19Z",
-      "history": [
-        {
-          "at": "2026-12-20T05:32:34Z",
-          "detail": "scheduled link hygiene (30 5 * * *)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-20T05:33:19Z",
-          "detail": "",
-          "event": "dispatched"
-        },
-        {
-          "at": "2026-12-20T05:41:36Z",
-          "detail": "run 50586519069",
-          "event": "bound"
-        },
-        {
-          "at": "2026-12-20T05:41:36Z",
-          "detail": "run 50586519069",
-          "event": "landed"
-        }
-      ],
-      "id": "20261220T053234Z-link-check",
-      "inputs": {
-        "dry_run": "false"
-      },
-      "landed_at": "2026-12-20T05:41:36Z",
-      "priority": 0,
-      "reason": "scheduled link hygiene (30 5 * * *)",
-      "requested_at": "2026-12-20T05:32:34Z",
-      "requested_by": "dakotta-labs",
-      "run_id": "50586519069",
-      "state": "landed",
-      "workflow": "link-check.yml"
-    },
     {
       "attempts": 0,
       "dispatched_at": "2026-12-20T08:33:00Z",
@@ -2591,6 +2522,43 @@
       "requested_at": "2026-12-29T00:49:51Z",
       "requested_by": "dakotta-labs",
       "run_id": "52422217925",
+      "state": "failed",
+      "workflow": "archive-sources.yml"
+    },
+    {
+      "attempts": 0,
+      "dispatched_at": "2026-12-29T02:25:32Z",
+      "history": [
+        {
+          "at": "2026-12-29T02:25:29Z",
+          "detail": "out-of-cycle pass to clear the 7-day re-check backlog (1462 overdue), todo#4427",
+          "event": "queued"
+        },
+        {
+          "at": "2026-12-29T02:25:32Z",
+          "detail": "",
+          "event": "dispatched"
+        },
+        {
+          "at": "2026-12-29T02:46:47Z",
+          "detail": "run 52432958125",
+          "event": "bound"
+        },
+        {
+          "at": "2026-12-29T02:53:49Z",
+          "detail": "conclusion failure",
+          "event": "failed"
+        }
+      ],
+      "id": "20261229T022529Z-archive-sources",
+      "inputs": {
+        "dry_run": "false"
+      },
+      "priority": 0,
+      "reason": "out-of-cycle pass to clear the 7-day re-check backlog (1462 overdue), todo#4427",
+      "requested_at": "2026-12-29T02:25:29Z",
+      "requested_by": "dakotta-labs",
+      "run_id": "52432958125",
       "state": "failed",
       "workflow": "archive-sources.yml"
     }
