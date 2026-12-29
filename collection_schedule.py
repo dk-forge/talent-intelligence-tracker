@@ -171,6 +171,21 @@ def _only_already_seen(found, detail) -> bool:
     return "0 rejected" in str(detail) and "0 deferred" in str(detail)
 
 
+#: Sources whose output is a DIFF: they read many boards and emit a row only
+#: when one moved materially, so "stored nothing" is a normal quiet week and
+#: the outage signal is "read nothing". Their health row already carries boards
+#: READ in `items_found` (collectors/ats_boards.py LAST_RUN). 2026-12-26..28:
+#: 271 boards read, 0 movements over the holidays, and #544 opened.
+DIFF_SOURCES = ("ats_boards",)
+
+
+def _read_but_quiet(name, found, detail) -> bool:
+    """A diff source that read boards and had nothing rejected or deferred is
+    quiet, not broken. Zero boards read is still an outage."""
+    return (name in DIFF_SOURCES and (found or 0) > 0
+            and "0 rejected" in str(detail) and "0 deferred" in str(detail))
+
+
 def zero_store_sources(conn, *, runs: int = ZERO_STORE_RUNS) -> dict[str, int]:
     """Configured sources whose last `runs` runs all stored nothing, other than
     runs that only found items already held (quiet, not broken)."""
@@ -180,7 +195,8 @@ def zero_store_sources(conn, *, runs: int = ZERO_STORE_RUNS) -> dict[str, int]:
             "SELECT items_stored, items_found, detail FROM source_health "
             "WHERE collector = ? ORDER BY run_at DESC LIMIT ?", (name, runs)).fetchall()
         if len(rows) >= runs and all(
-                not (r[0] or 0) and not _only_already_seen(r[1], r[2]) for r in rows):
+                not (r[0] or 0) and not _only_already_seen(r[1], r[2])
+                and not _read_but_quiet(name, r[1], r[2]) for r in rows):
             out[name] = len(rows)
     return out
 

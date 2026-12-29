@@ -104,6 +104,17 @@ def test_zero_store_ignores_runs_that_only_found_items_already_held():
     assert streaks.get("estonia_ariregister") == 3
 
 
+def test_zero_store_diff_source_is_quiet_when_boards_were_read_but_not_when_none_were():
+    quiet = "0 dup, 0 rejected, 0 deferred"
+    conn = _db([("ats_boards", "ok", 271, 0, quiet, _ago(24 * k)) for k in (1, 2, 3)]
+               + [("sec_execcomp", "ok", 271, 0, quiet, _ago(24 * k)) for k in (1, 2, 3)])
+    streaks = cs.zero_store_sources(conn, runs=3)
+    assert "ats_boards" not in streaks
+    assert streaks.get("sec_execcomp") == 3  # the exemption is for diff sources only
+    dead = _db([("ats_boards", "degraded", 0, 0, quiet, _ago(24 * k)) for k in (1, 2, 3)])
+    assert cs.zero_store_sources(dead, runs=3).get("ats_boards") == 3
+
+
 def test_issue_sync_opens_one_per_source_and_closes_on_recovery():
     calls = []
 

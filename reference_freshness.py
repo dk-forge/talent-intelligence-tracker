@@ -32,15 +32,19 @@ import reference_store
 ISSUE_TITLE = "Reference data is stale"
 
 #: source -> (collector days, source days). Derivations:
-#: indeed_occupations: weekly job (7d) + one missed run = 10d; Hiring Lab rows
-#:   lag ~1 week and are pushed ~weekly, so the newest date older than 21d means
-#:   the repository stopped updating.
+#: indeed_occupations: weekly job (7d) + one missed run = 10d. Hiring Lab rows
+#:   lag ~11 days. They were pushed weekly until 13 Nov 2026 and have since come
+#:   in bursts every 3 weeks (newest period 13 Nov, then 4 Dec; the age at our
+#:   weekly checks cycles 11, 18, 25 days: 8 Dec and 29 Dec both read 25).
+#:   Limit = 21d publish interval + 11d lag + one weekly check = 39d, so the
+#:   normal cycle never alarms and a repository that stops for more than one
+#:   missed 3-week burst still does.
 #: h1b_lca: monthly check (30d) + one missed run = 40d (checked_at counts, so a
 #:   month with no new quarter is not a dead collector); DOL posts each quarter's
 #:   cumulative FY file roughly one quarter after it ends, so the newest quarter
 #:   end older than 92 + 92 + 16 = 200d means OFLC stopped publishing.
 SPECS: dict[str, tuple[int, int]] = {
-    "indeed_occupations": (10, 21),
+    "indeed_occupations": (10, 39),
     "h1b_lca": (40, 200),
 }
 
