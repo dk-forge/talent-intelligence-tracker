@@ -124,7 +124,8 @@ def test_ten_rejected_or_twenty_deferred_is_not_read_as_zero():
     assert streaks.get("ats_boards") == 3
     assert streaks.get("sec_form_d") == 3
     conn2 = _db([("ats_boards", "ok", 271, 0, worse, _ago(24 * k)) for k in (1, 2, 3)])
-    assert cs.zero_store_sources(conn2, runs=3).get("ats_boards") == 3
+    streaks2 = cs.zero_store_sources(conn2, runs=3)
+    assert streaks2["ats_boards"] == 3
 
 
 def test_issue_sync_opens_one_per_source_and_closes_on_recovery():
