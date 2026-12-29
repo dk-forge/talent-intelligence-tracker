@@ -139,8 +139,13 @@
       "first": 1787880119,
       "last": 1787880119,
       "subject": "Spend is at the monthly allowance"
+    },
+    "tests:main:e1b2f568527d4120": {
+      "first": 1798552559,
+      "last": 1798552559,
+      "subject": "CI RED: tests: AssertionError: assert 'FAIL' in ('PASS', 'UNKNOWN')"
     }
   },
-  "updated_at": "2026-12-29T05:05:28+00:00",
+  "updated_at": "2026-12-29T13:55:59+00:00",
   "version": 1
 }
