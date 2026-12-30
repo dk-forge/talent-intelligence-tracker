@@ -106,7 +106,9 @@ NUMBERS_JS = r"""
     // or a value span beside its label span only reads as a count together.
     const block = p.closest(BLOCK) || p;
     if (seen.has(block)) continue; seen.add(block);
-    const blockText = (block.innerText || block.textContent || '').replace(/\s+/g, ' ');
+    // innerText is '' for a rendered block with no visible words (an empty paragraph
+    // that only wraps a script); textContent would then read the script's code.
+    const blockText = (block.innerText != null ? block.innerText : (block.textContent || '')).replace(/\s+/g, ' ');
     const hits = (blockText.match(NUM) || []).filter(n => !YEARISH.test(n.trim()));
     if (!hits.length) continue;
     total += 1;
