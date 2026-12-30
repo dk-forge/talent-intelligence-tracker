@@ -4071,6 +4071,32 @@
     p.innerHTML = 'Source: <a class="src-how" href="' + String(((TIT && TIT.methodology) || '/blog/talent-intelligence-tracker/methodology/')) + '">how we count</a>';
     panel.insertBefore(p, panel.firstChild);
   });
+  // Each Indeed figure links the page it was read from. Added here, not in the
+  // markup, for the same byte budget, by copying the source line's own links:
+  // the first is the national index page, the second (only when an AI source is stored) the AI-share page.
+  (function () {
+    var sec = document.getElementById('tit-macro');
+    var links = sec ? sec.querySelectorAll('.tit-event-meta a[href]') : [];
+    if (!links.length) return;
+    function mk(src) {
+      var a = src.cloneNode(false);
+      a.className = 'tit-src-mark';
+      a.textContent = 'Indeed';
+      // A link inside <small> is a link inside running text, which the tap-size rule exempts.
+      var w = document.createElement('small');
+      w.className = 'tit-src-wrap';
+      w.appendChild(a);
+      return w;
+    }
+    var labels = sec.querySelectorAll('.tit-macro-stats .tit-l');
+    // The AI-share figures only link the AI page; with no stored AI source they stay unlinked.
+    for (var i = 0; i < labels.length; i++) {
+      var src = i < 2 ? links[0] : links[1];
+      if (src) labels[i].appendChild(mk(src));
+    }
+    var sp = sec.querySelector('.tit-macro-spark-l');
+    if (sp) sp.appendChild(mk(links[0]));
+  })();
   var geoTopEl = document.getElementById('tit-top-rounds');
   if (geoTopEl) {
     geoTopEl.setAttribute('aria-labelledby', 'tit-top-rounds-h');

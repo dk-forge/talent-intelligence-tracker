@@ -238,7 +238,8 @@ function tit_hiring_demand_panel() {
               <strong><?php echo esc_html($ln['name']); ?></strong>
               <?php echo esc_html(number_format((float) $ln['s']['index'], 1)); ?>
               <span class="tit-hd-chg"><?php echo esc_html(tit_hd_signed($ln['s']['chg_4w'] ?? null) . ' in 4 weeks, '
-                . tit_hd_signed($ln['s']['chg_52w'] ?? null) . ' in a year'); ?></span></li>
+                . tit_hd_signed($ln['s']['chg_52w'] ?? null) . ' in a year'); ?></span><?php
+              echo tit_src_mark($src_url, 'Indeed'); ?></li>
           <?php endforeach; ?>
         </ul>
         <p class="tit-hd-missing"<?php echo $missing ? '' : ' hidden'; ?>><?php
@@ -282,6 +283,14 @@ function tit_h1b_period($data) {
 
 function tit_h1b_money($v) {
     return is_numeric($v) && $v > 0 ? '$' . number_format((float) $v) : 'n/a';
+}
+
+/** A small outbound link naming the exact page a figure was read from; '' when we hold no URL. */
+function tit_src_mark($url, $label = 'source') {
+    $url = (string) $url;
+    if ($url === '') return '';
+    return ' <a class="tit-src-mark" href="' . esc_url($url) . '" rel="nofollow noopener" target="_blank">'
+         . esc_html($label) . '</a>';
 }
 
 /** The DOL source line every H-1B surface carries. */
@@ -380,6 +389,7 @@ function tit_h1b_sponsors_panel() {
     }
     ksort($roles); ksort($states);
     $period = tit_h1b_period($data);
+    $h1b_src = (string) ($data['source_url'] ?? 'https://www.dol.gov/agencies/eta/foreign-labor/performance');
     if (function_exists('tit_reference_enqueue_js')) tit_reference_enqueue_js();
 
     ob_start(); ?>
@@ -417,7 +427,7 @@ function tit_h1b_sponsors_panel() {
         <?php foreach (array_slice($top, 0, TIT_H1B_SPONSOR_ROWS) as $e) :
             $r = (array) ($e['roles'] ?? array()); arsort($r);
             $s = (array) ($e['states'] ?? array()); arsort($s); ?>
-          <tr><td><?php echo esc_html($e['employer']); ?></td>
+          <tr><td><?php echo esc_html($e['employer']); echo tit_src_mark($h1b_src, 'DOL'); ?></td>
             <td class="tit-num"><?php echo esc_html(number_format((int) $e['cases'])); ?></td>
             <td class="tit-num"><?php echo esc_html(number_format((int) ($e['certified'] ?? 0))); ?></td>
             <td class="tit-h1b-opt"><?php echo esc_html((string) (key($r) ?? '')); ?></td>

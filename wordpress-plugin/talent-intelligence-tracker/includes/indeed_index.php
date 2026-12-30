@@ -175,7 +175,8 @@ function tit_indeed_index_panel() {
       <p class="tit-event-meta">
         US job postings &middot; Source:
         <a href="<?php echo esc_url($n_src ?: $ai_src); ?>" rel="nofollow noopener" target="_blank"><?php
-          echo esc_html($n_src_name); ?></a>
+          echo esc_html($n_src_name); ?></a><?php
+        if ($n_src && $ai_src) : ?>, <a href="<?php echo esc_url($ai_src); ?>" rel="nofollow noopener" target="_blank">AI tracker</a><?php endif; ?>
         (CC&nbsp;BY&nbsp;4.0) &middot; index as of <?php echo esc_html($n_asof); ?><?php
           if ($ai_asof) : ?>, AI share as of <?php echo esc_html($ai_asof); ?><?php endif; ?>.
       </p>
