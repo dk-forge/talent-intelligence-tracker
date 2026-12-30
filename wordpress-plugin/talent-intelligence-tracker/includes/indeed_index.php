@@ -121,7 +121,8 @@ function tit_indeed_index_panel() {
     $ai_src     = $ai['source_url'] ?? '';
 
     ob_start(); ?>
-    <section class="tit-macro" id="tit-macro" aria-labelledby="tit-macro-h">
+    <section class="tit-macro" id="tit-macro" aria-labelledby="tit-macro-h"<?php
+      if ($ai_src && $ai_src !== $n_src) echo ' data-ai-src="' . esc_attr(esc_url_raw($ai_src)) . '"'; ?>>
       <div class="tit-macro-head">
         <h2 class="tit-h2" id="tit-macro-h">Hiring demand across the US market</h2>
         <p class="tit-macro-sub">

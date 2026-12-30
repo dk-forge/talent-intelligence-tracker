@@ -4071,6 +4071,25 @@
     p.innerHTML = 'Source: <a class="src-how" href="' + String(((TIT && TIT.methodology) || '/blog/talent-intelligence-tracker/methodology/')) + '">how we count</a>';
     panel.insertBefore(p, panel.firstChild);
   });
+  // Each Indeed figure links the page it was read from. Added here, not in the
+  // markup, for the same byte budget: the national figures use the source line's
+  // link, the AI-share figures use data-ai-src when that differs.
+  (function () {
+    var sec = document.getElementById('tit-macro');
+    var main = sec && sec.querySelector('.tit-event-meta a[href]');
+    if (!main) return;
+    function mk(url) {
+      var a = document.createElement('a');
+      a.className = 'tit-src-mark'; a.href = url; a.rel = 'nofollow noopener'; a.target = '_blank';
+      a.textContent = 'Indeed';
+      return a;
+    }
+    var ai = sec.getAttribute('data-ai-src') || main.href;
+    var labels = sec.querySelectorAll('.tit-macro-stats .tit-l');
+    for (var i = 0; i < labels.length; i++) labels[i].appendChild(mk(i < 2 ? main.href : ai));
+    var sp = sec.querySelector('.tit-macro-spark-l');
+    if (sp) sp.appendChild(mk(main.href));
+  })();
   var geoTopEl = document.getElementById('tit-top-rounds');
   if (geoTopEl) {
     geoTopEl.setAttribute('aria-labelledby', 'tit-top-rounds-h');

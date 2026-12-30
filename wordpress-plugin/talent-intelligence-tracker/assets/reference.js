@@ -24,6 +24,13 @@
     }
     return cache[url];
   }
+  function mark(sec, label) {
+    var u = sec.getAttribute('data-src');
+    if (!u) return null;
+    var a = el('a', 'tit-src-mark', label);
+    a.href = u; a.rel = 'nofollow noopener'; a.target = '_blank';
+    return a;
+  }
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -120,6 +127,8 @@
           li.appendChild(el('strong', null, ln.name));
           li.appendChild(document.createTextNode(' ' + fmt(ln.s.index, 1) + ' '));
           li.appendChild(el('span', 'tit-hd-chg', signed(ln.s.chg_4w) + ' in 4 weeks, ' + signed(ln.s.chg_52w) + ' in a year'));
+          var m = mark(sec, 'Indeed');
+          if (m) { li.appendChild(document.createTextNode(' ')); li.appendChild(m); }
           legend.appendChild(li);
         });
         miss.hidden = !missing.length;
@@ -160,7 +169,9 @@
         body.textContent = '';
         rows.slice(0, n).forEach(function (e) {
           var tr = el('tr');
-          tr.appendChild(td(e.employer));
+          var first = td(e.employer), m = mark(sec, 'DOL');
+          if (m) { first.appendChild(document.createTextNode(' ')); first.appendChild(m); }
+          tr.appendChild(first);
           tr.appendChild(td(fmt(e.cases), 'tit-num'));
           tr.appendChild(td(fmt(e.certified || 0), 'tit-num'));
           tr.appendChild(td(top(e.roles), 'tit-h1b-opt'));
