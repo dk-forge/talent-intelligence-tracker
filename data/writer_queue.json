@@ -1,6 +1,6 @@
 {
-  "last_dispatch": "2026-12-30T03:42:19Z",
-  "last_tick": "2026-12-30T03:42:19Z",
+  "last_dispatch": "2026-12-30T05:33:27Z",
+  "last_tick": "2026-12-30T05:33:27Z",
   "orphans": [
     {
       "created_at": "2026-07-29T06:56:09Z",
@@ -251,46 +251,6 @@
     "ticket:20261227T195709Z-adjudicate-rows": "2026-12-29T20:05:36Z"
   },
   "tickets": [
-    {
-      "attempts": 0,
-      "dispatched_at": "2026-12-22T15:34:52Z",
-      "history": [
-        {
-          "at": "2026-12-22T15:34:47Z",
-          "detail": "Dk 22 Dec: keep Digital Realty row as investment (issue 180)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-22T15:34:52Z",
-          "detail": "",
-          "event": "dispatched"
-        },
-        {
-          "at": "2026-12-22T15:37:09Z",
-          "detail": "run 51097523455",
-          "event": "bound"
-        },
-        {
-          "at": "2026-12-22T15:37:09Z",
-          "detail": "run 51097523455",
-          "event": "landed"
-        }
-      ],
-      "id": "20261222T153447Z-adjudicate-rows",
-      "inputs": {
-        "accept_keys": "vehicle_name/1d25565b6c846e96871ee76fa08f94c8",
-        "dry_run": "false",
-        "note": "Owner (Dk, 22 Dec) ruled: keep the Digital Realty $466.9M row; it is a reported data center investment already stored as outbound_investment and excluded from money raised. Issuer name is not a fund vehicle."
-      },
-      "landed_at": "2026-12-22T15:37:09Z",
-      "priority": 0,
-      "reason": "Dk 22 Dec: keep Digital Realty row as investment (issue 180)",
-      "requested_at": "2026-12-22T15:34:47Z",
-      "requested_by": "dakotta-labs",
-      "run_id": "51097523455",
-      "state": "landed",
-      "workflow": "adjudicate-rows.yml"
-    },
     {
       "attempts": 0,
       "dispatched_at": "2026-12-22T16:33:35Z",
@@ -2565,6 +2525,44 @@
       "run_id": "52673104464",
       "state": "landed",
       "workflow": "enrich.yml"
+    },
+    {
+      "attempts": 0,
+      "dispatched_at": "2026-12-30T05:33:27Z",
+      "history": [
+        {
+          "at": "2026-12-30T05:32:12Z",
+          "detail": "scheduled link hygiene (30 5 * * *)",
+          "event": "queued"
+        },
+        {
+          "at": "2026-12-30T05:33:27Z",
+          "detail": "",
+          "event": "dispatched"
+        },
+        {
+          "at": "2026-12-30T05:41:13Z",
+          "detail": "run 52687639134",
+          "event": "bound"
+        },
+        {
+          "at": "2026-12-30T05:41:13Z",
+          "detail": "run 52687639134",
+          "event": "landed"
+        }
+      ],
+      "id": "20261230T053212Z-link-check",
+      "inputs": {
+        "dry_run": "false"
+      },
+      "landed_at": "2026-12-30T05:41:13Z",
+      "priority": 0,
+      "reason": "scheduled link hygiene (30 5 * * *)",
+      "requested_at": "2026-12-30T05:32:12Z",
+      "requested_by": "dakotta-labs",
+      "run_id": "52687639134",
+      "state": "landed",
+      "workflow": "link-check.yml"
     }
   ],
   "version": 1
