@@ -84,6 +84,7 @@ body.tit-look-2027 .tit-look-stat {
   border-radius: var(--look-radius, 12px); padding: 18px 18px 16px;
   background: var(--look-lilac, var(--tit-surface)); container-type: inline-size;
 }
+body.tit-look-2027 .tit-look-stats .tit-src-how-line { grid-column: 1 / -1; margin: 4px 0 0; font-size: 13px; line-height: 1.4; }
 body.tit-look-2027 .tit-look-stat:nth-child(2) { background: var(--look-sky, var(--tit-surface)); }
 body.tit-look-2027 .tit-look-stat:nth-child(3) { background: var(--look-butter, var(--tit-surface)); }
 body.tit-look-2027 .tit-look-stat:nth-child(4) { background: var(--look-coral, var(--tit-surface)); }
