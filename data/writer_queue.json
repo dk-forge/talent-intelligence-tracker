@@ -1,6 +1,6 @@
 {
-  "last_dispatch": "2026-12-30T02:25:36Z",
-  "last_tick": "2026-12-30T02:25:36Z",
+  "last_dispatch": "2026-12-30T03:36:30Z",
+  "last_tick": "2026-12-30T03:36:30Z",
   "orphans": [
     {
       "created_at": "2026-07-29T06:56:09Z",
@@ -251,6 +251,35 @@
     "ticket:20261227T195709Z-adjudicate-rows": "2026-12-29T20:05:36Z"
   },
   "tickets": [
+    {
+      "attempts": 0,
+      "dispatched_at": "2026-12-30T03:36:30Z",
+      "history": [
+        {
+          "at": "2026-12-30T03:36:25Z",
+          "detail": "lemlist secondary_sale dry run (todo#180)",
+          "event": "queued"
+        },
+        {
+          "at": "2026-12-30T03:36:30Z",
+          "detail": "",
+          "event": "dispatched"
+        }
+      ],
+      "id": "20261230T033625Z-adjudicate-rows",
+      "inputs": {
+        "dry_run": "true",
+        "from_spec": "analysis/adjudications/2026-12-30-amount-baeb0ec9b11e1686c5120cdd4639ae53.json",
+        "reason": "owner ruling 2026-12-30: lemlist EUR 83M is a secondary sale (dry run)"
+      },
+      "priority": 0,
+      "reason": "lemlist secondary_sale dry run (todo#180)",
+      "requested_at": "2026-12-30T03:36:25Z",
+      "requested_by": "dakotta-labs",
+      "run_id": null,
+      "state": "dispatched",
+      "workflow": "adjudicate-rows.yml"
+    },
     {
       "attempts": 0,
       "dispatched_at": "2026-12-22T08:06:40Z",
