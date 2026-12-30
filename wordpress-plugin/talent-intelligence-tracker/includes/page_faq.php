@@ -230,7 +230,8 @@ function tit_page_faq_section_html($c, $jsonld = true) {
     $ld = !$jsonld ? '' : '<script type="application/ld+json">'
         . wp_json_encode($node, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG)
         . '</script>';
-    return '<section class="tit-page-faq" aria-label="Common questions"><h2>' . esc_html($c['h2']) . '</h2>' . $items
+    return '<section class="tit-page-faq" aria-label="Common questions" data-own-totals><h2>' . esc_html($c['h2']) . '</h2>'
+        . (function_exists('tit_source_line_html') ? tit_source_line_html() : '') . $items
         . $ld . '</section>';
 }
 

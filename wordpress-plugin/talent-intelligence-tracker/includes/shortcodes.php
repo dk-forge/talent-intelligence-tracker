@@ -2736,7 +2736,7 @@ function tit_trust_panel_html(array $facts) {
                    the tab strip is live the tab is the label, so the stylesheet
                    hides it there rather than the markup omitting it. */ ?>
           <h4 class="tit-tabpanel-h">How It Works</h4>
-          <ol class="tit-trust-items">
+          <ol class="tit-trust-items" data-own-totals>
             <?php foreach ($items as $i => $it) : ?>
               <li>
                 <span class="tit-trust-k"><?php
