@@ -203,7 +203,6 @@ function tit_hiring_demand_panel() {
 
     ob_start(); ?>
     <section class="tit-macro tit-hd" id="tit-hiring-demand" aria-labelledby="tit-hd-h"
-             data-src="<?php echo esc_attr(esc_url_raw($src_url)); ?>"
              data-api="<?php echo esc_attr(esc_url_raw(rest_url('talent/v1/reference/indeed_occupations'))); ?>">
       <div class="tit-macro-head">
         <h2 class="tit-h2" id="tit-hd-h">Hiring demand by country and occupation</h2>
@@ -395,7 +394,6 @@ function tit_h1b_sponsors_panel() {
 
     ob_start(); ?>
     <section class="tit-macro tit-h1b" id="tit-h1b-sponsors" aria-labelledby="tit-h1b-s-h"
-             data-src="<?php echo esc_attr(esc_url_raw($h1b_src)); ?>"
              data-api="<?php echo esc_attr(esc_url_raw(rest_url('talent/v1/reference/h1b_lca'))); ?>"
              data-rows="<?php echo (int) TIT_H1B_SPONSOR_ROWS; ?>">
       <div class="tit-macro-head">

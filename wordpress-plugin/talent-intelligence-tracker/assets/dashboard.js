@@ -4072,24 +4072,22 @@
     panel.insertBefore(p, panel.firstChild);
   });
   // Each Indeed figure links the page it was read from. Added here, not in the
-  // markup, for the same byte budget: the national figures use the source line's
-  // link, the AI-share figures use data-ai-src when that differs.
+  // markup, for the same byte budget, by copying the source line's own links:
+  // the first is the national index page, the second (when present) the AI-share page.
   (function () {
     var sec = document.getElementById('tit-macro');
-    var main = sec && sec.querySelector('.tit-event-meta a[href]');
-    if (!main) return;
-    function mk(url) {
-      if (!/^https:\/\//i.test(url)) return document.createTextNode('');
-      var a = document.createElement('a');
-      a.className = 'tit-src-mark'; a.href = url; a.rel = 'nofollow noopener'; a.target = '_blank';
+    var links = sec ? sec.querySelectorAll('.tit-event-meta a[href]') : [];
+    if (!links.length) return;
+    function mk(src) {
+      var a = src.cloneNode(false);
+      a.className = 'tit-src-mark';
       a.textContent = 'Indeed';
       return a;
     }
-    var ai = sec.getAttribute('data-ai-src') || main.href;
     var labels = sec.querySelectorAll('.tit-macro-stats .tit-l');
-    for (var i = 0; i < labels.length; i++) labels[i].appendChild(mk(i < 2 ? main.href : ai));
+    for (var i = 0; i < labels.length; i++) labels[i].appendChild(mk(i < 2 ? links[0] : (links[1] || links[0])));
     var sp = sec.querySelector('.tit-macro-spark-l');
-    if (sp) sp.appendChild(mk(main.href));
+    if (sp) sp.appendChild(mk(links[0]));
   })();
   var geoTopEl = document.getElementById('tit-top-rounds');
   if (geoTopEl) {

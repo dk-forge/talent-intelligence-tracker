@@ -24,13 +24,9 @@
     }
     return cache[url];
   }
-  function mark(sec, label) {
-    var u = sec.getAttribute('data-src');
-    if (!u || !/^https:\/\//i.test(u)) return null;
-    var a = el('a', 'tit-src-mark', label);
-    a.href = u; a.rel = 'nofollow noopener'; a.target = '_blank';
-    return a;
-  }
+  // The server renders each row's source link; a redraw copies that link
+  // instead of building a URL from the page.
+  function mark(proto) { return proto ? proto.cloneNode(true) : null; }
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -96,6 +92,7 @@
   }
 
   function initDemand(sec) {
+    var proto = sec.querySelector('.tit-hd-legend .tit-src-mark');
     var boxes = sec.querySelectorAll('input[name="tit-hd-c"]');
     var occ = sec.querySelector('.tit-hd-occ');
     var status = sec.querySelector('.tit-hd-status');
@@ -127,7 +124,7 @@
           li.appendChild(el('strong', null, ln.name));
           li.appendChild(document.createTextNode(' ' + fmt(ln.s.index, 1) + ' '));
           li.appendChild(el('span', 'tit-hd-chg', signed(ln.s.chg_4w) + ' in 4 weeks, ' + signed(ln.s.chg_52w) + ' in a year'));
-          var m = mark(sec, 'Indeed');
+          var m = mark(proto);
           if (m) { li.appendChild(document.createTextNode(' ')); li.appendChild(m); }
           legend.appendChild(li);
         });
@@ -141,6 +138,7 @@
   }
 
   function initSponsors(sec) {
+    var proto = sec.querySelector('tbody .tit-src-mark');
     var q = sec.querySelector('.tit-h1b-q'), role = sec.querySelector('.tit-h1b-role'),
       state = sec.querySelector('.tit-h1b-state'), status = sec.querySelector('.tit-hd-status');
     var form = sec.querySelector('form');
@@ -169,7 +167,7 @@
         body.textContent = '';
         rows.slice(0, n).forEach(function (e) {
           var tr = el('tr');
-          var first = td(e.employer), m = mark(sec, 'DOL');
+          var first = td(e.employer), m = mark(proto);
           if (m) { first.appendChild(document.createTextNode(' ')); first.appendChild(m); }
           tr.appendChild(first);
           tr.appendChild(td(fmt(e.cases), 'tit-num'));
