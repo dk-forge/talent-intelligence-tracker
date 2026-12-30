@@ -26,7 +26,7 @@
   }
   function mark(sec, label) {
     var u = sec.getAttribute('data-src');
-    if (!u) return null;
+    if (!u || !/^https:\/\//i.test(u)) return null;
     var a = el('a', 'tit-src-mark', label);
     a.href = u; a.rel = 'nofollow noopener'; a.target = '_blank';
     return a;

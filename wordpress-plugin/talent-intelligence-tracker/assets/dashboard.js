@@ -4079,6 +4079,7 @@
     var main = sec && sec.querySelector('.tit-event-meta a[href]');
     if (!main) return;
     function mk(url) {
+      if (!/^https:\/\//i.test(url)) return document.createTextNode('');
       var a = document.createElement('a');
       a.className = 'tit-src-mark'; a.href = url; a.rel = 'nofollow noopener'; a.target = '_blank';
       a.textContent = 'Indeed';
