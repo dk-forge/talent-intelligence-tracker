@@ -84,7 +84,9 @@ NUMBERS_JS = r"""
   const covered = (el) => {
     // A row, list item, article or figure is ONE entry from one filing or article:
     // it carries its own source link, and the section line never stands in for it.
-    if (el.closest('tr,li,article,figure')) return false;
+    const entry = el.closest('tr,li,article,figure');
+    // An explanatory list of our own computed totals is not a list of entries.
+    if (entry && !(entry.tagName === 'LI' && entry.parentElement && entry.parentElement.matches('.tit-trust-items'))) return false;
     for (let n = el; n && n !== document.body; n = n.parentElement) {
       if (n.matches && n.matches('section,[data-src-scope]')) return Array.from(n.querySelectorAll('a.src-how')).some((a) => a.closest('section,[data-src-scope]') === n);
     }
