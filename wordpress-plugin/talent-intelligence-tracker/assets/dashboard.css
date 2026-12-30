@@ -4585,3 +4585,6 @@ html body .tit-trust-k:not(.tit-hero-top *) :is(a,b,strong,code,label,summary,sp
 html body .tit-trust-t:not(.tit-hero-top *) :is(a,b,strong,code,label,summary,span,small,button),
 html body .tit-vt:not(.tit-hero-top *) :is(a,b,strong,code,label,summary,span,small,button) { font-size: inherit !important; }
 }
+
+/* The one source line the page carries for its own totals (src-how). */
+.tit-wrap .tit-src-how-line { grid-column: 1 / -1; margin: 0 0 10px; font-size: 13px; line-height: 1.4; }

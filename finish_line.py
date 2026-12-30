@@ -77,6 +77,21 @@ NUMBERS_JS = r"""
     }
     return false;
   };
+  // THE ONE SOURCE LINE (owner decision 2026-12-29): a page or section that
+  // carries a "Source: how we count" link (class src-how) covers the totals the
+  // tracker computes itself. A figure from one filing or article still has to
+  // carry its own link; that case never relies on this.
+  const covered = (el) => {
+    // A row, list item, article or figure is ONE entry from one filing or article:
+    // it carries its own source link, and the section line never stands in for it.
+    const entry = el.closest('tr,li,article,figure');
+    // An explanatory list of our own computed totals is not a list of entries.
+    if (entry && !(entry.tagName === 'LI' && entry.parentElement && entry.parentElement.matches('.tit-trust-items'))) return false;
+    for (let n = el; n && n !== document.body; n = n.parentElement) {
+      if (n.matches && n.matches('section,[data-src-scope]')) return Array.from(n.querySelectorAll('a.src-how')).some((a) => a.closest('section,[data-src-scope]') === n);
+    }
+    return false;
+  };
   const root = document.querySelector('main, article, #content, .entry-content') || document.body;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const out = []; let total = 0; const seen = new Set();
@@ -93,7 +108,7 @@ NUMBERS_JS = r"""
     if (!hits.length) continue;
     total += 1;
     const card = block.closest(CARD_STRUCT) || block.closest(CARD_CLASS);
-    if (sourced(block) || sourced(card)) continue;
+    if (sourced(block) || sourced(card) || covered(block)) continue;
     out.push((block.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 120));
   }
   return JSON.stringify({total, unsourced: out});

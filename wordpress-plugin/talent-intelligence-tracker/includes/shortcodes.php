@@ -801,7 +801,7 @@ function tit_dashboard_html() {
       live site while looking perfectly fine. Markup cannot be reordered away
       from the element it describes.
     */ ?>
-    <div class="tit-wrap" id="tit-dashboard"
+    <div class="tit-wrap" id="tit-dashboard" data-src-scope
          data-api="<?php echo esc_attr(rest_url('talent/v1/')); ?>"
          data-headline-year="<?php echo (int) tit_headline_year(); ?>"
          data-countries="<?php echo esc_attr(wp_json_encode(tit_country_names())); ?>"
@@ -822,6 +822,7 @@ function tit_dashboard_html() {
          }
          ?>>
 
+      <p class="tit-src-how-line">Source: <a class="src-how" href="<?php echo esc_url(home_url('/talent-intelligence-tracker/' . 'methodology/')); ?>">how we count</a></p>
       <div class="tit-hero">
         <div class="tit-hero-top">
           <?php
@@ -5915,6 +5916,7 @@ function tit_enqueue_dashboard_assets($with_js = true) {
     wp_localize_script('tit-dashboard', 'TIT', array(
         'api' => esc_url_raw(rest_url('talent/v1/')),
         'headlineYear' => tit_headline_year(),
+        'methodology'  => esc_url_raw(home_url('/talent-intelligence-tracker/' . 'methodology/')),
     ));
 }
 
