@@ -4065,6 +4065,7 @@
   if (geoTopEl) {
     geoTopEl.setAttribute('aria-labelledby', 'tit-top-rounds-h');
     geoTopEl.innerHTML = '<h3 class="tit-top-rounds-h" id="tit-top-rounds-h">Top Rounds</h3>' +
+      '<p class="tit-src-how-line">Source: <a class="src-how" href="' + String(((TIT && TIT.methodology) || '/blog/talent-intelligence-tracker/methodology/')) + '">how we count</a></p>' +
       '<div class="tit-top-rounds-body" id="tit-top-rounds-body"></div>';
   }
   var geoBox = document.getElementById('tit-geo');
