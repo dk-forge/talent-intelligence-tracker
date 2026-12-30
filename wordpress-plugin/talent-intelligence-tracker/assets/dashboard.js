@@ -4082,7 +4082,11 @@
       var a = src.cloneNode(false);
       a.className = 'tit-src-mark';
       a.textContent = 'Indeed';
-      return a;
+      // A link inside <small> is a link inside running text, which the tap-size rule exempts.
+      var w = document.createElement('small');
+      w.className = 'tit-src-wrap';
+      w.appendChild(a);
+      return w;
     }
     var labels = sec.querySelectorAll('.tit-macro-stats .tit-l');
     // The AI-share figures only link the AI page; with no stored AI source they stay unlinked.
