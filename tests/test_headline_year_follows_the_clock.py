@@ -46,6 +46,13 @@ class PageAndQueryUseTheHelper(unittest.TestCase):
         self.assertIn("TIT.headlineYear", js)
         self.assertNotIn("var year = new Date().getFullYear();", js)
 
+    def test_the_autoptimize_fallback_keeps_the_headline_year(self):
+        php = (PLUGIN / "includes" / "shortcodes.php").read_text()
+        js = (PLUGIN / "assets" / "dashboard.js").read_text()
+        self.assertIn('data-headline-year="<?php echo (int) tit_headline_year(); ?>"', php)
+        self.assertIn("root.getAttribute('data-headline-year')", js)
+        self.assertIn("String((TIT && TIT.headlineYear)", js)
+
     def test_a_finished_year_is_closed_on_31_december(self):
         php = (PLUGIN / "includes" / "shortcodes.php").read_text()
         js = (PLUGIN / "assets" / "dashboard.js").read_text()

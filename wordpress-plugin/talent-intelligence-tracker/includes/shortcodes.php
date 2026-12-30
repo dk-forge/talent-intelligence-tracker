@@ -803,6 +803,7 @@ function tit_dashboard_html() {
     */ ?>
     <div class="tit-wrap" id="tit-dashboard"
          data-api="<?php echo esc_attr(rest_url('talent/v1/')); ?>"
+         data-headline-year="<?php echo (int) tit_headline_year(); ?>"
          data-countries="<?php echo esc_attr(wp_json_encode(tit_country_names())); ?>"
          data-states="<?php echo esc_attr(wp_json_encode(tit_state_names())); ?>"
          <?php

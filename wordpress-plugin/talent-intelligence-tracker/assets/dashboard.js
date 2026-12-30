@@ -103,7 +103,7 @@
   // Bailing on that read is what made every control on the live page inert.
   var TIT = window.TIT;
   if (!TIT || !TIT.api) {
-    TIT = { api: root.getAttribute('data-api') || '' };
+    TIT = { api: root.getAttribute('data-api') || '', headlineYear: root.getAttribute('data-headline-year') || '' };
   }
   // The name maps ship ONCE, on the element (the localized object stopped
   // repeating them in the reach pass of 2026-11-10 to cut page weight).
@@ -1298,7 +1298,7 @@
   // renders the plain page. It is absent whenever the reader has set a date
   // window of their own, because "all time" under a date filter would be a
   // false label; then the single filtered figure returns.
-  var HEADLINE_YEAR = String((window.TIT && TIT.headlineYear) || new Date().getFullYear());
+  var HEADLINE_YEAR = String((TIT && TIT.headlineYear) || new Date().getFullYear());
   function freshStatsHtml(data, total, ytd) {
     var year = HEADLINE_YEAR;
     var all = function (text) {
