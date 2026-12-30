@@ -225,3 +225,12 @@ def test_the_byte_cap_fits_a_live_category_file():
     # The live sector CSVs were ~12.4 MB on 2026-10-05; the first run tripped a
     # 12 MB cap. Keep generous headroom.
     assert io_.MAX_CSV_BYTES >= 3 * 12_500_000
+
+
+def test_indeed_source_limit_follows_the_three_week_publishing_rhythm():
+    """Hiring Lab went from weekly to bursts every 3 weeks in Nov 2026: the age
+    of the newest period at our weekly checks cycles 11, 18, 25 days (8 Dec and
+    29 Dec both read 25). That cycle must not alarm; a long stop still must."""
+    source_days = reference_freshness.SPECS["indeed_occupations"][1]
+    assert source_days >= 25 + 7   # worst normal age plus one weekly check
+    assert source_days < 60        # a repository silent for two months is still caught
