@@ -10,6 +10,6 @@
  "action": "edit",
  "ruled_by": "owner, 2026-12-30 (answer \"lawyer jan is fine all othr things now please\" / \"you can do it\" at 01:57Z, to the card list whose item 3 asked to correct the Cleveland-Cliffs and Lemlist labels)",
  "written_at": "2026-12-30T02:05:00+00:00",
- "open_finding": false,
+ "open_finding": true,
  "note": "owner ruling 2026-12-30: Lemlist's EUR 83 million is described by its source as a secondary growth equity transaction with Noteus Partners, with employees cashing in EUR 9.2 million (EU-Startups, Dec 2026): existing holders sold shares, so it is not money the company raised. secondary_sale is the basis for that, and it is kept out of every sum. Row stays published as a signal, figure kept."
 }
