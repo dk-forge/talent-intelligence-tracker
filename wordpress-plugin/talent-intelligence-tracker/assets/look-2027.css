@@ -44,9 +44,9 @@ body.tit-look-2027 { font-family: var(--look-sans); }
 body.tit-look-2027 .tit-wrap { font-family: var(--look-sans); font-size: 18px; line-height: 1.5; }
 /* the blog theme sets its page title serif with !important, so this needs it too */
 body.tit-look-2027 h1.wp-block-post-title {
-  font-family: var(--look-sans) !important;
-  font-weight: 800 !important;
-  font-size: clamp(36px, 4.6vw, 66px) !important;
+  font-family: Newsreader, "Newsreader Variable", Georgia, "Times New Roman", serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(34px, 4.6vw, 66px) !important;
   letter-spacing: -0.02em;
   line-height: 1.05 !important;
   text-wrap: balance;
