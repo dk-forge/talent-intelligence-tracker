@@ -1,0 +1,15 @@
+{
+ "key": "amount/0bbe91520c8a80ea3b41eed33b5eb5c5",
+ "label": "Cleveland-Cliffs $4,000,000,000",
+ "correction": {
+  "corrected_basis": "outbound_investment"
+ },
+ "evidence_url": "https://www.manufacturingdive.com/news/united-steelworkers-cleveland-cliffs-ratify-4-year-labor-agreement/886742/",
+ "ruling": "Cleveland-Cliffs' $4 billion is a commitment to invest across its own union-represented facilities (Manufacturing Dive, 23 Dec 2026): the employer is the one spending, not money it received from investors. outbound_investment is the existing non-summed basis for money THIS employer pays out. Row stays published as a signal, figure kept, excluded from money raised.",
+ "status": "owner-ruled",
+ "action": "edit",
+ "ruled_by": "owner, 2026-12-30 (answer \"lawyer jan is fine all othr things now please\" / \"you can do it\" at 01:57Z, to the card list whose item 3 asked to correct the Cleveland-Cliffs and Lemlist labels)",
+ "written_at": "2026-12-30T02:05:00+00:00",
+ "open_finding": false,
+ "note": "owner ruling 2026-12-30: Cleveland-Cliffs' $4 billion is a commitment to invest across its own union-represented facilities (Manufacturing Dive, 23 Dec 2026): the employer is the one spending, not money it received from investors. outbound_investment is the existing non-summed basis for money THIS employer pays out. Row stays published as a signal, figure kept, excluded from money raised."
+}
