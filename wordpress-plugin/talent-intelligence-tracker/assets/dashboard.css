@@ -4587,4 +4587,4 @@ html body .tit-vt:not(.tit-hero-top *) :is(a,b,strong,code,label,summary,span,sm
 }
 
 /* The one source line the page carries for its own totals (src-how). */
-.tit-wrap .tit-src-how-line { margin: 0 0 10px; font-size: 13px; line-height: 1.4; }
+.tit-wrap .tit-src-how-line { grid-column: 1 / -1; margin: 0 0 10px; font-size: 13px; line-height: 1.4; }

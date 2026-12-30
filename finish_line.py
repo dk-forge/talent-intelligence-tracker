@@ -82,6 +82,9 @@ NUMBERS_JS = r"""
   // tracker computes itself. A figure from one filing or article still has to
   // carry its own link; that case never relies on this.
   const covered = (el) => {
+    // A row, list item, article or figure is ONE entry from one filing or article:
+    // it carries its own source link, and the section line never stands in for it.
+    if (el.closest('tr,li,article,figure')) return false;
     for (let n = el; n && n !== document.body; n = n.parentElement) {
       if (n.matches && n.matches('section,[data-src-scope]')) return !!n.querySelector('a.src-how');
     }
