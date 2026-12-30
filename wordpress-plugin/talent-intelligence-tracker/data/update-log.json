@@ -2,6 +2,12 @@
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
   {
+   "version": "1.122.76",
+   "date": "2026-12-30",
+   "tag": "Fix",
+   "text": "In January the talent tracker's headline leads with the full previous year and says so; from 1 February it switches to the new year by itself. A part of a new year is never compared with a whole year."
+  },
+  {
    "version": "1.122.75",
    "date": "2026-12-29",
    "tag": "Fix",
