@@ -253,68 +253,6 @@
   "tickets": [
     {
       "attempts": 0,
-      "dispatched_at": "2026-12-30T03:42:19Z",
-      "history": [
-        {
-          "at": "2026-12-30T03:42:16Z",
-          "detail": "push lemlist secondary_sale to the live row (todo#180)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-30T03:42:19Z",
-          "detail": "",
-          "event": "dispatched"
-        }
-      ],
-      "id": "20261230T034216Z-enrich",
-      "inputs": {},
-      "priority": 0,
-      "reason": "push lemlist secondary_sale to the live row (todo#180)",
-      "requested_at": "2026-12-30T03:42:16Z",
-      "requested_by": "dakotta-labs",
-      "run_id": null,
-      "state": "dispatched",
-      "workflow": "enrich.yml"
-    },
-    {
-      "attempts": 0,
-      "dispatched_at": "2026-12-22T09:47:46Z",
-      "history": [
-        {
-          "at": "2026-12-22T09:42:59Z",
-          "detail": "scheduled link hygiene (40 9 * * *)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-22T09:47:46Z",
-          "detail": "",
-          "event": "dispatched"
-        },
-        {
-          "at": "2026-12-22T09:51:39Z",
-          "detail": "run 51026171806",
-          "event": "bound"
-        },
-        {
-          "at": "2026-12-22T09:51:39Z",
-          "detail": "conclusion failure",
-          "event": "failed"
-        }
-      ],
-      "id": "20261222T094259Z-enrich",
-      "inputs": {
-        "dry_run": "false"
-      },
-      "priority": 0,
-      "reason": "scheduled link hygiene (40 9 * * *)",
-      "requested_at": "2026-12-22T09:42:59Z",
-      "requested_by": "dakotta-labs",
-      "run_id": "51026171806",
-      "state": "failed",
-      "workflow": "enrich.yml"
-    },
-    {
-      "attempts": 0,
       "dispatched_at": "2026-12-22T15:34:52Z",
       "history": [
         {
@@ -2591,6 +2529,42 @@
       "run_id": "52672726412",
       "state": "landed",
       "workflow": "adjudicate-rows.yml"
+    },
+    {
+      "attempts": 0,
+      "dispatched_at": "2026-12-30T03:42:19Z",
+      "history": [
+        {
+          "at": "2026-12-30T03:42:16Z",
+          "detail": "push lemlist secondary_sale to the live row (todo#180)",
+          "event": "queued"
+        },
+        {
+          "at": "2026-12-30T03:42:19Z",
+          "detail": "",
+          "event": "dispatched"
+        },
+        {
+          "at": "2026-12-30T03:45:45Z",
+          "detail": "run 52673104464",
+          "event": "bound"
+        },
+        {
+          "at": "2026-12-30T03:45:45Z",
+          "detail": "run 52673104464",
+          "event": "landed"
+        }
+      ],
+      "id": "20261230T034216Z-enrich",
+      "inputs": {},
+      "landed_at": "2026-12-30T03:45:45Z",
+      "priority": 0,
+      "reason": "push lemlist secondary_sale to the live row (todo#180)",
+      "requested_at": "2026-12-30T03:42:16Z",
+      "requested_by": "dakotta-labs",
+      "run_id": "52673104464",
+      "state": "landed",
+      "workflow": "enrich.yml"
     }
   ],
   "version": 1
