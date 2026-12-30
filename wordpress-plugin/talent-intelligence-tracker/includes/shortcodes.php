@@ -223,9 +223,13 @@ function tit_dashboard_facts($table) {
       serve January. Four more CASE expressions on a scan the page was paying
       for anyway, so the pairing costs no extra query.
     */
-    $ytd_year = (int) current_time('Y');
+    $ytd_year = tit_headline_year();
     $jan1 = sprintf('%04d-01-01', $ytd_year);
     $ytd_sql = "({$notable_sql}) AND {$date_expr} >= '{$jan1}'";
+    // A year that has ended is the whole year, not "since 1 January".
+    if ($ytd_year < (int) current_time('Y')) {
+        $ytd_sql .= sprintf(" AND {$date_expr} <= '%04d-12-31'", $ytd_year);
+    }
 
     // WHAT MAY GO INTO A MONEY TOTAL, and it is not the same question as
     // "is this update about funding". tit_money_where() is the one definition;
@@ -5909,7 +5913,18 @@ function tit_enqueue_dashboard_assets($with_js = true) {
        (reach audit 2026-11-10). */
     wp_localize_script('tit-dashboard', 'TIT', array(
         'api' => esc_url_raw(rest_url('talent/v1/')),
+        'headlineYear' => tit_headline_year(),
     ));
+}
+
+/**
+ * The year the page leads with: the current site year, except in January,
+ * when the new year is nearly empty and the year just ended leads instead.
+ * From 1 February it is the current year again, with no manual step.
+ */
+function tit_headline_year() {
+    $y = (int) current_time('Y');
+    return ((int) current_time('n') === 1) ? $y - 1 : $y;
 }
 
 function tit_enqueue_assets() {

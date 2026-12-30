@@ -1298,8 +1298,9 @@
   // renders the plain page. It is absent whenever the reader has set a date
   // window of their own, because "all time" under a date filter would be a
   // false label; then the single filtered figure returns.
+  var HEADLINE_YEAR = String((window.TIT && TIT.headlineYear) || new Date().getFullYear());
   function freshStatsHtml(data, total, ytd) {
-    var year = new Date().getFullYear();
+    var year = HEADLINE_YEAR;
     var all = function (text) {
       return '<span class="tit-fstat-all">' + text + ' all time</span>';
     };
@@ -1441,7 +1442,8 @@
       var ytdReq = null;
       if (!params.get('since') && !params.get('until')) {
         var yp = new URLSearchParams(params.toString());
-        yp.set('since', new Date().getFullYear() + '-01-01');
+        yp.set('since', HEADLINE_YEAR + '-01-01');
+        if (+HEADLINE_YEAR < new Date().getFullYear()) yp.set('until', HEADLINE_YEAR + '-12-31');
         yp.set('include', 'fresh');
         yp.delete('per_page');
         ytdReq = titFetch(TIT.api + 'aggregate?' + yp.toString(), opts)
