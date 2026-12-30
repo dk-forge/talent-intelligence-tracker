@@ -86,7 +86,7 @@ NUMBERS_JS = r"""
     // it carries its own source link, and the section line never stands in for it.
     if (el.closest('tr,li,article,figure')) return false;
     for (let n = el; n && n !== document.body; n = n.parentElement) {
-      if (n.matches && n.matches('section,[data-src-scope]')) return !!n.querySelector('a.src-how');
+      if (n.matches && n.matches('section,[data-src-scope]')) return Array.from(n.querySelectorAll('a.src-how')).some((a) => a.closest('section,[data-src-scope]') === n);
     }
     return false;
   };
