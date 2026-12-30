@@ -305,8 +305,8 @@ def _numbers_in(html_body: str) -> dict:
     chrome = (os.environ.get("CHROME_BIN") or shutil.which("google-chrome")
               or shutil.which("chromium") or shutil.which("chromium-browser"))
     if not chrome:
-        import pytest
-        pytest.skip("no headless Chrome here")
+        import unittest
+        raise unittest.SkipTest("no headless Chrome here")
     page = ("<!doctype html><html><body><main>" + html_body + "</main><script>"
             "document.body.setAttribute('data-out', (" + fl.numbers_js() + "));"
             "</script></body></html>")
