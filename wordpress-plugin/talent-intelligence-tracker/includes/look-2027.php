@@ -59,7 +59,8 @@ function tit_look_2027_tiles_html($f) {
         $cards[] = array(number_format($v), 'from primary sources');
         $cards[] = array(number_format(100 * $v / $n, 1) . '%', 'of updates are primary-sourced');
     }
-    $html = '<div class="tit-look-stats" role="group" aria-label="Key numbers for ' . esc_attr((string) $y) . '">';
+    $html = '<div class="tit-look-stats" role="group" data-src-scope aria-label="Key numbers for ' . esc_attr((string) $y) . '">'
+          . (function_exists('tit_source_line_html') ? tit_source_line_html() : '');
     foreach ($cards as $c) {
         $html .= '<div class="tit-look-stat"><span class="tit-look-n">' . esc_html($c[0]) . '</span><span class="tit-look-l">' . esc_html($c[1]) . '</span></div>';
     }
