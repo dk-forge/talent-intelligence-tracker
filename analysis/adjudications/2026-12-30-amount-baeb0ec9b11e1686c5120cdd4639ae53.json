@@ -1,0 +1,15 @@
+{
+ "key": "amount/baeb0ec9b11e1686c5120cdd4639ae53",
+ "label": "lemlist EUR 83 million",
+ "correction": {
+  "corrected_basis": "pledge"
+ },
+ "evidence_url": "https://www.eu-startups.com/2026/12/french-sales-platform-lemlist-used-by-elevenlabs-closes-e83-million-deal-with-employees-cashing-in-e9-2-million/",
+ "ruling": "Lemlist's EUR 83 million deal was entirely secondary: existing shareholders sold shares and no primary capital reached the company (EU-Startups, 10 Dec 2026). It is not money raised. The repository's standing fallback for a figure that is not a raise and has no closer vocabulary member is pledge, which keeps it out of every sum and claims least about who paid whom. Row stays published, figure kept.",
+ "status": "owner-ruled",
+ "action": "edit",
+ "ruled_by": "owner, 2026-12-30 (answer \"lawyer jan is fine all othr things now please\" / \"you can do it\" at 01:57Z, to the card list whose item 3 asked to correct the Cleveland-Cliffs and Lemlist labels)",
+ "written_at": "2026-12-30T02:05:00+00:00",
+ "open_finding": true,
+ "note": "owner ruling 2026-12-30: Lemlist's EUR 83 million deal was entirely secondary: existing shareholders sold shares and no primary capital reached the company (EU-Startups, 10 Dec 2026). It is not money raised. The repository's standing fallback for a figure that is not a raise and has no closer vocabulary member is pledge, which keeps it out of every sum and claims least about who paid whom. Row stays published, figure kept."
+}
