@@ -3203,6 +3203,9 @@ DEAL_TYPES = (
     "outbound_investment",  # THIS employer is the one paying
     "state_funding",        # a subsidy, grant or public appropriation
     "pledge",               # announced, not received
+    # Owner-ruled only (no pattern decides it): existing holders sold shares to
+    # a buyer, so the money went to them and the company raised nothing.
+    "secondary_sale",
 )
 
 DEAL_TYPE_LABELS = {
@@ -3219,6 +3222,7 @@ DEAL_TYPE_LABELS = {
     "outbound_investment": "Outbound investment",
     "state_funding": "Government funding",
     "pledge": "Investment pledge",
+    "secondary_sale": "Secondary sale",
 }
 
 _DEAL_TYPE_ALIASES = {

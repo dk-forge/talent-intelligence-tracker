@@ -378,7 +378,8 @@
     fund_raise: 'Fund Close',
     outbound_investment: 'Outbound Investment',
     state_funding: 'Government Funding',
-    pledge: 'Investment Pledge'
+    pledge: 'Investment Pledge',
+    secondary_sale: 'Secondary Sale'
   };
 
   // WHAT THE DOLLARS ON A ROW ACTUALLY ARE, which is a different question from
@@ -398,6 +399,7 @@
     outbound_investment: 'Outbound Investment',
     state_funding: 'Government Funding',
     pledge: 'Investment Pledge',
+    secondary_sale: 'Secondary Sale',
     acquisition: 'Acquisition Price', acquired: 'Sale Price',
     merger: 'Merger Value', divestiture: 'Divestiture Price',
     joint_venture: 'Joint Venture Commitment',

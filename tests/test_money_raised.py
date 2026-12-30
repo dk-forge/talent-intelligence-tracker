@@ -732,3 +732,20 @@ def test_a_named_private_round_still_beats_the_instrument():
         "Delta raises $30M Series B ahead of a possible IPO next year",
         "Delta has raised $30M in a Series B.")
     assert signal == money_raised.COMPANY_RAISE
+
+
+def test_a_secondary_sale_is_owner_ruled_labelled_and_never_summed():
+    """lemlist's EUR 83M closed as a secondary sale: holders sold, the company
+    raised nothing. No pattern decides this kind (it stays out of MONEY_KINDS),
+    but the owner can rule it, so it must be excluded from the money total,
+    offered by the guardrail as a basis, askable in the API and named for readers."""
+    import adjudicate_guardrail as guard
+    assert money_raised.SECONDARY_SALE == "secondary_sale"
+    assert "secondary_sale" in vocab.DEAL_TYPES
+    assert "secondary_sale" in money_raised.EXCLUDING_DEAL_TYPES
+    assert "secondary_sale" not in money_raised.MONEY_KINDS
+    assert "secondary_sale" in guard.BASIS_VOCAB
+    assert vocab.DEAL_TYPE_LABELS["secondary_sale"] == "Secondary sale"
+    assert "'secondary_sale'" in (PLUGIN / "includes/api.php").read_text()
+    labels = _dashboard_js().split("var MONEY_BASIS_LABEL = {", 1)[1].split("};", 1)[0]
+    assert "secondary_sale: 'Secondary Sale'" in labels
