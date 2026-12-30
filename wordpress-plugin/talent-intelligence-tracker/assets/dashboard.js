@@ -4061,6 +4061,16 @@
       }).join('') + '</select></label><button type="button" class="tit-geo-copy" id="tit-geo-copy">Copy link</button>' +
       '<span class="tit-geo-copied" id="tit-geo-copied" role="status" aria-live="polite"></span>';
   }
+  // The "Source: how we count" line for the two text panels is added here, not
+  // in the markup: the dashboard markup is byte-budgeted (phones read it).
+  ['tit-panel-how', 'tit-panel-faq'].forEach(function (id) {
+    var panel = document.getElementById(id);
+    if (!panel || panel.querySelector('a.src-how')) return;
+    var p = document.createElement('p');
+    p.className = 'tit-src-how-line';
+    p.innerHTML = 'Source: <a class="src-how" href="' + String(((TIT && TIT.methodology) || '/blog/talent-intelligence-tracker/methodology/')) + '">how we count</a>';
+    panel.insertBefore(p, panel.firstChild);
+  });
   var geoTopEl = document.getElementById('tit-top-rounds');
   if (geoTopEl) {
     geoTopEl.setAttribute('aria-labelledby', 'tit-top-rounds-h');

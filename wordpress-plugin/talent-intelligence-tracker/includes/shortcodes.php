@@ -2732,7 +2732,6 @@ function tit_trust_panel_html(array $facts) {
 
         <section class="tit-tabpanel" id="tit-panel-how" role="tabpanel"
                  aria-labelledby="tit-tab-how" tabindex="0">
-          <p class="tit-src-how-line">Source: <a class="src-how" href="<?php echo esc_url(home_url('/talent-intelligence-tracker/' . 'methodology/')); ?>">how we count</a></p>
           <?php /* This heading is the no-JavaScript label for the panel. Once
                    the tab strip is live the tab is the label, so the stylesheet
                    hides it there rather than the markup omitting it. */ ?>
@@ -2751,7 +2750,6 @@ function tit_trust_panel_html(array $facts) {
 
         <section class="tit-tabpanel" id="tit-panel-faq" role="tabpanel"
                  aria-labelledby="tit-tab-faq" tabindex="0">
-          <p class="tit-src-how-line">Source: <a class="src-how" href="<?php echo esc_url(home_url('/talent-intelligence-tracker/' . 'methodology/')); ?>">how we count</a></p>
           <h4 class="tit-tabpanel-h">Questions</h4>
           <div class="tit-faq">
             <?php foreach ($faqs as $q) : ?>
