@@ -4137,7 +4137,7 @@ function tit_glance_matrix_html(array $m) {
     }
     ob_start(); ?>
     <div class="tit-matrix-scroll">
-      <table class="tit-matrix">
+      <table class="tit-matrix" data-own-totals>
         <thead>
           <tr>
             <th scope="col"><span class="tit-sr">Measure</span></th>

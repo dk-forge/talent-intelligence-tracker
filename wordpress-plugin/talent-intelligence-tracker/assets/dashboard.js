@@ -1346,7 +1346,7 @@
   }
 
   function matrixHtml(m) {
-    var h = '<div class="tit-matrix-scroll"><table class="tit-matrix"><thead><tr>' +
+    var h = '<div class="tit-matrix-scroll"><table class="tit-matrix" data-own-totals><thead><tr>' +
       '<th scope="col"><span class="tit-sr">Measure</span></th>';
     m.periods.forEach(function (p, i) {
       // The week names its own dates, mirroring tit_glance_matrix_html(): the
