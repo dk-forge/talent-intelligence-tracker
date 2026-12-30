@@ -269,7 +269,7 @@ function tit_allowed_deal_types() {
                  // them and tit_money_where() acts on them; they are here so a
                  // reader can also ask for them directly, the same way the
                  // capital events became askable when they were added.
-                 'fund_raise', 'outbound_investment', 'state_funding', 'pledge');
+                 'fund_raise', 'outbound_investment', 'state_funding', 'pledge', 'secondary_sale');
 }
 
 /**

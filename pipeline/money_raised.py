@@ -153,6 +153,9 @@ FUND_RAISE = "fund_raise"
 OUTBOUND_INVESTMENT = "outbound_investment"
 STATE_FUNDING = "state_funding"
 PLEDGE = "pledge"
+#: Owner-ruled only: no pattern here decides it (so it is not in MONEY_KINDS).
+#: Existing shareholders sold to a buyer; the employer received none of it.
+SECONDARY_SALE = "secondary_sale"
 
 MONEY_KINDS = (FUND_RAISE, OUTBOUND_INVESTMENT, STATE_FUNDING, PLEDGE)
 
@@ -164,7 +167,7 @@ MONEY_KINDS = (FUND_RAISE, OUTBOUND_INVESTMENT, STATE_FUNDING, PLEDGE)
 EXCLUDING_DEAL_TYPES = frozenset({
     "acquisition", "acquired", "merger", "divestiture", "joint_venture",
     "ipo", "bond_issue", "public_offering", "project_finance",
-    FUND_RAISE, OUTBOUND_INVESTMENT, STATE_FUNDING, PLEDGE,
+    FUND_RAISE, OUTBOUND_INVESTMENT, STATE_FUNDING, PLEDGE, SECONDARY_SALE,
 })
 
 # Per-run counter, so an exclusion is countable rather than a silent drop.
