@@ -14,6 +14,15 @@ if (!defined('ABSPATH')) exit;
  * its "as of" date. Used by the hub's "Key numbers" block.
  * Empty when the corpus is empty.
  */
+/** The one "Source: how we count" line for totals the tracker computes itself. */
+if (!function_exists('tit_source_line_html')) {
+    function tit_source_line_html() {
+        return '<p class="tit-src-how-line">Source: <a class="src-how" href="'
+            . esc_url(home_url('/talent-intelligence-tracker/' . 'methodology/'))
+            . '">how we count</a></p>';
+    }
+}
+
 function tit_key_number_lines(array $facts) {
     return array_values(tit_key_number_map($facts));
 }
@@ -81,9 +90,9 @@ function tit_key_numbers_html(array $facts) {
     $asof = substr((string) ($facts['newest_run'] ?? ''), 0, 10);
     $ts = strtotime($asof . ' 00:00:00 UTC');
     $label = $ts ? gmdate('F j, Y', $ts) : $asof;
-    $out = '<section class="tit-wrap tit-key-numbers" aria-labelledby="tit-key-numbers-h">'
+    $out = '<section class="tit-wrap tit-key-numbers" aria-labelledby="tit-key-numbers-h" data-own-totals>'
          . '<h2 id="tit-key-numbers-h">Key numbers (updated <time datetime="' . esc_attr($asof) . '">'
-         . esc_html($label) . '</time>)</h2><ul>';
+         . esc_html($label) . '</time>)</h2>' . tit_source_line_html() . '<ul>';
     $labels = array('signals' => 'Link to signal count', 'reach' => 'Link to coverage figures',
                     'primary' => 'Link to primary source share');
     foreach ($lines as $key => $line) {

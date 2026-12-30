@@ -297,3 +297,62 @@ def test_retries_share_one_time_budget():
         fl.time.sleep, cdp.Browser = orig_sleep, orig_browser
     assert len(waits) == 3 and sum(waits) <= 60.0
     assert len(blocked) == 100  # every pair is still recorded UNKNOWN, none dropped
+
+
+# --- the one source line per section: run the real check JS in headless Chrome ---
+def _numbers_in(html_body: str) -> dict:
+    import json, shutil, subprocess, tempfile, os, re
+    chrome = (os.environ.get("CHROME_BIN") or shutil.which("google-chrome")
+              or shutil.which("chromium") or shutil.which("chromium-browser"))
+    if not chrome:
+        import pytest
+        pytest.skip("no headless Chrome here")
+    page = ("<!doctype html><html><body><main>" + html_body + "</main><script>"
+            "document.body.setAttribute('data-out', (" + fl.numbers_js() + "));"
+            "</script></body></html>")
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, "p.html")
+        open(path, "w").write(page)
+        out = subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu",
+                              "--dump-dom", "file://" + path],
+                             capture_output=True, text=True, timeout=60).stdout
+    m = re.search(r"data-out=\"([^\"]*)\"", out)
+    assert m, out[:300]
+    import html as _h
+    return json.loads(_h.unescape(m.group(1)))
+
+
+LINE = '<p><a class="src-how" href="/m/">how we count</a></p>'
+
+
+def test_a_section_with_its_own_line_covers_its_own_totals():
+    r = _numbers_in('<section>' + LINE + '<p>1,234 documented job cuts</p></section>')
+    assert r["total"] == 1 and r["unsourced"] == []
+
+
+def test_a_section_without_a_line_fails_even_if_a_neighbour_has_one():
+    r = _numbers_in('<section>' + LINE + '<p>1,234 documented job cuts</p></section>'
+                    '<section><p>5,678 documented job cuts</p></section>')
+    assert len(r["unsourced"]) == 1 and "5,678" in r["unsourced"][0]
+
+
+def test_a_parent_does_not_borrow_a_nested_sections_line():
+    r = _numbers_in('<section><p>1,234 jobs</p><section>' + LINE + '<p>text</p></section></section>')
+    assert len(r["unsourced"]) == 1
+
+
+def test_an_entry_row_without_its_own_link_fails_even_under_a_line():
+    r = _numbers_in('<section>' + LINE + '<table><tbody><tr><td>Acme</td><td>1,200 jobs</td></tr></tbody></table></section>')
+    assert len(r["unsourced"]) == 1
+
+
+def test_an_entry_row_with_its_own_link_passes():
+    r = _numbers_in('<section>' + LINE + '<table><tbody><tr><td>Acme</td><td>1,200 jobs</td>'
+                    '<td><a href="https://sec.gov/x" class="source">source</a></td></tr></tbody></table></section>')
+    assert r["unsourced"] == []
+
+
+def test_a_marked_totals_table_is_covered_and_a_marked_entry_is_not():
+    r = _numbers_in('<section>' + LINE + '<table data-own-totals><tbody><tr><td>Ohio</td><td>1,200 jobs</td></tr></tbody></table>'
+                    '<table data-own-totals><tbody><tr data-entry><td>Acme</td><td>3,400 jobs</td></tr></tbody></table></section>')
+    assert len(r["unsourced"]) == 1 and "3,400" in r["unsourced"][0]

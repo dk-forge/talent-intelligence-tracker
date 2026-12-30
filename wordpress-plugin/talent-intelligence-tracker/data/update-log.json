@@ -1,6 +1,7 @@
 {
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
+  {"version": "1.122.80", "date": "2026-12-30", "tag": "Change", "text": "The \"Source: how we count\" line now sits in the remaining sections that show our own totals, such as Key numbers and the common questions. Rows from a single filing or article still need their own link."},
   {"version": "1.122.79", "date": "2026-12-30", "tag": "Change", "text": "The tracker page now opens with one line, \"Source: how we count\", linked to the method page, for the totals we count ourselves. Figures taken from one filing or article still link to that source."},
   {"version": "1.122.78", "date": "2026-12-30", "tag": "Fix", "text": "Money filters and labels now have a \"Secondary sale\" kind for deals where existing holders sold shares and the company raised nothing. It is never added into money raised."},
   {
