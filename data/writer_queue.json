@@ -253,73 +253,6 @@
   "tickets": [
     {
       "attempts": 0,
-      "dispatched_at": "2026-12-30T02:13:51Z",
-      "history": [
-        {
-          "at": "2026-12-30T02:13:46Z",
-          "detail": "Cleveland-Cliffs label dry run (TIT 548, #180)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-30T02:13:51Z",
-          "detail": "",
-          "event": "dispatched"
-        }
-      ],
-      "id": "20261230T021346Z-adjudicate-rows",
-      "inputs": {
-        "dry_run": "true",
-        "from_spec": "analysis/adjudications/2026-12-30-amount-0bbe91520c8a80ea3b41eed33b5eb5c5.json",
-        "reason": "Cleveland-Cliffs $4B label to outbound_investment, owner ruling 30 Dec; dry run first"
-      },
-      "priority": 0,
-      "reason": "Cleveland-Cliffs label dry run (TIT 548, #180)",
-      "requested_at": "2026-12-30T02:13:46Z",
-      "requested_by": "dakotta-labs",
-      "run_id": null,
-      "state": "dispatched",
-      "workflow": "adjudicate-rows.yml"
-    },
-    {
-      "attempts": 0,
-      "dispatched_at": "2026-12-21T16:33:31Z",
-      "history": [
-        {
-          "at": "2026-12-21T16:24:27Z",
-          "detail": "scheduled link hygiene (20 */8 * * *)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-21T16:33:31Z",
-          "detail": "",
-          "event": "dispatched"
-        },
-        {
-          "at": "2026-12-21T16:47:42Z",
-          "detail": "run 50847334235",
-          "event": "bound"
-        },
-        {
-          "at": "2026-12-21T17:02:14Z",
-          "detail": "run 50847334235",
-          "event": "landed"
-        }
-      ],
-      "id": "20261221T162427Z-archive-sources",
-      "inputs": {
-        "dry_run": "false"
-      },
-      "landed_at": "2026-12-21T17:02:14Z",
-      "priority": 0,
-      "reason": "scheduled link hygiene (20 */8 * * *)",
-      "requested_at": "2026-12-21T16:24:27Z",
-      "requested_by": "dakotta-labs",
-      "run_id": "50847334235",
-      "state": "landed",
-      "workflow": "archive-sources.yml"
-    },
-    {
-      "attempts": 0,
       "dispatched_at": "2026-12-22T00:58:45Z",
       "history": [
         {
@@ -2589,6 +2522,46 @@
       "run_id": "52648288531",
       "state": "landed",
       "workflow": "archive-sources.yml"
+    },
+    {
+      "attempts": 0,
+      "dispatched_at": "2026-12-30T02:13:51Z",
+      "history": [
+        {
+          "at": "2026-12-30T02:13:46Z",
+          "detail": "Cleveland-Cliffs label dry run (TIT 548, #180)",
+          "event": "queued"
+        },
+        {
+          "at": "2026-12-30T02:13:51Z",
+          "detail": "",
+          "event": "dispatched"
+        },
+        {
+          "at": "2026-12-30T02:15:55Z",
+          "detail": "run 52661055324",
+          "event": "bound"
+        },
+        {
+          "at": "2026-12-30T02:15:55Z",
+          "detail": "run 52661055324",
+          "event": "landed"
+        }
+      ],
+      "id": "20261230T021346Z-adjudicate-rows",
+      "inputs": {
+        "dry_run": "true",
+        "from_spec": "analysis/adjudications/2026-12-30-amount-0bbe91520c8a80ea3b41eed33b5eb5c5.json",
+        "reason": "Cleveland-Cliffs $4B label to outbound_investment, owner ruling 30 Dec; dry run first"
+      },
+      "landed_at": "2026-12-30T02:15:55Z",
+      "priority": 0,
+      "reason": "Cleveland-Cliffs label dry run (TIT 548, #180)",
+      "requested_at": "2026-12-30T02:13:46Z",
+      "requested_by": "dakotta-labs",
+      "run_id": "52661055324",
+      "state": "landed",
+      "workflow": "adjudicate-rows.yml"
     }
   ],
   "version": 1
