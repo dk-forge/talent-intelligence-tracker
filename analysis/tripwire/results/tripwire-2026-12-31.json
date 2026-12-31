@@ -1,0 +1,720 @@
+{
+ "ran_at": "2026-12-31T08:19:11+01:00",
+ "ran_on": "2026-12-31",
+ "plan": {
+  "cycle": 730,
+  "planned_on": "2026-12-31",
+  "lookback_days": 45,
+  "basis": "recall measured 2026-12-28 against gold set 2026-10-v1",
+  "countries": [
+   {
+    "iso2": "VN",
+    "name": "Vietnam",
+    "tier": "zero",
+    "measured": {
+     "total": 1,
+     "held": 0,
+     "held_pct": 0.0
+    }
+   },
+   {
+    "iso2": "ZM",
+    "name": "Zambia",
+    "tier": "zero",
+    "measured": {
+     "total": 1,
+     "held": 0,
+     "held_pct": 0.0
+    }
+   },
+   {
+    "iso2": "NO",
+    "name": "Norway",
+    "tier": "zero",
+    "measured": {
+     "total": 4,
+     "held": 0,
+     "held_pct": 0.0
+    }
+   },
+   {
+    "iso2": "FR",
+    "name": "France",
+    "tier": "covered",
+    "measured": {
+     "total": 4,
+     "held": 4,
+     "held_pct": 100.0
+    }
+   }
+  ],
+  "industries": [],
+  "industry_sweep_reason": "the full sweep already ran this month",
+  "query_count": 4,
+  "estimated_usd": 0.08,
+  "leads_per_query": 8
+ },
+ "queries_asked": [
+  {
+   "dimension": "country",
+   "key": "VN",
+   "tier": "zero",
+   "measured": {
+    "total": 1,
+    "held": 0,
+    "held_pct": 0.0
+   }
+  },
+  {
+   "dimension": "country",
+   "key": "ZM",
+   "tier": "zero",
+   "measured": {
+    "total": 1,
+    "held": 0,
+    "held_pct": 0.0
+   }
+  },
+  {
+   "dimension": "country",
+   "key": "NO",
+   "tier": "zero",
+   "measured": {
+    "total": 4,
+    "held": 0,
+    "held_pct": 0.0
+   }
+  },
+  {
+   "dimension": "country",
+   "key": "FR",
+   "tier": "covered",
+   "measured": {
+    "total": 4,
+    "held": 4,
+    "held_pct": 100.0
+   }
+  }
+ ],
+ "counts": {
+  "leads": 23,
+  "held": 14,
+  "missing": 9,
+  "unusable": 0,
+  "usable": 23
+ },
+ "by_country": {
+  "NO": {
+   "leads": 5,
+   "held": 2,
+   "missing": 3,
+   "unusable": 0
+  },
+  "FR": {
+   "leads": 8,
+   "held": 6,
+   "missing": 2,
+   "unusable": 0
+  },
+  "GB": {
+   "leads": 1,
+   "held": 0,
+   "missing": 1,
+   "unusable": 0
+  },
+  "US": {
+   "leads": 1,
+   "held": 0,
+   "missing": 1,
+   "unusable": 0
+  },
+  "VN": {
+   "leads": 3,
+   "held": 2,
+   "missing": 1,
+   "unusable": 0
+  },
+  "ZM": {
+   "leads": 3,
+   "held": 2,
+   "missing": 1,
+   "unusable": 0
+  },
+  "BW": {
+   "leads": 1,
+   "held": 1,
+   "missing": 0,
+   "unusable": 0
+  },
+  "SG": {
+   "leads": 1,
+   "held": 1,
+   "missing": 0,
+   "unusable": 0
+  }
+ },
+ "by_industry": {},
+ "cost": {
+  "run_usd": 0.0231,
+  "queries": 4,
+  "usd_per_query": 0.0058,
+  "usd_per_lead": 0.001,
+  "usd_per_candidate_miss": 0.0026,
+  "lifetime_usd": 1.2868,
+  "confirmed_misses_lifetime": 0,
+  "usd_per_confirmed_miss": null,
+  "confirmed_miss_note": "a confirmed miss is a stored record the chase found from a lead \u2014 not a lead, and never the model's own claim"
+ },
+ "diagnostics": [
+  {
+   "query": "country:VN",
+   "leads": 3,
+   "usd": 0.0056,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 333,
+   "completion_tokens": 270,
+   "finish_reason": "stop"
+  },
+  {
+   "query": "country:ZM",
+   "leads": 8,
+   "usd": 0.00599,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 334,
+   "completion_tokens": 655,
+   "finish_reason": "stop"
+  },
+  {
+   "query": "country:NO",
+   "leads": 5,
+   "usd": 0.00573,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 333,
+   "completion_tokens": 395,
+   "finish_reason": "stop"
+  },
+  {
+   "query": "country:FR",
+   "leads": 8,
+   "usd": 0.00582,
+   "model": "perplexity/sonar",
+   "prompt_tokens": 333,
+   "completion_tokens": 486,
+   "finish_reason": "stop"
+  }
+ ],
+ "leads": [
+  {
+   "dimension": "country",
+   "dimension_key": "VN",
+   "dimension_tier": "zero",
+   "claimed_company": "AI Hay",
+   "claimed_country": "VN",
+   "claimed_city": "Ho Chi Minh City",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-07",
+   "claimed_amount": "$26M",
+   "claimed_stage": "",
+   "claimed_outlet": "VnExpress International",
+   "claimed_url": "https://e.vnexpress.net/news/tech/vietnam-innovation/vietnam-startup-ai-hay-raises-over-26m-in-total-funding-5153389.html",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "5396889ce2ce8936c06441d1f46d2265",
+    "company": "AI",
+    "pillar": "company_development",
+    "country": null,
+    "published_date": "2026-11-13",
+    "source_url": "https://www.wsj.com/pro/venture-capital/this-startup-raised-1-billion-to-build-ai-faster-and-with-fewer-humans-f7f07a59"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "VN",
+   "dimension_tier": "zero",
+   "claimed_company": "AVES",
+   "claimed_country": "VN",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-08",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Vietnam Investment Review",
+   "claimed_url": "https://vir.com.vn/aves-secures-investment-from-thinkzone-ventures-and-bk-fund-166818.html",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "ac57ae7e1ea9e3993c6f137316fda659",
+    "company": "AVES",
+    "pillar": "company_development",
+    "country": "VN",
+    "published_date": "2026-12-05",
+    "source_url": "https://www.vietnam.vn/sv/aves-cua-cuu-ceo-green-sm-nhan-von-tu-hai-quy-dau-tu"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "VN",
+   "dimension_tier": "zero",
+   "claimed_company": "Stavian Hightech Infrastructure JSC",
+   "claimed_country": "VN",
+   "claimed_city": "",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-03",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Submarine Networks",
+   "claimed_url": "https://www.submarinenetworks.com/en/systems/intra-asia/mvista/stavian-hightech-receives-submarine-cable-license-for-vietnam\u2019s-first-privately-owned-international-system-mvista",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "ZM",
+   "dimension_tier": "zero",
+   "claimed_company": "Solarcentury Africa",
+   "claimed_country": "GB",
+   "claimed_city": "London",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-17",
+   "claimed_amount": "$86.2 million",
+   "claimed_stage": "",
+   "claimed_outlet": "Ecofin Agency",
+   "claimed_url": "https://www.ecofinagency.com/news-industry/1812-62001-solarcentury-secures-financing-to-double-zambia-solar-capacity-for-regional-power-sales",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "ZM",
+   "dimension_tier": "zero",
+   "claimed_company": "Anzana Electric Group",
+   "claimed_country": "US",
+   "claimed_city": "New York",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-30",
+   "claimed_amount": "up to US$80 million",
+   "claimed_stage": "",
+   "claimed_outlet": "African Business Quarterly",
+   "claimed_url": "https://www.abizq.co.za/finance/anzana-electric-group-appoints-absa-cib-to-arrange-up-to-us80m-for-zambian-hydropower-project-supplying-the-lobito-corridor/",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "ZM",
+   "dimension_tier": "zero",
+   "claimed_company": "Stanbic Bank Zambia",
+   "claimed_country": "ZM",
+   "claimed_city": "Lusaka",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-15",
+   "claimed_amount": "US$40 million",
+   "claimed_stage": "",
+   "claimed_outlet": "SolarQuarter",
+   "claimed_url": "https://solarquarter.com/2026/12/15/stanbic-bank-and-sun-king-launch-us40-million-green-financing-facility-to-expand-solar-access-in-zambia/",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "ZM",
+   "dimension_tier": "zero",
+   "claimed_company": "Industrial Development Corporation",
+   "claimed_country": "ZM",
+   "claimed_city": "Lusaka",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-10",
+   "claimed_amount": "US$80 million",
+   "claimed_stage": "",
+   "claimed_outlet": "IDC Zambia",
+   "claimed_url": "https://www.idc.co.zm/idc-signs-two-investment-deals-worth-us80-million-at-izic-2026/",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "1d4e925354453b9eb5c1fafe18b5d401",
+    "company": "Aerospace Industrial Development Corporation",
+    "pillar": "company_development",
+    "country": "TW",
+    "published_date": "2026-12-11",
+    "source_url": "https://www.digitimes.com/news/a20261210PD203/aidc-business-plant-earnings-2026.html"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "ZM",
+   "dimension_tier": "zero",
+   "claimed_company": "Industrial Development Corporation",
+   "claimed_country": "ZM",
+   "claimed_city": "Lusaka",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-11-20",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "IDC Zambia",
+   "claimed_url": "https://www.idc.co.zm/president-hichilema-appoints-new-idc-board-members/",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "1d4e925354453b9eb5c1fafe18b5d401",
+    "company": "Aerospace Industrial Development Corporation",
+    "pillar": "company_development",
+    "country": "TW",
+    "published_date": "2026-12-11",
+    "source_url": "https://www.digitimes.com/news/a20261210PD203/aidc-business-plant-earnings-2026.html"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "ZM",
+   "dimension_tier": "zero",
+   "claimed_company": "Paratus",
+   "claimed_country": "BW",
+   "claimed_city": "Gaborone",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-15",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "CIO Africa",
+   "claimed_url": "https://cioafrica.co/tag/appointment/",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "a12c67fe048d126a051d2c42aa88868e",
+    "company": "Paratus",
+    "pillar": "how_we_work",
+    "country": "NA",
+    "published_date": "2026-10-29",
+    "source_url": "https://techcentral.co.za/paratus-namibia-connectivity-fibre-mobile-network/287779/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "ZM",
+   "dimension_tier": "zero",
+   "claimed_company": "Trafigura",
+   "claimed_country": "SG",
+   "claimed_city": "Singapore",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-11-10",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "News Diggers!",
+   "claimed_url": "https://diggers.news/local/2026/11/10/hh-seeks-fresh-start-with-trafigura/",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "c6cc207b8ff50b5711c7ce84a46b280d",
+    "company": "Trafigura",
+    "pillar": "leadership_change",
+    "country": "ZM",
+    "published_date": "2026-10-16",
+    "source_url": "https://zambianbusinesstimes.com/chipo-mwanawasa-takes-up-role-as-executive-director-zambia-of-controversial-commodity-trader-trafigura/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "NO",
+   "dimension_tier": "zero",
+   "claimed_company": "SomebodyMakeIt",
+   "claimed_country": "NO",
+   "claimed_city": "Oslo",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-28",
+   "claimed_amount": "\u20ac570K",
+   "claimed_stage": "",
+   "claimed_outlet": "EU-Startups",
+   "claimed_url": "https://www.eu-startups.com/2026/12/oslo-based-somebodymakeit-raises-e570k-in-total-funding-backed-by-angry-birds-peter-vesterbacka/",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "9c2acaa4c7098eb066b189d4576304a7",
+    "company": "SomebodyMakeIt",
+    "pillar": "company_development",
+    "country": "NO",
+    "published_date": "2026-12-28",
+    "source_url": "https://www.eu-startups.com/2026/12/oslo-based-somebodymakeit-raises-e570k-in-total-funding-backed-by-angry-birds-peter-vesterbacka/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "NO",
+   "dimension_tier": "zero",
+   "claimed_company": "Ayfie International AS",
+   "claimed_country": "NO",
+   "claimed_city": "",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-11",
+   "claimed_amount": "NOK 4 million",
+   "claimed_stage": "",
+   "claimed_outlet": "Newsweb Oslo B\u00f8rs",
+   "claimed_url": "https://newsweb.oslobors.no/message/688784",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "NO",
+   "dimension_tier": "zero",
+   "claimed_company": "Storebrand ASA",
+   "claimed_country": "NO",
+   "claimed_city": "Oslo",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-07",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Euronext",
+   "claimed_url": "https://live.euronext.com/el/node/12928376",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "ae894a5fab3dbf4714b8ad59ebe1e7d8",
+    "company": "Storebrand",
+    "pillar": "leadership_change",
+    "country": "NO",
+    "published_date": "2026-12-07",
+    "source_url": "https://es.marketscreener.com/noticias/storebrand-nombra-a-su-director-financiero-kjetil-r-krokje-nuevo-consejero-delegado-ce7851d3d98cf72c"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "NO",
+   "dimension_tier": "zero",
+   "claimed_company": "Space Norway",
+   "claimed_country": "NO",
+   "claimed_city": "",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-16",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Space Norway",
+   "claimed_url": "https://spacenorway.com/press-release/nils-morten-huseby-appointed-ceo-of-space-norway/",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "NO",
+   "dimension_tier": "zero",
+   "claimed_company": "Dolphin Drilling AS",
+   "claimed_country": "NO",
+   "claimed_city": "Oslo",
+   "claimed_signal_type": "leadership",
+   "claimed_event_date": "2026-12-22",
+   "claimed_amount": "",
+   "claimed_stage": "",
+   "claimed_outlet": "Nya B\u00f6rssnack",
+   "claimed_url": "https://nyaborssnack.com/nyheter/dolphin-drilling-appoints-melissa-clare-as-interim-ceo-to-lead-the-next-phase-5e0711c9",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "FR",
+   "dimension_tier": "covered",
+   "claimed_company": "Mistral AI",
+   "claimed_country": "FR",
+   "claimed_city": "Paris",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-15",
+   "claimed_amount": "\u20ac229M",
+   "claimed_stage": "",
+   "claimed_outlet": "Tech.eu",
+   "claimed_url": "https://funding.tech.eu/geographies/france/2026/12",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "d8470c874c4a02684eaf0144b895a3e6",
+    "company": "Mistral AI",
+    "pillar": "company_development",
+    "country": "FR",
+    "published_date": "2026-11-05",
+    "source_url": "https://www.usine-digitale.fr/intelligence-artificielle/mistral-ai/mistral-ai-annonce-lacquisition-de-skiplabs-et-la-creation-dune-nouvelle-equipe-language.X6Z6HJEPUFBUHH43VVWE5FYYFU.html"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "FR",
+   "dimension_tier": "covered",
+   "claimed_company": "Calcore",
+   "claimed_country": "FR",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-15",
+   "claimed_amount": "\u20ac31M",
+   "claimed_stage": "seed",
+   "claimed_outlet": "Inside/VC",
+   "claimed_url": "https://insidevc.eu/news/topic/france",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "8b50fd316ff03529989ef71fe0f62adf",
+    "company": "Calcore",
+    "pillar": "company_development",
+    "country": "FR",
+    "published_date": "2026-12-15",
+    "source_url": "https://www.eu-startups.com/2026/12/paris-based-calcore-raises-e31-million-in-seed-funding-to-bring-ai-data-centres-to-where-the-power-is/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "FR",
+   "dimension_tier": "covered",
+   "claimed_company": "Lemlist",
+   "claimed_country": "FR",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-10",
+   "claimed_amount": "$90M",
+   "claimed_stage": "",
+   "claimed_outlet": "Inside/VC",
+   "claimed_url": "https://insidevc.eu/news/topic/france",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "3597eddada119b4686d40b921fc93745",
+    "company": "Lemlist",
+    "pillar": "company_development",
+    "country": "FR",
+    "published_date": "2026-12-12",
+    "source_url": "https://www.linformatique.org/lemlist-valorisation-270-millions-dollars-sans-levee-fonds/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "FR",
+   "dimension_tier": "covered",
+   "claimed_company": "White Circle",
+   "claimed_country": "FR",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-08",
+   "claimed_amount": "$60M",
+   "claimed_stage": "series_a",
+   "claimed_outlet": "Inside/VC",
+   "claimed_url": "https://insidevc.eu/news/topic/france",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "e36269f085295ce2e94501d294e4ec5c",
+    "company": "White Circle",
+    "pillar": "company_development",
+    "country": null,
+    "published_date": "2026-12-09",
+    "source_url": "https://www.lelezard.com/communique-white-circle-leve-60-millions-de-dollars-pour-developper-un-systeme-de-supervision-en-temps-reel-22465893.html"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "FR",
+   "dimension_tier": "covered",
+   "claimed_company": "Quobly",
+   "claimed_country": "FR",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-08",
+   "claimed_amount": "\u20ac25M",
+   "claimed_stage": "series_a",
+   "claimed_outlet": "Inside/VC",
+   "claimed_url": "https://insidevc.eu/news/topic/france",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "12e385fc53ca6ba1b48ed052607bdb8a",
+    "company": "Quobly",
+    "pillar": "company_development",
+    "country": "FR",
+    "published_date": "2026-12-08",
+    "source_url": "https://www.siliconrepublic.com/start-ups/french-quantum-start-up-quobly-raises-e25m-to-bring-series-a-to-e140m"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "FR",
+   "dimension_tier": "covered",
+   "claimed_company": "Dotfile",
+   "claimed_country": "FR",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-08",
+   "claimed_amount": "$12M",
+   "claimed_stage": "series_a",
+   "claimed_outlet": "Inside/VC",
+   "claimed_url": "https://insidevc.eu/news/topic/france",
+   "claimed_industry": "",
+   "verdict": "HELD",
+   "matched": {
+    "signal_id": "13b93f8ffcf070f9283accf0fdf2b31b",
+    "company": "Dotfile",
+    "pillar": "company_development",
+    "country": "FR",
+    "published_date": "2026-12-08",
+    "source_url": "https://www.eu-startups.com/2026/12/paris-based-dotfile-raises-e11-04-million-to-scale-ai-powered-compliance-and-expand-into-the-us/"
+   },
+   "why": "we already hold this employer inside the date window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "FR",
+   "dimension_tier": "covered",
+   "claimed_company": "Egle Therapeutics",
+   "claimed_country": "FR",
+   "claimed_city": "",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-17",
+   "claimed_amount": "\u20ac20M",
+   "claimed_stage": "",
+   "claimed_outlet": "FundingData",
+   "claimed_url": "https://fundingdata.com/markets/FR",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  },
+  {
+   "dimension": "country",
+   "dimension_key": "FR",
+   "dimension_tier": "covered",
+   "claimed_company": "Daphni",
+   "claimed_country": "FR",
+   "claimed_city": "Paris",
+   "claimed_signal_type": "funding",
+   "claimed_event_date": "2026-12-30",
+   "claimed_amount": "$215M",
+   "claimed_stage": "",
+   "claimed_outlet": "TechShots",
+   "claimed_url": "https://www.techshotsapp.com/business/daphni-raises-215m-for-third-fund-to-back-european-tech-startups",
+   "claimed_industry": "",
+   "verdict": "MISSING",
+   "matched": null,
+   "why": "no row for this employer in the window"
+  }
+ ]
+}
