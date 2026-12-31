@@ -252,79 +252,6 @@
   "tickets": [
     {
       "attempts": 0,
-      "dispatched_at": "2026-12-31T08:33:37Z",
-      "history": [
-        {
-          "at": "2026-12-31T08:27:09Z",
-          "detail": "scheduled link hygiene (20 */8 * * *)",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-31T08:33:37Z",
-          "detail": "",
-          "event": "dispatched"
-        },
-        {
-          "at": "2026-12-31T08:47:58Z",
-          "detail": "run 52932214129",
-          "event": "bound"
-        }
-      ],
-      "id": "20261231T082709Z-archive-sources",
-      "inputs": {
-        "dry_run": "false"
-      },
-      "priority": 0,
-      "reason": "scheduled link hygiene (20 */8 * * *)",
-      "requested_at": "2026-12-31T08:27:09Z",
-      "requested_by": "dakotta-labs",
-      "run_id": "52932214129",
-      "state": "dispatched",
-      "workflow": "archive-sources.yml"
-    },
-    {
-      "attempts": 0,
-      "dispatched_at": "2026-12-23T12:56:38Z",
-      "history": [
-        {
-          "at": "2026-12-23T12:56:35Z",
-          "detail": "todo#4315 owner decision 7984984164, Strawberry Fields only, no Digital Realty replay, no paid referee",
-          "event": "queued"
-        },
-        {
-          "at": "2026-12-23T12:56:38Z",
-          "detail": "",
-          "event": "dispatched"
-        },
-        {
-          "at": "2026-12-23T12:59:03Z",
-          "detail": "run 51337675833",
-          "event": "bound"
-        },
-        {
-          "at": "2026-12-23T12:59:03Z",
-          "detail": "run 51337675833",
-          "event": "landed"
-        }
-      ],
-      "id": "20261223T125635Z-adjudicate-rows",
-      "inputs": {
-        "ceiling": "0",
-        "dry_run": "false",
-        "note": "Dk decision 23 Dec 08:09 UTC, todo#4315 comment 7984984164. Withhold this Strawberry Fields REIT acquisition signal. Item 1.01 of the Dec 21 8-K identifies six indirect purchasing subsidiaries and an $85M Iowa facilities purchase price, not funds raised by the issuer. This is a decision on this event only. https://www.sec.gov/Archives/edgar/data/1782430/000149315226057545/form8-k.htm",
-        "reject_keys": "vehicle_name/0d50e35b84b73fa1cd94a8de1c79577e"
-      },
-      "landed_at": "2026-12-23T12:59:03Z",
-      "priority": 0,
-      "reason": "todo#4315 owner decision 7984984164, Strawberry Fields only, no Digital Realty replay, no paid referee",
-      "requested_at": "2026-12-23T12:56:35Z",
-      "requested_by": "dakotta-labs",
-      "run_id": "51337675833",
-      "state": "landed",
-      "workflow": "adjudicate-rows.yml"
-    },
-    {
-      "attempts": 0,
       "dispatched_at": "2026-12-23T16:33:26Z",
       "history": [
         {
@@ -2593,6 +2520,44 @@
       "run_id": "52922391285",
       "state": "landed",
       "workflow": "tripwire.yml"
+    },
+    {
+      "attempts": 0,
+      "dispatched_at": "2026-12-31T08:33:37Z",
+      "history": [
+        {
+          "at": "2026-12-31T08:27:09Z",
+          "detail": "scheduled link hygiene (20 */8 * * *)",
+          "event": "queued"
+        },
+        {
+          "at": "2026-12-31T08:33:37Z",
+          "detail": "",
+          "event": "dispatched"
+        },
+        {
+          "at": "2026-12-31T08:47:58Z",
+          "detail": "run 52932214129",
+          "event": "bound"
+        },
+        {
+          "at": "2026-12-31T09:01:55Z",
+          "detail": "run 52932214129",
+          "event": "landed"
+        }
+      ],
+      "id": "20261231T082709Z-archive-sources",
+      "inputs": {
+        "dry_run": "false"
+      },
+      "landed_at": "2026-12-31T09:01:55Z",
+      "priority": 0,
+      "reason": "scheduled link hygiene (20 */8 * * *)",
+      "requested_at": "2026-12-31T08:27:09Z",
+      "requested_by": "dakotta-labs",
+      "run_id": "52932214129",
+      "state": "landed",
+      "workflow": "archive-sources.yml"
     }
   ],
   "version": 1
