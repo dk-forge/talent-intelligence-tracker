@@ -165,12 +165,17 @@
       "last": 1787880119,
       "subject": "Spend is at the monthly allowance"
     },
+    "tests:main:0f7a7c6a29714056": {
+      "first": 1798765081,
+      "last": 1798765081,
+      "subject": "CI RED: tests: and the money total sits in the freshness panel with the other figures, still a link so the sum never travels without its caveat, led by the current year"
+    },
     "tests:main:e57044388923d5b9": {
       "first": 1798721706,
       "last": 1798721706,
       "subject": "CI RED: tests: assert not [('$392 Mlns', 392.0)]"
     }
   },
-  "updated_at": "2026-12-31T12:55:07+00:00",
+  "updated_at": "2027-01-01T00:58:01+00:00",
   "version": 1
 }
