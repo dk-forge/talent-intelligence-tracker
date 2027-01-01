@@ -150,6 +150,11 @@
       "last": 1796932596,
       "subject": "CI RED: Live sign-up submit check: ]"
     },
+    "main-green-check:main:b20d48d5c896e994": {
+      "first": 1798793504,
+      "last": 1798793504,
+      "subject": "CI RED: main-green-check: error: main is NOT verifiably green: tests.yml FAIL (newest completed run is failure on c300a281)"
+    },
     "money-basis-check:main:dedcf2329403bf13": {
       "first": 1797058423,
       "last": 1798354017,
@@ -176,6 +181,6 @@
       "subject": "CI RED: tests: assert not [('$392 Mlns', 392.0)]"
     }
   },
-  "updated_at": "2027-01-01T05:24:34+00:00",
+  "updated_at": "2027-01-01T08:51:45+00:00",
   "version": 1
 }
