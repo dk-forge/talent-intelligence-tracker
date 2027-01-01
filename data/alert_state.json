@@ -155,6 +155,11 @@
       "last": 1798354017,
       "subject": "STILL FAILING: CI RED: money-basis check: VERDICT: FAIL"
     },
+    "sentry-error-check:main:83224f894a6d663e": {
+      "first": 1798778018,
+      "last": 1798778018,
+      "subject": "CI SELF-TIMEOUT: sentry-error-check: the job cancelled ITSELF on timeout-minutes: it exceeded the maximum execution time of 10m0s"
+    },
     "sign-up-count-for-the-company-os-dashboard:main:3dcedc97fe0d06fb": {
       "first": 1797955385,
       "last": 1797955385,
@@ -176,6 +181,6 @@
       "subject": "CI RED: tests: assert not [('$392 Mlns', 392.0)]"
     }
   },
-  "updated_at": "2027-01-01T00:58:01+00:00",
+  "updated_at": "2027-01-01T04:33:39+00:00",
   "version": 1
 }
