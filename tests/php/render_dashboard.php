@@ -1341,29 +1341,41 @@ check(strpos($html, 'come from one source') !== false,
  * whole-record totals alone read as this year's numbers (the owner misread
  * them himself), so each stat leads with the current-year slice and keeps the
  * entire record beneath it. The year in the labels is DERIVED from the same
- * clock the fixture runs on, so this assertion says 2027 in January without an
- * edit, exactly like the year rung above.
+ * clock the fixture runs on -- but not the raw calendar year. tit_headline_year()
+ * (1.122.76) leads with the year just ended throughout January, when the new
+ * year is nearly empty, and only becomes the new year on 1 February, so this
+ * assertion has to mirror THAT helper rather than gmdate('Y', ...) or it goes
+ * red every 1 January without any code defect behind it.
  */
 $fx_year = gmdate('Y', TIT_FIXTURE_NOW);
+$fx_headline_year = ((int) gmdate('n', TIT_FIXTURE_NOW) === 1)
+    ? ((int) $fx_year - 1) : (int) $fx_year;
 check(strpos($html, 'class="tit-fstat tit-fstat-money"') !== false
-      && strpos($html, '<span>raised in ' . $fx_year . '</span></a>') !== false,
+      && strpos($html, '<span>raised in ' . $fx_headline_year . '</span></a>') !== false,
       'and the money total sits in the freshness panel with the other figures, '
       . 'still a link so the sum never travels without its caveat, led by the '
-      . 'current year');
-check(strpos($html, 'updates in ' . $fx_year . '</span>') !== false
-      && strpos($html, 'employers in ' . $fx_year . '</span>') !== false
-      && strpos($html, 'verified updates in ' . $fx_year . '</span>') !== false,
-      'each freshness stat leads with the current year, derived from the clock');
+      . 'headline year');
+check(strpos($html, 'updates in ' . $fx_headline_year . '</span>') !== false
+      && strpos($html, 'employers in ' . $fx_headline_year . '</span>') !== false
+      && strpos($html, 'verified updates in ' . $fx_headline_year . '</span>') !== false,
+      'each freshness stat leads with the headline year, derived from the clock');
 check(strpos($html, 'updates in this view come from primary sources.') !== false,
       'the trust panel describes the verified count as primary-sourced');
 check(substr_count($html, ' all time</span>') >= 4,
       'and every one of the four keeps its all-time figure beneath the pair');
-$ytd_notable = (int) $wpdb->get_var(
-    "SELECT COUNT(*) FROM wp_tit_signals WHERE is_current = 1 AND " . tit_notable_where()
-    . " AND COALESCE(published_date, DATE(captured_at)) >= '{$fx_year}-01-01'");
+$ytd_notable_sql = "SELECT COUNT(*) FROM wp_tit_signals WHERE is_current = 1 AND "
+    . tit_notable_where()
+    . " AND COALESCE(published_date, DATE(captured_at)) >= '{$fx_headline_year}-01-01'";
+// A headline year that has already ended (January, leading with last year) is
+// the WHOLE year, not "since 1 January", matching tit_dashboard_facts()'s own
+// upper bound on $ytd_sql.
+if ($fx_headline_year < (int) $fx_year) {
+    $ytd_notable_sql .= " AND COALESCE(published_date, DATE(captured_at)) <= '{$fx_headline_year}-12-31'";
+}
+$ytd_notable = (int) $wpdb->get_var($ytd_notable_sql);
 check(strpos($html, '<b>' . number_format_i18n($ytd_notable) . '</b>'
-             . '<span>updates in ' . $fx_year . '</span>') !== false,
-      'the big number is the current-year slice of the same clause the table '
+             . '<span>updates in ' . $fx_headline_year . '</span>') !== false,
+      'the big number is the headline-year slice of the same clause the table '
       . 'uses (' . number_format_i18n($ytd_notable) . '), never a typed figure');
 
 /*
