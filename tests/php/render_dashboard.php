@@ -1345,25 +1345,30 @@ check(strpos($html, 'come from one source') !== false,
  * edit, exactly like the year rung above.
  */
 $fx_year = gmdate('Y', TIT_FIXTURE_NOW);
+// The freshness panel leads with the page's headline year: the current year, except in January, when the
+// year just ended leads (it switches on 1 February). Derived here from the fixture clock, not from the
+// plugin's own tit_headline_year(), so this asserts the rule instead of repeating it.
+$lead_year = (int) gmdate('n', TIT_FIXTURE_NOW) === 1 ? (int) $fx_year - 1 : (int) $fx_year;
 check(strpos($html, 'class="tit-fstat tit-fstat-money"') !== false
-      && strpos($html, '<span>raised in ' . $fx_year . '</span></a>') !== false,
+      && strpos($html, '<span>raised in ' . $lead_year . '</span></a>') !== false,
       'and the money total sits in the freshness panel with the other figures, '
       . 'still a link so the sum never travels without its caveat, led by the '
       . 'current year');
-check(strpos($html, 'updates in ' . $fx_year . '</span>') !== false
-      && strpos($html, 'employers in ' . $fx_year . '</span>') !== false
-      && strpos($html, 'verified updates in ' . $fx_year . '</span>') !== false,
-      'each freshness stat leads with the current year, derived from the clock');
+check(strpos($html, 'updates in ' . $lead_year . '</span>') !== false
+      && strpos($html, 'employers in ' . $lead_year . '</span>') !== false
+      && strpos($html, 'verified updates in ' . $lead_year . '</span>') !== false,
+      'each freshness stat leads with the headline year (the current year, or the year just ended in January), derived from the clock');
 check(strpos($html, 'updates in this view come from primary sources.') !== false,
       'the trust panel describes the verified count as primary-sourced');
 check(substr_count($html, ' all time</span>') >= 4,
       'and every one of the four keeps its all-time figure beneath the pair');
 $ytd_notable = (int) $wpdb->get_var(
     "SELECT COUNT(*) FROM wp_tit_signals WHERE is_current = 1 AND " . tit_notable_where()
-    . " AND COALESCE(published_date, DATE(captured_at)) >= '{$fx_year}-01-01'");
+    . " AND COALESCE(published_date, DATE(captured_at)) >= '{$lead_year}-01-01'"
+    . " AND COALESCE(published_date, DATE(captured_at)) <= '{$lead_year}-12-31'");
 check(strpos($html, '<b>' . number_format_i18n($ytd_notable) . '</b>'
-             . '<span>updates in ' . $fx_year . '</span>') !== false,
-      'the big number is the current-year slice of the same clause the table '
+             . '<span>updates in ' . $lead_year . '</span>') !== false,
+      'the big number is the headline-year slice of the same clause the table '
       . 'uses (' . number_format_i18n($ytd_notable) . '), never a typed figure');
 
 /*
