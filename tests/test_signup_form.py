@@ -136,7 +136,7 @@ def test_signup_saves_with_only_an_email_and_a_choice_of_emails(field, lists):
 def test_the_email_box_comes_before_the_optional_profile_fields_and_none_is_required():
     html = subprocess.check_output(['php', str(HARNESS), 'render'], text=True)
     first = html.split('</section>')[0]
-    assert first.index('type="email"') < first.index('Where are you based?')
+    assert first.index('type="email"') < first.index('City or region')
     assert not re.search(r'<select[^>]*\brequired\b', first)
 
 
@@ -151,9 +151,10 @@ def test_other_places_are_limited_by_request_size_instead_of_chip_count():
 
 def test_consent_rows_show_a_bold_label_then_a_muted_description_and_plain_privacy_copy():
     html = run('fragment')['html']
-    assert '<strong>Weekly hiring signals</strong> <span class="tit-signup-detail">funding, new offices and roles near you</span>' in html
-    assert '<strong>Layoff tracker, weekly</strong>' in html and 'verified layoffs near you' in html
-    assert 'We save your choices and sign-up date. Unsubscribe anytime.' in html
+    assert '<strong>Hiring news</strong> <span class="tit-signup-detail">companies that are growing, raising money or opening offices</span>' in html
+    assert '<strong>Layoffs</strong> <span class="tit-signup-detail">documented job cuts by company and place</span>' in html
+    assert '<strong>Career articles</strong>' in html
+    assert "We'll send you one email to confirm. Each email comes once a week, and you can unsubscribe anytime. We save your choices and the date you signed up." in html
     assert 'WordPress' not in html
 
 
@@ -217,3 +218,31 @@ def test_signup_status_is_unknown_not_zero_when_the_query_fails():
     result = run('status', 'broken')
     assert result['status'] == 503
     assert result['data'] == {'code': 'unreadable'}
+
+
+def test_the_form_says_what_it_offers_in_plain_words():
+    html = run('fragment')['html']
+    for text in ("See who&#039;s hiring and who&#039;s cutting jobs near you", 'Free emails. Pick the ones you want.',
+                 'Email address', 'Which emails would you like?', 'Make it about you', 'Job title',
+                 '+ Add another place', '>Sign me up<'):
+        assert text in html or text.replace('&#039;', "'") in html, text
+    assert 'Send me the confirmation' not in html and 'Get hiring signals' not in html
+
+
+def test_a_new_submission_records_the_current_version_and_its_wording():
+    row = run('submit', '["talent","layoff","articles"]', 'configured')['rows'][0]
+    assert row['form_version'] == 's1-v2'
+    consent = json.loads(row['consent'])
+    assert consent['talent'].startswith('Hiring news: ') and consent['layoff'].startswith('Layoffs: ')
+    assert consent['articles'].startswith('Career articles: ')
+
+
+def test_a_page_cached_before_the_change_keeps_the_wording_its_visitor_saw():
+    result = run('legacy_version', '["talent","layoff","articles"]', 'configured')
+    assert result['status'] == 200
+    row = result['rows'][0]
+    assert row['form_version'] == 's1-v1'
+    assert json.loads(row['consent']) == {
+        'talent': 'Weekly hiring signals: funding, new offices and roles near you',
+        'layoff': 'Layoff tracker, weekly: verified layoffs near you',
+        'articles': 'Blog, weekly: news and hiring articles'}

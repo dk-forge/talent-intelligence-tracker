@@ -220,6 +220,7 @@ if ($case === 'invalid_place') $payload['place'] = array('value' => 'city:Unlist
 if ($case === 'missing_suggestion') $payload['place'] = array('value' => 'other');
 if ($case === 'unknown') $payload['consent'][] = 'unlisted';
 if ($case === 'form_version') $payload['version'] = 'stale';
+if ($case === 'legacy_version') $payload['version'] = 's1-v1';
 if ($case === 'revenue_submit') $payload['placement'] = $argv[4];
 if (in_array($case, array('sync', 'already_confirmed', 'old_membership', 'wrong_list', 'sync_retry'), true)) {
     $payload['place'] = array('value' => 'DE');
