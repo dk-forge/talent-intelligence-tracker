@@ -1,6 +1,7 @@
 {
  "generated_from": "git history of TIT_VERSION in the plugin's main file",
  "entries": [
+  {"version": "1.122.84", "date": "2027-01-01", "tag": "Change", "text": "The email sign-up form now says plainly what you get: who is hiring and who is cutting jobs near you, three kinds of email you can pick. You choose which emails you get."},
   {
     "version": "1.122.83",
     "date": "2026-12-30",

@@ -2,11 +2,20 @@
 /** S1 newsletter signup. We record consent and Listmonk confirms it. */
 if (!defined('ABSPATH')) exit;
 
-const TIT_SIGNUP_FORM_VERSION = 's1-v1';
+const TIT_SIGNUP_FORM_VERSION = 's1-v2';
 const TIT_SIGNUP_LISTS = array(
-    'talent'   => array(16, 'Weekly hiring signals: funding, new offices and roles near you'),
-    'layoff'   => array(9, 'Layoff tracker, weekly: verified layoffs near you'),
-    'articles' => array(4, 'Blog, weekly: news and hiring articles'),
+    'talent'   => array(16, 'Hiring news: companies that are growing, raising money or opening offices'),
+    'layoff'   => array(9, 'Layoffs: documented job cuts by company and place'),
+    'articles' => array(4, 'Career articles: hiring news and job search advice'),
+);
+/** The consent wording shown by earlier form versions. A page cached before a wording change still posts its old
+ *  version, and the record must keep the words that person actually saw, so each version keeps its own labels. */
+const TIT_SIGNUP_LEGACY_LABELS = array(
+    's1-v1' => array(
+        'talent'   => 'Weekly hiring signals: funding, new offices and roles near you',
+        'layoff'   => 'Layoff tracker, weekly: verified layoffs near you',
+        'articles' => 'Blog, weekly: news and hiring articles',
+    ),
 );
 const TIT_SIGNUP_ROUTED_PLACEMENTS = array(
     'company', 'city', 'country', 'region', 'industry', 'signal-type', 'places',
@@ -92,7 +101,7 @@ function tit_signup_form($placement = 'shortcode') {
     // first keeps the heading as its name; later ones get a numbered name.
     $name_attr = $count === 1
         ? 'aria-labelledby="' . esc_attr($id) . '-heading"'
-        : 'aria-label="' . esc_attr(sprintf('Get hiring signals for where you work, form %d', $count)) . '"';
+        : 'aria-label="' . esc_attr(sprintf('See who is hiring and who is cutting jobs near you, form %d', $count)) . '"';
     ?>
     <section class="tit-signup" data-placement="<?php echo esc_attr($placement); ?>"
         <?php echo $name_attr; // phpcs:ignore WordPress.Security.EscapeOutput -- built from esc_attr() above ?>>
@@ -100,20 +109,20 @@ function tit_signup_form($placement = 'shortcode') {
         <p class="tit-signup-note" role="status"><?php echo esc_html($notice); ?></p>
         <?php endif; ?>
         <div class="tit-signup-heading">
-            <h2 id="<?php echo esc_attr($id); ?>-heading">Get hiring signals for where you work</h2>
-            <p>Free. Choose the emails you want.</p>
+            <h2 id="<?php echo esc_attr($id); ?>-heading">See who's hiring and who's cutting jobs near you</h2>
+            <p>Free emails. Pick the ones you want.</p>
         </div>
         <noscript><p>Enable JavaScript to choose your preferences and sign up.</p></noscript>
         <form data-endpoint="<?php echo esc_url(rest_url('talent/v1/signup')); ?>"
             data-version="<?php echo esc_attr(TIT_SIGNUP_FORM_VERSION); ?>"
             data-locations="<?php echo esc_url(TIT_URL . 'assets/locations.v1.json?v=' . TIT_VERSION); ?>" hidden>
-            <label for="<?php echo esc_attr($id); ?>-email">Email</label>
+            <label for="<?php echo esc_attr($id); ?>-email">Email address</label>
             <input type="email" id="<?php echo esc_attr($id); ?>-email" name="email" autocomplete="email" maxlength="190" required>
             <fieldset class="tit-signup-local">
-                <legend>Make it local <span>(optional)</span></legend>
-                <?php tit_signup_picker($id . '-place', 'Where are you based?', 'places', $options['places']); ?>
+                <legend>Make it about you <span>(optional)</span></legend>
+                <?php tit_signup_picker($id . '-place', 'City or region', 'places', $options['places']); ?>
                 <?php tit_signup_picker($id . '-industry', 'Industry', 'industry', $options['industry']); ?>
-                <?php tit_signup_picker($id . '-role', 'Role', 'role', $options['role']); ?>
+                <?php tit_signup_picker($id . '-role', 'Job title', 'role', $options['role']); ?>
             <fieldset class="tit-signup-other">
                 <legend>Other places you watch <span>(optional)</span></legend>
                 <ul class="tit-signup-chips" aria-label="Selected other places"></ul>
@@ -121,11 +130,11 @@ function tit_signup_form($placement = 'shortcode') {
                     <?php tit_signup_picker($id . '-other', 'Another place', 'places', $options['places'], 'Choose a place'); ?>
                     <button class="tit-signup-link" type="button" data-save-place>Add place</button>
                 </div>
-                <button class="tit-signup-link" type="button" data-add-place aria-controls="<?php echo esc_attr($id); ?>-other-panel" aria-expanded="false">+ Add another</button>
+                <button class="tit-signup-link" type="button" data-add-place aria-controls="<?php echo esc_attr($id); ?>-other-panel" aria-expanded="false">+ Add another place</button>
             </fieldset>
             </fieldset>
             <fieldset aria-describedby="<?php echo esc_attr($id); ?>-consent-error">
-                <legend>What would you like?</legend>
+                <legend>Which emails would you like?</legend>
                 <?php foreach (TIT_SIGNUP_LISTS as $key => $list) : ?>
                     <label class="tit-signup-consent">
                         <input type="checkbox" name="consent" value="<?php echo esc_attr($key); ?>" autocomplete="off">
@@ -136,9 +145,9 @@ function tit_signup_form($placement = 'shortcode') {
                 <?php endforeach; ?>
                 <p id="<?php echo esc_attr($id); ?>-consent-error" class="tit-signup-error" role="alert" hidden>Choose at least one email to continue.</p>
             </fieldset>
-            <p class="tit-signup-note">We email you a link to confirm. We save your choices and sign-up date. Unsubscribe anytime. <a href="https://asktherecruiter.com/privacy">Privacy</a></p>
+            <p class="tit-signup-note">We'll send you one email to confirm. Each email comes once a week, and you can unsubscribe anytime. We save your choices and the date you signed up. <a href="https://asktherecruiter.com/privacy">Privacy</a></p>
             <div class="tit-signup-honey" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-            <button type="submit" class="tit-signup-submit">Send me the confirmation</button>
+            <button type="submit" class="tit-signup-submit">Sign me up</button>
             <p class="tit-signup-result" role="status" aria-live="polite"></p>
         </form>
     </section>
@@ -348,7 +357,11 @@ function tit_signup_submit($request) {
         || !is_email($email) || !is_array($other) || !empty($body['website'])
         || (!in_array($placement, array('tracker', 'shortcode', 'legacy-shortcode', 'article', 'footer', 'header'), true)
             && !in_array($placement, TIT_SIGNUP_ROUTED_PLACEMENTS, true))
-        || ($body['version'] ?? '') !== TIT_SIGNUP_FORM_VERSION) return tit_signup_response('invalid', 400);
+        || !is_string($body['version'] ?? null)
+        || ($body['version'] !== TIT_SIGNUP_FORM_VERSION && !isset(TIT_SIGNUP_LEGACY_LABELS[$body['version']]))) {
+        return tit_signup_response('invalid', 400);
+    }
+    $form_version = $body['version'];
     $email = strtolower($email);
     $choices = $body['consent'] ?? null;
     if ($choices === array()) return tit_signup_response('consent', 400);
@@ -358,7 +371,8 @@ function tit_signup_submit($request) {
         if (!is_string($key) || !isset(TIT_SIGNUP_LISTS[$key]) || isset($consent[$key])) {
             return tit_signup_response('invalid', 400);
         }
-        $consent[$key] = TIT_SIGNUP_LISTS[$key][1];
+        $consent[$key] = $form_version === TIT_SIGNUP_FORM_VERSION
+            ? TIT_SIGNUP_LISTS[$key][1] : TIT_SIGNUP_LEGACY_LABELS[$form_version][$key];
     }
     $options = tit_signup_options();
     $feedback = array();
@@ -392,7 +406,7 @@ function tit_signup_submit($request) {
     }
     $now = gmdate('Y-m-d H:i:s');
     if ($wpdb->query('START TRANSACTION') === false) return tit_signup_response('unavailable', 503);
-    $saved = $wpdb->insert($pending, array('request_id' => $id, 'email' => $email, 'form_version' => TIT_SIGNUP_FORM_VERSION,
+    $saved = $wpdb->insert($pending, array('request_id' => $id, 'email' => $email, 'form_version' => $form_version,
         'placement' => $placement, 'consent' => wp_json_encode($consent), 'preferences' => wp_json_encode($preferences),
         'created_gmt' => $now, 'status' => 'pending'));
     foreach (array_unique($feedback, SORT_REGULAR) as $suggestion) {
