@@ -172,7 +172,7 @@ def test_the_context_reads_the_corpus_it_claims_to(conn):
     assert "acme" in ctx.known_employers
 
 
-def test_run_collect_ranks_without_changing_what_it_stores(monkeypatch):
+def test_run_collect_ranks_without_changing_what_it_stores(monkeypatch, scratch_db):
     """The offline pipeline must store exactly what it stored before.
 
     Ranking sits between the prefilter and the loop, so the guard against it
