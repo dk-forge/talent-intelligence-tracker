@@ -2412,7 +2412,11 @@ SCALE_WORDS_BY_LANGUAGE = {
                 "million": _MILLION, "millions": _MILLION,
                 "b": _MILLIARD, "bn": _MILLIARD,
                 # Reuters-style wire abbreviations ("$3.8 bln", "$250 mln").
+                # The wire also pluralises them ("$392 Mlns" / TradingView's
+                # French-language Reuters feed, arrived 2026-12-31); the
+                # plural is the same abbreviation, not a different word.
                 "bln": _MILLIARD, "mln": _MILLION,
+                "blns": _MILLIARD, "mlns": _MILLION,
                 "billion": _MILLIARD, "billions": _MILLIARD,
                 "t": _TRILLION, "tn": _TRILLION, "trillion": _TRILLION},
     "Estonian": {"miljon": _MILLION, "miljonit": _MILLION,
