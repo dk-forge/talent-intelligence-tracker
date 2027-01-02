@@ -248,8 +248,8 @@
   ],
   "red_marks": {
     "ticket:20261227T195709Z-adjudicate-rows": "2027-01-01T20:32:57Z",
-    "ticket:20261231T094238Z-enrich": "2027-01-01T09:52:06Z",
-    "ticket:20270101T094240Z-enrich": "2027-01-01T09:52:06Z",
+    "ticket:20261231T094238Z-enrich": "2027-01-02T10:04:49Z",
+    "ticket:20270101T094240Z-enrich": "2027-01-02T10:04:49Z",
     "ticket:20270102T094245Z-enrich": "2027-01-02T09:51:44Z"
   },
   "tickets": [
